@@ -74,3 +74,17 @@ test('stage labels omit spelling variants while preserving distinct names such a
   assert.equal(mockExamLabel({ ...exam, term: 'UP-4 / UAS', aliases: ['UP 4', 'UAS'] }), 'UP-4 / UAS');
   assert.deepEqual(aliases, ['UP3', 'UP 3', 'up‑3', ' UP-3 ']);
 });
+
+test('optional choice solutions retain old signatures when absent and invalidate attempts when their link changes', () => {
+  const legacySignature = '["up4",1,60,[["q1","choice",5,["a","a","b"]],["q2","choice",15,["b","a","b"]],["q3","essay",80,"essay-solution"]]]';
+  assert.equal(mockExamSignature(exam), legacySignature);
+  const legacy = { ...startMockAttempt(exam, 1000), signature: legacySignature, answers: { q1: 'a' } };
+  assert.deepEqual(parseMockAttempt(JSON.stringify(legacy), exam, 2000)?.answers, { q1: 'a' });
+  const link = (solutionId: string): MockExam => ({ ...exam, questions: exam.questions.map((question) => question.id === 'q1' && question.kind === 'choice' ? { ...question, solutionId } : question) });
+  const linked = link('choice-solution');
+  assert.notEqual(mockExamSignature(linked), legacySignature);
+  assert.equal(parseMockAttempt(JSON.stringify(legacy), linked, 2000), null);
+  const saved = startMockAttempt(linked, 1000);
+  assert.ok(parseMockAttempt(JSON.stringify(saved), linked, 2000));
+  assert.equal(parseMockAttempt(JSON.stringify(saved), link('replacement-solution'), 2000), null);
+});

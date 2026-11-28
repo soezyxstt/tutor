@@ -23,13 +23,13 @@ export function checkMockExams(course) {
       if (!validId(question.id) || ids.has(question.id)) fail(`Invalid or repeated question ID: ${question.id}.`);
       ids.add(question.id);
       if (!nonempty(question.prompt) || !Number.isFinite(question.points) || question.points <= 0) fail(`${question.id}: prompt and positive points are required.`);
+      if ((question.kind === 'essay' || question.solutionId !== undefined) && (!validId(question.solutionId) || lessons.get(question.solutionId)?.kind !== 'problem')) fail(`${question.id}: solutionId must reference a worked problem in this course.`);
       if (question.kind === 'choice') {
         if (!Array.isArray(question.options) || question.options.length < 2) { fail(`${question.id}: at least two choices are required.`); continue; }
         const optionIds = question.options.map((option) => option.id);
         if (new Set(optionIds).size !== optionIds.length || !optionIds.every(validId) || !question.options.every((option) => nonempty(option.label))) fail(`${question.id}: choices must have distinct IDs and labels.`);
         if (!optionIds.includes(question.correctOptionId) || !nonempty(question.explanation)) fail(`${question.id}: a valid answer key and explanation are required.`);
       } else if (question.kind === 'essay') {
-        if (lessons.get(question.solutionId)?.kind !== 'problem') fail(`${question.id}: solutionId must reference a worked problem in this course.`);
         if (!Array.isArray(question.rubric) || !question.rubric.length || Math.abs(question.rubric.reduce((sum, criterion) => sum + criterion.weight, 0) - 100) > 0.001
           || !question.rubric.every((criterion) => validId(criterion.id) && nonempty(criterion.label) && nonempty(criterion.fullCredit) && Number.isFinite(criterion.weight) && criterion.weight > 0)
           || new Set(question.rubric.map((criterion) => criterion.id)).size !== question.rubric.length) fail(`${question.id}: rubric criteria must have distinct IDs, full-credit guidance and positive weights totalling 100%.`);

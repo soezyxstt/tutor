@@ -36,12 +36,15 @@ UP-4 and UAS are aliases for the same stage. The shared mock contract and author
 | UP-3 essays B | Boiling; film condensation | 60 min | Existing essays 03 and 05 |
 | UP-3 essays C | Plate orientation; effectiveness–NTU | 60 min | Existing essays 02 and 08 |
 | UP-3 essays D | Heater limit; condenser tube arrangement | 60 min | Existing essays 04 and 06 |
+| UP-4 / UAS multiple choice | 40 questions: 12 surface/spectral radiation, 14 radiation exchange, 14 mass transfer | 50 min | UP-1/UP-2 MC reasoning patterns; 23 questions × 2, 14 × 3, 3 × 4 = 100 points |
 | UP-4 / UAS A | Concentric-cylinder radiation; transient carburizing | 60 min | 2024 pattern: two 30-minute essays, 50 points each |
 | UP-4 / UAS B | Spectral/enclosure radiation; diffusion with reaction | 70 min | 2025 pattern: 40 + 30 minutes, 60 + 40 points |
 
-Both new UAS packs use new numerical data and explicit model conditions. Pack A tests the radiation network, area basis, erf/erfc inversion, mass-fraction basis and depth/time scaling. Pack B tests band emission, reciprocity, radiosity, conservation, wall boundary conditions, and finite reaction resistance. The prompts supply the required properties, view factors and lookup values. Each essay has a complete worked solution and a 100%-weight reasoning rubric. These are practice papers, not official papers or forecasts.
+Both UAS essay packs use new numerical data and explicit model conditions. Pack A tests the radiation network, area basis, erf/erfc inversion, mass-fraction basis and depth/time scaling. Pack B tests band emission, reciprocity, radiosity, conservation, wall boundary conditions, and finite reaction resistance. The prompts supply the required properties, view factors and lookup values. Each essay has a complete worked solution and a 100%-weight reasoning rubric. These are practice papers, not official papers or forecasts.
 
-The formula sheet stays available throughout each attempt. The UI saves local answers and flags, uses an absolute deadline, and opens feedback after submit or expiry. Choice scoring is automatic; essay review uses the rubric without inventing a numeric grade. Mock essay solutions do not appear in ordinary study navigation and their direct URLs stay guarded until an associated attempt is complete.
+The UAS choice pack adds 40 original questions and 40 full bilingual thermal solutions. Its source audit and scope are in [heat-transfer-up4-choice-audit.md](heat-transfer-up4-choice-audit.md). It preserves the source papers' emphasis on reasoning: 26 concept/application decisions, 10 model checks, and 4 numerical results. Sixteen questions adapt multi-answer source reasoning into one correct combination of statements; the other 24 use a direct single best answer. Practice time is based on the printed 50-minute labels in the 2024 UP-1 and UP-2 MC papers, not an official UAS MC duration.
+
+The formula sheet stays available throughout each attempt. The UI saves local answers and flags, uses an absolute deadline, and opens feedback after submit or expiry. Choice scoring is automatic; essay review uses the rubric without inventing a numeric grade. All 52 linked mock solutions (12 essays and 40 choices) stay out of ordinary study navigation, and their direct URLs stay guarded until an associated attempt is complete.
 
 ## Source issues retained in the teaching
 
