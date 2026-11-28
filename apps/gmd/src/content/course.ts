@@ -1,0 +1,62 @@
+import type { CourseConfig, CourseModule, ProblemItem } from '@tutor/core';
+import { materials } from './materials';
+import { practices } from './practice';
+import { problems2023_2024 } from './exams-2023-2024';
+import { problems2025 } from './exams-2025';
+import { studyGuide } from './guide';
+
+const topics = [
+  ['basics', 'Dasar dan getaran bebas'],
+  ['energy', 'Energi dan parameter ekuivalen'],
+  ['viscous', 'Redaman viskos dan identifikasi'],
+  ['coulomb', 'Redaman gesekan'],
+  ['harmonic', 'Gaya harmonik dan fase'],
+  ['unbalance', 'Massa tak seimbang pada rotor'],
+  ['isolation', 'Isolasi getaran'],
+  ['measurement', 'Alat ukur getaran'],
+  ['modes', 'Dua derajat kebebasan dan bentuk mode'],
+  ['absorber', 'Penyerap getaran dinamik'],
+] as const;
+
+const aliases: Record<string, string> = { friction: 'coulomb', 'two-dof': 'modes' };
+const problemsByTopic: Record<string, ProblemItem[]> = {};
+for (const bank of [problems2023_2024, problems2025]) {
+  for (const [moduleId, problems] of Object.entries(bank)) {
+    const key = moduleId.replace(/^gmd-/, '');
+    const topic = aliases[key] ?? key;
+    problemsByTopic[topic] = [...(problemsByTopic[topic] ?? []), ...problems];
+  }
+}
+const examOrder: Record<string, number> = { 'UTS 1': 1, 'UTS 2': 2, UAS: 3 };
+const modules: CourseModule[] = topics.map(([key, title], index) => ({
+  id: `gmd-${key}`,
+  code: `M${index + 1}`,
+  title,
+  items: [
+    ...(index === 0 ? [studyGuide] : []),
+    materials[key],
+    ...(problemsByTopic[key] ?? []).sort((a, b) =>
+      (a.exam?.year ?? 0) - (b.exam?.year ?? 0)
+      || (examOrder[a.exam?.term ?? ''] ?? 0) - (examOrder[b.exam?.term ?? ''] ?? 0)
+      || Number(a.exam?.number ?? 0) - Number(b.exam?.number ?? 0)),
+    practices[key],
+  ],
+}));
+
+export const course: CourseConfig = {
+  slug: 'gmd',
+  sourceLanguage: 'id',
+  catalog: { status: 'published' },
+  code: 'MS3104',
+  title: 'Getaran Mekanik Dasar',
+  subtitle: 'Materi, latihan konsep, dan pembahasan 25 soal dari 8 set ujian tahun 2023 sampai 2025.',
+  domain: 'gmd.tutor.adihnursyam.com',
+  semester: 'Semester 1',
+  modules,
+  translations: {
+    en: {
+      title: 'Mechanical Vibrations',
+      subtitle: 'Lessons, concept practice, and 25 worked problems from 8 exam sets, 2023 to 2025. Learning content is in Indonesian.',
+    },
+  },
+};
