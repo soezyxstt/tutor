@@ -25,10 +25,11 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 concurrency:
   group: deploy-tutor-ipe-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name != 'pull_request' }}
 
 jobs:
   deploy:
@@ -63,13 +64,29 @@ jobs:
       - name: Build course
         run: pnpm --filter @tutor/app-ipe build
 
+      - name: Check PR is still open before publishing preview
+        if: github.event_name == 'pull_request'
+        id: preview-state
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          state=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq .state)
+          if [ "$state" = open ]; then
+            echo 'open=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'open=false' >> "$GITHUB_OUTPUT"
+            echo 'Skipping preview: pull request is no longer open.'
+          fi
+
       - name: Prepare isolated branch preview
-        if: github.ref != 'refs/heads/main'
+        if: github.ref != 'refs/heads/main' && (github.event_name != 'pull_request' || steps.preview-state.outputs.open == 'true')
         env:
           PREVIEW_ID: ${{ github.event.pull_request.number && format('pr-{0}', github.event.pull_request.number) || 'preview' }}
         run: node scripts/prepare-course-preview.mjs ipe "$PREVIEW_ID"
 
       - name: Deploy course Worker and AI service
+        if: github.event_name != 'pull_request' || steps.preview-state.outputs.open == 'true'
         working-directory: apps/ipe
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}

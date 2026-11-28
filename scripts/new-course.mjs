@@ -59,8 +59,8 @@ Example:
   }
 
   const slug = slugify(opts.slug);
-  if (!slug) {
-    throw new Error('Invalid slug.');
+  if (!slug || /-pr-\d+$/.test(slug)) {
+    throw new Error('Invalid slug or reserved PR preview suffix.');
   }
 
   const name = opts.name || toTitle(slug);
