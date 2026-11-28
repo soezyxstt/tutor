@@ -43,6 +43,10 @@ const engineeringSectionAdditions = new Set([
   '2025-uts2-q1', '2025-uas-q5', '2024-uts2-q3', '2024-uas-q4',
   '2023-uts2-q1', '2023-uas-q1', '2024-uts1-q4',
 ]);
+// These two reviewed FBD placements moved from their original step into the
+// setup, before physical analysis. Keep the immutable source fingerprints and
+// check the relocated figures against them; every other placement stays exact.
+const setupFbdSteps: Record<string, number> = { '2023-uas-q4': 5, '2025-uts2-q4': 6 };
 
 function checkVisual(actual: SimulationSpec | undefined, expected: typeof baseline.questions[number]['visuals']['primary'], path: string, locale: typeof locales[number]) {
   assert.ok(actual, `${path}: missing source visual`);
@@ -149,18 +153,27 @@ test('all 30 conceptual practice questions keep their choices, answer keys, and 
   }
 });
 
-test('all 90 source visual instances retain their placement, fixed parameters, and both captions', () => {
+test('all 90 source visual instances retain their data and captions, with only two FBDs moved before analysis', () => {
   let visualCount = 0;
   for (const locale of locales) {
     const translated = new Map(problemsOf(resolveCourseLocale(course, locale).course).map((problem) => [problem.id, problem]));
     for (const expected of baseline.questions) {
       const problem = translated.get(expected.id)!;
+      const setupStep = setupFbdSteps[expected.id];
+      const relocated = setupStep !== undefined;
       checkVisual(problem.simulation, expected.visuals.primary, `${expected.id}.simulation`, locale);
-      assert.equal(problem.simulations?.length ?? 0, expected.visuals.extra.length, `${expected.id}: supplementary visual count`);
+      assert.equal(problem.simulations?.length ?? 0, expected.visuals.extra.length + Number(relocated), `${expected.id}: supplementary visual count`);
       expected.visuals.extra.forEach((visual, index) => checkVisual(problem.simulations?.[index], visual, `${expected.id}.simulations[${index}]`, locale));
-      assert.equal(problem.steps.filter((step) => step.simulation).length, expected.visuals.steps.length, `${expected.id}: step visual count`);
-      expected.visuals.steps.forEach((visual) => checkVisual(problem.steps[visual.index].simulation, visual, `${expected.id}.steps[${visual.index}].simulation`, locale));
-      if (locale === 'id') visualCount += 1 + expected.visuals.extra.length + expected.visuals.steps.length;
+      assert.equal(problem.steps.filter((step) => step.simulation).length, expected.visuals.steps.length - Number(relocated), `${expected.id}: step visual count`);
+      expected.visuals.steps.forEach((visual) => {
+        if (visual.index === setupStep) {
+          const fbd = problem.simulations?.[expected.visuals.extra.length];
+          assert.equal(fbd?.id, `${expected.id}-step-${setupStep + 1}-visual`, `${expected.id}: persisted FBD identity changed`);
+          assert.equal(problem.steps[setupStep].simulation, undefined, `${expected.id}: FBD was duplicated instead of moved`);
+          checkVisual(fbd, visual, `${expected.id}.setupFbd`, locale);
+        } else checkVisual(problem.steps[visual.index].simulation, visual, `${expected.id}.steps[${visual.index}].simulation`, locale);
+      });
+      if (locale === 'id') visualCount += 1 + (problem.simulations?.length ?? 0) + problem.steps.filter(step => step.simulation).length;
     }
   }
   assert.equal(visualCount, baseline.totals.visuals);

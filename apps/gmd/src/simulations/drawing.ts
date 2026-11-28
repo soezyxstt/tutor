@@ -97,8 +97,20 @@ export function drawFbd(ctx:CanvasRenderingContext2D,area:[number,number,number,
   if(['beam','vertical-beam','pendulum','disk'].includes(s.geometry)){
     if(s.geometry==='beam'){
       const p=v.pivot??0,left=40,right=264,px=left+(right-left)*p,y=88,L=v.L||4,sign=p===1?-1:1;
-      d.line(left,y,right,y);d.circle(px,y,4);d.text('O',px,p===1?112:111);const ca=px+sign*v.a/L*(right-left),kb=px+sign*v.b/L*(right-left);
-      const direction=v.rotor?-1:1;d.arrow(ca,y,ca,y-38*Math.sign(direction*(ca-px)),String.raw`F_c`);d.arrow(kb,y,kb,y-38*Math.sign(direction*(kb-px)),String.raw`F_k`);d.moment(px,y+3,String.raw`I_O\ddot{\theta}`,true,!!v.rotor);if(v.rotor)d.arrow(right,y,right,y-42,String.raw`F_u`);d.arrow(px,y,px+29,y,String.raw`R_x`);d.arrow(px,y,px,y+32,String.raw`R_y`);
+      d.line(left,y,right,y);d.circle(px,y,4);d.text('O',px-16,y-18);
+      const ca=px+sign*v.a/L*(right-left),kb=px+sign*v.b/L*(right-left),direction=v.rotor?-1:1;
+      for(const [point,label] of [[ca,String.raw`F_c`],[kb,String.raw`F_k`]] as const){
+        const end=y-38*Math.sign(direction*(point-px));
+        d.arrow(point,y,point,end,'');d.text(label,point+18,(y+end)/2,c.accent);
+      }
+      if(v.rotor){d.arrow(right,y,right,y-42,'');d.text(String.raw`F_u`,right+18,y-21,c.accent);}
+      // Give each pin label its own space. Reactions still act at O with the
+      // same positive directions; their drawn lengths carry no force scale.
+      d.arrow(px,y,px+29,y,'');d.text(String.raw`R_x`,px+14.5,y-22,c.accent);
+      d.arrow(px,y,px,y+60,'');d.text(String.raw`R_y`,px-22,y+44,c.accent);
+      // A couple is a free vector. Move this equivalent inertia couple clear
+      // of the pin, preserving its sense and its moment about O.
+      d.moment(150,160,'',true,!!v.rotor);d.text(String.raw`I_O\ddot{\theta}`,230,166,c.inertia);
     }else if(s.geometry==='vertical-beam'){
       const ox=148,oy=130,dx=24,gx=ox+dx/3,gy=95;
       d.line(ox+dx,25,ox-dx/3,165);d.line(ox,24,ox,181,c.line,true);d.circle(ox,oy,4);d.text('O',128,132);
