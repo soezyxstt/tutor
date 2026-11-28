@@ -22,6 +22,8 @@ Semua mata kuliah memakai UI dan Tutor AI bersama dari `@tutor/core` dan `@tutor
 | `heat-transfer` | `MS3103` | Perpindahan Panas dan Massa | `https://heat-transfer.tutor.adihnursyam.com` | `tutor-heat-transfer` | `.github/workflows/deploy-heat-transfer.yml` | Aktif | 16 bab dan panduan, 16 set latihan, 136 pembahasan ujian (120 pilihan ganda dan 16 esai) UP-1 sampai UP-4 2024/2025; 5 paket mock-up UP-3 dan 3 paket UP-4/UAS (40 pilihan ganda serta 2 paket esai), 52 pembahasan mock, 3 lab interaktif. Bahasa Indonesia dan Inggris. |
 | `kindin` | `MS2105` | Kinematika dan Dinamika | `https://kindin.tutor.adihnursyam.com` | `tutor-kindin` | `.github/workflows/deploy-kindin.yml` | Aktif | 8 bab, panduan belajar, latihan konsep, UTS 1 dan UTS 2 2024–2025, UAS 2024 (28 soal), 2 latihan tambahan MS2111 2023 yang diseleksi; Indonesia dan Inggris; FBD, simulasi engkol-peluncur, gerobak-silinder, serta mekanisme jendela. |
 
+| `mekmat` | `WF2101` | Mekanika Material | `https://mekmat.tutor.adihnursyam.com` | `tutor-mekmat` | `.github/workflows/deploy-mekmat.yml` | Aktif | 10 bab, 10 set latihan, 14 pembahasan UTS/UAS 2024–2025, 3 soal ekuivalensi MS2110 2023, dan lab balok, poros, serta lingkaran Mohr. Semester 3 Teknik Mesin ITB; Indonesia dan Inggris. |
+
 ## Infrastruktur & Secret Bersama
 
 - **Hosting**: Cloudflare Workers dengan Static Assets (`./dist`) + API route `/api/ai` (`@tutor/core/worker`).
