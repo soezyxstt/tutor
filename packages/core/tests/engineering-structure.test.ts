@@ -46,10 +46,8 @@ test('thermal and fluid solutions show the six engineering sections in the requi
     assert.ok(doc.querySelector('[data-reading-section="given"] math'));
     assert.ok(doc.querySelector('[data-reading-section="models"]')?.textContent?.includes(problem.assumptions![0]));
     const refs = doc.querySelector('[aria-label="Formula references"]')!;
-    assert.equal(refs.querySelector('details')?.open, false, 'Formula sources start collapsed.');
-    assert.equal(refs.querySelector('a')?.getAttribute('href'), problem.steps[0].formulaSources![0].url);
-    assert.ok(refs.textContent?.includes('[1]Course notes · pp. 6, 7'));
-    assert.ok(refs.textContent?.includes(problem.steps[0].formulaSources![0].note!));
+    assert.equal(refs.querySelector('button')?.getAttribute('aria-expanded'), 'false', 'Formula sources start collapsed.');
+    assert.equal(refs.querySelector('a'), null, 'Closed formula references do not expose hidden links.');
     assert.ok(doc.querySelector('[data-reading-section="analysis"]')?.contains(refs), 'References belong to the analysis step that uses the formula.');
     assert.equal(doc.querySelector('.katex-error, [data-math-error]'), null);
   } finally { dom.window.close(); }

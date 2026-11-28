@@ -50,7 +50,6 @@ export function StepDisclosure({
   const openInlineAi = useTutorStore((s) => s.openInlineAi);
   const revealStep = useTutorStore((s) => s.revealStep);
   const stepRequest = useTutorStore((s) => s.stepRequests[itemKey]);
-  const inlineThreads = useTutorStore((s) => s.inlineThreads);
 
   const [activeIndex, setActiveIndex] = React.useState(0);
   const [showAll, setShowAll] = React.useState(false);
@@ -342,18 +341,16 @@ export function StepDisclosure({
       </div>
 
       {/* Keep threads mounted when the tutor or the learner changes the visible step. */}
-      <div id={`${itemKey}:active-step`} className="flex min-w-0 flex-col gap-5">
+      <div id={`${itemKey}:active-step`} className="min-w-0">
         {steps.map((step, index) => {
           const stepAnchor = `${itemKey}:step:${step.id}`;
           const bodyVisible = showAll || index === safeIndex;
-          const threadOpen = !!inlineThreads[stepAnchor]?.open;
-          return <div key={`${itemKey}:${step.id}`} hidden={!bodyVisible && !threadOpen}
-            className={cn('min-w-0', showAll && index > 0 && 'border-t border-border/80 pt-5')}>
-            {bodyVisible && <motion.div data-tutor-transition
-              initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.18, ease: TUTOR_EASE }}>
-              {renderStepBody(step, index)}
-            </motion.div>}
+          return <div key={`${itemKey}:${step.id}`} className="min-w-0">
+            <CollapsibleMotion open={bodyVisible}>
+              <div data-tutor-transition className={cn(showAll && index > 0 && 'mt-5 border-t border-border/80 pt-5')}>
+                {renderStepBody(step, index)}
+              </div>
+            </CollapsibleMotion>
             <InlineAiThread
               anchorId={stepAnchor}
               anchorLabel={`${t('Langkah', 'Step')} ${index + 1} · ${displayStepTitle(step.title, index)}`}
