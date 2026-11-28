@@ -300,12 +300,28 @@ export interface CourseTranslation {
   }>;
 }
 
+/** A program and its semester form one placement, including for shared courses. */
+export interface CurriculumPlacement {
+  programCode: string;
+  programName: Record<Locale, string>;
+  semester: number;
+  /** Official program table, e.g. https://six.itb.ac.id/pub/kur2024/131. */
+  sourceUrl: string;
+}
+
+export interface CourseCurriculum {
+  institution: 'ITB';
+  year: 2024;
+  placements: CurriculumPlacement[];
+}
+
 export interface CourseConfig {
   slug: string;
   code: string;
   title: string;
   subtitle: string;
   domain: string;
+  /** Optional display context; catalog filters use curriculum.placements instead. */
   semester?: string;
   enableShowcase?: boolean;
   sourceLanguage?: Locale;
@@ -313,6 +329,8 @@ export interface CourseConfig {
   analysisFormat?: EngineeringFormat;
   translations?: Partial<Record<Locale, CourseTranslation>>;
   catalog?: { listed?: boolean; status?: 'published' | 'draft' | 'showcase'; order?: number };
+  /** Required by publish validation for real courses; drafts may omit it. */
+  curriculum?: CourseCurriculum;
   modules: CourseModule[];
   mockExams?: MockExam[];
 }

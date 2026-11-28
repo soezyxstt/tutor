@@ -35,6 +35,10 @@ export const course: CourseConfig = {
   domain: 'ipe.tutor.adihnursyam.com', sourceLanguage: 'id',
   analysisFormat: 'general',
   catalog: { status: 'published' },
+  curriculum: {
+    institution: 'ITB', year: 2024,
+    placements: [{ programCode: '131', programName: { id: 'Teknik Mesin', en: 'Mechanical Engineering' }, semester: 5, sourceUrl: 'https://six.itb.ac.id/pub/kur2024/131' }],
+  },
   modules,
   translations: { en: applySimulationPlaybackTranslations(applyEngineeringFormatTranslations(applyFormulaSourceTranslations(english)), modules) },
 };

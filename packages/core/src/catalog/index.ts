@@ -2,3 +2,4 @@
 export { CatalogShell } from './catalog-shell';
 export { LanguageProvider, LanguageSwitcher, useLanguage, languageHref } from '../i18n';
 export type { Locale, LanguagePreference } from '../i18n';
+export type { CourseCurriculum } from '../types/course';

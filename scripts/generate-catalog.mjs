@@ -2,6 +2,7 @@ import { readdir, mkdir, readFile, writeFile, mkdtemp, rm } from 'node:fs/promis
 import { existsSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
+import { assertCourseCurriculum, checkProgramNames } from './validate-course-curriculum.mjs';
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const supportedLocales = ['id', 'en'];
@@ -22,6 +23,7 @@ export function courseUrl(domain) {
 }
 
 export function summarizeCourse(course, localize) {
+  assertCourseCurriculum(course);
   if (course.catalog?.listed === false || course.catalog?.status === 'draft') return null;
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(course.slug ?? '')) throw new Error('Invalid course slug.');
   const items = (course.modules ?? []).flatMap((module) => module.items ?? []);
@@ -74,6 +76,7 @@ export function summarizeCourse(course, localize) {
     sourceLanguage: course.sourceLanguage ?? 'id',
     status: course.catalog?.status ?? (course.enableShowcase ? 'showcase' : 'published'),
     order: Number.isFinite(course.catalog?.order) ? course.catalog.order : 0,
+    curriculum: course.curriculum,
     counts,
     locales,
     exams: [...exams.values()].sort((a, b) => b.year - a.year || a.term.localeCompare(b.term)),
@@ -133,12 +136,14 @@ export async function generateCatalog({
     await rm(tempDirectory, { recursive: true, force: true });
   }
   const seenUrls = new Set();
+  const nameIssues = checkProgramNames(courses);
+  if (nameIssues.length) throw new Error(nameIssues.map(({ slug, message }) => `${slug}: ${message}`).join(' '));
   for (const course of courses) {
     if (seenUrls.has(course.url)) throw new Error(`More than one course uses ${course.url}.`);
     seenUrls.add(course.url);
   }
   courses.sort((a, b) => a.order - b.order || a.code.localeCompare(b.code) || a.slug.localeCompare(b.slug));
-  const manifest = { schemaVersion: 1, courses };
+  const manifest = { schemaVersion: 2, courses };
   const serialized = `${JSON.stringify(manifest, null, 2)}\n`;
   await mkdir(dirname(outputPath), { recursive: true });
   const previous = await readFile(outputPath, 'utf8').catch(() => '');
