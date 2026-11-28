@@ -176,3 +176,35 @@ test('FBD force points preserve source lever arms, gravity moments, and body not
   const beamLabels:DiagramMathLabel[]=[];drawMechanism(drawingRecorder().ctx,[0,0,300,190],getScene('2025-uts2-q1'),evaluateScene(getScene('2025-uts2-q1'),{},0),colors,beamLabels);
   assert.ok(beamLabels.some(label=>label.tex===String.raw`m_1,\ L`),'Beam mass must not reuse the rotor unbalance symbol m.');
 });
+
+test('all hinged-beam FBDs separate pin reactions, force labels, and the inertia couple',()=>{
+  const names=['2024-uas-q1','2025-uas-q1','2025-uts1-q2','2025-uts2-q1'];
+  for(const name of names){
+    const scene=getScene(name),v=scene.values,px=40+224*(v.pivot??0),sign=v.pivot===1?-1:1;
+    const recorded=drawingRecorder();drawFbd(recorded.ctx,[0,0,300,190],scene,colors,[]);
+    for(const arm of [v.a,v.b]){
+      const at=px+sign*224*arm/v.L,end=88-38*Math.sign((v.rotor?-1:1)*(at-px));
+      assert.ok(recorded.segments.some(([x1,y1,x2,y2])=>Math.abs(x1-at)<1e-8&&y1===88&&Math.abs(x2-at)<1e-8&&y2===end),`${name}: restoring force moved or reversed`);
+    }
+    assert.ok(recorded.segments.some(([x1,y1,x2,y2])=>x1===px&&y1===88&&x2>px&&y2===88),`${name}: horizontal reaction must still start at O`);
+    assert.ok(recorded.segments.some(([x1,y1,x2,y2])=>x1===px&&y1===88&&x2===px&&y2>88),`${name}: vertical reaction must still start at O`);
+    const couple=recorded.ellipses.find(([, ,radius])=>radius===22)!;
+    assert.ok(Math.hypot(couple[0]-px,couple[1]-88)>60,`${name}: inertia couple crowds the pin`);
+    for(const width of [260,300,420]){
+      const labels:DiagramMathLabel[]=[];drawFbd(drawingRecorder().ctx,[0,0,width,175],scene,colors,labels);
+      // Conservative CSS-pixel boxes for the short KaTeX symbols at 13px.
+      // These bounds check the cramped phone/desktop panels without relying
+      // on the old automatic arrow-label position that caused the overlap.
+      const boxes=labels.map(label=>{
+        const inertia=label.tex===String.raw`I_O\ddot{\theta}`;
+        const w=inertia?72:label.tex==='O'?12:25,h=inertia?23:19;
+        return {tex:label.tex,left:label.x-w/2,right:label.x+w/2,top:label.y-h/2,bottom:label.y+h/2};
+      });
+      for(const box of boxes)assert.ok(box.left>=0&&box.right<=width&&box.top>=0&&box.bottom<=175,`${name}, ${width}px: clipped ${box.tex}`);
+      for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){
+        const a=boxes[i],b=boxes[j],gapX=Math.max(a.left-b.right,b.left-a.right),gapY=Math.max(a.top-b.bottom,b.top-a.bottom);
+        assert.ok(gapX>=2||gapY>=2,`${name}, ${width}px: ${a.tex} overlaps ${b.tex}`);
+      }
+    }
+  }
+});

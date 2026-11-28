@@ -1,11 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import katex from 'katex';
 import type { CourseConfig, ProblemItem } from '@tutor/core';
 import { resolveCourseLocale } from '../../../packages/core/src/i18n/course-localization';
+import { LanguageProvider } from '../../../packages/core/src/i18n/language-provider';
+import { ProblemView } from '../../../packages/core/src/content/problem-view';
 import { course } from '../src/content/course';
 import { module as dynamics, english as dynamicsEn } from '../src/content/m4-dynamics';
 import { module as flow, english as flowEn } from '../src/content/m6-flow';
+import { module as position, english as positionEn } from '../src/content/m8-position';
 import { applyEngineeringFormats, applyEngineeringFormatTranslations, thermalProblemIds } from '../src/content/engineering-formats';
 
 const T = String.raw;
@@ -15,11 +20,11 @@ const thermalIds = [
 ];
 const mechanicsIds = ['2023-uas-q4', '2025-uts2-q4', '2025-uts1-q3', '2025-uas-q6'];
 const problemMap = (config: CourseConfig) => new Map(config.modules.flatMap(module => module.items).filter((item): item is ProblemItem => item.kind === 'problem').map(item => [item.id, item]));
-const sourceModules = [dynamics, flow];
+const sourceModules = [dynamics, flow, position];
 const isolatedCourse: CourseConfig = {
   slug: 'ipe-format-check', code: 'MS3105', title: 'IPE', subtitle: '', domain: 'example.test', sourceLanguage: 'id',
   modules: applyEngineeringFormats(sourceModules),
-  translations: { en: applyEngineeringFormatTranslations({ modules: { 'ipe-dynamics': dynamicsEn, 'ipe-flow': flowEn } }) },
+  translations: { en: applyEngineeringFormatTranslations({ modules: { 'ipe-dynamics': dynamicsEn, 'ipe-flow': flowEn, 'ipe-position': positionEn } }) },
 };
 
 // Mathematical data transcribed independently from the seven source statements
@@ -92,17 +97,69 @@ test('format helpers retain original data, assumptions, calculations, figures, a
     if (item.kind !== 'problem' || result.kind !== 'problem') return;
     assert.deepEqual(result.given?.slice(0, item.given?.length ?? 0) ?? [], item.given ?? [], `${item.id}: original givens`);
     assert.deepEqual(result.assumptions?.slice(0, item.assumptions?.length ?? 0) ?? [], item.assumptions ?? [], `${item.id}: original assumptions`);
-    assert.equal(result.steps, item.steps, `${item.id}: equations or detailed solution changed`);
+    const promotedStep = item.id === '2023-uas-q4' ? 5 : item.id === '2025-uts2-q4' ? 6 : undefined;
+    if (promotedStep === undefined) {
+      assert.equal(result.steps, item.steps, `${item.id}: equations or detailed solution changed`);
+      assert.equal(result.simulations, item.simulations);
+    } else {
+      item.steps.forEach((step, index) => {
+        if (index !== promotedStep) assert.equal(result.steps[index], step);
+        else {
+          const { simulation, ...analysis } = step;
+          assert.deepEqual(result.steps[index], analysis, `${item.id}: moved FBD changed its analysis`);
+          const { title: _sourceTitle, ...sourceFigure } = simulation!;
+          const { title: _setupTitle, ...setupFigure } = result.simulations!.at(-1)!;
+          assert.deepEqual(setupFigure, sourceFigure, `${item.id}: source FBD data or caption changed`);
+        }
+      });
+    }
     assert.equal(result.statement, item.statement);
     assert.equal(result.finalAnswer, item.finalAnswer);
     assert.equal(result.sourceDetails, item.sourceDetails);
     assert.equal(result.simulation, item.simulation);
-    assert.equal(result.simulations, item.simulations);
     if (![...thermalIds, ...mechanicsIds].includes(item.id)) assert.equal(result, item, `${item.id}: unrelated question changed`);
   }));
 });
 
+test('all four mechanics FBDs appear in the setup before analysis, with unique retained visual identities', () => {
+  const expected = [
+    ['2023-uas-q4', '2023-uas-q4-step-6-visual', 'accelerometer'],
+    ['2025-uts2-q4', '2025-uts2-q4-step-7-visual', 'strain'],
+    ['2025-uts1-q3', '2025-uts1-q3-visual', 'frequency'],
+    ['2025-uas-q6', '2025-uas-q6-visual', 'accelerometer'],
+  ] as const;
+  const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  try {
+    for (const locale of ['id', 'en'] as const) {
+      Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { languages: [locale], language: locale } });
+      const localized = problemMap(resolveCourseLocale(course, locale).course);
+      for (const [problemId, visualId, kind] of expected) {
+        const problem = localized.get(problemId)!;
+        const setup = [...(problem.simulation ? [problem.simulation] : []), ...(problem.simulations ?? [])];
+        const fbd = setup.find(spec => spec.id === visualId);
+        assert.equal(fbd?.data?.visualKind, kind, `${problemId}.${locale}: physical FBD must be available before any analysis step`);
+        const allFigures = [...setup, ...problem.steps.flatMap(step => step.simulation ? [step.simulation] : [])];
+        assert.equal(allFigures.filter(spec => spec.id === visualId).length, 1, `${problemId}: FBD identity duplicated`);
+        const html = renderToStaticMarkup(createElement(LanguageProvider, null,
+          createElement(ProblemView, { courseSlug: 'ipe', problem })));
+        const setupStart = html.indexOf('data-reading-section="setup"');
+        const fbdStart = html.indexOf(`data-ai-anchor="ipe:${problemId}:simulation:${visualId}"`);
+        const analysisStart = html.indexOf('data-reading-section="analysis"');
+        // Closed Radix panels omit their content, so the actual figure anchor
+        // also proves that the mechanics setup exposes this FBD immediately.
+        assert.ok(setupStart >= 0 && fbdStart > setupStart && analysisStart > fbdStart,
+          `${problemId}.${locale}: FBD missing from the open setup before analysis`);
+        if (visualId.includes('-step-')) assert.match(fbd!.title, locale === 'id' ? /^Bagian \(c\): FBD/ : /^Part \(c\):/);
+      }
+    }
+  } finally {
+    if (descriptor) Object.defineProperty(globalThis, 'navigator', descriptor);
+    else Reflect.deleteProperty(globalThis, 'navigator');
+  }
+});
+
 test('new engineering sections translate fully and all added mathematical labels parse', () => {
+  assert.deepEqual(applyEngineeringFormatTranslations(isolatedCourse.translations!.en!), isolatedCourse.translations!.en!, 'Repeated translation assembly must not duplicate or restore a moved figure.');
   const translated = resolveCourseLocale(isolatedCourse, 'en');
   assert.deepEqual(translated.missingItemIds, []);
   assert.deepEqual(translated.partiallyTranslatedItemIds, []);

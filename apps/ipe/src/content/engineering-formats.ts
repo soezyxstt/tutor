@@ -1,4 +1,4 @@
-import type { CourseModule, CourseTranslation, ProblemItem } from '@tutor/core';
+import type { CourseModule, CourseTranslation, ProblemItem, TextTranslation } from '@tutor/core';
 
 const T = String.raw;
 
@@ -265,8 +265,8 @@ const thermalFormats: Record<string, ThermalFormat> = {
 
 export const thermalProblemIds = Object.keys(thermalFormats);
 
-// These four problems have an explicit body/FBD in their question or step
-// visuals. In particular, do not infer a seismic transfer function from a title:
+// These four problems have an explicit body/FBD. In particular, do not infer
+// a seismic transfer function from a title:
 // 2024-uas-q3 retains its given low-pass model and is not changed here.
 const mechanicsProblemIds = new Set([
   '2023-uas-q4',
@@ -274,6 +274,49 @@ const mechanicsProblemIds = new Set([
   '2025-uts1-q3',
   '2025-uas-q6',
 ]);
+
+// These existing figures belong before the physical analysis, alongside the
+// primary resolver figure. Move, rather than copy, each persisted simulation:
+// its identity, controls, source data, and caption stay intact. The original
+// source modules remain unchanged, and assembly keeps exactly 90 visuals.
+const mechanicsDiagramPromotions: Record<string, {
+  moduleId: string;
+  stepId: string;
+  visualId: string;
+  title: { id: string; en: string };
+}> = {
+  '2023-uas-q4': {
+    moduleId: 'ipe-position',
+    stepId: '2023-uas-q4-step-6',
+    visualId: '2023-uas-q4-step-6-visual',
+    title: { id: 'Bagian (c): FBD akselerometer seismik', en: 'Part (c): seismic accelerometer FBD' },
+  },
+  '2025-uts2-q4': {
+    moduleId: 'ipe-position',
+    stepId: '2025-uts2-q4-step-7',
+    visualId: '2025-uts2-q4-step-7-visual',
+    title: { id: 'Bagian (c): FBD kantilever dan jembatan regangan', en: 'Part (c): cantilever FBD and strain bridge' },
+  },
+};
+
+function placeMechanicsDiagram(problem: ProblemItem): ProblemItem {
+  const placement = mechanicsDiagramPromotions[problem.id];
+  if (!placement) return problem;
+  const source = problem.steps.find(step => step.id === placement.stepId)?.simulation;
+  if (!source || source.id !== placement.visualId) return problem;
+  return {
+    ...problem,
+    simulations: [
+      ...(problem.simulations ?? []).filter(simulation => simulation.id !== source.id),
+      { ...source, title: placement.title.id },
+    ],
+    steps: problem.steps.map(step => {
+      if (step.id !== placement.stepId) return step;
+      const { simulation: _moved, ...analysis } = step;
+      return analysis;
+    }),
+  };
+}
 
 function appendUnique(original: string[] | undefined, additions: string[]): string[] {
   const values = [...(original ?? [])];
@@ -287,7 +330,7 @@ export function applyEngineeringFormats(modules: CourseModule[]): CourseModule[]
     items: module.items.map(item => {
       if (item.kind !== 'problem') return item;
       const format = thermalFormats[item.id];
-      if (!format) return mechanicsProblemIds.has(item.id) ? { ...item, analysisFormat: 'mechanics' as const } : item;
+      if (!format) return mechanicsProblemIds.has(item.id) ? { ...placeMechanicsDiagram(item), analysisFormat: 'mechanics' as const } : item;
       return {
         ...item,
         analysisFormat: 'thermal-fluid' as const,
@@ -300,7 +343,7 @@ export function applyEngineeringFormats(modules: CourseModule[]): CourseModule[]
   }));
 }
 
-/** Complete English overlays for the additional thermal/fluid sections. */
+/** Complete English overlays for added sections and relocated mechanics figures. */
 export function applyEngineeringFormatTranslations(translation: CourseTranslation): CourseTranslation {
   const modules = { ...translation.modules };
   for (const [problemId, format] of Object.entries(thermalFormats)) {
@@ -316,6 +359,30 @@ export function applyEngineeringFormatTranslations(translation: CourseTranslatio
       assumptions: appendUnique(text?.assumptions, format.en.assumptions),
     };
     modules[format.moduleId] = { ...module, items };
+  }
+  for (const [problemId, placement] of Object.entries(mechanicsDiagramPromotions)) {
+    const module = modules[placement.moduleId];
+    const original = module?.items?.[problemId] as TextTranslation<ProblemItem> | undefined;
+    const source = original?.steps?.find(step => step.id === placement.stepId)?.simulation;
+    if (!module || !original || !source) continue;
+    modules[placement.moduleId] = {
+      ...module,
+      items: {
+        ...module.items,
+        [problemId]: {
+          ...original,
+          simulations: [
+            ...(original.simulations ?? []).filter(simulation => simulation.id !== placement.visualId),
+            { ...source, id: placement.visualId, title: placement.title.en },
+          ],
+          steps: original.steps?.map(step => {
+            if (step.id !== placement.stepId) return step;
+            const { simulation: _moved, ...analysis } = step;
+            return analysis;
+          }),
+        },
+      },
+    };
   }
   return { ...translation, modules };
 }
