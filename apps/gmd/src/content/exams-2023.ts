@@ -19,7 +19,7 @@ c. [10%] In a damped vibration system, why can't energy method be used to determ
   assumptions: ['Pegas linear, massa pegas diabaikan, dan redaman viskos.', 'Defleksi statis pada bagian (b) berasal dari berat massa yang sama.'],
   sourceNotes: ['Bagian (c) merujuk pada kekekalan energi mekanik. Neraca energi yang memasukkan disipasi tetap sah.'],
   steps: [
-    step('gmd23u1q1-s1', 'Bedakan dua frekuensi', tex`Kita mencari periode gerak yang benar-benar berulang. Redaman membuat frekuensi osilasi sedikit lebih rendah dari frekuensi alami tanpa redaman.
+    step('gmd23u1q1-s1', 'Bedakan dua frekuensi', tex`Kita mencari selang waktu antara dua puncak berurutan pada sisi yang sama. Redaman membuat frekuensi osilasi sedikit lebih rendah dari frekuensi alami tanpa redaman.
 
 $$\omega_n=\sqrt{\frac{k}{m}}=\sqrt{\frac{16}{1}}=4\,\text{rad/s},\qquad c_c=2\sqrt{km}=8\,\text{N s/m}.$$
 
