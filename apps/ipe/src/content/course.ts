@@ -33,6 +33,7 @@ export const course: CourseConfig = {
   title: 'Instrumentasi, Pengukuran & Eksperimen',
   subtitle: 'Materi, latihan konsep, dan pembahasan UTS 1, UTS 2, serta UAS 2023 sampai 2025.',
   domain: 'ipe.tutor.adihnursyam.com', sourceLanguage: 'id',
+  analysisFormat: 'general',
   catalog: { status: 'published' },
   modules,
   translations: { en: applySimulationPlaybackTranslations(applyEngineeringFormatTranslations(applyFormulaSourceTranslations(english)), modules) },

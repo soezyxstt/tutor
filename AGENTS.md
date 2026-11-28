@@ -58,7 +58,7 @@ Pada checkout baru, jalankan `pnpm install` sebelum memakai generator atau valid
 2. **Analisis Sumber Referensi**: Ekstrak konsep inti (untuk `kind: 'material'`), soal cek pemahaman (untuk `kind: 'practice'`), dan soal ujian/tutorial lengkap (untuk `kind: 'problem'`).
 3. **Susun Konten**:
    - Ikuti struktur 4 fase & anti-wall-of-text pada skill `pedagogical-structure`, serta gaya bahasa dari `bahasa-ajar` & `instructional-language`.
-   - Terapkan **format analisis teknik wajib** pada bagian 3A di bawah. Pilih format berdasarkan isi soal, lalu tampilkan model, gambar, analisis, dan sumber rumus sebagai bagian pembahasan yang dapat dibaca siswa.
+   - Terapkan **format analisis teknik wajib** pada bagian 3A di bawah sesuai mata kuliah dan arahan pengguna. Pilih model serta gambar dari isi soal, lalu tampilkan analisis dan sumber rumus sebagai bagian pembahasan yang dapat dibaca siswa.
    - Kelompokkan berdasarkan **Bab / Modul** di `course.modules`.
    - Untuk soal ujian (UTS/UAS/Kuis), **wajib** isi field `exam: { term, year, number }` agar otomatis muncul di tab **`Per Ujian`** pada sidebar meski soal ujian mencakup lintas bab.
    - Pecah pembahasan menjadi langkah-langkah atomik (`steps[]`) dengan KaTeX, `checkpoint` 1-klik, `rationale` (*"Kenapa pakai cara ini?"*), petunjuk (`hint`), `finalAnswer`, dan `takeaway`.
@@ -84,11 +84,12 @@ Pada checkout baru, jalankan `pnpm install` sebelum memakai generator atau valid
 
 ## 3A. Standar Pembahasan Teknik untuk Semua Course
 
-Standar ini berlaku untuk course baru dan pembahasan yang diperbarui. Struktur langkah interaktif tetap dipakai; jumlah langkah mengikuti kebutuhan subsoal, bukan batas tetap. Rincian, contoh, dan pemetaan field ada pada `.agents/skills/author-course-content/SKILL.md`, bagian **Format Analisis Teknik Wajib**.
+Standar ini berlaku untuk course baru dan pembahasan yang diperbarui. Pilih susunan pembahasan sesuai mata kuliah dan arahan pengguna. Enam judul termal di bawah khusus untuk mata kuliah termodinamika, mekanika fluida, dan perpindahan panas. Pada IPE, pertahankan alur pembahasan pengukuran, termasuk saat soal memakai Bernoulli atau neraca panas. Struktur langkah interaktif tetap dipakai; jumlah langkah mengikuti kebutuhan subsoal, bukan batas tetap. Rincian, contoh, dan pemetaan field ada pada `.agents/skills/author-course-content/SKILL.md`, bagian **Format Analisis Teknik Wajib**.
 
-| Rumpun soal | Bagian wajib |
+| Mata kuliah atau kebutuhan analisis | Bagian wajib |
 | --- | --- |
-| Termodinamika, mekanika fluida, perpindahan panas | **KNOWN → FIND → SCHEMATIC → GIVEN DATA → ENGINEERING MODELS → ANALYSIS**. Pisahkan cerita/kondisi awal, target, gambar sistem atau volume kendali, data beserta satuan dan sumber, asumsi model, lalu penurunan dan hasil. |
+| Mata kuliah termodinamika, mekanika fluida, dan perpindahan panas | **KNOWN → FIND → SCHEMATIC → GIVEN DATA → ENGINEERING MODELS → ANALYSIS**. Pisahkan cerita/kondisi awal, target, gambar sistem atau volume kendali, data beserta satuan dan sumber, asumsi model, lalu penurunan dan hasil. |
+| IPE: Instrumentasi, Pengukuran & Eksperimen | Alur pengukuran: data dan target ukur, alat atau model, skema/rangkaian, asumsi, analisis bertahap, serta hasil dan batasnya. Gunakan format umum; sertakan FBD saat gaya atau gerak masuk analisis. Soal ukur aliran dan suhu tetap memakai alur IPE ini. |
 | Kinematika, dinamika, getaran, dan mekanika terkait | Data dan target, **FBD/diagram benda bebas** untuk benda yang dianalisis, hubungan gerak, asumsi, analisis bertahap, dan rujukan rumus. Teori murni tanpa benda atau sistem fisik boleh tanpa FBD; jelaskan pengecualian tersebut. |
 | Bidang teknik lain | Visual yang menjelaskan model, asumsi, rumus dengan sumber, dan analisis bertahap. Pilih visual sesuai isi: rangkaian, diagram proses, geometri, diagram blok, atau grafik data. |
 

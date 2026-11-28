@@ -11,7 +11,7 @@ interface EngineeringText {
   assumptions: string[];
 }
 
-interface ThermalFormat {
+interface MeasurementDetails {
   moduleId: string;
   id: EngineeringText;
   en: EngineeringText;
@@ -21,7 +21,7 @@ interface ThermalFormat {
 // formulae, answers, source evidence, and simulation parameters remain in their
 // original modules. The additions below were checked against those statements
 // and worked steps, including their missing-data and coefficient caveats.
-const thermalFormats: Record<string, ThermalFormat> = {
+const measurementDetails: Record<string, MeasurementDetails> = {
   '2025-uts2-q1': {
     moduleId: 'ipe-flow',
     id: {
@@ -263,7 +263,7 @@ const thermalFormats: Record<string, ThermalFormat> = {
   },
 };
 
-export const thermalProblemIds = Object.keys(thermalFormats);
+export const measurementDetailProblemIds = Object.keys(measurementDetails);
 
 // These four problems have an explicit body/FBD. In particular, do not infer
 // a seismic transfer function from a title:
@@ -329,11 +329,10 @@ export function applyEngineeringFormats(modules: CourseModule[]): CourseModule[]
     ...module,
     items: module.items.map(item => {
       if (item.kind !== 'problem') return item;
-      const format = thermalFormats[item.id];
+      const format = measurementDetails[item.id];
       if (!format) return mechanicsProblemIds.has(item.id) ? { ...placeMechanicsDiagram(item), analysisFormat: 'mechanics' as const } : item;
       return {
         ...item,
-        analysisFormat: 'thermal-fluid' as const,
         known: format.id.known,
         given: appendUnique(item.given, format.id.given),
         asked: item.asked ?? format.id.asked,
@@ -346,7 +345,7 @@ export function applyEngineeringFormats(modules: CourseModule[]): CourseModule[]
 /** Complete English overlays for added sections and relocated mechanics figures. */
 export function applyEngineeringFormatTranslations(translation: CourseTranslation): CourseTranslation {
   const modules = { ...translation.modules };
-  for (const [problemId, format] of Object.entries(thermalFormats)) {
+  for (const [problemId, format] of Object.entries(measurementDetails)) {
     const module = modules[format.moduleId] ?? {};
     const items = { ...module.items };
     const original = items[problemId];

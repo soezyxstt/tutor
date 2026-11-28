@@ -1,6 +1,6 @@
 ---
 name: new-course-pipeline
-description: End-to-end pipeline for creating a new course deployment in the tutor monorepo, configuring its Cloudflare Workers custom domain (<slug>.tutor.adihnursyam.com), GitHub Actions workflow, and updating COURSES.md.
+description: End-to-end pipeline for creating a new course deployment in the tutor monorepo, configuring its Cloudflare Workers custom domain ({slug}.tutor.adihnursyam.com), GitHub Actions workflow, and updating COURSES.md.
 ---
 # New Course Deployment Pipeline
 
@@ -35,8 +35,8 @@ Pertahankan entry UI `TutorApp`, worker `createTutorWorker()`, dependensi `works
 
 ## Langkah 3 — Susun Konten & Simulasi
 - Ikuti skill `author-course-content` untuk mengisi `apps/<slug>/src/content/` (jika soal banyak, pecah per modul/ujian, misal `src/content/m1-konduksi.ts`, `src/content/m2-konveksi.ts`, lalu gabungkan di `src/content/course.ts`).
-- Sebelum menulis, buat matriks cakupan sumber: ujian, nomor soal/subsoal, halaman, gambar, rumpun analisis, dan rumus dasar. Rumpun termodinamika/fluida/perpindahan panas wajib enam bagian **KNOWN, FIND, SCHEMATIC, GIVEN DATA, ENGINEERING MODELS, ANALYSIS**; mekanika terkait wajib FBD kecuali teori murni tanpa benda; teknik lain wajib visual model, asumsi, rumus, dan analisis. Ikuti rincian pada bagian **Format Analisis Teknik Wajib** di skill authoring.
-- Buat satu contoh lengkap per rumpun yang muncul, lalu cek struktur, notasi, FBD/skema, dan catatan kaki formula sebelum memperbanyak konten. Jangan menyalin format contoh tanpa menyesuaikan model fisik dan sumber setiap soal.
+- Sebelum menulis, buat matriks cakupan sumber: mata kuliah, ujian, nomor soal/subsoal, halaman, gambar, model analisis, dan rumus dasar. Mata kuliah termodinamika, mekanika fluida, dan perpindahan panas memakai enam bagian **KNOWN, FIND, SCHEMATIC, GIVEN DATA, ENGINEERING MODELS, ANALYSIS**. IPE memakai alur pengukuran dengan data, target, skema, model, asumsi, analisis, dan sumber, termasuk pada soal aliran atau suhu. Analisis gaya/gerak tetap memerlukan FBD; teori murni tanpa benda dapat memakai pengecualian yang dijelaskan. Ikuti rincian pada bagian **Format Analisis Teknik Wajib** di skill authoring.
+- Buat satu contoh lengkap untuk tiap model utama dalam alur mata kuliah yang dipilih, lalu cek struktur, notasi, FBD/skema, dan catatan kaki formula sebelum memperbanyak konten. Sesuaikan model fisik dan sumber setiap soal.
 - Jika butuh visualisasi khusus (grafik ECharts, Mafs, solver numerik Canvas, 3D R3F/Rapier), ikuti skill `build-course-simulation`.
 
 ## Langkah 4 — Perbarui `COURSES.md`

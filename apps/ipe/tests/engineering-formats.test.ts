@@ -7,14 +7,15 @@ import type { CourseConfig, ProblemItem } from '@tutor/core';
 import { resolveCourseLocale } from '../../../packages/core/src/i18n/course-localization';
 import { LanguageProvider } from '../../../packages/core/src/i18n/language-provider';
 import { ProblemView } from '../../../packages/core/src/content/problem-view';
+import { MathMarkdown } from '../../../packages/core/src/content/math-markdown';
 import { course } from '../src/content/course';
 import { module as dynamics, english as dynamicsEn } from '../src/content/m4-dynamics';
 import { module as flow, english as flowEn } from '../src/content/m6-flow';
 import { module as position, english as positionEn } from '../src/content/m8-position';
-import { applyEngineeringFormats, applyEngineeringFormatTranslations, thermalProblemIds } from '../src/content/engineering-formats';
+import { applyEngineeringFormats, applyEngineeringFormatTranslations, measurementDetailProblemIds } from '../src/content/engineering-formats';
 
 const T = String.raw;
-const thermalIds = [
+const measurementIds = [
   '2025-uts2-q1', '2025-uas-q5', '2024-uts2-q3', '2024-uas-q4',
   '2023-uts2-q1', '2023-uas-q1', '2024-uts1-q4',
 ];
@@ -22,7 +23,7 @@ const mechanicsIds = ['2023-uas-q4', '2025-uts2-q4', '2025-uts1-q3', '2025-uas-q
 const problemMap = (config: CourseConfig) => new Map(config.modules.flatMap(module => module.items).filter((item): item is ProblemItem => item.kind === 'problem').map(item => [item.id, item]));
 const sourceModules = [dynamics, flow, position];
 const isolatedCourse: CourseConfig = {
-  slug: 'ipe-format-check', code: 'MS3105', title: 'IPE', subtitle: '', domain: 'example.test', sourceLanguage: 'id',
+  slug: 'ipe-format-check', code: 'MS3105', title: 'IPE', subtitle: '', domain: 'example.test', sourceLanguage: 'id', analysisFormat: 'general',
   modules: applyEngineeringFormats(sourceModules),
   translations: { en: applyEngineeringFormatTranslations({ modules: { 'ipe-dynamics': dynamicsEn, 'ipe-flow': flowEn, 'ipe-position': positionEn } }) },
 };
@@ -63,25 +64,65 @@ const expectedAddedData: Record<string, string[]> = {
   ],
 };
 
-test('seven thermal/fluid problems expose all six-section inputs and four mechanics problems keep their own models', () => {
-  assert.deepEqual([...thermalProblemIds].sort(), [...thermalIds].sort());
+test('IPE uses its general measurement layout and never applies the thermal-course format', () => {
+  assert.equal(course.analysisFormat, 'general');
+  assert.deepEqual([...measurementDetailProblemIds].sort(), [...measurementIds].sort());
+  for (const locale of ['id', 'en'] as const) {
+    const localized = resolveCourseLocale(course, locale).course;
+    assert.equal(localized.analysisFormat, 'general');
+    for (const problem of problemMap(localized).values()) {
+      assert.notEqual(problem.analysisFormat ?? localized.analysisFormat, 'thermal-fluid', `${problem.id}.${locale}: IPE is an instrumentation course`);
+    }
+  }
   const actual = problemMap(course);
-  for (const id of thermalIds) {
+  for (const id of measurementIds) {
     const problem = actual.get(id)!;
-    assert.equal(problem.analysisFormat, 'thermal-fluid', id);
-    assert.ok(problem.known && problem.asked && problem.given?.length && problem.assumptions?.length, `${id}: incomplete engineering sections`);
+    assert.equal(problem.analysisFormat, undefined, `${id}: must inherit the general IPE layout`);
+    assert.ok(problem.known && problem.asked && problem.given?.length && problem.assumptions?.length, `${id}: incomplete measurement data or model`);
     assert.ok(problem.simulation, `${id}: missing schematic`);
   }
   for (const id of mechanicsIds) assert.equal(actual.get(id)?.analysisFormat, 'mechanics', id);
   assert.notEqual(actual.get('2024-uas-q3')?.analysisFormat, 'mechanics', 'Do not infer a new seismic transfer function from the problem title.');
-  assert.notEqual(actual.get('2025-uts1-q1')?.analysisFormat, 'thermal-fluid', 'A calibration question is not a heat balance.');
+});
+
+test('the general IPE renderer keeps source data, targets, assumptions, diagrams, and analysis visible in both languages', () => {
+  const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  try {
+    for (const locale of ['id', 'en'] as const) {
+      Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { languages: [locale], language: locale } });
+      const localized = resolveCourseLocale(course, locale).course;
+      const problems = problemMap(localized);
+      for (const id of measurementIds) {
+        const problem = problems.get(id)!;
+        const html = renderToStaticMarkup(createElement(LanguageProvider, null,
+          createElement(ProblemView, { courseSlug: 'ipe', courseAnalysisFormat: localized.analysisFormat, problem })));
+        const headings = [...html.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map(match => match[1]);
+        for (const expected of locale === 'id' ? ['Soal', 'Data dan model', 'Analisis'] : ['Problem', 'Data and model', 'Analysis']) {
+          assert.ok(headings.includes(expected), `${id}.${locale}: missing ${expected}`);
+        }
+        for (const forbidden of ['KNOWN', 'FIND', 'SCHEMATIC', 'GIVEN DATA', 'ENGINEERING MODELS (assumptions)', 'ANALYSIS']) {
+          assert.ok(!headings.includes(forbidden), `${id}.${locale}: unexpected thermal-course heading ${forbidden}`);
+        }
+        const rendered = (content: string, className?: string) => renderToStaticMarkup(createElement(MathMarkdown, { content, className }));
+        assert.ok(html.includes(rendered(problem.statement)), `${id}.${locale}: source statement disappeared`);
+        for (const given of problem.given ?? []) assert.ok(html.includes(rendered(given, 'min-w-0 text-sm')), `${id}.${locale}: given data disappeared`);
+        assert.ok(html.includes(rendered(problem.asked!, 'text-sm')), `${id}.${locale}: target disappeared`);
+        for (const assumption of problem.assumptions ?? []) assert.ok(html.includes(rendered(assumption, 'text-sm')), `${id}.${locale}: model assumption disappeared`);
+        assert.ok(html.includes(`data-ai-anchor="ipe:${id}:simulation:${problem.simulation!.id}"`), `${id}.${locale}: diagram unavailable`);
+        assert.match(html, /data-reading-section="analysis"/);
+      }
+    }
+  } finally {
+    if (descriptor) Object.defineProperty(globalThis, 'navigator', descriptor);
+    else Reflect.deleteProperty(globalThis, 'navigator');
+  }
 });
 
 test('additional given data match the source quantities exactly in Indonesian and English', () => {
   const source = new Map(sourceModules.flatMap(module => module.items).filter((item): item is ProblemItem => item.kind === 'problem').map(item => [item.id, item]));
   for (const locale of ['id', 'en'] as const) {
     const localized = problemMap(resolveCourseLocale(isolatedCourse, locale).course);
-    for (const id of thermalIds) {
+    for (const id of measurementIds) {
       const additions = localized.get(id)!.given!.slice(source.get(id)!.given?.length ?? 0);
       const quantities = additions.flatMap(value => [...value.matchAll(/\$([^$]+)\$/g)].map(match => match[1]));
       assert.deepEqual(quantities, expectedAddedData[id], `${id}.${locale}: source values, units, or missing-data notation changed`);
@@ -117,7 +158,7 @@ test('format helpers retain original data, assumptions, calculations, figures, a
     assert.equal(result.finalAnswer, item.finalAnswer);
     assert.equal(result.sourceDetails, item.sourceDetails);
     assert.equal(result.simulation, item.simulation);
-    if (![...thermalIds, ...mechanicsIds].includes(item.id)) assert.equal(result, item, `${item.id}: unrelated question changed`);
+    if (![...measurementIds, ...mechanicsIds].includes(item.id)) assert.equal(result, item, `${item.id}: unrelated question changed`);
   }));
 });
 
@@ -164,7 +205,7 @@ test('new engineering sections translate fully and all added mathematical labels
   assert.deepEqual(translated.missingItemIds, []);
   assert.deepEqual(translated.partiallyTranslatedItemIds, []);
   const english = problemMap(translated.course), indonesian = problemMap(isolatedCourse);
-  for (const id of thermalIds) {
+  for (const id of measurementIds) {
     assert.notEqual(english.get(id)!.known, indonesian.get(id)!.known);
     assert.notEqual(english.get(id)!.asked, indonesian.get(id)!.asked);
     assert.equal(english.get(id)!.given!.length, indonesian.get(id)!.given!.length);
