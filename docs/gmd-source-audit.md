@@ -101,3 +101,11 @@ Pemeriksaan lanjutan memisahkan label engsel, reaksi, dan kopel inersia pada
 FBD batang. Latihan dasar memberi umpan balik berbeda untuk jawaban salah dan
 benar, lalu memperbarui skor sesuai pilihan. Katalog menautkan domain GMD
 dan menampilkan 11 materi, 10 latihan, serta 25 pembahasan.
+
+## Rujukan rumus yang dapat dibuka
+
+[PR #12](https://github.com/soezyxstt/tutor/pull/12) memakai komponen rujukan
+bersama yang tertutup saat awal. Baris kecil **Rujukan rumus (jumlah)** membuka
+judul sumber, halaman, tautan, dan catatan asal rumus pada langkah terkait.
+Perubahan ini sudah terbit melalui workflow GMD; tes renderer memeriksa
+keadaan awal tertutup serta keutuhan tautan dan halaman.

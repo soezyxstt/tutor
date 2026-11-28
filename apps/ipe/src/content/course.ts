@@ -9,6 +9,7 @@ import { module as m7, english as en7 } from './m7-temperature';
 import { module as m8, english as en8 } from './m8-position';
 import { applyFormulaSources, applyFormulaSourceTranslations } from './formula-sources';
 import { applyEngineeringFormats, applyEngineeringFormatTranslations } from './engineering-formats';
+import { applySimulationPlayback, applySimulationPlaybackTranslations } from '../simulations/spec';
 
 const english: CourseTranslation = {
   title: 'Instrumentation, Measurement & Experiment',
@@ -25,12 +26,14 @@ const english: CourseTranslation = {
   },
 };
 
+const modules = applySimulationPlayback(applyEngineeringFormats(applyFormulaSources([m1, m2, m3, m4, m5, m6, m7, m8])));
+
 export const course: CourseConfig = {
   slug: 'ipe', code: 'MS3105',
   title: 'Instrumentasi, Pengukuran & Eksperimen',
   subtitle: 'Materi, latihan konsep, dan pembahasan UTS 1, UTS 2, serta UAS 2023 sampai 2025.',
   domain: 'ipe.tutor.adihnursyam.com', sourceLanguage: 'id',
   catalog: { status: 'published' },
-  modules: applyEngineeringFormats(applyFormulaSources([m1, m2, m3, m4, m5, m6, m7, m8])),
-  translations: { en: applyEngineeringFormatTranslations(applyFormulaSourceTranslations(english)) },
+  modules,
+  translations: { en: applySimulationPlaybackTranslations(applyEngineeringFormatTranslations(applyFormulaSourceTranslations(english)), modules) },
 };

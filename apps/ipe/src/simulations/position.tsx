@@ -1,11 +1,12 @@
 import { useParamState } from "./context";
-import { lazy, Suspense, useId, useState, type PointerEvent } from "react";
+import { lazy, memo, Suspense, useId, useState, type PointerEvent } from "react";
 import type { Locale, VisualSpec } from "./types";
 import { TextSelect } from "./controls";
 import { Formula, InlineMathText, SvgMath, texNum } from "./math";
 import { text, num } from "../lib/i18n";
-import { Metric, Svg, pnum, pstr } from "./common";
+import { Metric, Playback, Svg, pnum, pstr, useClock } from "./common";
 import { Plot } from "./plot";
+import { rotorAngle, strokePosition, ultrasonicPulse } from './motion-models';
 
 const Spatial = lazy(() => import("./spatial"));
 type Props = { spec: VisualSpec; locale: Locale; dimension?: string };
@@ -100,11 +101,30 @@ function codedRings(bits: number, cx: number, cy: number) {
   }
   return rings;
 }
+const EncoderPattern = memo(function EncoderPattern({ incremental, pulses, bits, cx, cy }: { incremental: boolean; pulses: number; bits: number; cx: number; cy: number }) {
+  return <g>{incremental
+    ? Array.from({ length: Math.min(pulses, 128) }, (_, i) => <path key={i} d={ringArc(cx, cy, 60, 86, (i + .25) * 360 / Math.min(pulses, 128), (i + .75) * 360 / Math.min(pulses, 128))} fill={green} />)
+    : codedRings(bits, cx, cy).map(v => <path key={v.key} d={v.d} fill={green} />)}</g>;
+});
+function useRotor(initial: number) {
+  const [initialAngle, setInitialAngle] = useParamState('angle', initial);
+  const [angularSpeed] = useParamState('angularSpeed', 30);
+  const clock = useClock(720 / Math.max(Math.abs(angularSpeed), 1));
+  const setTheta = (angle: number) => { clock.setPlaying(false); setInitialAngle(angle); };
+  return { theta: rotorAngle(initialAngle, angularSpeed, clock.t), angularSpeed, clock, setTheta };
+}
+function RotorPlayback({ clock, angularSpeed, theta, locale }: { clock: ReturnType<typeof useClock>; angularSpeed: number; theta: number; locale: Locale }) {
+  return <><Playback clock={clock} locale={locale} /><div className="metrics"><Metric label={String.raw`$\theta(t)$`} value={num(theta, locale, 1)} unit="°" /></div>
+    <p className="visual-note"><InlineMathText>{text(locale,
+      String.raw`Gerak contoh berkecepatan tetap: $\theta(t)=\theta_0+\Omega t$, $\Omega=${texNum(angularSpeed, locale)}^{\circ}/\mathrm{s}$. Sudut soal menjadi sudut awal; laju ini bukan data ujian.`,
+      String.raw`Illustrative constant-speed motion: $\theta(t)=\theta_0+\Omega t$, $\Omega=${texNum(angularSpeed, locale)}^{\circ}/\mathrm{s}$. The source angle sets the initial angle; this speed is not exam data.`,
+    )}</InlineMathText></p></>;
+}
 function Encoder({ spec, locale, dimension }: Props) {
   const initialAngle = angleOf(spec, 45),
     initialBits = clamp(Math.round(pnum(spec, "bits", 8)), 2, 10);
-  const [theta, setTheta] = useParamState("angle", initialAngle),
-    [bits, setBits] = useParamState("bits", initialBits);
+  const { theta, angularSpeed, clock, setTheta } = useRotor(initialAngle);
+  const [bits, setBits] = useParamState("bits", initialBits);
   const mode = pstr(spec, "mode", "absolute");
   const incremental = ["quadrature", "incremental"].includes(mode);
   const pulses = Math.max(1, Math.round(pnum(spec, "pulses", 16))),
@@ -135,7 +155,7 @@ function Encoder({ spec, locale, dimension }: Props) {
     return points.join(" ");
   }
   return (
-    <>
+    <div data-model="encoder-motion" data-time={clock.t} data-angle={theta} data-code={code}>
       {dimension === "3d" ? (
         <Model3D
           kind="encoder"
@@ -173,39 +193,20 @@ function Encoder({ spec, locale, dimension }: Props) {
             }
           >
             <circle cx={cx} cy={cy} r="91" fill="var(--surface-subtle)" stroke="var(--muted-foreground)" />
-            {incremental
-              ? Array.from({ length: Math.min(pulses, 128) }, (_, i) => (
-                  <path
-                    key={i}
-                    d={ringArc(
-                      cx,
-                      cy,
-                      60,
-                      86,
-                      (i * 360) / Math.min(pulses, 128),
-                      ((i + 0.5) * 360) / Math.min(pulses, 128),
-                    )}
-                    fill={green}
-                  />
-                ))
-              : codedRings(bits, cx, cy).map((v) => (
-                  <path key={v.key} d={v.d} fill={green} />
-                ))}
+            <g data-encoder-disk transform={`rotate(${-theta},${cx},${cy})`}>
+              <g transform={`translate(0,${2 * cy}) scale(1,-1)`}>
+                <EncoderPattern incremental={incremental} pulses={pulses} bits={bits} cx={cx} cy={cy} />
+              </g>
+              <line x1={cx} y1={cy} x2={cx + 91} y2={cy} stroke={brown} strokeWidth="2" />
+              <circle cx={cx + 91} cy={cy} r="4" fill={brown} />
+            </g>
             <circle cx={cx} cy={cy} r="12" fill="var(--muted-foreground)" />
-            <line
-              x1={cx}
-              y1={cy}
-              x2={cx + 98 * Math.cos(rad(theta))}
-              y2={cy - 98 * Math.sin(rad(theta))}
-              stroke={brown}
-              strokeWidth="3"
-            />
-            <circle
-              cx={cx + 98 * Math.cos(rad(theta))}
-              cy={cy - 98 * Math.sin(rad(theta))}
-              r="6"
-              fill={brown}
-            />
+          </g>
+          <g data-encoder-reader>
+            <line x1={cx + 18} x2={cx + 90} y1={cy} y2={cy} stroke={ink} strokeDasharray="3 3" />
+            <rect x={cx + 94} y={cy - 7} width="16" height="14" rx="2" fill="var(--surface-subtle)" stroke={ink} strokeWidth="2" />
+            {incremental && <circle cx={cx + 94 * Math.cos(rad(pitch / 4))} cy={cy - 94 * Math.sin(rad(pitch / 4))} r="3" fill={brown} />}
+            <text x={cx + 110} y={cy + 35} textAnchor="end" style={{ fontSize: 12 }}>{text(locale, 'Pembaca tetap', 'Fixed reader')}</text>
           </g>
           {incremental ? (
             <>
@@ -262,6 +263,7 @@ function Encoder({ spec, locale, dimension }: Props) {
           )}
         </Svg>
       )}
+      <RotorPlayback clock={clock} angularSpeed={angularSpeed} theta={theta} locale={locale} />
       {dimension === "3d" && !incremental && (
         <div className="metrics">
           <Metric
@@ -306,16 +308,16 @@ function Encoder({ spec, locale, dimension }: Props) {
           )}
         </p>
       )}
-    </>
+    </div>
   );
 }
 function Resolver({ spec, locale, dimension }: Props) {
-  const initial = angleOf(spec, 30),
-    [theta, setTheta] = useParamState("angle", initial);
+  const initial = angleOf(spec, 30);
+  const { theta, angularSpeed, clock, setTheta } = useRotor(initial);
   const s = Math.sin(rad(theta)),
     c = Math.cos(rad(theta));
   return (
-    <>
+    <div data-model="resolver-motion" data-time={clock.t} data-angle={theta} data-sine={s} data-cosine={c}>
       {dimension === "3d" ? (
         <Model3D kind="resolver" value={theta} locale={locale} />
       ) : (
@@ -411,6 +413,7 @@ function Resolver({ spec, locale, dimension }: Props) {
           ))}
         </Svg>
       )}
+      <RotorPlayback clock={clock} angularSpeed={angularSpeed} theta={theta} locale={locale} />
       {dimension === "3d" && (
         <div className="metrics">
           <Metric
@@ -432,7 +435,7 @@ function Resolver({ spec, locale, dimension }: Props) {
           "Normalized amplitudes after demodulation. Both windings carry the same excitation frequency; angle changes their amplitudes.",
         )}
       </p>
-    </>
+    </div>
   );
 }
 function Lvdt({ spec, locale, dimension }: Props) {
@@ -443,14 +446,17 @@ function Lvdt({ spec, locale, dimension }: Props) {
   const range = Math.max(0.0001, pnum(spec, "range", physical ? 10 : 1)),
     initial = clamp(pnum(spec, "x", pnum(spec, "position", 0)), -range, range);
   const sensitivity = pnum(spec, "sensitivity", physical ? 0.31 : 1),
-    [x, setX] = useParamState("position", initial),
+    [initialX, setX] = useParamState("position", initial),
     dc = pstr(spec, "mode", "") === "dc";
+  const [frequency] = useParamState('driveFrequency', .25);
+  const clock = useClock(2 / Math.max(frequency, .01));
+  const x = strokePosition(initialX, range, frequency, clock.t);
   const gain = physical ? sensitivity * range : 1,
     v1 = (gain * (1 + x / range)) / 2,
     v2 = (gain * (1 - x / range)) / 2;
   const core = 250 + (60 * x) / range;
   return (
-    <>
+    <div data-model="lvdt-motion" data-time={clock.t} data-position={x} data-output={sensitivity * x}>
       {dimension === "3d" ? (
         <Model3D kind="lvdt" value={(10 * x) / range} locale={locale} />
       ) : (
@@ -515,7 +521,9 @@ function Lvdt({ spec, locale, dimension }: Props) {
           <SvgMath x="355" y="180" textAnchor="middle">{String.raw`V_1=${texNum(v1, locale, 3)}${physical ? String.raw`\,\mathrm{mV}` : ""}`}</SvgMath>
         </Svg>
       )}
+      <Playback clock={clock} locale={locale} />
       <div className="metrics">
+        <Metric label={String.raw`$x(t)$`} value={num(x, locale, 3)} unit={physical ? 'mm' : text(locale, 'relatif', 'relative')} />
         <Metric
           label={
             dc
@@ -547,6 +555,10 @@ function Lvdt({ spec, locale, dimension }: Props) {
 
       <Formula>{String.raw`V_o=V_1-V_2\approx kx`}</Formula>
       <p className="visual-note">
+        <InlineMathText>{text(locale,
+          String.raw`Gerak uji contoh: $x=x_{\max}\sin(2\pi ft+\phi_0)$, dengan $x(0)=x_0$ dan amplitudo sebesar rentang linear. Gerak ini bukan riwayat gerak dari soal. `,
+          String.raw`Illustrative test motion: $x=x_{\max}\sin(2\pi ft+\phi_0)$, with $x(0)=x_0$ and amplitude equal to the linear range. This is not a motion record supplied by the source. `,
+        )}</InlineMathText>
         {text(
           locale,
           "Skema rentang linear. Nilai tiap sekunder merupakan model simetris untuk menunjukkan selisihnya.",
@@ -565,7 +577,7 @@ function Lvdt({ spec, locale, dimension }: Props) {
             " Relative position and amplitude; not a length calibration.",
           )}
       </p>
-    </>
+    </div>
   );
 }
 function Potentiometer({ spec, locale }: Props) {
@@ -762,8 +774,10 @@ function Ultrasonic({ spec, locale }: Props) {
     h = H - d,
     surface = 45 + (175 * time) / t0;
   const clip = useId();
+  const clock = useClock(Math.max(time, 0), time > 0 ? time / 4 : 0);
+  const pulse = ultrasonicPulse(time, clock.t);
   return (
-    <>
+    <div data-model="ultrasonic-pulse" data-time={clock.t} data-pulse-depth={pulse.depthFraction} data-pulse-returning={pulse.returning}>
       <Svg
         label={text(
           locale,
@@ -822,6 +836,7 @@ function Ultrasonic({ spec, locale }: Props) {
             />
           </>
         )}
+        <circle cx="250" cy={45 + (surface - 45) * pulse.depthFraction} r="5" fill={pulse.returning ? brown : green} data-ultrasonic-pulse />
         <path
           d={`M95 ${surface}V220`}
           stroke={ink}
@@ -837,6 +852,8 @@ function Ultrasonic({ spec, locale }: Props) {
           {text(locale, "Dasar / acuan kosong", "Bottom / empty reference")}
         </text>
       </Svg>
+      <Playback clock={clock} locale={locale} digits={5} />
+      {time === 0 && <p className="visual-note" role="status">{text(locale, 'Permukaan berimpit dengan sensor: jarak udara dan waktu pulang-pergi nol, sehingga pantulan kembali seketika.', 'The surface coincides with the sensor: air gap and round-trip time are zero, so the echo returns immediately.')}</p>}
       <div className="metrics">
         <Metric
           label={text(locale, "Tinggi cairan $h$", "Liquid height $h$")}
@@ -858,7 +875,7 @@ function Ultrasonic({ spec, locale }: Props) {
           `c = ${num(c, locale)} m/s; t₀ = ${num(t0 * 1000, locale)} ms; H = ${num(H, locale)} m.`,
         )}
       </p>
-    </>
+    </div>
   );
 }
 export function UltrasonicVisual(props: Props) {

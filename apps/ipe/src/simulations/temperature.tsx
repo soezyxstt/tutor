@@ -232,7 +232,8 @@ function DynamicRtd({ spec, locale }: Props) {
     stepTime + 6 * tau,
     pnum(spec, "evaluationTime", 0) + tau,
   );
-  const clock = useClock(duration);
+  const displaySpeed = Math.max(stepTime + 6 * tauDefault, pnum(spec, "evaluationTime", 0) + tauDefault) / 12;
+  const clock = useClock(duration, displaySpeed);
   const response = (t: number) =>
     t < stepTime ? initialR : firstOrder(t - stepTime, tau, initialR, finalR);
   const value = response(clock.t);
@@ -622,89 +623,72 @@ function ResistiveBridge({ spec, locale }: Props) {
 }
 
 function CalibrationExample({ locale }: { locale: Locale }) {
-  const [mode, setMode] = useState("static"),
-    [tau, setTau] = useParamState("tau", 1);
-  const clock = useClock(6);
+  const [tau] = useParamState("tau", 1);
+  const end = tau > 0 && Number.isFinite(tau) ? 6 * tau : 6;
+  const clock = useClock(end, 0.5);
   const y = firstOrder(clock.t, tau, 0, 10);
+  if (!(tau > 0 && Number.isFinite(tau))) {
+    return <p role="status">{text(locale, "Konstanta waktu harus positif.", "The time constant must be positive.")}</p>;
+  }
   return (
-    <>
-      <div className="visual-toolbar">
-        <TextSelect
-          label={text(locale, "Jenis kalibrasi", "Calibration type")}
-          value={mode}
-          onChange={(v) => {
-            setMode(v);
-            clock.reset();
-          }}
-          options={[
-            {
-              value: "static",
-              label: text(locale, "Keadaan tunak", "Steady state"),
-            },
-            {
-              value: "dynamic",
-              label: text(locale, "Respons waktu", "Time response"),
-            },
-          ]}
+    <div data-model="calibration-example" data-time={clock.t} data-output={y}>
+      <p className="visual-note">{text(locale,
+        "Kalibrasi statik: baca hubungan setelah masukan dan keluaran tetap.",
+        "Static calibration: read the relation after the input and output settle.",
+      )}</p>
+      <Plot
+        locale={locale}
+        height={210}
+        xLabel={text(locale, "Masukan (unit)", "Input (unit)")}
+        yLabel={text(locale, "Keluaran (unit)", "Output (unit)")}
+        series={[
+          {
+            name: text(locale, "Hubungan tunak", "Steady-state relation"),
+            data: [[0, 0], [1, 2], [2, 4], [3, 6], [4, 8], [5, 10]],
+            color: GREEN,
+          },
+        ]}
+      />
+      <Formula>{String.raw`y=2x`}</Formula>
+      <p className="visual-note">{text(locale,
+        "Kalibrasi dinamik: ikuti keluaran setelah masukan naik dari 0 ke 5 unit.",
+        "Dynamic calibration: follow the output after the input rises from 0 to 5 units.",
+      )}</p>
+      <Plot
+        locale={locale}
+        height={210}
+        xLabel="t (s)" xMath={String.raw`t\;(\mathrm{s})`}
+        yLabel={text(locale, "Keluaran (unit)", "Output (unit)")}
+        xMin={0}
+        xMax={end}
+        series={[
+          {
+            name: text(locale, "Target keluaran", "Output target"),
+            data: [[0, 10], [end, 10]],
+            color: GREY,
+            dashed: true,
+          },
+          {
+            name: text(locale, "Respons", "Response"),
+            data: line(0, end, (t) => firstOrder(t, tau, 0, 10)),
+            color: GREEN,
+          },
+          {
+            name: text(locale, "Saat ini", "Current"),
+            data: [[clock.t, y]],
+            type: "scatter",
+            color: ORANGE,
+          },
+        ]}
+      />
+      <Playback clock={clock} locale={locale} />
+      <div className="metrics">
+        <Metric
+          label={text(locale, "Keluaran saat ini", "Current output")}
+          value={num(y, locale, 3)}
         />
       </div>
-      {mode === "static" ? (
-        <>
-          <Plot
-            locale={locale}
-            height={210}
-            xLabel={text(locale, "Masukan (unit)", "Input (unit)")}
-            yLabel={text(locale, "Keluaran (unit)", "Output (unit)")}
-            series={[
-              {
-                name: text(locale, "Hubungan tunak", "Steady-state relation"),
-                data: [
-                  [0, 0],
-                  [1, 2],
-                  [2, 4],
-                  [3, 6],
-                  [4, 8],
-                  [5, 10],
-                ],
-                color: GREEN,
-              },
-            ]}
-          />
-          <Formula>{String.raw`y=2x`}</Formula>
-        </>
-      ) : (
-        <>
-          <Plot
-            locale={locale}
-            height={210}
-            xLabel="t (s)" xMath={String.raw`t\;(\mathrm{s})`}
-            yLabel={text(locale, "Keluaran (unit)", "Output (unit)")}
-            xMin={0}
-            xMax={6}
-            series={[
-              {
-                name: text(locale, "Respons", "Response"),
-                data: line(0, 6, (t) => firstOrder(t, tau, 0, 10)),
-                color: GREEN,
-              },
-              {
-                name: text(locale, "Saat ini", "Current"),
-                data: [[clock.t, y]],
-                type: "scatter",
-                color: ORANGE,
-              },
-            ]}
-          />
-          <Playback clock={clock} locale={locale} />
-          <div className="metrics">
-            <Metric
-              label={text(locale, "Keluaran saat ini", "Current output")}
-              value={num(y, locale, 3)}
-            />
-          </div>
-
-        </>
-      )}
+      <Formula>{String.raw`y(t)=10\left(1-e^{-t/\tau}\right),\qquad t\ge0`}</Formula>
       <p className="visual-note">
         {text(
           locale,
@@ -712,7 +696,7 @@ function CalibrationExample({ locale }: { locale: Locale }) {
           "Illustrative example. Static calibration measures a settled input-output relationship. Dynamic calibration measures change over time. These example values are not exam data.",
         )}
       </p>
-    </>
+    </div>
   );
 }
 

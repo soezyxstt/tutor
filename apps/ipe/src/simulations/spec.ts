@@ -1,4 +1,4 @@
-import type { SimulationParamDef, SimulationSpec } from '@tutor/core';
+import type { CourseModule, CourseTranslation, ProblemItem, SimulationParamDef, SimulationSpec, TextTranslation } from '@tutor/core';
 import type { Locale, VisualSpec } from './types';
 
 const titles: Record<string, [string, string]> = {
@@ -16,6 +16,17 @@ const titles: Record<string, [string, string]> = {
   lowpass: ['Filter lolos rendah', 'Low-pass filter'], 'thermal-cycle': ['Pemanasan dan pendinginan', 'Heating and cooling'],
   thermistor: ['Termistor', 'Thermistor'], feedback: ['Umpan balik', 'Feedback'],
 };
+
+export function hasPlayback(visual: VisualSpec) {
+  if (['orifice', 'venturi', 'pitot', 'encoder', 'resolver', 'lvdt', 'ultrasonic', 'dynamics', 'vibrometer', 'signal', 'frequency', 'lowpass', 'thermal-cycle'].includes(visual.kind)) return true;
+  if (visual.kind === 'accelerometer') return visual.params?.mode !== 'bandwidth';
+  if (visual.kind === 'rtd') return visual.params?.mode !== 'compare' && typeof visual.params?.tau === 'number';
+  if (visual.kind === 'calibration') {
+    const xs = visual.params?.xs, ys = visual.params?.ys;
+    return !Array.isArray(xs) || !Array.isArray(ys) || xs.length < 2 || xs.length !== ys.length;
+  }
+  return false;
+}
 
 /** Pure content factory. Only numeric controls are mutable; source geometry and data stay in `data`. */
 export function makeSimulation(visual: VisualSpec, stableId: string, locale: Locale): SimulationSpec {
@@ -68,13 +79,15 @@ export function makeSimulation(visual: VisualSpec, stableId: string, locale: Loc
       break;
     case 'bridge': bridge(); break;
     case 'encoder':
-      add('angle', 'Sudut θ', 'Angle θ', 0, 359.9, 0.1, n('theta', n('angle', 45)), '°');
+      add('angle', 'Sudut awal θ₀', 'Initial angle θ₀', 0, 359.9, 0.1, n('theta', n('angle', 45)), '°');
+      add('angularSpeed', 'Laju putar contoh Ω', 'Example rotation speed Ω', 0, 120, 1, 30, '°/s');
       if (!['quadrature', 'incremental'].includes(s('mode', 'absolute'))) add('bits', 'Jumlah bit', 'Bit depth', 2, 10, 1, n('bits', 8));
       break;
-    case 'resolver': add('angle', 'Sudut rotor θ', 'Rotor angle θ', 0, 360, 1, n('theta', n('angle', 30)), '°'); break;
+    case 'resolver': add('angle', 'Sudut awal rotor θ₀', 'Initial rotor angle θ₀', 0, 360, 1, n('theta', n('angle', 30)), '°'); add('angularSpeed', 'Laju putar contoh Ω', 'Example rotation speed Ω', 0, 120, 1, 30, '°/s'); break;
     case 'lvdt': {
       const physical = has('x') || has('range') || has('sensitivity'), range = Math.max(0.0001, n('range', physical ? 10 : 1));
-      add('position', 'Simpangan x', 'Displacement x', -range, range, range / 100, n('x', n('position', 0)), physical ? 'mm' : undefined); break;
+      add('position', 'Simpangan awal x₀', 'Initial displacement x₀', -range, range, range / 100, n('x', n('position', 0)), physical ? 'mm' : undefined);
+      add('driveFrequency', 'Frekuensi gerak contoh', 'Example motion frequency', .05, 1, .05, .25, 'Hz'); break;
     }
     case 'potentiometer': { const length = n('length', 100); add('position', 'Posisi kontak x', 'Wiper position x', 0, length, length / 100, n('x', length * 0.4), 'mm'); break; }
     case 'capacitive': { const H = Math.max(0.001, n('height', 1)); add('height', 'Tinggi cairan h', 'Liquid height h', 0, H, H / 100, n('level', H * 0.5), 'm'); add('permittivity', 'Konstanta dielektrik κ', 'Relative permittivity κ', 1, Math.max(10, n('k', 4)), 0.1, n('k', 4)); break; }
@@ -110,6 +123,69 @@ export function makeSimulation(visual: VisualSpec, stableId: string, locale: Loc
     case 'feedback': add('supply', 'Tegangan catu', 'Supply voltage', 0.5, 2, 0.05, n('supply', 1), 'V'); break;
     case 'lowpass': { const fc = 1 / (2 * Math.PI * n('R', 10000) * n('C', 1e-7)); frequency(n('frequency', 100), 5 * fc, 0, 5); add('gain', 'Penguatan op-amp', 'Op-amp gain', 1, 5, 0.1, n('gain', 2)); break; }
   }
+  const playback = hasPlayback(visual);
+  if (playback && !params.some(param => param.key === 'time')) time(1);
   const title = titles[visual.kind] ?? [visual.kind, visual.kind];
-  return { id: stableId, type: `ipe-${visual.kind}`, title: title[locale === 'id' ? 0 : 1], caption: visual.caption[locale], params, data };
+  return { id: stableId, type: `ipe-${visual.kind}`, title: title[locale === 'id' ? 0 : 1], caption: visual.caption[locale], params, data, playback, defaultPlaying: false };
+}
+
+function asVisual(spec: SimulationSpec): VisualSpec {
+  return { kind: String(spec.data?.visualKind ?? spec.type.replace(/^ipe-/, '')), params: spec.data as VisualSpec['params'], caption: { id: spec.caption ?? '', en: spec.caption ?? '' } };
+}
+function initialPositionLabel(spec: SimulationSpec, key: string) {
+  return (['ipe-encoder', 'ipe-resolver'].includes(spec.type) && key === 'angle') || (spec.type === 'ipe-lvdt' && key === 'position');
+}
+function configurePlayback(spec: SimulationSpec): SimulationSpec {
+  if (!spec.type.startsWith('ipe-')) return spec;
+  const generated = makeSimulation(asVisual(spec), spec.id, 'id');
+  const params = spec.params.map(param => initialPositionLabel(spec, param.key)
+    ? { ...param, label: generated.params.find(next => next.key === param.key)!.label } : param);
+  params.push(...generated.params.filter(param => !params.some(existing => existing.key === param.key)));
+  return { ...spec, params, playback: generated.playback, defaultPlaying: false };
+}
+
+/** Persisted source specs retain their numeric controls; add only playback controls and clear initial-position labels. */
+export function applySimulationPlayback(modules: CourseModule[]): CourseModule[] {
+  return modules.map(module => ({ ...module, items: module.items.map(item => ({
+    ...item,
+    ...(item.simulation ? { simulation: configurePlayback(item.simulation) } : {}),
+    ...(item.kind === 'problem' ? {
+      ...(item.simulations ? { simulations: item.simulations.map(configurePlayback) } : {}),
+      steps: item.steps.map(step => ({ ...step, ...(step.simulation ? { simulation: configurePlayback(step.simulation) } : {}) })),
+    } : {}),
+  })) }));
+}
+
+function playbackLabels(source: SimulationSpec, translated?: TextTranslation<SimulationSpec>): TextTranslation<SimulationSpec> {
+  const generated = makeSimulation(asVisual(source), source.id, 'en');
+  return { ...translated, params: source.params.map(param => ({
+    key: param.key,
+    label: (!initialPositionLabel(source, param.key) && translated?.params?.find(existing => existing.key === param.key)?.label)
+      || generated.params.find(next => next.key === param.key)?.label || param.label,
+  })) };
+}
+
+export function applySimulationPlaybackTranslations(translation: CourseTranslation, modules: CourseModule[]): CourseTranslation {
+  const translatedModules = { ...translation.modules };
+  for (const module of modules) {
+    const translatedModule = translatedModules[module.id] ?? {};
+    const items = { ...translatedModule.items };
+    for (const item of module.items) {
+      const translated = items[item.id] ?? {};
+      const next = { ...translated, ...(item.simulation ? { simulation: playbackLabels(item.simulation, translated.simulation) } : {}) };
+      if (item.kind === 'problem') {
+        const problem = translated as TextTranslation<ProblemItem>;
+        Object.assign(next, {
+          ...(item.simulations ? { simulations: item.simulations.map(spec => ({ id: spec.id, ...playbackLabels(spec, problem.simulations?.find(value => value.id === spec.id)) })) } : {}),
+          steps: item.steps.map(step => {
+            const existing = problem.steps?.find(value => value.id === step.id) ?? { id: step.id };
+            return { ...existing, ...(step.simulation ? { simulation: playbackLabels(step.simulation, existing.simulation) } : {}) };
+          }),
+        });
+      }
+      items[item.id] = next;
+    }
+    translatedModules[module.id] = { ...translatedModule, items };
+  }
+  return { ...translation, modules: translatedModules };
 }
