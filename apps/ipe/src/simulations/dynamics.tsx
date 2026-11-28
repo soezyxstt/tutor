@@ -1,6 +1,9 @@
 import { seismicState } from "../lib/seismic";
-import { useParamState } from "./context";
+import { frequencyResponse } from "../lib/measurement";
+import { secondOrderFrequencyPlot } from "../lib/frequency-plot";
+import { useModelChoice, useParamState, useSimulation } from "./context";
 import { useMemo } from "react";
+import { AgentButton } from "@tutor/core";
 import type { Locale, VisualSpec } from "./types";
 import { TextSelect } from "./controls";
 import { Formula, InlineMathText, SvgMath, texNum, texUnit } from "./math";
@@ -126,6 +129,10 @@ function FirstOrderVisual({ spec, locale }: Props) {
 }
 
 function SecondOrderVisual({ spec, locale }: Props) {
+  const { spec: stageSpec } = useSimulation();
+  const controlTitle = stageSpec?.title ?? text(locale, "Respons dinamis", "Dynamic response");
+  const [storedView, setView] = useModelChoice("frequencyPlotView", "full");
+  const view = storedView === "tolerance" ? "tolerance" : "full";
   const omegaN = pnum(spec, "omegaN", 2 * Math.PI * 20),
     sourceDamping = pnum(spec, "damping", 0.65),
     fn = omegaN / (2 * Math.PI),
@@ -134,23 +141,18 @@ function SecondOrderVisual({ spec, locale }: Props) {
       pnum(spec, "frequency", fn * 0.72),
     ),
     [damping, setDamping] = useParamState("damping", sourceDamping);
-  const ratio = frequency / fn,
-    den = Math.hypot(1 - ratio * ratio, 2 * damping * ratio),
-    gain = den < 1e-10 ? Infinity : 1 / den;
-  const error = Math.abs(gain - 1) * 100,
-    phase =
-      (-Math.atan2(2 * damping * ratio, 1 - ratio * ratio) * 180) / Math.PI;
+  const { magnitude: gain, phase } = frequencyResponse(2, frequency, 1, fn, damping);
+  const error = Math.abs(gain - 1) * 100;
+  const responsePlot = useMemo(
+    () => secondOrderFrequencyPlot(fn, damping, limit, view),
+    [fn, damping, limit, view],
+  );
+  const selectedOutside = Number.isFinite(gain) && (gain < responsePlot.yMin || gain > responsePlot.yMax);
   const series = useMemo<Series[]>(() => {
-    const points = Array.from({ length: 321 }, (_, i) => {
-      const f = (2 * fn * i) / 320,
-        r = f / fn,
-        d = Math.hypot(1 - r * r, 2 * damping * r);
-      return [f, d < 1e-9 || 1 / d > 2.2 ? NaN : 1 / d];
-    });
     return [
       {
         name: text(locale, "Rasio amplitudo", "Amplitude ratio"),
-        data: points,
+        data: responsePlot.points,
       },
       {
         name: `+${num(limit * 100, locale, 1)}%`,
@@ -178,23 +180,88 @@ function SecondOrderVisual({ spec, locale }: Props) {
         type: "scatter",
         color: orange,
       },
+      ...(Number.isFinite(responsePlot.peakGain) ? [{
+        name: text(locale, "Penguatan maksimum", "Maximum gain"),
+        data: [[responsePlot.peakFrequency, responsePlot.peakGain]],
+        type: "scatter" as const,
+        color: ink,
+      }] : [{
+        name: text(locale, "Resonansi tanpa redaman", "Undamped resonance"),
+        data: [[fn, responsePlot.yMin], [fn, responsePlot.yMax]],
+        dashed: true,
+        color: ink,
+      }]),
     ];
-  }, [frequency, damping, fn, limit, locale, gain]);
+  }, [frequency, fn, limit, locale, gain, responsePlot]);
   return (
-    <div data-model="second-order-frequency" data-gain={gain}>
+    <div
+      data-model="second-order-frequency"
+      data-gain={gain}
+      data-response-view={view}
+      data-response-y-min={responsePlot.yMin}
+      data-response-y-max={responsePlot.yMax}
+      data-response-cropped={responsePlot.cropped}
+      data-peak-frequency={responsePlot.peakFrequency}
+      data-peak-gain={responsePlot.peakGain}
+    >
+      <fieldset className="response-view-options">
+        <legend>{text(locale, "Skala grafik", "Plot range")}</legend>
+        <div>
+          <AgentButton
+            size="sm"
+            variant="ghost"
+            aria-label={`${controlTitle}: ${text(locale, "Tampilkan respons penuh", "Show full response")}`}
+            aria-pressed={view === "full"}
+            onClick={() => setView("full")}
+          >
+            {text(locale, "Respons penuh", "Full response")}
+          </AgentButton>
+          <AgentButton
+            size="sm"
+            variant="ghost"
+            aria-label={`${controlTitle}: ${text(locale, "Tampilkan batas galat", "Show measurement tolerance")}`}
+            aria-pressed={view === "tolerance"}
+            onClick={() => setView("tolerance")}
+          >
+            {text(locale, "Batas galat", "Measurement tolerance")}
+          </AgentButton>
+        </div>
+      </fieldset>
       <Plot
         series={series}
         xLabel="f (Hz)" xMath={String.raw`f\;(\mathrm{Hz})`}
         yLabel="|G|" yMath={String.raw`|G|`}
         xMin={0}
         xMax={2 * fn}
-        yMin={0}
-        yMax={2.2}
+        yMin={responsePlot.yMin}
+        yMax={responsePlot.yMax}
         height={210}
         locale={locale}
       />
-      
+      <p className="visual-note" data-response-range-note="">
+        {Number.isFinite(responsePlot.peakGain)
+          ? text(locale,
+              `Penguatan maksimum ${num(responsePlot.peakGain, locale, 4)} pada ${num(responsePlot.peakFrequency, locale, 4)} Hz.`,
+              `Maximum gain ${num(responsePlot.peakGain, locale, 4)} at ${num(responsePlot.peakFrequency, locale, 4)} Hz.`,
+            )
+          : text(locale,
+              `Tanpa redaman, respons tak berbatas pada ${num(fn, locale, 4)} Hz. Garis putus-putus menandai frekuensi tersebut.`,
+              `Without damping, the response is unbounded at ${num(fn, locale, 4)} Hz. The dashed line marks that frequency.`,
+            )}
+        {responsePlot.cropped && <> {text(locale,
+          `Grafik hanya menampilkan penguatan ${num(responsePlot.yMin, locale, 3)} hingga ${num(responsePlot.yMax, locale, 3)}; sebagian kurva berada di luar skala.`,
+          `The plot shows gains from ${num(responsePlot.yMin, locale, 3)} to ${num(responsePlot.yMax, locale, 3)}; part of the curve lies outside this range.`,
+        )}</>}
+        {selectedOutside && <> {text(locale,
+          `Titik pilihan pada ${num(frequency, locale, 4)} Hz berada di luar skala.`,
+          `The selected point at ${num(frequency, locale, 4)} Hz lies outside the plot range.`,
+        )}</>}
+      </p>
       <div className="metrics">
+        <Metric
+          label={text(locale, "Penguatan pada frekuensi pilihan", "Gain at selected frequency")}
+          value={Number.isFinite(gain) ? num(gain, locale, 4) : "∞"}
+        />
         <Metric
           label={text(locale, "Galat amplitudo", "Amplitude error")}
           value={Number.isFinite(error) ? num(error, locale, 3) : "∞"}

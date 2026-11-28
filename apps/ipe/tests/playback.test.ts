@@ -54,6 +54,11 @@ async function fixture(load: () => Promise<ComponentType<Props>>, spec: Simulati
     getAnimations: () => [], scrollIntoView() {}, checkVisibility: () => true,
     getClientRects: () => [new browser.DOMRect(0, 0, 300, 30)],
   });
+  Object.defineProperties(browser.HTMLElement.prototype, {
+    clientWidth: { configurable: true, get: () => 500 },
+    clientHeight: { configurable: true, get: () => 210 },
+  });
+  browser.HTMLCanvasElement.prototype.getContext = () => ({ measureText: (value: string) => ({ width: value.length * 7 }) });
   browser.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
   let now = 0, nextInterval = 0;
   const intervals = new Map<number, () => void>();
@@ -123,6 +128,7 @@ async function fixture(load: () => Promise<ComponentType<Props>>, spec: Simulati
   };
   return {
     host, element, number, read: (key: string) => readValue(key),
+    settle: () => settleControls(),
     playing: () => realStage ? [...host.querySelectorAll('button')].some(button => button.getAttribute('aria-label') === spec.title + ': Pause simulation') : element('[data-playing]').getAttribute('data-playing') === 'true',
     time: () => number('[data-model]', 'data-time'),
     click: async (name: 'play' | 'pause' | 'reset') => {
@@ -155,6 +161,51 @@ async function fixture(load: () => Promise<ComponentType<Props>>, spec: Simulati
     },
   };
 }
+
+test('an agent can switch the instrument plot range and reset restores the full view', async () => {
+  const spec = source('dynamics', value => value.id === '2024-uas-q3-visual');
+  const view = await fixture(async () => (await import('../src/simulations/dynamics')).DynamicsVisual, spec, { frequency: 20, damping: 0.01 }, true);
+  const scope = 'ipe:frequency-plot';
+  view.host.setAttribute('data-tutor-agent-scope', scope);
+  const { initializeTutorAgent, runTutorAgentTool } = await import('../../../packages/core/src/ai/agent-runtime');
+  initializeTutorAgent();
+  async function press(label: string) {
+    let done = false;
+    const operation = runTutorAgentTool(scope, 'act', { steps: [{ ref: label, action: 'press' }] }).finally(() => { done = true; });
+    while (!done) await act(async () => { await new Promise(resolve => setTimeout(resolve, 5)); });
+    const result = await operation as { ok: boolean };
+    assert.equal(result.ok, true);
+    await view.settle();
+  }
+  try {
+    const fullLabel = spec.title + ': Show full response';
+    const detailLabel = spec.title + ': Show measurement tolerance';
+    const entries = await runTutorAgentTool(scope, 'snapshot', {}) as { label?: string }[];
+    assert.ok(entries.every(entry => entry.label), 'Every exposed control must have a name');
+    for (const label of [fullLabel, detailLabel]) assert.equal(entries.filter(entry => entry.label === label).length, 1, label);
+    const model = '[data-model="second-order-frequency"]';
+    assert.equal(view.element(model).getAttribute('data-response-view'), 'full');
+    near(view.number(model, 'data-gain'), 50, 'Actual low-damping gain');
+    assert.ok(view.number(model, 'data-response-y-max') > 50);
+    await press(detailLabel);
+    assert.equal(view.element(model).getAttribute('data-response-view'), 'tolerance');
+    assert.equal(view.element(model).getAttribute('data-response-cropped'), 'true');
+    near(view.number(model, 'data-gain'), 50, 'Changing view preserves the physical gain');
+    assert.match(view.element('[data-response-range-note]').textContent ?? '', /selected point at 20 Hz lies outside/);
+    assert.equal(view.element(`button[aria-label="${detailLabel}"]`).getAttribute('aria-pressed'), 'true');
+    await press(fullLabel);
+    assert.equal(view.element(model).getAttribute('data-response-view'), 'full');
+    await press(detailLabel);
+    await view.click('reset');
+    assert.equal(view.element(model).getAttribute('data-response-view'), 'full');
+    assert.equal(view.element(`button[aria-label="${fullLabel}"]`).getAttribute('aria-pressed'), 'true');
+    await view.set('damping', 0);
+    await view.set('frequency', 20);
+    assert.equal(view.number(model, 'data-gain'), Infinity);
+    assert.match(view.element('[data-response-range-note]').textContent ?? '', /unbounded at 20 Hz/);
+    assert.equal(view.host.querySelector('[data-harmonic-playback]'), null);
+  } finally { await view.close(); }
+});
 
 test('resolver DOM rotates on play, holds on pause, resumes, seeks, and resets without a clock leak', async () => {
   const view = await fixture(async () => (await import('../src/simulations/position')).PositionVisual, source('resolver'), { angle: 30, angularSpeed: 30 });
