@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkMath from 'remark-math';
 import remarkGfm from 'remark-gfm';
@@ -7,7 +8,9 @@ import { remarkTemperatureUnits } from './remark-temperature-units';
 import { remarkLatexDelimiters } from './remark-latex-delimiters';
 import { remarkDollarDisplay } from './remark-dollar-display';
 
-export function MathMarkdown({
+// A streamed answer updates its thread often. Reuse completed prose and tool
+// explanations while their text stays the same instead of parsing them again.
+export const MathMarkdown = memo(function MathMarkdown({
   content,
   className,
 }: {
@@ -24,4 +27,4 @@ export function MathMarkdown({
       </ReactMarkdown>
     </div>
   );
-}
+});

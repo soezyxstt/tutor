@@ -231,3 +231,22 @@ in `apps/ipe/tests/`. The original migration baseline is unchanged;
 `content.test.ts` still checks the original statements, calculations, answers,
 visual data, and translations, while allowing reviewed data/assumption additions
 only on the seven explicitly listed thermal/fluid problems.
+
+## Production review, 28 November 2026
+
+[PR #10](https://github.com/soezyxstt/tutor/pull/10) and
+[PR #11](https://github.com/soezyxstt/tutor/pull/11) passed CI and deployed.
+Browser review confirmed the six thermal headings in order on 2025 Midterm 2
+question 1, a linked page-specific formula note, mathematical diagram labels,
+and a 374 px document inside a 380 px viewport. The force-sensor FBD and
+frequency axes rendered correctly at that width. Resolver 3D labels displayed
+mathematical sine/cosine notation after the scene loaded.
+
+The seismic FBD from 2023 final question 4 step 6 and the cantilever/bridge FBD
+from 2025 Midterm 2 question 4 step 7 now appear in the setup, before physical
+analysis. They keep their original visual IDs, parameters, data, and captions;
+their new titles identify part (c). The English overlay follows the move.
+The total remains 90 visual placements, with no copies. Production review
+confirmed the cantilever FBD with its reactions and force/moment balances
+above the Analysis section. The baseline test allows exactly these two
+relocations while preserving the original source fingerprints.
