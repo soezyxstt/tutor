@@ -4,7 +4,7 @@ import { MessageChannel as NodeMessageChannel } from 'node:worker_threads';
 import { JSDOM } from 'jsdom';
 import type { CourseConfig } from '../src/types/course';
 
-test('mock solution routes, study navigation and AI stay locked until completion, including retakes in another tab', async (t) => {
+test('essay and choice solution routes, study navigation and AI stay locked until completion, including retakes in another tab', async (t) => {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="app"></div></body></html>', { url: 'https://tutor.example/?lang=en&item=worked-solution', pretendToBeVisual: true });
   const browser = dom.window;
   const channels = new Set<NodeMessageChannel>();
@@ -69,49 +69,55 @@ test('mock solution routes, study navigation and AI stay locked until completion
     await React.act(async () => { browser.dispatchEvent(new browser.StorageEvent('storage', { key: storageKey, newValue: raw })); });
   };
   try {
-    await React.act(async () => { root.render(<TutorApp course={course} />); });
-    await locked();
-    assert.ok(!host.querySelector('aside')?.textContent?.includes('PRIVATE_SOLUTION_TITLE'));
-    await click('Open mock exam');
-    assert.equal(new URL(browser.location.href).searchParams.get('mock'), 'up4');
-    await click('Start exam');
-    browser.history.replaceState({}, '', `${browser.location.href}#test:solution:schematic`);
-    await click('Study');
-    assert.equal(browser.location.hash, '', 'Selecting a lesson must discard an anchor from the previous page.');
-    assert.ok(host.querySelector('main')?.textContent?.includes('Public lesson A'));
-    const pagination = host.querySelector('nav[aria-label="Page navigation"]');
-    assert.ok(pagination?.textContent?.includes('Public lesson B'));
-    assert.ok(!pagination?.textContent?.includes('PRIVATE_SOLUTION_TITLE'));
-    await React.act(async () => { browser.dispatchEvent(new browser.KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true })); });
-    const search = browser.document.querySelector('[role="dialog"]');
-    assert.ok(search?.textContent?.includes('Public lesson A'));
-    assert.ok(!search?.textContent?.includes('PRIVATE_SOLUTION_TITLE'));
-    await React.act(async () => { (search!.querySelector('button[aria-label="Close"]') as HTMLButtonElement).click(); });
-    browser.history.replaceState({}, '', '?lang=en&item=solution');
-    await React.act(async () => { browser.dispatchEvent(new browser.PopStateEvent('popstate')); });
-    await locked();
-    const stored = JSON.parse(browser.localStorage.getItem(storageKey)!);
-    await externalSave(finishMockAttempt(stored));
-    assert.ok(host.querySelector('main')?.textContent?.includes('PRIVATE_FINAL_ANSWER'));
-    assert.ok(host.querySelector('[data-ai-anchor]'));
-    assert.ok(host.textContent?.includes('Back to mock exam results'));
-    await new Promise((resolve) => setTimeout(resolve, 5));
-    await externalSave(startMockAttempt(exam));
-    await locked();
+    for (const kind of ['essay', 'choice'] as const) {
+      if (kind === 'choice') exam.questions = [{ id: 'choice1', kind: 'choice', prompt: 'Choose the balance.', points: 100, solutionId: 'solution', options: [{ id: 'a', label: 'First balance' }, { id: 'b', label: 'Second balance' }], correctOptionId: 'a', explanation: 'Use energy conservation.' }];
+      browser.Storage.prototype.setItem = originalSetItem;
+      browser.localStorage.removeItem(storageKey);
+      browser.history.replaceState({}, '', '?lang=en&item=worked-solution');
+      await React.act(async () => { root.render(<TutorApp key={kind} course={course} />); });
+      await locked();
+      assert.ok(!host.querySelector('aside')?.textContent?.includes('PRIVATE_SOLUTION_TITLE'));
+      await click('Open mock exam');
+      assert.equal(new URL(browser.location.href).searchParams.get('mock'), 'up4');
+      await click('Start exam');
+      browser.history.replaceState({}, '', `${browser.location.href}#test:solution:schematic`);
+      await click('Study');
+      assert.equal(browser.location.hash, '', 'Selecting a lesson must discard an anchor from the previous page.');
+      assert.ok(host.querySelector('main')?.textContent?.includes('Public lesson A'));
+      const pagination = host.querySelector('nav[aria-label="Page navigation"]');
+      assert.ok(pagination?.textContent?.includes('Public lesson B'));
+      assert.ok(!pagination?.textContent?.includes('PRIVATE_SOLUTION_TITLE'));
+      await React.act(async () => { browser.dispatchEvent(new browser.KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true })); });
+      const search = browser.document.querySelector('[role="dialog"]');
+      assert.ok(search?.textContent?.includes('Public lesson A'));
+      assert.ok(!search?.textContent?.includes('PRIVATE_SOLUTION_TITLE'));
+      await React.act(async () => { (search!.querySelector('button[aria-label="Close"]') as HTMLButtonElement).click(); });
+      browser.history.replaceState({}, '', '?lang=en&item=solution');
+      await React.act(async () => { browser.dispatchEvent(new browser.PopStateEvent('popstate')); });
+      await locked();
+      const stored = JSON.parse(browser.localStorage.getItem(storageKey)!);
+      await externalSave(finishMockAttempt(stored));
+      assert.ok(host.querySelector('main')?.textContent?.includes('PRIVATE_FINAL_ANSWER'));
+      assert.ok(host.querySelector('[data-ai-anchor]'));
+      assert.ok(host.textContent?.includes('Back to mock exam results'));
+      await new Promise((resolve) => setTimeout(resolve, 5));
+      await externalSave(startMockAttempt(exam));
+      await locked();
 
-    // A failed final save must not strand the student after the review button opens a solution.
-    await click('Open mock exam');
-    browser.Storage.prototype.setItem = function (key, value) {
-      if (key === storageKey) throw new Error('Storage is full');
-      originalSetItem.call(this, key, value);
-    };
-    await click('Finish');
-    await click('Submit answers');
-    assert.equal(JSON.parse(browser.localStorage.getItem(storageKey)!).finishedAt, undefined);
-    await click('Open worked solution');
-    assert.ok(host.querySelector('main')?.textContent?.includes('PRIVATE_FINAL_ANSWER'));
-    await new Promise((resolve) => setTimeout(resolve, 5));
-    await externalSave(startMockAttempt(exam));
-    await locked();
+      // A failed final save must not strand the student after the review button opens a solution.
+      await click('Open mock exam');
+      browser.Storage.prototype.setItem = function (key, value) {
+        if (key === storageKey) throw new Error('Storage is full');
+        originalSetItem.call(this, key, value);
+      };
+      await click('Finish');
+      await click('Submit answers');
+      assert.equal(JSON.parse(browser.localStorage.getItem(storageKey)!).finishedAt, undefined);
+      await click('Open worked solution');
+      assert.ok(host.querySelector('main')?.textContent?.includes('PRIVATE_FINAL_ANSWER'));
+      await new Promise((resolve) => setTimeout(resolve, 5));
+      await externalSave(startMockAttempt(exam));
+      await locked();
+    }
   } finally { await React.act(async () => { root.unmount(); }); }
 });

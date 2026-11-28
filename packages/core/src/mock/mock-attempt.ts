@@ -18,10 +18,13 @@ export function mockStorageKey(courseSlug: string, examId: string) {
 }
 
 export function mockExamSignature(exam: MockExam) {
-  return JSON.stringify([exam.id, exam.revision ?? 1, exam.durationMinutes, exam.questions.map((question) => [
-    question.id, question.kind, question.points,
-    question.kind === 'choice' ? [question.correctOptionId, ...question.options.map((option) => option.id)] : question.solutionId,
-  ])]);
+  return JSON.stringify([exam.id, exam.revision ?? 1, exam.durationMinutes, exam.questions.map((question) => {
+    const signature = [question.id, question.kind, question.points,
+      question.kind === 'choice' ? [question.correctOptionId, ...question.options.map((option) => option.id)] : question.solutionId];
+    // Keep the persisted signature of choice packs without worked solutions unchanged.
+    if (question.kind === 'choice' && question.solutionId !== undefined) signature.push(question.solutionId);
+    return signature;
+  })]);
 }
 
 export function startMockAttempt(exam: MockExam, now = Date.now()): MockAttempt {

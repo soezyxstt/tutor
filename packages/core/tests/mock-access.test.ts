@@ -58,3 +58,26 @@ test('a completed in-memory review survives a failed save but never overrides a 
   assert.deepEqual(mockSolutionAccess({ ...course, mockExams: [{ ...exam, revision: 2 }] }, 'solution', () => JSON.stringify(complete), grant, 4_000), { kind: 'locked', examId: 'up4' });
   assert.deepEqual(mockSolutionAccess({ ...course, slug: 'different-course' }, 'solution', () => null, grant, 4_000), { kind: 'locked', examId: 'up4' });
 });
+
+test('choice solutions use the same hide, unlock and retake guard while unlinked choices stay ordinary', () => {
+  const linkedExam: MockExam = { ...exam, id: 'choice-pack', questions: [
+    { id: 'choice', kind: 'choice', prompt: 'Choose.', points: 1, options: [{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }], correctOptionId: 'a', explanation: 'Reason.', solutionId: solution.id },
+    { id: 'unlinked', kind: 'choice', prompt: 'Choose again.', points: 1, options: [{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }], correctOptionId: 'b', explanation: 'Another reason.' },
+  ] };
+  const linkedCourse = { ...course, mockExams: [linkedExam] };
+  assert.deepEqual(courseWithoutMockSolutions(linkedCourse).modules[0].items.map((item) => item.id), ['lesson']);
+  assert.deepEqual(mockSolutionAccess(linkedCourse, undefined, () => null), { kind: 'lesson' });
+  const active = startMockAttempt(linkedExam, 1000);
+  const complete = finishMockAttempt(active, 2000);
+  assert.deepEqual(mockSolutionAccess(linkedCourse, solution.id, () => null, null, 3000), { kind: 'locked', examId: linkedExam.id });
+  assert.deepEqual(mockSolutionAccess(linkedCourse, solution.id, () => JSON.stringify(active), null, 3000), { kind: 'locked', examId: linkedExam.id });
+  assert.deepEqual(mockSolutionAccess(linkedCourse, solution.id, () => JSON.stringify(complete), null, 3000), { kind: 'review', examId: linkedExam.id });
+  const grant = { courseSlug: course.slug, examId: linkedExam.id, attempt: complete };
+  assert.deepEqual(mockSolutionAccess(linkedCourse, solution.id, () => JSON.stringify(startMockAttempt(linkedExam, 3000)), grant, 4000), { kind: 'locked', examId: linkedExam.id });
+  const shared = { ...course, mockExams: [exam, linkedExam] };
+  const records = new Map([
+    [mockStorageKey(course.slug, exam.id), JSON.stringify(finishMockAttempt(startMockAttempt(exam, 1000), 2000))],
+    [mockStorageKey(course.slug, linkedExam.id), JSON.stringify(active)],
+  ]);
+  assert.deepEqual(mockSolutionAccess(shared, solution.id, (key) => records.get(key) ?? null, null, 3000), { kind: 'locked', examId: linkedExam.id });
+});

@@ -277,6 +277,7 @@ function MockExamSession({ courseSlug, exam, onBack, onOpenSolution }: {
 function MockQuestionReview({ question, answer, onOpenSolution }: { question: MockExamQuestion; answer: string; onOpenSolution: (id: string) => void }) {
   const { t } = useLanguage();
   const [checked, setChecked] = React.useState<string[]>([]);
+  const solutionId = question.solutionId;
   return <section className="space-y-4 border-t border-border pt-5">
     <h3 className="text-base font-semibold">{question.kind === 'choice' ? t('Pembahasan', 'Explanation') : t('Tinjau alur jawabanmu', 'Review your reasoning')}</h3>
     {question.kind === 'choice' ? <>
@@ -291,8 +292,8 @@ function MockQuestionReview({ question, answer, onOpenSolution }: { question: Mo
           <span className="min-w-0 space-y-1"><span className="block text-sm font-medium">{criterion.label} <span className="ml-1 font-normal text-muted-foreground">({criterion.weight}%)</span></span><MathMarkdown content={criterion.fullCredit} className="text-sm" />{criterion.commonPartialError && <MathMarkdown content={`${t('Periksa juga', 'Also check')}: ${criterion.commonPartialError}`} className="text-sm text-muted-foreground" />}</span>
         </label>)}
       </div>
-      <Button variant="outline" size="lg" onClick={() => onOpenSolution(question.solutionId)}>{t('Buka pembahasan lengkap', 'Open worked solution')}</Button>
     </>}
+    {solutionId && <Button variant="outline" size="lg" onClick={() => onOpenSolution(solutionId)}>{t('Buka pembahasan lengkap', 'Open worked solution')}</Button>}
     <FormulaReferences sources={question.sources} />
   </section>;
 }

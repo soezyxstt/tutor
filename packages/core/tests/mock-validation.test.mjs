@@ -21,3 +21,18 @@ test('mock validation checks real answer keys, essay solution links and rubric w
   assert.ok(errors.some((error) => error.includes('solutionId')));
   assert.ok(errors.some((error) => error.includes('100%')));
 });
+
+test('choice worked-solution links are optional but must resolve a problem when present', () => {
+  assert.deepEqual(checkMockExams(source), []);
+  const linked = structuredClone(source);
+  const choice = linked.mockExams[0].questions[0];
+  choice.solutionId = 'solution';
+  assert.deepEqual(checkMockExams(linked), []);
+  linked.modules[0].items.push({ id: 'material', kind: 'material' });
+  for (const invalid of ['', null, 42, 'missing', 'material']) {
+    choice.solutionId = invalid;
+    const errors = checkMockExams(linked);
+    assert.equal(errors.length, 1);
+    assert.match(errors[0], /q1: solutionId must reference a worked problem/);
+  }
+});
