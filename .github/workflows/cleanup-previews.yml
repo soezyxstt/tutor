@@ -37,10 +37,11 @@ jobs:
       count: ${{ steps.plan.outputs.count }}
       sha: ${{ steps.plan.outputs.sha }}
     steps:
+      # Cleanup code must exist even when staging has not caught up with main.
       # Never check out or execute the PR head in this privileged event.
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event_name == 'pull_request_target' && github.event.pull_request.base.ref == 'staging' && 'refs/heads/staging' || 'refs/heads/main' }}
+          ref: refs/heads/main
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:

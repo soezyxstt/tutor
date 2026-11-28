@@ -176,7 +176,9 @@ The central [cleanup workflow](../.github/workflows/cleanup-previews.yml) runs
 when an internal pull request to main or staging is merged. It discovers
 isolated course Workers named `tutor-<slug>-pr-<number>`, confirms the PR is
 merged through the GitHub API, waits for the matching deployment concurrency
-group, and removes only that exact Worker. It refuses a Worker with a custom
+group, and removes only that exact Worker. Cleanup uses the script from `main`
+for both target branches, so it works before `staging` receives the same update.
+It refuses a Worker with a custom
 domain and does not use forced deletion.
 
 The first merge of the workflow also starts a catch-up sweep for older merged
@@ -191,3 +193,9 @@ New courses that enable isolated PR previews must use the shared
 `prepare-course-preview.mjs` helper, the concurrency group
 `deploy-tutor-<slug>-<PR number>`, and a live PR-state check before deployment,
 as in the IPE workflow. Course slugs ending in `-pr-<number>` are reserved.
+
+On 2026-11-29, automatic preview builds for the legacy Pages project `ipe`
+were disabled. Its old root-level `dist` output does not match this monorepo;
+those redundant builds failed after the course builds themselves had succeeded.
+GitHub Actions continues to validate the repo and publish the isolated Worker
+preview for each PR. The legacy Pages production snapshot remains available.
