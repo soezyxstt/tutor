@@ -168,3 +168,26 @@ is `https://02976825.ipe-5lm.pages.dev`; merging monorepo changes must not repla
 
 The monorepo checks and isolated IPE Worker preview now run for pull requests to
 both `staging` and `main`. Only a push to `main` deploys the live IPE Worker.
+
+
+## Automatic preview cleanup
+
+The central [cleanup workflow](../.github/workflows/cleanup-previews.yml) runs
+when an internal pull request to main or staging is merged. It discovers
+isolated course Workers named `tutor-<slug>-pr-<number>`, confirms the PR is
+merged through the GitHub API, waits for the matching deployment concurrency
+group, and removes only that exact Worker. It refuses a Worker with a custom
+domain and does not use forced deletion.
+
+The first merge of the workflow also starts a catch-up sweep for older merged
+PRs. A daily sweep at 02:17 WIB handles missed events or old workflow reruns.
+Run the workflow manually from main to retry a specific merged PR (provide
+its number) or sweep all merged PRs (leave the number blank). Open/unmerged
+PRs, production Workers, manual previews, and the retained legacy Pages
+snapshot are not cleanup targets. The existing Cloudflare account/token
+secrets are reused; the token must allow Workers Scripts Write.
+
+New courses that enable isolated PR previews must use the shared
+`prepare-course-preview.mjs` helper, the concurrency group
+`deploy-tutor-<slug>-<PR number>`, and a live PR-state check before deployment,
+as in the IPE workflow. Course slugs ending in `-pr-<number>` are reserved.
