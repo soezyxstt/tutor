@@ -7,6 +7,7 @@ import {
   Check,
   ChevronRight,
   Component,
+  ClipboardList,
   FileCheck2,
   PenLine,
   Search,
@@ -31,6 +32,7 @@ import type {
   ProblemItem,
 } from '../types/course';
 import { useTutorStore } from '../store/tutor-store';
+import { mockExamLabel } from '../mock/mock-attempt';
 
 export type SidebarFilter = 'all' | LessonKind | 'bookmarked';
 export type SidebarGroupMode = 'chapter' | 'exam';
@@ -61,15 +63,19 @@ export function TutorSidebarContent({
   course,
   activeItemId,
   activeView,
+  activeMockId,
   onSelectItem,
   onSelectShowcase,
+  onSelectMock,
   onOpenSearch,
 }: {
   course: CourseConfig;
   activeItemId: string | null;
-  activeView: 'lesson' | 'showcase';
+  activeView: 'lesson' | 'showcase' | 'mock';
+  activeMockId?: string | null;
   onSelectItem: (item: LessonItem) => void;
   onSelectShowcase?: () => void;
+  onSelectMock?: (id: string | null) => void;
   onOpenSearch?: () => void;
 }) {
   const completedIds = useTutorStore((s) => s.completedIds);
@@ -184,6 +190,23 @@ export function TutorSidebarContent({
         </div>
       </div>
 
+      {!!course.mockExams?.length && onSelectMock && <nav aria-label={t('Ruang belajar', 'Study sections')} className="grid grid-cols-2 gap-1 border-b border-border p-2">
+        <button type="button" aria-current={activeView !== 'mock' ? 'page' : undefined} onClick={() => { const item = allItems.find((entry) => entry.id === activeItemId) ?? allItems[0]; if (item) onSelectItem(item); }} className={cn('flex cursor-pointer items-center justify-center gap-2 rounded-md px-2 py-2 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring', activeView !== 'mock' ? 'bg-muted font-medium text-foreground' : 'text-muted-foreground hover:text-foreground')}><BookOpen className="size-4" aria-hidden="true" />{t('Belajar', 'Study')}</button>
+        <button type="button" aria-current={activeView === 'mock' ? 'page' : undefined} onClick={() => onSelectMock(null)} className={cn('flex cursor-pointer items-center justify-center gap-2 rounded-md px-2 py-2 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring', activeView === 'mock' ? 'bg-muted font-medium text-foreground' : 'text-muted-foreground hover:text-foreground')}><ClipboardList className="size-4" aria-hidden="true" />{t('Mock-up', 'Mock exams')}</button>
+      </nav>}
+
+      {activeView === 'mock' ? <ScrollArea className="min-h-0 min-w-0 flex-1 [&_[data-radix-scroll-area-viewport]>div]:block! [&_[data-radix-scroll-area-viewport]>div]:w-full">
+        <nav aria-label={t('Paket mock-up', 'Mock exam packs')} className="space-y-5 px-3 py-4">
+          {[...new Set((course.mockExams ?? []).map((exam) => exam.term))].map((term) => <section key={term} className="space-y-2">
+            <h2 className="px-2 text-sm font-semibold">{mockExamLabel(course.mockExams!.find((exam) => exam.term === term)!)}</h2>
+            <ul className="space-y-1">{course.mockExams!.filter((exam) => exam.term === term).map((exam) => <li key={exam.id}>
+              <button type="button" aria-current={activeMockId === exam.id ? 'page' : undefined} onClick={() => onSelectMock?.(exam.id)} className={cn('w-full min-w-0 cursor-pointer border-l-2 py-2 pl-3 pr-2 text-left text-sm leading-snug outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring', activeMockId === exam.id ? 'border-primary font-medium text-foreground' : 'border-border text-muted-foreground hover:text-foreground')}>
+                <span className="block [overflow-wrap:anywhere]">{exam.title}</span><span className="mt-1 block text-xs font-normal text-muted-foreground">{exam.questions.length} {t('soal', 'questions')} · {exam.durationMinutes} {t('menit', 'minutes')}</span>
+              </button>
+            </li>)}</ul>
+          </section>)}
+        </nav>
+      </ScrollArea> : <>
       {/* Mode Switcher: Per Bab vs Per Ujian (smooth sliding underline) */}
       {hasExams && (
         <div
@@ -477,6 +500,7 @@ export function TutorSidebarContent({
         </AnimatePresence>
       </ScrollArea>
 
+      </>}
       <div className="border-t border-border px-4 py-2.5">
         <a href={languageHref('https://tutor.adihnursyam.com', preference)} className="inline-flex items-center gap-2 text-xs text-muted-foreground transition-colors hover:text-foreground">
           <ArrowLeft className="size-3.5" />

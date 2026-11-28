@@ -30,6 +30,8 @@ export function summarizeCourse(course, localize) {
     if (typeof course[field] !== 'string') throw new Error(`${course.slug}: invalid ${field}.`);
   }
   const counts = { modules: course.modules.length, materials: 0, practices: 0, problems: 0 };
+  const mockExams = course.mockExams ?? [];
+  if (mockExams.length) counts.mockExams = mockExams.length;
   const exams = new Map();
   for (const item of items) {
     const countKey = { material: 'materials', practice: 'practices', problem: 'problems' }[item.kind];
@@ -49,9 +51,11 @@ export function summarizeCourse(course, localize) {
     const isSource = locale === result.sourceLanguage;
     const translated = isSource ? items.length : result.translatedItemIds.length;
     const partial = result.partiallyTranslatedItemIds?.length ?? 0;
+    const mockTranslated = isSource ? mockExams.length : result.translatedMockExamIds?.length ?? 0;
+    const mockPartial = result.partiallyTranslatedMockExamIds?.length ?? 0;
     const status = isSource ? 'source'
-      : result.missingItemIds.length === 0 && partial === 0 ? 'complete'
-      : translated > 0 || partial > 0 ? 'partial' : 'unavailable';
+      : result.missingItemIds.length === 0 && partial === 0 && mockTranslated === mockExams.length ? 'complete'
+      : translated > 0 || partial > 0 || mockTranslated > 0 || mockPartial > 0 ? 'partial' : 'unavailable';
     return [locale, {
       title: result.course.title,
       subtitle: result.course.subtitle,
@@ -59,6 +63,7 @@ export function summarizeCourse(course, localize) {
       status,
       translatedItems: translated,
       totalItems: items.length,
+      ...(mockExams.length ? { translatedMockExams: mockTranslated, totalMockExams: mockExams.length } : {}),
     }];
   }));
 

@@ -231,6 +231,44 @@ export interface ProblemItem {
 
 export type LessonItem = MaterialItem | PracticeItem | ProblemItem;
 
+export interface MockChoiceQuestion extends PracticeQuestion {
+  kind: 'choice';
+  points: number;
+  title?: string;
+  topic?: string;
+  difficulty?: DifficultyLevel;
+  sources?: FormulaSource[];
+}
+
+export interface MockEssayQuestion {
+  kind: 'essay';
+  id: string;
+  title: string;
+  prompt: string;
+  points: number;
+  topic?: string;
+  difficulty?: DifficultyLevel;
+  rubric: RubricCriterion[];
+  solutionId: string;
+  sources?: FormulaSource[];
+}
+
+export type MockExamQuestion = MockChoiceQuestion | MockEssayQuestion;
+
+export interface MockExam {
+  id: string;
+  title: string;
+  term: string;
+  aliases?: string[];
+  revision?: number;
+  durationMinutes: number;
+  description: string;
+  instructions: string[];
+  formulaSheet?: string;
+  sources?: FormulaSource[];
+  questions: MockExamQuestion[];
+}
+
 export interface CourseModule {
   id: string;
   code?: string;
@@ -239,7 +277,7 @@ export interface CourseModule {
 }
 
 /** Translation overlays only replace display text; stable IDs, answer keys and physics stay in the source. */
-type TranslationInvariant = 'id' | 'key' | 'slug' | 'kind' | 'type' | 'mode' | 'code' | 'domain' | 'difficulty' | 'correctOptionId' | 'misconceptionTag' | 'latex' | 'unit' | 'data' | 'sourceDetails' | 'relatedProblemId' | 'analysisFormat' | 'theoryOnly' | 'url' | 'playback' | 'defaultPlaying';
+type TranslationInvariant = 'id' | 'key' | 'slug' | 'kind' | 'type' | 'mode' | 'code' | 'domain' | 'difficulty' | 'correctOptionId' | 'misconceptionTag' | 'latex' | 'unit' | 'data' | 'sourceDetails' | 'relatedProblemId' | 'solutionId' | 'analysisFormat' | 'theoryOnly' | 'url' | 'playback' | 'defaultPlaying';
 export type TextTranslation<T> = T extends string ? string
   : T extends readonly (infer E)[] ? E extends string ? string[]
     : Array<TextTranslation<E> & (E extends { id: string } ? { id: string } : E extends { key: string } ? { key: string } : unknown)>
@@ -247,11 +285,13 @@ export type TextTranslation<T> = T extends string ? string
   : never;
 
 export type LessonTranslation = TextTranslation<LessonItem>;
+export type MockExamTranslation = TextTranslation<MockExam>;
 
 export interface CourseTranslation {
   title?: string;
   subtitle?: string;
   semester?: string;
+  mockExams?: Record<string, MockExamTranslation>;
   /** Key modules and lessons by source IDs, never by translated titles or array positions. */
   modules?: Record<string, {
     title?: string;
@@ -273,4 +313,5 @@ export interface CourseConfig {
   translations?: Partial<Record<Locale, CourseTranslation>>;
   catalog?: { listed?: boolean; status?: 'published' | 'draft' | 'showcase'; order?: number };
   modules: CourseModule[];
+  mockExams?: MockExam[];
 }

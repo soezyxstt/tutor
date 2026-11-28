@@ -38,21 +38,25 @@ export function TutorShell({
   course,
   activeItem,
   activeView,
+  activeMockId,
   sectionLabel,
   prevItem,
   nextItem,
   onSelectItem,
   onSelectShowcase,
+  onSelectMock,
   children,
 }: {
   course: CourseConfig;
   activeItem: LessonItem | null;
-  activeView: 'lesson' | 'showcase';
+  activeView: 'lesson' | 'showcase' | 'mock';
+  activeMockId?: string | null;
   sectionLabel: string;
   prevItem: LessonItem | null;
   nextItem: LessonItem | null;
   onSelectItem: (item: LessonItem) => void;
   onSelectShowcase?: () => void;
+  onSelectMock?: (id: string | null) => void;
   children: React.ReactNode;
 }) {
   const sidebarCollapsed = useTutorStore((s) => s.sidebarCollapsed);
@@ -70,12 +74,14 @@ export function TutorShell({
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        setSearchOpen((prev) => !prev);
+        if (activeView !== 'mock') setSearchOpen((prev) => !prev);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+  }, [activeView]);
+
+  React.useEffect(() => { if (activeView === 'mock') setSearchOpen(false); }, [activeView]);
 
   const handleSelectItem = (item: LessonItem) => {
     onSelectItem(item);
@@ -87,6 +93,12 @@ export function TutorShell({
     onSelectShowcase?.();
     setMobileOpen(false);
     window.scrollTo({ top: 0 });
+  };
+
+  const handleSelectMock = (id: string | null) => {
+    onSelectMock?.(id);
+    setMobileOpen(false);
+    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   };
 
   return (
@@ -110,8 +122,10 @@ export function TutorShell({
             course={course}
             activeItemId={activeItem?.id ?? null}
             activeView={activeView}
+            activeMockId={activeMockId}
             onSelectItem={handleSelectItem}
             onSelectShowcase={handleSelectShowcase}
+            onSelectMock={onSelectMock ? handleSelectMock : undefined}
             onOpenSearch={() => setSearchOpen(true)}
           />
         </div>
@@ -125,8 +139,10 @@ export function TutorShell({
             course={course}
             activeItemId={activeItem?.id ?? null}
             activeView={activeView}
+            activeMockId={activeMockId}
             onSelectItem={handleSelectItem}
             onSelectShowcase={handleSelectShowcase}
+            onSelectMock={onSelectMock ? handleSelectMock : undefined}
             onOpenSearch={() => {
               setMobileOpen(false);
               setSearchOpen(true);
@@ -141,13 +157,14 @@ export function TutorShell({
           courseTitle={course.title}
           sectionLabel={sectionLabel}
           onOpenMobileMenu={() => setMobileOpen(true)}
-          onOpenSearch={() => setSearchOpen(true)}
+          onOpenSearch={activeView === 'mock' ? undefined : () => setSearchOpen(true)}
         />
 
         <main
           ref={mainRef}
           className={cn(
-            'mx-auto w-full max-w-[74ch] flex-1 px-4 pt-6 pb-12 sm:px-8 sm:pt-8',
+            'mx-auto w-full flex-1 px-4 pt-6 pb-12 sm:px-8 sm:pt-8',
+            activeView === 'mock' ? 'max-w-[88ch]' : 'max-w-[74ch]',
             fontSizeScale[fontSize]
           )}
         >
@@ -155,6 +172,7 @@ export function TutorShell({
             transitionKey={
               activeView === 'showcase'
                 ? 'showcase'
+                : activeView === 'mock' ? `mock:${activeMockId ?? 'all'}`
                 : activeItem?.id ?? 'empty'
             }
           >
@@ -198,18 +216,18 @@ export function TutorShell({
       </div>
 
       {/* Highlight-to-Ask Inline AI Popover */}
-      <SelectionAiPopover
+      {activeView === 'lesson' && activeItem && <SelectionAiPopover
         containerRef={mainRef}
         fallbackAnchorId={primaryAnchorId}
-      />
+      />}
 
       {/* Quick Search Dialog (Ctrl+K) */}
-      <QuickSearchDialog
+      {activeView !== 'mock' && <QuickSearchDialog
         open={searchOpen}
         onOpenChange={setSearchOpen}
         course={course}
         onSelectItem={handleSelectItem}
-      />
+      />}
     </div>
   );
 }
