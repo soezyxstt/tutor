@@ -19,7 +19,7 @@ const linkStyles=[{color:rocker,width:.09,z:0},{color:brace,width:.073,z:.058},{
 const railOffset=.26, yOffset=-1.12;
 const world=(p:Point,z:number):[number,number,number]=>[p[0]+railOffset,p[1]+yOffset,z];
 const map=(p:Point):Point=>[193+p[0]*94,291-p[1]*94];
-const deltas:Record<Joint,Point>={P1:[-.22,.12],P2:[-.23,.04],P3:[.18,-.13],P4:[.29,.02],P5:[.25,-.03]};
+const deltas:Record<Joint,Point>={P1:[-.22,.12],P2:[-.23,.04],P3:[.18,-.22],P4:[.29,.02],P5:[.25,-.03]};
 type Overlay = {shown:Record<Quantity,boolean>;colors:Record<Quantity,string>};
 type FrameSource = RefObject<WindowSweepFrame>;
 type Invalidate = RefObject<null|(()=>void)>;

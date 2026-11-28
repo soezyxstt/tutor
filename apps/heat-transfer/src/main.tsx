@@ -11,6 +11,7 @@ import { course } from './content/course';
 
 registerSimulation('heat-transfer-diagram', () => import('./simulations/heat-transfer-diagram'));
 registerSimulation('heat-transfer-lab', () => import('./simulations/thermal-lab'));
+registerSimulation('heat-transfer-uas-diagram', () => import('./simulations/uas-diagram'));
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

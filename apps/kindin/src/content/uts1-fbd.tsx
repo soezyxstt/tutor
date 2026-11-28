@@ -48,7 +48,7 @@ const scenes: Record<string,Panel[]> = {
     {name:['Resultan mendatar pada B','Horizontal resultant on B'],solids:[[86,72,32,12,-60]],arrows:[[86,72,48,127,'m_B\\dot v_B\\mathbf e_t',73,143],[86,72,152,107,'m_Bv_B^2/\\rho_B',158,128]],forces:true},
   ],
   '2025-3': [
-    {name:['Cakram dan batang pada cuplikan soal','Disk and link at the exam instant'],guides:[[12,122,212,122]],links:[[23,122,151,89]],circles:[[177.4,89,33]],dots:[[23,122,'A'],[151,89,'B',147,73],[177.4,89,'G',179,76],[177.4,122,'P',178,137]]},
+    {name:['Cakram dan batang pada cuplikan soal','Disk and link at the exam instant'],guides:[[12,122,212,122]],links:[[23,122,151,89]],circles:[[177.4,89,33]],dots:[[23,122,'A'],[151,89,'B',132,72],[177.4,89,'G',179,76],[177.4,122,'P',178,137]]},
     {name:['Cakram terisolasi','Isolated disk'],circles:[[114,66,42]],dots:[[80,66,'B',91,55],[114,66,'G',121,52],[114,108]],arrows:[[80,66,34,66,'-B_x',38,53],[80,66,80,98,'-B_y',59,90],[114,66,114,83,'W_D',141,79],[114,108,114,93,'N',100,100],[114,108,169,108,'F_s',171,123]],forces:true},
     {name:['Batang AB terisolasi','Isolated link AB'],links:[[42,107,167,55]],dots:[[42,107,'A'],[167,55,'B']],arrows:[[42,105,42,66,'N_A',20,64],[106,80,106,126,'W_{AB}',134,126],[168,51,168,17,'B_y',147,13],[168,55,204,55,'B_x',191,74]],forces:true},
   ],

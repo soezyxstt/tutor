@@ -6,6 +6,7 @@ import { up3MockExams, up3Solutions } from './mock-up3';
 import { up3MockTranslations, up3SolutionTranslations } from './mock-up3.en';
 import { up4MockExams, up4Solutions } from './mock-up4';
 import { up4MockTranslations, up4SolutionTranslations } from './mock-up4.en';
+import { up4ChoiceExam, up4ChoiceTranslation, up4ChoiceSeeds, up4ChoiceSolutions, up4ChoiceSolutionTranslations } from './mock-up4-choice';
 import { materialFiles } from './source-files';
 
 const supplemental = [
@@ -30,6 +31,7 @@ const guide: MaterialItem = {
 ## Paket mock-up
 
 - UP-3: 40 pilihan ganda dalam 60 menit, serta empat paket yang masing-masing berisi dua esai dalam 60 menit. Isi dan pasangan esai mengikuti mock-up Perpan sebelumnya.
+- UP-4 / UAS pilihan ganda: 40 soal radiasi dan perpindahan massa dalam 50 menit, total 100 poin. Pola penalaran mengikuti PG UP-1 dan UP-2. Setiap soal memiliki pembahasan lengkap setelah sesi selesai.
 - UP-4 / UAS A: dua esai radiasi dan difusi transien dalam 60 menit, mengikuti pola ujian 2024.
 - UP-4 / UAS B: dua esai ruang radiasi dan difusi dengan reaksi dalam 70 menit, mengikuti pola ujian 2025.
 
@@ -65,6 +67,7 @@ const guideTranslation: LessonTranslation = {
 ## Mock exam packs
 
 - UP-3: 40 multiple-choice questions in 60 minutes, plus four packs of two essays in 60 minutes each. Content and essay pairings follow the earlier Perpan mock.
+- UP-4 / UAS multiple choice: 40 radiation and mass-transfer questions in 50 minutes, worth 100 points. Reasoning patterns follow UP-1 and UP-2 MC papers. Every question has a full worked solution after the session ends.
 - UP-4 / UAS A: two essays on radiation and transient diffusion in 60 minutes, following the 2024 format.
 - UP-4 / UAS B: two essays on a radiation enclosure and diffusion with reaction in 70 minutes, following the 2025 format.
 
@@ -91,11 +94,12 @@ const mockSolutionModule: Record<string, number> = {
   'up3-es05': 12, 'up3-es06': 12, 'up3-es07': 13, 'up3-es08': 13,
   'ht-up4-a-radiation': 15, 'ht-up4-b-enclosure': 15,
   'ht-up4-a-diffusion': 16, 'ht-up4-b-reaction': 16,
+  ...Object.fromEntries(up4ChoiceSeeds.map((seed, index) => [up4ChoiceSolutions[index].id, seed.module])),
 };
-const mockSolutions = [...up3Solutions, ...up4Solutions];
+const mockSolutions = [...up3Solutions, ...up4Solutions, ...up4ChoiceSolutions];
 const materials = withThermalLabs(baseMaterials);
 const lessonsById: Record<string, LessonTranslation> = {
-  ...withThermalLabTranslations(materialTranslations), ...historicalTranslations, ...up3SolutionTranslations, ...up4SolutionTranslations,
+  ...withThermalLabTranslations(materialTranslations), ...historicalTranslations, ...up3SolutionTranslations, ...up4SolutionTranslations, ...up4ChoiceSolutionTranslations,
   [guide.id]: guideTranslation,
 };
 const modules: CourseModule[] = topicLabels.map((topic, index) => ({
@@ -113,12 +117,12 @@ export const course: CourseConfig = {
   subtitle: '16 bab, pembahasan ujian 2024 dan 2025, serta mock-up UP-3 dan UP-4/UAS.',
   domain: 'heat-transfer.tutor.adihnursyam.com', semester: 'Semester 1',
   sourceLanguage: 'id', analysisFormat: 'thermal-fluid', catalog: { status: 'published' },
-  modules, mockExams: [...up3MockExams, ...up4MockExams],
+  modules, mockExams: [...up3MockExams, up4ChoiceExam, ...up4MockExams],
   translations: { en: {
     title: 'Heat and Mass Transfer', subtitle: '16 topics, 2024 and 2025 exam solutions, and UP-3 and UP-4/UAS mock exams.', semester: 'Semester 1',
     modules: Object.fromEntries(modules.map((module, index) => [module.id, {
       title: topicLabels[index].en, items: Object.fromEntries(module.items.map((item) => [item.id, lessonsById[item.id]])),
     }])),
-    mockExams: { ...up3MockTranslations, ...up4MockTranslations },
+    mockExams: { ...up3MockTranslations, [up4ChoiceExam.id]: up4ChoiceTranslation, ...up4MockTranslations },
   } },
 };

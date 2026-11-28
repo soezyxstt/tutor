@@ -22,9 +22,9 @@ function source(id: string) {
   assert.ok(result, `Missing source visual ${id}`);
   return result;
 }
-function render(component: ComponentType<Props>, spec: SimulationSpec, overrides: Record<string, number> = {}, locale: Locale = 'en') {
+function render(component: ComponentType<Props>, spec: SimulationSpec, overrides: Record<string, number> = {}, locale: Locale = 'en', contextState: Record<string, string> = {}) {
   const params = { ...Object.fromEntries(spec.params.map(param => [param.key, param.defaultValue])), ...overrides };
-  return renderToStaticMarkup(createElement(SimulationContext.Provider, { value: { spec, params, playing: false, resetSignal: 0 } },
+  return renderToStaticMarkup(createElement(SimulationContext.Provider, { value: { spec, params, playing: false, resetSignal: 0, contextState } },
     createElement(component, { spec: { kind: String(spec.data!.visualKind), params: spec.data as VisualSpec['params'], caption: { id: '', en: '' } }, locale })));
 }
 function numberAttribute(html: string, name: string) {
@@ -79,6 +79,26 @@ test('the 2024 second-order instrument remains the source low-pass model', () =>
   near(numberAttribute(trace, 'data-output'), -imag / (real * real + imag * imag), 'Source phase lag');
   assert.ok(Math.abs(expected - 0.95) < 1e-6, 'Source frequency lies at the five-percent boundary');
   assert.doesNotMatch(html, /data-ipe-fbd="piezo-proof-mass"/);
+});
+
+test('second-order plot modes have named bilingual controls and retain the selected gain outside the detail view', () => {
+  const spec = source('2024-uas-q3-visual');
+  for (const locale of ['id', 'en'] as const) {
+    const full = render(DynamicsVisual, spec, { frequency: 20, damping: 0.1 }, locale);
+    const detail = render(DynamicsVisual, spec, { frequency: 20, damping: 0.1 }, locale, { frequencyPlotView: 'tolerance' });
+    assert.match(full, /data-response-view="full"/);
+    assert.match(full, /data-response-cropped="false"/);
+    assert.match(detail, /data-response-view="tolerance"/);
+    assert.match(detail, /data-response-cropped="true"/);
+    assert.match(detail, locale === 'id' ? /Titik pilihan pada 20 Hz berada di luar skala/ : /selected point at 20 Hz lies outside the plot range/);
+    assert.match(detail, locale === 'id' ? /Penguatan pada frekuensi pilihan/ : /Gain at selected frequency/);
+    assert.match(full, locale === 'id' ? /aria-label="Respons dinamis: Tampilkan respons penuh"/ : /aria-label="Respons dinamis: Show full response"/);
+    assert.match(detail, locale === 'id' ? /aria-label="Respons dinamis: Tampilkan batas galat"/ : /aria-label="Respons dinamis: Show measurement tolerance"/);
+    near(numberAttribute(full, 'data-gain'), 5, 'Full-view selected gain');
+    near(numberAttribute(detail, 'data-gain'), 5, 'Detail-view selected gain');
+    near(numberAttribute(waveform(detail), 'data-gain'), 5, 'Changing view must preserve harmonic motion');
+    assert.ok(numberAttribute(full, 'data-response-y-max') > numberAttribute(full, 'data-peak-gain'));
+  }
 });
 
 test('RC waveform uses the same finite gain and phase as the illustrative filter', () => {

@@ -425,6 +425,13 @@
   min-inline-size: 0;
 }
 
+/* Scripts and italic glyphs can extend past KaTeX's measured advance width.
+   Reserve that space inside the scroll container so short formulas do not
+   overflow by a few pixels; wide formulas retain their local scrolling. */
+:is(.tutor-prose, .tutor-math) .katex:not(.katex-display > .katex) > .katex-html {
+  padding-inline: 0.2em;
+}
+
 .tutor-math-display {
   display: block;
   min-width: 0;
@@ -489,6 +496,10 @@
   padding-block: 0;
   white-space: nowrap;
   overflow: visible;
+}
+
+[data-diagram-math="svg"] .tutor-math .katex:not(.katex-display > .katex) > .katex-html {
+  padding-inline: 0;
 }
 
 /* Subtle custom scrollbars */

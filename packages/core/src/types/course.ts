@@ -237,6 +237,7 @@ export interface MockChoiceQuestion extends PracticeQuestion {
   title?: string;
   topic?: string;
   difficulty?: DifficultyLevel;
+  solutionId?: string;
   sources?: FormulaSource[];
 }
 
