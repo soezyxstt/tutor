@@ -84,3 +84,4 @@ export {
   type ThemeMode,
 } from './theme/theme-provider';
 export { ThemeToggle } from './theme/theme-toggle';
+export { resolveColor, useThemeRevision } from './theme/theme-tokens';

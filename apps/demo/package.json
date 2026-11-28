@@ -13,17 +13,27 @@
   "dependencies": {
     "@fontsource/jetbrains-mono": "^5.2.5",
     "@fontsource/plus-jakarta-sans": "^5.2.5",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
     "@tutor/core": "workspace:*",
+    "@tutor/sim-2d": "workspace:*",
+    "@tutor/sim-3d": "workspace:*",
+    "@tutor/sim-numeric": "workspace:*",
     "@tutor/ui": "workspace:*",
+    "d3-contour": "^4.0.3",
+    "d3-scale-chromatic": "^3.1.1",
     "katex": "^0.16.22",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "three": "^0.187.0",
+    "three-stdlib": "^2.36.1"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.11",
     "@types/node": "^22.15.0",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
+    "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^4.5.0",
     "tailwindcss": "^4.1.11",
     "typescript": "^5.8.3",

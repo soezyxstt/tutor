@@ -1,0 +1,56 @@
+{
+  "name": "@tutor/sim-2d",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./theme": "./src/theme.ts",
+    "./painter": "./src/painter.ts",
+    "./echarts": "./src/echarts-plot.tsx",
+    "./contour": "./src/contour.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@tutor/core": "workspace:*",
+    "@tutor/ui": "workspace:*"
+  },
+  "peerDependencies": {
+    "d3-contour": "^4.0.0",
+    "d3-scale-chromatic": "^3.1.0",
+    "echarts": "^6.0.0",
+    "katex": "^0.16.22",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "d3-contour": {
+      "optional": true
+    },
+    "d3-scale-chromatic": {
+      "optional": true
+    },
+    "echarts": {
+      "optional": true
+    },
+    "katex": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/d3-contour": "^3.0.6",
+    "@types/d3-scale-chromatic": "^3.1.0",
+    "@types/katex": "^0.16.7",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "d3-contour": "^4.0.3",
+    "d3-scale-chromatic": "^3.1.1",
+    "echarts": "^6.1.0",
+    "katex": "^0.16.22",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "typescript": "^5.8.3"
+  }
+}

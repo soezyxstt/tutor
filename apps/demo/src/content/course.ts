@@ -330,6 +330,34 @@ Faktor tak berdimensi $\\beta = I_{\\text{cm}}/(MR^2)$ menentukan seberapa besar
           finalAnswer:
             'Percepatan pusat massa **$a_{\\text{cm}} = \\frac{2}{3}g\\sin\\theta \\approx 3.27\\,\\text{m/s}^2$** dengan koefisien gesek statis minimum **$\\mu_{s,\\min} = \\frac{1}{3}\\tan 30^\\circ \\approx 0.192$**.',
         },
+        {
+          id: 'mat-medan-skalar-pilot',
+          kind: 'material',
+          slug: 'pilot-medan-skalar-2d-3d',
+          title: 'Pilot Visualisasi Medan 2D & 3D',
+          estimatedMinutes: 4,
+          tags: ['pilot', 'kontur', '3d'],
+          keyFormula: {
+            label: 'Medan Skalar & Gradien Fluks',
+            latex: 'T(x,y) = T_0 + A e^{-(x^2+y^2)/(2\\sigma^2)}\\cos(0.9x), \\qquad \\mathbf{q} = -\\nabla T',
+            note: 'Contoh medan uji untuk kontur 2D (d3-contour) dan permukaan/vektor/irisan 3D (@tutor/sim-3d).',
+          },
+          body: `Halaman ini menguji paket bersama \`@tutor/sim-2d/contour\` dan \`@tutor/sim-3d\` secara *lazy-loaded* di \`apps/demo\` sebelum diterapkan pada mata kuliah baru seperti Perpindahan Panas atau Kalkulus 3D.
+
+Gunakan tombol di bawah untuk berpindah antara peta kontur isoterm 2D dan permukaan 3D beserta vektor gradien $-\\nabla T$ serta bidang iris interaktif.`,
+          simulation: {
+            id: 'sim-pilot-medan',
+            type: 'scalar-field-pilot',
+            title: 'Pilot Medan Suhu 2D & 3D',
+            caption: 'Geser amplitudo, sebaran, atau posisi bidang iris untuk menguji pembaruan kontur 2D dan permukaan 3D.',
+            playback: false,
+            params: [
+              { key: 'amplitude', label: 'Amplitudo (A)', unit: '°C', min: 10, max: 100, step: 5, defaultValue: 60 },
+              { key: 'spread', label: 'Sebaran (σ)', unit: 'm', min: 0.4, max: 1.6, step: 0.1, defaultValue: 0.9 },
+              { key: 'sliceZ', label: 'Posisi Irisan (z)', unit: 'm', min: -1.5, max: 1.5, step: 0.15, defaultValue: 0 },
+            ],
+          },
+        },
       ],
     },
   ],

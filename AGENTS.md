@@ -14,6 +14,9 @@ Jika pengguna hanya menyebut repo ini dan memberikan tautan/berkas materi, soal 
 - **`COURSES.md`** — Indeks resmi seluruh mata kuliah yang sudah ada, domain custom, nama Worker, workflow deploy, dan daftar modul/ujiannya. **Selalu baca file ini lebih dulu** untuk mengecek apakah mata kuliah sudah ada atau perlu dibuat baru.
 - **`packages/ui` (`@tutor/ui`)** — Sistem desain, token warna kontras belajar (terang & gelap), primitif Shadcn/Radix, dan animasi `motion/react`.
 - **`packages/core` (`@tutor/core`)** — Engine aplikasi bersama: layout & sidebar (`Per Bab` & `Per Ujian`), renderer Markdown + KaTeX, langkah pembahasan, latihan interaktif (`PracticeView`), registry simulasi *lazy-loaded*, **Inline AI Tutor** (+ *highlight-to-ask*), 10 alat pengajaran dan visual, 3 alat UI SDK resmi (`snapshot`, `query`, `act`), dan factory Cloudflare Worker (`createTutorWorker`).
+- **`packages/sim-numeric` (`@tutor/sim-numeric`)** — Lapisan numerik & geometri bersama (*lazy-loaded* lewat app): wrapper `pmndrs/math` (`math`), integrator ODE (RK4/RK45), dan solver linear (tridiagonal/LU `Float64Array`).
+- **`packages/sim-2d` (`@tutor/sim-2d`)** — Primitif visualisasi teknik 2D (painter Canvas FBD/skema terhubung ke `DiagramMathLayer`, tema diagram, serta subpath terpisah `@tutor/sim-2d/echarts`).
+- **`packages/sim-3d` (`@tutor/sim-3d`)** — Pondasi visualisasi 3D spasial (`supportsWebGL2`, `supportsWebGPU`, `SpatialViewport` dengan `frameloop="demand"` & kontrol keyboard, serta `SpatialLabels` terhubung ke `DiagramMathLayer`).
 - **`apps/<slug>`** — Deployment per mata kuliah. Setiap app hanya menyimpan konfigurasi mata kuliah, konten (`src/content/`), simulasi khusus (bila perlu), `wrangler.jsonc`, dan entrypoint minimal `<TutorApp course={course} />`.
 - **`apps/starter`** — Template bersih yang disalin oleh `pnpm new-course`.
 - **`apps/demo`** — Showcase referensi (`FI1101 · Mekanika & Getaran`) + katalog Komponen Core UI (`?view=components`).

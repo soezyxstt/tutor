@@ -31,11 +31,28 @@ Sediakan gambar/skema yang terbaca sebelum siswa menjalankan animasi. Cantumkan 
 - Koordinat label harus mengikuti skala gambar yang sama dengan benda/titik acuannya, termasuk saat layar berubah ukuran. Jaga label tetap jelas pada tema terang dan gelap.
 - Uji parser pada seluruh label. Ambil tangkapan layar ponsel dan desktop, termasuk keadaan awal, simpangan ekstrem, serta label panjang. Periksa ukuran simbol, indeks, pecahan, label terpotong, dan tumpang tindih; parser yang lulus belum menjamin gambar terbaca.
 
-## 1. Pilih Library yang Tepat (Ringan & Sesuai Kebutuhan)
-- **Persamaan diferensial / kinematika / osilasi / kontrol 2D**: Solver numerik RK4/Euler dalam TypeScript + HTML5 Canvas (paling ringan, ~2–4 kB gzip, 60fps).
-- **Grafik matematika & vektor interaktif**: `mafs`.
-- **Plot teknik / Bode plot / respons waktu / distribusi data**: `echarts` atau `uplot`.
-- **3D spasial & mekanika benda tegar**: `@react-three/fiber` + `@react-three/drei` (dan `@react-three/rapier` bila butuh physics engine 3D WASM).
+## 1. Arsitektur 4 Lapis & Pemilihan Engine per Rumpun Mata Kuliah
+
+Gunakan paket workspace bersama di bawah batas `registerSimulation()` (*lazy-loaded*) agar `@tutor/core`, `apps/catalog`, dan halaman materi statis tidak pernah mengunduh Three.js, ECharts, CAS, atau WASM:
+
+- **`@tutor/sim-numeric`**: Wrapper `pmndrs/math` (`@tutor/sim-numeric/math`), integrator ODE *allocation-free* (`@tutor/sim-numeric/ode`: `stepRK4`, `solveRK45`), solver linear `Float64Array` (`@tutor/sim-numeric/linear`: `solveTridiagonal`, `solveDenseLU`), serta kontrak opsional `@tutor/sim-numeric/cas` dan `@tutor/sim-numeric/loaders` (untuk CoolProp WASM / SPICE saat mata kuliah membutuhkannya).
+- **`@tutor/sim-2d`**: Primitif skema & FBD Canvas 2D (`@tutor/sim-2d/painter`: `createEngineeringPainter`), helper tema (`@tutor/sim-2d/theme`), kontur isoterm (`@tutor/sim-2d/contour`: `renderContourField` berbasis `d3-contour`), dan grafik ECharts SVG (`@tutor/sim-2d/echarts`: `EngineeringPlot`).
+- **`@tutor/sim-3d`**: Deteksi GPU (`@tutor/sim-3d/capabilities`: `supportsWebGL2`, `supportsWebGPU`), viewport aksesibel (`@tutor/sim-3d/viewport`: `SpatialViewport` dengan `frameloop="demand"` & kontrol keyboard), label 3D KaTeX (`@tutor/sim-3d/spatial-labels`: `SpatialLabels`), komponen ilmiah (`SurfacePlot3D`, `VectorField3D`, `SlicePlane`), serta subpath terpisah `@tutor/sim-3d/tsl` untuk WebGPU/TSL compute dengan fallback CPU.
+- **Helper tema dasar**: `resolveColor` dan `useThemeRevision` tersedia langsung dari `@tutor/ui`.
+
+| Rumpun Mata Kuliah | Visual & Komputasi Inti | Stack Rekomendasi |
+| --- | --- | --- |
+| TPB: Kalkulus 3D, Aljabar Linear, Fisika Dasar | Permukaan $z=f(x,y)$, medan vektor, kurva ruang, cek rumus | `@tutor/sim-3d` (`SurfacePlot3D`, `VectorField3D`), `@tutor/sim-numeric/math`, `Mafs` (2D), `@tutor/sim-numeric/cas` (opsional) |
+| Perpindahan Panas & Termodinamika | Konduksi FDM 1D/2D, kontur isoterm, properti fluida, siklus $P$-$v$/$T$-$s$ | `@tutor/sim-numeric/linear` (`solveTridiagonal`), `@tutor/sim-2d/contour`, `@tutor/sim-2d/echarts`, `@tutor/sim-3d/tsl`, `CoolProp` via `@tutor/sim-numeric/loaders` |
+| Mekanika Fluida & Aerodinamika | *Streamline*, profil kecepatan, adveksi partikel 2D/3D | `@tutor/sim-numeric/math` (`vec3`), `@tutor/sim-3d` (`VectorField3D`, `SlicePlane`), `@tutor/sim-2d/contour` |
+| Getaran, Dinamika, Kinematika & Robotika | FBD terisolasi, respons MDOF, *mode shapes*, *linkage*, IK | `@tutor/sim-2d/painter`, `@tutor/sim-numeric/ode` (`stepRK4`/`solveRK45`), `@tutor/sim-numeric/math` (`ik`, `quat`), `@tutor/sim-3d` |
+| Mekmat & Elemen Hingga (FEM) | SFD/BMD, lingkaran Mohr, deformasi truss/balok, kontur tegangan | `@tutor/sim-numeric/linear` (`solveDenseLU`), `@tutor/sim-2d/contour`, `@tutor/sim-3d` (`SlicePlane`, `SurfacePlot3D`) |
+| Kontrol, Instrumentasi, Sinyal & Elektro | Bode/Nyquist, FFT, osiloskop 60fps, rangkaian SPICE, medan EM 3D | `@tutor/sim-2d/echarts`, `uPlot`/`webgl-plot` (sinyal cepat), `EEcircuit-engine` via `@tutor/sim-numeric/loaders`, `@tutor/sim-3d` (`VectorField3D`) |
+
+### Guardrail Arsitektur (Wajib)
+1. **Jangan pakai *game physics engine* untuk soal analitik**: Hindari `@react-three/rapier` atau `crashcat` pada soal ujian FBD, getaran, statika, atau katrol tanpa selip; gunakan solver analitik atau `@tutor/sim-numeric/ode` (RK4/RK45) agar gerak cocok 100% dengan persamaan di langkah pembahasan.
+2. **Isolasi WASM & paket berat**: Jangan impor `three`, `echarts`, `d3-contour`, `@tutor/sim-3d/tsl`, CAS, atau WASM di `@tutor/core` maupun entry chunk utama app. Selalu muat di belakang `registerSimulation()` atau `createOnDemandLoader()`.
+3. **Wajib guard GPU & hemat konteks**: Gunakan `SpatialViewport` (`supportsWebGL2()` + `frameloop="demand"`) untuk 3D, sediakan fallback 2D/teks saat WebGL tidak tersedia, dan pakai `@tutor/sim-3d/tsl` dengan fallback CPU bila memakai WebGPU.
 
 ## 2. Kontrak Komponen Simulasi
 Setiap komponen simulasi harus menerima `SimulationRendererProps` dari `@tutor/core`:
