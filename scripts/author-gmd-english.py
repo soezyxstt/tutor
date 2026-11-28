@@ -201,9 +201,27 @@ def overlay(value, translations, key=""):
         return out
     return None
 
+def merge_reviewed(generated, reviewed):
+    # Explicit human-reviewed copy wins without dropping generated fields.
+    if isinstance(generated, dict) and isinstance(reviewed, dict):
+        return {**generated, **{k: merge_reviewed(generated.get(k), v) for k, v in reviewed.items()}}
+    if isinstance(generated, list) and isinstance(reviewed, list):
+        result = list(generated)
+        for index, item in enumerate(result):
+            if isinstance(item, dict) and ("id" in item or "key" in item):
+                identity = "id" if "id" in item else "key"
+                match = next((r for r in reviewed if isinstance(r, dict) and r.get(identity) == item[identity]), None)
+            else:
+                match = reviewed[index] if index < len(reviewed) else None
+            if match is not None:
+                result[index] = merge_reviewed(item, match)
+        return result
+    return reviewed
+
 def main(source_file, output_file):
     source = json.loads(Path(source_file).read_text())
     GLOSSARY.update(source.pop("visualTitles", {}))
+    reviewed = source.pop("reviewedTranslation", {})
     strings = OrderedDict()
     for module in source["modules"]:
         for item in module["items"]:
@@ -310,6 +328,7 @@ def main(source_file, output_file):
             for index, module in enumerate(source["modules"])
         },
     }
+    result = merge_reviewed(result, reviewed)
     Path(output_file).write_text(
         "import type { CourseTranslation } from '@tutor/core';\n\n"
         "// Static English authoring overlay. Keep source IDs and physics unchanged.\n"
