@@ -3,7 +3,7 @@ import test from 'node:test';
 import katex from 'katex';
 import { resolveCourseLocale } from '../../../packages/core/src/i18n/course-localization';
 import { course } from '../src/content/course';
-import { crankRadius, connectingRod, sliderCrank } from '../src/simulations/crank-model';
+import { advanceCrank, crankPoints, fullTurn, crankRadius, connectingRod, sliderCrank } from '../src/simulations/crank-model';
 
 test('complete MS2105 source-paper inventory, stable lesson IDs and English overlay', () => {
   const id = course.modules.flatMap(m => m.items);
@@ -60,4 +60,35 @@ test('slider-crank satisfies locked rod length and matches derivatives under con
     assert.ok(Math.abs((future.x-past.x)/(2*dt)-p.v)<1e-7);
     assert.ok(Math.abs((future.x-2*p.x+past.x)/dt**2-p.a)<1e-6);
   }
+});
+
+test('crank points have forward-time velocity and acceleration throughout the cycle', () => {
+  const omega = 3.5, dt = 1e-4;
+  for (let i = 0; i <= 36; i++) {
+    const theta = fullTurn * i / 36;
+    const points = crankPoints(theta, omega);
+    const before = crankPoints(theta - omega * dt, omega);
+    const after = crankPoints(theta + omega * dt, omega);
+    for (const [j, point] of points.entries()) {
+      for (const k of [0, 1] as const) {
+        assert.ok(Math.abs((after[j].position[k] - before[j].position[k]) / (2 * dt) - point.velocity[k]) < 1e-7);
+        assert.ok(Math.abs((after[j].velocity[k] - before[j].velocity[k]) / (2 * dt) - point.acceleration[k]) < 1e-7);
+      }
+    }
+  }
+  const [O, B] = crankPoints(0, omega);
+  assert.deepEqual(O.acceleration, [0, 0]);
+  assert.ok(B.velocity[1] > 0 && B.acceleration[0] < 0);
+});
+
+test('crank transport reflects overshoot and restarts continuous forward loop without changing model vectors', () => {
+  const flipped = advanceCrank({ phase: fullTurn - .1, direction: 1 }, .2, 'ping-pong');
+  assert.equal(flipped.direction, -1);
+  assert.ok(Math.abs(flipped.phase - (fullTurn - .1)) < 1e-12);
+  const restarted = advanceCrank({ phase: .1, direction: -1 }, .3, 'ping-pong');
+  assert.equal(restarted.direction, 1);
+  assert.ok(Math.abs(restarted.phase - .2) < 1e-12);
+  const forward = advanceCrank({ phase: fullTurn - .1, direction: -1 }, .2, 'forward');
+  assert.equal(forward.direction, 1);
+  assert.ok(Math.abs(forward.phase - .1) < 1e-12);
 });

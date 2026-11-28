@@ -35,3 +35,10 @@ pnpm --filter @tutor/app-kindin preview
 ```
 
 Gunakan `?lang=id&item=uts2-2024-q3` untuk silinder pada gerobak, `?lang=en&item=uts1-2025-4` untuk sambungan jendela, dan `?item=computational-materi` untuk slider-crank.
+
+## Kontrol visual
+
+- Pada engkol-peluncur, **Ulang maju-mundur** memutar satu siklus maju lalu memutar ulang garis waktu ke belakang. **Ulang maju** terus memutar ke arah fisik yang sama. Jeda untuk menggeser waktu dengan keyboard atau sentuhan.
+- Lapisan **Kecepatan** dan **Percepatan** dinonaktifkan saat pertama dibuka. Nyalakan salah satu atau keduanya untuk melihat arah vektor dan nilai komponennya. Skala kedua jenis panah berbeda. Putar balik adalah kontrol pemutaran; vektor tetap memakai turunan model waktu maju.
+- Visual gerobak dan jendela bisa dibuka dalam 3D atau 2D. Nilai gerak jendela mengikuti asumsi ilustratif yang tertulis di halaman, bukan laju engsel dari soal.
+- Tombol **Buka layar penuh** mempertahankan posisi, parameter, dan pemutaran saat dialog dibuka. Tekan Escape untuk menutup.

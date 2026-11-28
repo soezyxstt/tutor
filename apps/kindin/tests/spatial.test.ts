@@ -1,4 +1,4 @@
-import {windowPose, type Point} from '../src/simulations/window-model.mjs';
+import {illustrativeRate, windowMotion, windowPose, type Point} from '../src/simulations/window-model.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { rollingState, radius, stopTime } from '../src/simulations/rolling-model.mjs';
@@ -30,4 +30,22 @@ test('every allowed configuration preserves four rigid bars, ternary pin and gui
 test('limits, fallback and assembly branch are deterministic',()=>{
   assert.deepEqual(windowPose(-1),windowPose(45));assert.deepEqual(windowPose(999),windowPose(78));
   assert.deepEqual(windowPose(NaN),windowPose(55));assert.ok(windowPose(78).P4[1]<windowPose(45).P4[1]);
+});
+
+test('linkage vectors agree with an independent central difference at interior positions', () => {
+  const h=.0002, rate=illustrativeRate, degrees=180/Math.PI;
+  for(const angle of [46,55,67,77]){
+    const a=windowPose(angle-degrees*h*rate), b=windowPose(angle+degrees*h*rate);
+    const p=windowPose(angle), motion=windowMotion(angle);
+    for(const id of ['P1','P2','P3','P4','P5'] as const){
+      for(const axis of [0,1] as const){
+        const expectedVelocity=(b[id][axis]-a[id][axis])/(2*h);
+        const expectedAcceleration=(b[id][axis]+a[id][axis]-2*p[id][axis])/h**2;
+        assert.ok(Math.abs(expectedVelocity-motion.velocity[id][axis])<2e-6);
+        assert.ok(Math.abs(expectedAcceleration-motion.acceleration[id][axis])<2e-6);
+      }
+    }
+    assert.equal(motion.velocity.P4[0],0);
+    assert.ok(motion.velocity.P4[1]<0);
+  }
 });

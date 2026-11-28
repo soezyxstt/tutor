@@ -1,6 +1,6 @@
 import { useLanguage } from '../i18n/language-provider';
 import * as React from 'react';
-import { BotMessageSquare, Pause, Play, RotateCcw } from 'lucide-react';
+import { BotMessageSquare, Maximize2, Minimize2, Pause, Play, RotateCcw } from 'lucide-react';
 import { Button, Skeleton } from '@tutor/ui';
 import { AgentButton, AgentSlider } from '../ai/agent-controls';
 import type { SimulationSpec } from '../types/course';
@@ -30,6 +30,19 @@ export function SimulationStage({
   const [playing, setPlaying] = React.useState(() => spec.playback !== false && (spec.defaultPlaying ?? true));
   const [resetSignal, setResetSignal] = React.useState(0);
 
+  // Promote the existing renderer into the browser top layer. Portaling a second
+  // renderer would recreate WebGL and register a second set of tutor controls.
+  const dialog = React.useRef<HTMLDialogElement>(null);
+  const trigger = React.useRef<HTMLElement | null>(null);
+  const titleId = React.useId();
+  const [expanded, setExpanded] = React.useState(false);
+  React.useEffect(() => {
+    if (!expanded) return;
+    const previous = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    return () => { document.documentElement.style.overflow = previous; };
+  }, [expanded]);
+
   const defaults = React.useMemo(() => {
     const map: Record<string, number> = {};
     for (const p of spec.params) {
@@ -51,9 +64,18 @@ export function SimulationStage({
   }, [spec.params, simKey, setSimParam]);
 
   return (
-    <figure data-simulation-id={spec.id} data-playback={spec.playback === false ? 'static' : 'animated'} className="space-y-3 border-y border-border py-4">
+    <dialog ref={dialog} role={expanded ? 'dialog' : 'presentation'} aria-labelledby={expanded ? titleId : undefined}
+      onClose={() => {
+        setExpanded(false);
+        trigger.current?.focus({ preventScroll: true });
+      }}
+      className={expanded
+        ? 'fixed inset-0 m-0 block h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain border-0 bg-background p-4 text-foreground sm:p-8 backdrop:bg-background'
+        : 'static m-0 block w-full min-w-0 max-w-none overflow-visible border-0 bg-transparent p-0 text-inherit'}
+      style={expanded ? { '--simulation-viewport-height': 'clamp(240px, 56dvh, 760px)' } as React.CSSProperties : undefined}>
+    <figure data-simulation-id={spec.id} data-playback={spec.playback === false ? 'static' : 'animated'} className={expanded ? "mx-auto max-w-screen-xl space-y-4" : "space-y-3 border-y border-border py-4"}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <figcaption className="min-w-0 text-sm font-medium text-foreground">
+        <figcaption id={titleId} className="min-w-0 text-sm font-medium text-foreground">
           {spec.title}
         </figcaption>
 
@@ -80,15 +102,29 @@ export function SimulationStage({
           >
             <RotateCcw className="size-3.5" />
           </AgentButton>
+          {SimComponent && <AgentButton variant="icon" size="icon-sm"
+            aria-label={spec.title + ': ' + (expanded ? t('Keluar dari layar penuh', 'Exit fullscreen') : t('Buka layar penuh', 'Open fullscreen'))}
+            title={expanded ? t('Keluar dari layar penuh', 'Exit fullscreen') : t('Buka layar penuh', 'Open fullscreen')}
+            aria-haspopup="dialog" aria-expanded={expanded}
+            onClick={(event) => {
+              if (dialog.current?.open) { dialog.current.close(); return; }
+              trigger.current = event.currentTarget;
+              dialog.current?.showModal();
+              setExpanded(true);
+              trigger.current.focus({ preventScroll: true });
+            }}>
+            {expanded ? <Minimize2 className="size-3.5" /> : <Maximize2 className="size-3.5" />}
+          </AgentButton>}
           {aiAnchorId && (
             <Button
               variant="ghost"
               size="xs"
-              onClick={() =>
+              onClick={() => {
+                if (dialog.current?.open) dialog.current.close();
                 openInlineAi(aiAnchorId, {
                   draftPrompt: t(`Bantu saya memahami pengaruh parameter pada simulasi "${spec.title}".`, `Help me understand how the parameters affect "${spec.title}".`),
-                })
-              }
+                });
+              }}
             >
               <BotMessageSquare className="size-3 text-primary" />
               <span>{t("Uji via AI", "Ask AI")}</span>
@@ -163,5 +199,6 @@ export function SimulationStage({
         </p>
       )}
     </figure>
+    </dialog>
   );
 }

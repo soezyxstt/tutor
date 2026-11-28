@@ -6,3 +6,13 @@
 @source '../../../packages/ui/src';
 @source '../../../packages/core/src';
 @source './';
+
+/* Both planar and spatial views use the same visual language for motion. */
+:root {
+  --kinematic-velocity: #00625a;
+  --kinematic-acceleration: #8c246e;
+}
+.dark {
+  --kinematic-velocity: #5de0cc;
+  --kinematic-acceleration: #f3abdc;
+}

@@ -1,10 +1,13 @@
 import { registerSimulation } from '@tutor/core';
-import { sliderCrank } from './crank-model';
+import { crankPoints, sliderCrank } from './crank-model';
 import { rollingState } from './rolling-model.mjs';
 
 registerSimulation('kindin-slider-crank', () => import('./crank'), (_spec, params, state) => ({
   model: 'Right-branch slider-crank; horizontal slider; constant input angular speed; SI units',
-  angleRad: state.angle ?? 0, ...sliderCrank(Number(state.angle ?? 0), params.omega ?? 2),
+  angleRad: state.angle ?? 0, playback: state.playback ?? 'ping-pong',
+  vectors: { velocity: state.showVelocity === true, acceleration: state.showAcceleration === true },
+  points: crankPoints(Number(state.angle ?? 0), params.omega ?? 2),
+  ...sliderCrank(Number(state.angle ?? 0), params.omega ?? 2),
 }));
 registerSimulation('kindin-rolling-carriage', () => import('./rolling-carriage'), () => ({
   model: 'Solid cylinder on moving carriage, no slip, +x right, +rotation CCW',

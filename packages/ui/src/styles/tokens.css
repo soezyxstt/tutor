@@ -408,19 +408,21 @@
 
 /* KaTeX's vendor stylesheet is unlayered. Keep these scoped overrides at the
    same cascade level so its font shorthand and display margins cannot win. */
-/* Reserve real line-box height for fractions, roots, and scripts in prose.
-   Inline flex preserves the formula's baseline even with scroll overflow;
-   an overflowed inline-block would use its bottom edge as the baseline.
-   KaTeX can still wrap at its own expression boundaries inside this box. */
+/* Keep KaTeX’s own safe break points; each .base is an indivisible group.
+   Leave room for sub/superscripts and glyph overhang rather than clipping the
+   formula or accidentally turning its vertical extent into a scrollbar. */
 :is(.tutor-prose, .tutor-math) .katex:not(.katex-display > .katex) {
   display: inline-flex;
-  max-width: 100%;
-  padding-block: 0.2em;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  padding: 0.2em 0.10em;
   vertical-align: baseline;
   white-space: normal;
-  overflow-x: auto;
-  overflow-y: hidden;
-  -webkit-overflow-scrolling: touch;
+  overflow: auto hidden;
+}
+
+:is(.tutor-prose, .tutor-math) .katex:not(.katex-display > .katex) > .katex-html {
+  min-inline-size: 0;
 }
 
 .tutor-math-display {
@@ -429,15 +431,13 @@
   max-width: 100%;
 }
 
-/* Scroll wide equations locally and leave room for glyphs above/below the
-   baseline. A max-content child keeps centered overflow reachable on the left. */
+/* A genuinely wide atomic group (a matrix, aligned system, or large fraction)
+   can still be read by scrolling just the equation, from its left edge. */
 :is(.tutor-prose, .tutor-math-display) .katex-display {
-  max-width: 100%;
+  max-inline-size: 100%;
   margin: 1.25rem 0;
-  overflow-x: auto;
-  overflow-y: hidden;
   padding: 0.65em 0.25rem;
-  -webkit-overflow-scrolling: touch;
+  overflow: auto hidden;
 }
 
 .tutor-math-display > .katex-display {
@@ -449,8 +449,25 @@
 }
 
 :is(.tutor-prose, .tutor-math-display) .katex-display > .katex {
+  inline-size: 100%;
+  min-inline-size: min-content;
+  white-space: normal;
+}
+
+/* Equation numbers are positioned by KaTeX and need their own cell. */
+:is(.tutor-prose, .tutor-math-display) .katex-display > .katex:has(> .katex-html > .tag) {
   width: max-content;
   min-width: 100%;
+  white-space: nowrap;
+}
+
+/* Generated diagram labels are laid out by the diagram, not the text flow.
+   Don't wrap, scroll, or pad individual labels inside their overlay boxes. */
+[data-diagram-math] .tutor-math .katex:not(.katex-display > .katex) {
+  display: inline;
+  padding: 0;
+  white-space: nowrap;
+  overflow: visible;
 }
 
 :is(.tutor-prose, .tutor-math) .katex {
