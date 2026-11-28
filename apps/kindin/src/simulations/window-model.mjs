@@ -22,13 +22,13 @@ const solve2 = (u, v, r, s) => {
 };
 export const illustrativeRate = Math.PI / 8;
 
-// Differentiate the rigid-length constraints, not the pixel positions. The
-// constant input rate is a teaching assumption; geometry is dimensionless.
-export function windowMotion(rawAngle, rate = illustrativeRate) {
+// Differentiate the rigid-length constraints, not the pixel positions. Rate
+// and angular acceleration are signed and expressed in radians per SI time.
+export function windowMotion(rawAngle, rate = illustrativeRate, angularAcceleration = 0) {
   const p = windowPose(rawAngle);
   const b = p.P2, c = p.P3, s = p.P4, u = p.P1;
   const vb = mul([-b[1], b[0]], rate);
-  const ab = mul(b, -(rate ** 2));
+  const ab = sub(mul([-b[1], b[0]], angularAcceleration),mul(b,rate ** 2));
   const vc = mul(vb, .7), ac = mul(ab, .7);
   const brace = sub(s, c);
   const vs = [0, dot(brace, vc) / brace[1]];
@@ -39,8 +39,34 @@ export function windowMotion(rawAngle, rate = illustrativeRate) {
   const vub = sub(vu, vb), vus = sub(vu, vs);
   const au = solve2(sash, coupling, dot(sash, ab) - dot(vub, vub), dot(coupling, as) - dot(vus, vus));
   return {
-    angle: p.angle, rate,
+    angle: p.angle, rate, angularAcceleration,
     velocity: {P1:vu, P2:vb, P3:vc, P4:vs, P5:[0,0]},
     acceleration: {P1:au, P2:ab, P3:ac, P4:as, P5:[0,0]},
   };
+}
+
+
+// The exam does not provide a driving law. This smooth periodic example
+// reverses at both ends with zero rate and continuous acceleration.
+export const windowSweep = Object.freeze({ min:45, max:78, start:55, period:5.6 });
+const middle=(windowSweep.min+windowSweep.max)/2;
+const amplitude=(windowSweep.max-windowSweep.min)/2;
+const frequency=2*Math.PI/windowSweep.period;
+
+export function windowSweepTime(angle, opening=true) {
+  const bounded=windowPose(angle).angle;
+  const time=Math.acos(Math.max(-1,Math.min(1,(middle-bounded)/amplitude)))/frequency;
+  return opening?time:windowSweep.period-time;
+}
+
+export function windowSweepFrame(rawTime) {
+  const {period}=windowSweep;
+  const time=Number.isFinite(rawTime)?((rawTime%period)+period)%period:0;
+  const phase=time*frequency;
+  const angle=middle-amplitude*Math.cos(phase);
+  const radAmplitude=amplitude*Math.PI/180;
+  const rawRate=radAmplitude*frequency*Math.sin(phase);
+  const rate=Math.abs(rawRate)<1e-12?0:rawRate;
+  const angularAcceleration=radAmplitude*frequency**2*Math.cos(phase);
+  return {time,pose:windowPose(angle),motion:windowMotion(angle,rate,angularAcceleration)};
 }

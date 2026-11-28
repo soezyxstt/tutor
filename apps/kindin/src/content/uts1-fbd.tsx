@@ -2,7 +2,7 @@ import { useId } from 'react';
 import { SvgMathLabel, useLanguage, type SimulationRendererProps } from '@tutor/core';
 
 type Stroke = [x1: number,y1: number,x2: number,y2: number];
-type Point = [x:number,y:number,label?:string];
+type Point = [x:number,y:number,label?:string,labelX?:number,labelY?:number];
 type Arrow = [fromX:number,fromY:number,toX:number,toY:number,label:string,labelX:number,labelY:number];
 type Panel = {
   name: [id:string, en:string];
@@ -48,8 +48,8 @@ const scenes: Record<string,Panel[]> = {
     {name:['Resultan mendatar pada B','Horizontal resultant on B'],solids:[[86,72,32,12,-60]],arrows:[[86,72,48,127,'m_B\\dot v_B\\mathbf e_t',73,143],[86,72,152,107,'m_Bv_B^2/\\rho_B',158,128]],forces:true},
   ],
   '2025-3': [
-    {name:['Cakram dan batang pada cuplikan soal','Disk and link at the exam instant'],guides:[[12,124,215,124]],links:[[37,119,156,83]],circles:[[185,83,41]],dots:[[37,120,'A'],[156,83,'B'],[185,83,'G'],[185,124,'P']]},
-    {name:['Cakram terisolasi','Isolated disk'],circles:[[115,67,39]],dots:[[82,67,'B'],[115,67,'G']],arrows:[[79,67,42,67,'-B_x',41,46],[82,66,82,22,'-B_y',64,21],[118,67,118,93,'W_D',140,81],[113,111,113,85,'N',99,102],[115,112,156,112,'F_s',166,129]],forces:true},
+    {name:['Cakram dan batang pada cuplikan soal','Disk and link at the exam instant'],guides:[[12,122,212,122]],links:[[23,122,151,89]],circles:[[177.4,89,33]],dots:[[23,122,'A'],[151,89,'B',147,73],[177.4,89,'G',179,76],[177.4,122,'P',178,137]]},
+    {name:['Cakram terisolasi','Isolated disk'],circles:[[114,66,42]],dots:[[80,66,'B',91,55],[114,66,'G',121,52],[114,108]],arrows:[[80,66,34,66,'-B_x',38,53],[80,66,80,98,'-B_y',59,90],[114,66,114,83,'W_D',141,79],[114,108,114,93,'N',100,100],[114,108,169,108,'F_s',171,123]],forces:true},
     {name:['Batang AB terisolasi','Isolated link AB'],links:[[42,107,167,55]],dots:[[42,107,'A'],[167,55,'B']],arrows:[[42,105,42,66,'N_A',20,64],[106,80,106,126,'W_{AB}',134,126],[168,51,168,17,'B_y',147,13],[168,55,204,55,'B_x',191,74]],forces:true},
   ],
   '2025-4': [
@@ -66,17 +66,17 @@ export default function Uts1Fbd({ spec }: SimulationRendererProps) {
   const { t } = useLanguage();
   const mark = useId().replace(/[^a-zA-Z0-9]/g,'');
   const panels = scenes[String(spec?.data?.scene ?? '')] ?? [];
-  return <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-    {panels.map((panel,i) => <figure className="min-w-0 border-t border-border pt-2" key={panel.name[0]}>
+  return <div className="kindin-fbd-grid">
+    {panels.map((panel,i) => <figure className="kindin-fbd-panel" key={panel.name[0]}>
       <figcaption className="text-sm font-medium text-muted-foreground">{t(...panel.name)}</figcaption>
-      <svg className="w-full max-w-96" viewBox="0 0 224 155" role="img" aria-label={t(...panel.name)}>
+      <svg className="kindin-fbd-svg" viewBox="-8 -6 240 167" role="img" aria-label={t(...panel.name)}>
         <defs><marker id={mark+i} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4.3" markerHeight="4.3" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--foreground)" /></marker></defs>
         {panel.guides?.map(([x1,y1,x2,y2],j) => <line key={j} {...{x1,y1,x2,y2}} stroke="var(--muted-foreground)" strokeWidth="1.6" strokeDasharray="4 4"/>)}
         {panel.paths?.map((d,j) => <path key={j} d={d} stroke="var(--muted-foreground)" fill="none" strokeWidth="2"/>)}
         {panel.circles?.map(([cx,cy,r],j) => <circle key={j} {...{cx,cy,r}} stroke="var(--muted-foreground)" fill="var(--muted)" strokeWidth="1.7"/>)}
         {panel.solids?.map(([cx,cy,w,h,a],j) => <rect key={j} x={cx-w/2} y={cy-h/2} width={w} height={h} rx="3" transform={a ? `rotate(${a} ${cx} ${cy})`:undefined} fill="var(--muted)" stroke="var(--muted-foreground)" strokeWidth="1.7"/>)}
         {panel.links?.map(([x1,y1,x2,y2],j) => <line key={j} {...{x1,y1,x2,y2}} stroke="var(--primary)" strokeOpacity=".7" strokeWidth="6" strokeLinecap="round"/>)}
-        {panel.dots?.map(([cx,cy,label],j) => <g key={j}><circle {...{cx,cy}} r="3.4" fill="var(--background)" stroke="var(--foreground)" strokeWidth="1.6"/>{label && <SvgMathLabel x={cx-8} y={cy-10} latex={label} width={36} height={20} anchor="middle" fontSize={12} />}</g>)}
+        {panel.dots?.map(([cx,cy,label,labelX,labelY],j) => <g key={j}><circle {...{cx,cy}} r="3.4" fill="var(--background)" stroke="var(--foreground)" strokeWidth="1.6"/>{label && <SvgMathLabel x={labelX ?? cx-8} y={labelY ?? cy-10} latex={label} width={36} height={20} anchor="middle" fontSize={12} />}</g>)}
         {panel.arrows?.map(([x1,y1,x2,y2,label,x,y],j) => <g key={j}>
           <line {...{x1,y1,x2,y2}} markerEnd={`url(#${mark+i})`} stroke={panel.forces?'var(--foreground)':'var(--primary)'} strokeWidth="2"/>
           <SvgMathLabel {...{x,y}} latex={label} width={Math.min(96,2*Math.min(x,224-x))} height={22} anchor="middle" fontSize={12}/>

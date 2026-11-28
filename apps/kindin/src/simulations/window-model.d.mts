@@ -1,7 +1,11 @@
 export type Point=[number,number];
-export function windowPose(rawAngle:number):{angle:number;P1:Point;P2:Point;P3:Point;P4:Point;P5:Point};
+export type Joint = 'P1'|'P2'|'P3'|'P4'|'P5';
+export type WindowPose = {angle:number}&Record<Joint,Point>;
+export type WindowMotion = {angle:number;rate:number;angularAcceleration:number; velocity:Record<Joint,Point>;acceleration:Record<Joint,Point>};
+export type WindowSweepFrame = {time:number;pose:WindowPose;motion:WindowMotion};
+export function windowPose(rawAngle:number):WindowPose;
 export const illustrativeRate: number;
-export function windowMotion(rawAngle:number, rate?:number):{
-  angle:number; rate:number; velocity:Record<'P1'|'P2'|'P3'|'P4'|'P5',Point>;
-  acceleration:Record<'P1'|'P2'|'P3'|'P4'|'P5',Point>;
-};
+export function windowMotion(rawAngle:number, rate?:number, angularAcceleration?:number):WindowMotion;
+export const windowSweep: Readonly<{min:number;max:number;start:number;period:number}>;
+export function windowSweepTime(angle:number,opening?:boolean):number;
+export function windowSweepFrame(time:number):WindowSweepFrame;

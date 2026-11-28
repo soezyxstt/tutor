@@ -23,7 +23,7 @@ export function KinematicToggles({name, velocity, acceleration, set, colors, sam
     {(['velocity','acceleration'] as const).map((key)=>{
       const active=key==='velocity'?velocity:acceleration;
       const label=key==='velocity'?t('Kecepatan','Velocity'):t('Percepatan','Acceleration');
-      return <AgentButton key={key} size="xs" variant={active?'secondary':'ghost'} aria-pressed={active} aria-label={name+': '+label} onClick={()=>set(key,!active)}>
+      return <AgentButton key={key} size="xs" variant={active?'secondary':'outline'} aria-pressed={active} aria-label={name+': '+label} onClick={()=>set(key,!active)}>
         <span aria-hidden="true" className="inline-block h-[3px] w-3 rounded-full" style={{background:colors[key]}}/>{label}
       </AgentButton>;
     })}
