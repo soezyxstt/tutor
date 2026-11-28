@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type RefObject } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
-import { MathUtils, PerspectiveCamera, type Group } from 'three';
+import { DoubleSide, MathUtils, PerspectiveCamera, type Group } from 'three';
 import { AgentButton, MathExpression, SvgMathLabel, useLanguage, type SimulationRendererProps } from '@tutor/core';
 import { resolveColor, useThemeRevision } from '@tutor/ui';
 import { SpatialViewport } from '@tutor/sim-3d/viewport';
@@ -10,8 +10,12 @@ import { KinematicLegend, KinematicToggles, SpatialArrow, useKinematicColors, ty
 
 const overlayScale={velocity:1/4, acceleration:1/4};
 const quantities=['velocity','acceleration'] as const;
-const bodies=['A','B'] as const;
-const deriveSpeed=(s:ReturnType<typeof rollingState>,q:Quantity,body:'A'|'B') => q==='velocity'?(body==='A'?s.vA:s.vB):(body==='A'?s.aA:s.aB);
+const bodies=['A','B','C'] as const;
+type Body = typeof bodies[number];
+function modelVector(s:ReturnType<typeof rollingState>,q:Quantity,body:Body):[number,number] {
+  if(body==='C') return q==='velocity'?[s.vContact,0]:[s.aContactX,s.aContactY];
+  return q==='velocity'?[body==='A'?s.vA:s.vB,0]:[body==='A'?s.aA:s.aB,0];
+}
 
 // Axis x is horizontal, y up, +z out of the source diagram. Dimensions used
 // for axle thickness, carriage and wheels are illustrative, not exam data.
@@ -65,6 +69,16 @@ function Mechanism({clock,wake,ink,accent,metal,floor,mark,wheelColor}: {clock:C
       </group>))}
     </group>
     <group ref={cylinder} position={[originA,deck+radius,0]}>
+      {/* C identifies which material point is currently at contact. The rim
+          rotates under it; the marker is not fixed to the rotating spokes. */}
+      <mesh position={[0,-radius,.182]} renderOrder={11}>
+        <ringGeometry args={[.015,.036,28]}/>
+        <meshBasicMaterial color="#17212b" side={DoubleSide} depthTest={false} depthWrite={false}/>
+      </mesh>
+      <mesh position={[0,-radius,.183]} renderOrder={12}>
+        <ringGeometry args={[.018,.027,28]}/>
+        <meshBasicMaterial color="#f8fafc" side={DoubleSide} depthTest={false} depthWrite={false}/>
+      </mesh>
       <group ref={rim}><AxialWheel r={radius} depth={.35} color={accent} hub={mark}/></group>
       <group position={[0,0,.19]}>
         <mesh position={[.16,0,0]} rotation={[0,0,-Math.PI/2]}><cylinderGeometry args={[.007,.007,.32,12]}/><meshStandardMaterial color={ink}/></mesh>
@@ -117,26 +131,28 @@ export default function RollingCarriage({playing,resetSignal,setPlaying,contextS
   const svgArrows=useRef<Record<string,SVGPathElement|null>>({});
   const id=useId().replace(/[^a-zA-Z0-9]/g,'')+'vector';
   const colors=useKinematicColors();
-  const shown={velocity:contextState?.velocity!==false, acceleration:contextState?.acceleration===true};
+  const shown={velocity:contextState?.velocity===true, acceleration:contextState?.acceleration===true};
   const stop=useRef(setPlaying); stop.current=setPlaying;
   const label=spec?.title??t('Gelinding','Rolling');
-  const contactText=useRef<HTMLOutputElement>(null);
+  const contactText=useRef<HTMLOutputElement>(null), contactAccel=useRef<HTMLOutputElement>(null);
   const decimal=t(',','.');
   const path=(n:number,d:number)=>n.toFixed(d).replace('.',decimal);
   function paint(){
     const s=rollingState(clock.current);
     if(nowOutput.current)nowOutput.current.textContent=`t = ${path(s.t,2)} s   ·   A: ${path(s.vA,2)} m/s   ·   B: ${path(s.vB,2)} m/s`;
     if(contactText.current)contactText.current.textContent=path(s.vContact,2)+' m/s';
+    if(contactAccel.current)contactAccel.current.textContent=`(${path(s.aContactX,2)}; ${path(s.aContactY,2)}) m/s²`;
     flatCart.current?.setAttribute('transform',`translate(${s.xB*188} 0)`);
     flatBody.current?.setAttribute('transform',`translate(${s.xA*188} 0)`);
     flatRim.current?.setAttribute('transform',`rotate(${-s.angle*180/Math.PI} 122 65)`);
     flatWheels.current.forEach((w,i)=>w?.setAttribute('transform',`rotate(${s.xB/wheelRadius*180/Math.PI} ${i===0?72:222} 119)`));
     for(const q of quantities)for(const body of bodies){
-      const value=deriveSpeed(s,q,body);
+      const [vx,vy]=modelVector(s,q,body);
       const el=svgArrows.current[q+body]; if(!el) continue;
-      const x=body==='A'?122+s.xA*188:148+s.xB*188;
-      const y=body==='A'?(q==='velocity'?57:72):(q==='velocity'?99:112);
-      el.setAttribute('d',Math.abs(value)<1e-5?'':`M${x} ${y}h${value*overlayScale[q]*188}`);
+      const x=body==='A'?122+s.xA*188:body==='B'?148+s.xB*188:128+s.xA*188;
+      const y=body==='A'?(q==='velocity'?57:72):body==='B'?(q==='velocity'?96:115):(q==='velocity'?106:102.6);
+      const scale=overlayScale[q]*188;
+      el.setAttribute('d',Math.hypot(vx,vy)<1e-5?'':`M${x} ${y}l${vx*scale} ${-vy*scale}`);
     }
     wake.current?.();
   }
@@ -166,31 +182,41 @@ export default function RollingCarriage({playing,resetSignal,setPlaying,contextS
       {(['3d','2d'] as const).map(mode=><AgentButton key={mode} size="xs" variant={view===mode?'secondary':'ghost'} aria-pressed={view===mode} aria-label={label+': '+mode.toUpperCase()} onClick={()=>setContextState?.({view:mode})}>{mode.toUpperCase()}</AgentButton>)}
     </div>}
     </div>
-    {view==='3d'?<SpatialViewport ariaLabel={t('Silinder dan gerobak. Putar kamera dengan tombol panah.','Cylinder and carriage. Orbit with arrow keys.')} className="relative h-[var(--simulation-viewport-height,13rem)] w-full overflow-hidden rounded-md" fallbackMessage={t('Pilih 2D bila perender 3D tidak tersedia.','Choose 2D if the 3D renderer is unavailable.')} cameraPosition={[1.12,.95,2.15]} fov={40} minDistance={1.3} maxDistance={5.5}>
+    {view==='3d'?<SpatialViewport ariaLabel={t('Silinder dan gerobak. Cincin putih menandai titik kontak C. Putar kamera dengan tombol panah.','Cylinder and carriage. A white ring marks the instantaneous contact point C. Orbit with arrow keys.')} className="relative h-[var(--simulation-viewport-height,13rem)] w-full overflow-hidden rounded-md" fallbackMessage={t('Pilih 2D bila perender 3D tidak tersedia.','Choose 2D if the 3D renderer is unavailable.')} cameraPosition={[1.12,.95,2.15]} fov={40} minDistance={1.3} maxDistance={5.5}>
       <FitTravelEnvelope/>
       <Mechanism clock={clock} wake={wake} ink={ink} metal={metal} accent={accent} floor={floor} mark={mark} wheelColor={wheels}/>
       {quantities.flatMap(q=>shown[q]?bodies.map(body=><SpatialArrow key={q+body} color={colors[q]} dashed={q==='acceleration'} read={()=>{
         const s=rollingState(clock.current);
-        return {origin:[body==='A'?originA+s.xA:originB+s.xB,body==='A'?deck+radius+(q==='velocity'?.04:-.04):deck+(q==='velocity'?.02:-.035),body==='A'?.205:.29],
-          vector:[deriveSpeed(s,q,body)*overlayScale[q],0,0]};
+        const [vx,vy]=modelVector(s,q,body), scale=overlayScale[q];
+        const x=body==='A'?originA+s.xA:body==='B'?originB+s.xB:originA+s.xA+.038;
+        const y=body==='A'?deck+radius+(q==='velocity'?.04:-.04):body==='B'?deck+(q==='velocity'?.025:-.05):deck+(q==='velocity'?-.024:0);
+        const z=body==='A'?.205:body==='B'?.29:.21;
+        return {origin:[x,y,z],vector:[vx*scale,vy*scale,0]};
       }}/>):[])}
-    </SpatialViewport>:<svg viewBox="0 0 440 145" className="mx-auto h-[var(--simulation-viewport-height,auto)] w-full rounded-md bg-muted/40" role="img" aria-label={t('Tampak samping: titik pada muka silinder menandai sudut putar.','Side view: a spoke on the cylinder marks its rotation.')}>
+    </SpatialViewport>:<svg viewBox="0 -26 440 171" className="mx-auto h-[var(--simulation-viewport-height,auto)] w-full rounded-md bg-muted/40" role="img" aria-label={t('Tampak samping. Garis radial menandai putaran; cincin putih menandai titik kontak C.','Side view. A spoke marks rotation; a white ring marks the instantaneous contact point C.')}>
       <path d="M8 127H432" stroke="var(--foreground)"/>
       {Array.from({length:21},(_,i)=><path key={i} d={`M${12+i*20} 129v${i%5===0?8:4}`} stroke="var(--muted-foreground)"/>)}
       <g ref={flatCart}><rect x="50" y="102.6" width="194" height="10" rx="2" fill={metal} stroke="var(--foreground)"/>
         {[72,222].map((x,i)=><g key={x} ref={el=>{flatWheels.current[i]=el;}}><circle cx={x} cy="119" r="7.9" fill={wheels}/><path d={`M${x} 119v-6`} stroke="var(--background)"/></g>)}
       </g>
       <g ref={flatBody}><g ref={flatRim}><circle cx="122" cy="65" r="37.6" fill={accent} stroke={mark}/><path d="M122 65v-32" stroke={mark} strokeWidth="4"/></g>
-        <circle cx="122" cy="65" r="4" fill="var(--foreground)"/><path d="M122 65h65l-7 -4m7 4l-7 4" fill="none" stroke="var(--foreground)" strokeWidth="2"/></g>
+        <circle cx="122" cy="65" r="4" fill="var(--foreground)"/><path d="M122 65h65l-7 -4m7 4l-7 4" fill="none" stroke="var(--foreground)" strokeWidth="2"/>
+        <circle cx="122" cy="102.6" r="5" fill="#17212b" stroke="#f8fafc" strokeWidth="1.6"/>
+        <SvgMathLabel latex="C" x={111} y={92} width={28} height={20} anchor="end" color={mark}/>
+      </g>
       <defs>{quantities.map(q=><marker key={q} id={id+q} markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0 9 4 0 8Z" fill={colors[q]}/></marker>)}</defs>
-      {quantities.flatMap(q=>shown[q]?bodies.map(body=><path key={q+body} ref={el=>{svgArrows.current[q+body]=el;}} fill="none" stroke={colors[q]} strokeWidth="2.5"
+      {quantities.flatMap(q=>shown[q]?bodies.map(body=><path key={q+body} data-kinematic-vector={q+body} ref={el=>{svgArrows.current[q+body]=el;}} fill="none" stroke={colors[q]} strokeWidth="2.5"
         strokeDasharray={q==='acceleration'?'4 2':undefined} markerEnd={`url(#${id+q})`}/>):[])}
     </svg>}
     <KinematicLegend colors={colors} {...shown} velocityScale="4" accelerationScale="4"/>
     <output ref={nowOutput} className="block text-xs font-mono tabular-nums" aria-live="off"/>
     {shown.acceleration&&<p className="text-xs"><MathExpression latex={t(String.raw`a_{A,x}=1{,}39\,\mathrm{m/s^2},\quad a_{B,x}=0{,}83\,\mathrm{m/s^2}`,String.raw`a_{A,x}=1.39\,\mathrm{m/s^2},\quad a_{B,x}=0.83\,\mathrm{m/s^2}`)}/></p>}
-    <p className="text-xs"><MathExpression latex={String.raw`v_{C,x}=v_A+R\omega=`}/> <output ref={contactText} aria-live="off" className="font-mono tabular-nums"/> <span className="text-muted-foreground">({t('titik kontak silinder, terhadap tanah','cylinder contact point, ground frame')})</span></p>
-    <p className="text-xs text-muted-foreground">{t('Arah panah vektor: terhadap tanah. A = pusat silinder; B = gerobak. Amati garis radial: silinder berputar searah jarum jam meski keduanya melaju ke kanan. Lebar dan tebal gerobak hanya untuk ilustrasi.', 'Vectors use the ground frame. A = cylinder center; B = carriage. Watch the spoke: the cylinder turns clockwise while both move right. Carriage dimensions are illustrative.')}</p>
+    <div className="space-y-1 text-xs">
+      <p><MathExpression latex={String.raw`v_{C,x}=v_A+R\omega=`}/> <output ref={contactText} aria-live="off" className="font-mono tabular-nums"/></p>
+      {shown.acceleration&&<p><MathExpression latex={String.raw`(a_{C,x};a_{C,y})=(a_A+R\alpha;R\omega^2)=`}/> <output ref={contactAccel} aria-live="off" className="font-mono tabular-nums"/></p>}
+      <p className="text-muted-foreground">{t('C (cincin putih) ialah titik material yang sedang menyentuh gerobak. Saat silinder berputar, titik material berikutnya bergantian menjadi C. Karena itu, percepatan C punya komponen ke atas meski posisi geometris kontak tetap setinggi geladak.', 'C (white ring) is the material point currently touching the carriage. As the cylinder turns, successive material points become C. Its acceleration can point upward even though the geometric contact remains at deck height.')}</p>
+    </div>
+    <p className="text-xs text-muted-foreground">{t('Vektor diukur terhadap tanah. A = pusat silinder; B = gerobak. Pangkal panah digeser sedikit agar terbaca. Lebar dan tebal gerobak hanya untuk ilustrasi.', 'Vectors use the ground frame. A = cylinder center; B = carriage. Arrow tails are slightly offset for readability. Carriage dimensions are illustrative.')}</p>
     <Loads/>
   </div>;
 }

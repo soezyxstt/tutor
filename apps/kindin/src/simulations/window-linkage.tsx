@@ -79,7 +79,7 @@ export default function WindowLinkage({params,contextState,setContextState,spec}
   const p=windowPose(params.angle??55), title=spec?.title??t('Engsel jendela','Window linkage');
   const ink=resolveColor('var(--foreground)'); const colors=useKinematicColors();
   const motion=windowMotion(p.angle);
-  const shown={velocity:contextState?.velocity!==false, acceleration:contextState?.acceleration===true};
+  const shown={velocity:contextState?.velocity===true, acceleration:contextState?.acceleration===true};
   const format=new Intl.NumberFormat(t('id-ID','en-US'),{maximumFractionDigits:2,minimumFractionDigits:2});
   const sign=(x:number)=>Math.abs(x)<.0001?format.format(0):format.format(x);
   const vectorRow=(q:Quantity) => t(q==='velocity'?'Kecepatan':'Percepatan',q==='velocity'?'Velocity':'Acceleration');

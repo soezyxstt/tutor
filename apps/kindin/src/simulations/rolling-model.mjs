@@ -9,6 +9,9 @@ export function rollingState(rawTime) {
   const f = (P / m) / (1 / M + 1 / m + radius ** 2 / I);
   const aA = (P - f) / m, aB = f / M, alpha = -f * radius / I;
   const vA = aA * t, vB = aB * t, omega = alpha * t;
+  // Follow the material point that is at the bottom at this instant. Its
+  // worldline curves upward, unlike the geometric contact locus along the deck.
+  const aContactX = aA + radius * alpha, aContactY = radius * omega ** 2;
   return { t, xA: aA * t ** 2 / 2, xB: aB * t ** 2 / 2, angle: alpha * t ** 2 / 2,
-    aA, aB, alpha, vA, vB, omega, vContact: vA + radius * omega, f };
+    aA, aB, alpha, vA, vB, omega, vContact: vA + radius * omega, aContactX, aContactY, f };
 }

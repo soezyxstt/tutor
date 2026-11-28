@@ -49,3 +49,25 @@ test('linkage vectors agree with an independent central difference at interior p
     assert.ok(motion.velocity.P4[1]<0);
   }
 });
+
+test('the instantaneous contact material point accelerates upward while the deck stays level', () => {
+  close(rollingState(0).aContactY,0);
+  close(rollingState(stopTime).aContactX,5/6);
+  close(rollingState(stopTime).aContactY,20/9);
+  // Track one fixed material point, chosen at contact at the center of each
+  // stencil. Do not differentiate the locus of geometric contact positions.
+  const h=.0002;
+  for(const t of [.2,.6,1]){
+    const s=rollingState(t);
+    const pos=(time:number)=>{
+      const p=rollingState(time), phase=p.angle-s.angle;
+      return [p.xA+radius*Math.sin(phase), -radius*Math.cos(phase)];
+    };
+    const [a,b,c]=[pos(t-h),pos(t),pos(t+h)];
+    const check=(actual:number,expected:number)=>assert.ok(Math.abs(actual-expected)<2e-6,`${actual} ≠ ${expected}`);
+    check((c[0]-a[0])/(2*h),s.vContact);
+    check((c[1]-a[1])/(2*h),0);
+    check((c[0]+a[0]-2*b[0])/h**2,s.aContactX);
+    check((c[1]+a[1]-2*b[1])/h**2,s.aContactY);
+  }
+});
