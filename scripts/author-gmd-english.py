@@ -111,6 +111,16 @@ def direct(text):
     return None
 
 def prepare(text):
+    # Treat display equations as indivisible, including multi-line equations.
+    pieces = []
+    for block in re.split(r"(\$\$[\s\S]*?\$\$)", text):
+        if block.startswith("$") and block.endswith("$"):
+            pieces.append((math_text(block), [], None))
+            continue
+        pieces.extend(prepare_lines(block))
+    return pieces
+
+def prepare_lines(text):
     # Translate line by line so headings, tables and paragraph breaks remain stable.
     pieces = []
     for line in text.splitlines(keepends=True):
@@ -181,7 +191,7 @@ def overlay(value, translations, key=""):
                             translated = {}
                         translated[identity] = item[identity]
             out.append(translated)
-        return out
+        return out if any(entry is not None for entry in out) else None
     if isinstance(value, dict):
         out = {}
         for name, item in value.items():
@@ -193,6 +203,7 @@ def overlay(value, translations, key=""):
 
 def main(source_file, output_file):
     source = json.loads(Path(source_file).read_text())
+    GLOSSARY.update(source.pop("visualTitles", {}))
     strings = OrderedDict()
     for module in source["modules"]:
         for item in module["items"]:
