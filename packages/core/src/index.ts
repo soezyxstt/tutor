@@ -60,6 +60,7 @@ export { MaterialView } from './content/material-view';
 export { PracticeView } from './content/practice-view';
 
 export { SimulationStage } from './simulation/simulation-stage';
+export { InteractiveVisualFrame } from './simulation/interactive-visual-frame';
 export { DiagramMathLayer, SvgMathLabel } from './simulation/diagram-math-layer';
 export type { DiagramMathLabel, DiagramMathLayerHandle, SvgMathLabelProps } from './simulation/diagram-math-layer';
 export {

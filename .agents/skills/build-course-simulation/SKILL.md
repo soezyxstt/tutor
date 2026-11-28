@@ -83,6 +83,12 @@ registerSimulation('heat-conduction-1d', () => import('./simulations/heat-conduc
 ```
 Dengan `React.lazy`, library berat (Three.js, Rapier, ECharts) **hanya diunduh** saat siswa membuka halaman yang memakainya.
 
+### Fullscreen dan pengujian visual (wajib)
+
+- Pendaftaran melalui `SimulationStage` memberi tombol layar penuh secara otomatis. Visual hasil Tutor AI memakai bingkai yang sama. Jangan membuka layar penuh otomatis, membuat dialog kedua, atau menduplikasi renderer untuk berpindah mode.
+- Ukur canvas mengikuti wadah dengan `ResizeObserver` atau viewport dari paket bersama. Gunakan `--simulation-viewport-height` dengan nilai cadangan untuk tinggi responsif. Pertahankan state kamera, waktu, dan parameter saat masuk atau keluar.
+- Uji buka dan tutup lewat tombol maupun Escape, fokus kembali, dan reduced motion. Buka pada viewport 390 px dan desktop; periksa pembacaan label/vektor, tidak terpotong, serta KaTeX/MathML untuk simbol matematika (bukan pseudo-notasi ASCII). Ikuti [daftar uji bersama](../../../docs/shared-interaction-qa.md).
+
 ## 4. Hubungkan ke Konten & AI Tutor
 Pasang spesifikasi `simulation` pada `ProblemItem`, `MaterialItem`, atau `PracticeItem`:
 ```ts

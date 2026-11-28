@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { InteractiveVisualFrame } from '../../simulation/interactive-visual-frame';
 import { RotateCcw } from 'lucide-react';
 import { useTheme } from '@tutor/ui';
 import { useLanguage } from '../../i18n/language-provider';
@@ -91,12 +92,16 @@ export default function InteractivePlotBlock({ data }: { data: RenderInteractive
   }, []);
   React.useEffect(() => { const frame = requestAnimationFrame(draw); return () => cancelAnimationFrame(frame); }, [draw, resolvedTheme]);
 
-  return <section className="my-3 min-w-0 space-y-3 border-y border-border/80 py-3" aria-label={data.title}>
+  return <InteractiveVisualFrame label={data.title} kind="plot">
+    {({titleId,fullscreenButton})=><section className="my-3 mx-auto w-full min-w-0 max-w-screen-xl space-y-3 border-y border-border/80 py-3" aria-labelledby={titleId}>
     <div className="flex min-w-0 items-center justify-between gap-3">
-      <h4 className="min-w-0 break-words text-sm font-semibold text-foreground">{data.title}</h4>
-      <AgentButton variant="icon" size="icon-xs" className="shrink-0" aria-label={t(`Ulangi ${data.title}`, `Reset ${data.title}`)} onClick={() => { setParams(defaults); setProbe((xMin + xMax) / 2); }}><RotateCcw className="size-3.5" /></AgentButton>
+      <h4 id={titleId} className="min-w-0 break-words text-sm font-semibold text-foreground">{data.title}</h4>
+      <div className="flex shrink-0 items-center gap-1">
+        <AgentButton variant="icon" size="icon-xs" className="shrink-0" aria-label={t(`Ulangi ${data.title}`, `Reset ${data.title}`)} onClick={() => { setParams(defaults); setProbe((xMin + xMax) / 2); }}><RotateCcw className="size-3.5" /></AgentButton>
+        {fullscreenButton}
+      </div>
     </div>
-    <canvas ref={canvasRef} role="img" aria-label={data.title} className="block h-[220px] w-full cursor-crosshair rounded-sm" onPointerMove={(event) => {
+    <canvas ref={canvasRef} role="img" aria-label={data.title} className="block h-[var(--simulation-viewport-height,220px)] w-full cursor-crosshair rounded-sm" onPointerMove={(event) => {
       const rect = event.currentTarget.getBoundingClientRect(); const left = rect.width < 360 ? 43 : 50;
       const fraction = (event.clientX - rect.left - left) / Math.max(1, rect.width - left - 20);
       if (fraction >= 0 && fraction <= 1) setProbe(xMin + fraction * (xMax - xMin));
@@ -113,5 +118,6 @@ export default function InteractivePlotBlock({ data }: { data: RenderInteractive
       })}
     </div>
     <InteractiveParameterControls title={data.title} sliders={data.sliders} params={params} onChange={setParams} />
-  </section>;
+  </section>}
+  </InteractiveVisualFrame>;
 }

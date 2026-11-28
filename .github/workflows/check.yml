@@ -32,3 +32,14 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
+      - name: Set up Chromium for interaction smoke
+        run: |
+          if command -v google-chrome >/dev/null 2>&1; then
+            echo "PLAYWRIGHT_CHROMIUM_EXECUTABLE=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            pnpm exec playwright install --with-deps --only-shell chromium
+          fi
+      - name: Verify shared motion and fullscreen in Chromium
+        run: pnpm test:motion
+      - name: Verify catalog filters and saved preferences in Chromium
+        run: pnpm test:catalog

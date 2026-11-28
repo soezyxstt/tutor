@@ -7,6 +7,7 @@ import type { SimulationSpec } from '../types/course';
 import { useTutorStore } from '../store/tutor-store';
 import { clearSimulationContextState, getSimulationComponent, updateSimulationContextState, useSimulationContextState } from './simulation-registry';
 import type { SimulationContextState } from './simulation-registry';
+import { InteractiveVisualFrame } from './interactive-visual-frame';
 
 export function SimulationStage({
   courseSlug,
@@ -50,10 +51,11 @@ export function SimulationStage({
     setSimParam(simKey, key, Math.min(definition.max, Math.max(definition.min, value)));
   }, [spec.params, simKey, setSimParam]);
 
-  return (
-    <figure data-simulation-id={spec.id} data-playback={spec.playback === false ? 'static' : 'animated'} className="space-y-3 border-y border-border py-4">
+  return <InteractiveVisualFrame label={spec.title} kind="lesson" enabled={Boolean(SimComponent)}>
+    {({expanded,titleId,fullscreenButton,dismissForAction}) => (
+    <figure data-simulation-id={spec.id} data-playback={spec.playback === false ? 'static' : 'animated'} className={expanded ? "mx-auto grid w-full max-w-screen-xl content-center gap-4 sm:min-h-[calc(100dvh-4rem)]" : "space-y-3 border-y border-border py-4"}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <figcaption className="min-w-0 text-sm font-medium text-foreground">
+        <figcaption id={titleId} className="min-w-0 text-sm font-medium text-foreground">
           {spec.title}
         </figcaption>
 
@@ -80,15 +82,17 @@ export function SimulationStage({
           >
             <RotateCcw className="size-3.5" />
           </AgentButton>
+          {fullscreenButton}
           {aiAnchorId && (
             <Button
               variant="ghost"
               size="xs"
-              onClick={() =>
+              onClick={() => {
+                dismissForAction();
                 openInlineAi(aiAnchorId, {
                   draftPrompt: t(`Bantu saya memahami pengaruh parameter pada simulasi "${spec.title}".`, `Help me understand how the parameters affect "${spec.title}".`),
-                })
-              }
+                });
+              }}
             >
               <BotMessageSquare className="size-3 text-primary" />
               <span>{t("Uji via AI", "Ask AI")}</span>
@@ -163,5 +167,6 @@ export function SimulationStage({
         </p>
       )}
     </figure>
-  );
+    )}
+  </InteractiveVisualFrame>;
 }

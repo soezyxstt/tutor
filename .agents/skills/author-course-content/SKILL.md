@@ -139,5 +139,7 @@ Sebelum memberi status selesai, buat daftar audit per soal: bagian wajib hadir, 
 - Jangan biarkan angka tanpa satuan pada hasil fisika/teknik.
 - Pastikan tidak ada duplikasi `id` atau `slug` di seluruh modul dalam satu `CourseConfig`.
 
+Gunakan disclosure bersama untuk rujukan rumus, petunjuk, dan penalaran. Bagian rujukan tetap tertutup saat awal dan harus beranimasi saat dibuka maupun ditutup, kecuali pengguna memilih reduced motion. Tulis simbol dalam isi, hasil akhir, dan label visual dengan renderer KaTeX yang tersedia; jangan menggunakan `aG`, `theta`, atau subskrip Unicode sebagai pengganti rumus.
+
 ## 5. Verifikasi Sebelum Selesai
 Jalankan `pnpm typecheck` dan `pnpm --filter @tutor/app-<slug> build`, lalu pastikan semua soal ujian tampil rapi di tab `Per Bab` maupun `Per Ujian`. Buka satu contoh tiap format teknik yang dipakai pada desktop dan ponsel: urutan bagian, gambar/FBD, analisis, dan catatan kaki harus terbaca serta tautannya menuju berkas/halaman yang benar.

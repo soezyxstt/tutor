@@ -15,7 +15,8 @@ Katalog memisahkan mata kuliah lewat filter mata kuliah, program studi, dan seme
 Pemetaan berasal dari `course.curriculum` pada setiap app. Cocokkan kode mata kuliah
 dengan [kurikulum ITB 2024](https://six.itb.ac.id/pub/kur2024) sebelum publikasi.
 MS3103, MS3104, dan MS3105 berada pada **Teknik Mesin (131), semester 5** menurut
-[tabel prodi](https://six.itb.ac.id/pub/kur2024/131). Validasi dan build katalog
+[tabel prodi](https://six.itb.ac.id/pub/kur2024/131); MS2105 berada pada semester 3.
+Validasi dan build katalog
 menolak course terbit tanpa pemetaan yang lengkap. Lihat `docs/catalog-and-admin.md`.
 
 Semua mata kuliah memakai UI dan Tutor AI bersama dari `@tutor/core` dan `@tutor/ui`. Buat mata kuliah baru lewat `pnpm new-course` agar struktur pembahasan, preset pilihan teks, UI SDK, simulasi AI, dan prompt tutor ikut terpasang. Perbaikan pada paket bersama berlaku untuk semua app; workflow tiap mata kuliah membangun dan merilis ulang saat paket tersebut berubah.
@@ -27,6 +28,7 @@ Semua mata kuliah memakai UI dan Tutor AI bersama dari `@tutor/core` dan `@tutor
 | `ipe` | `MS3105` | Instrumentasi, Pengukuran & Eksperimen | `https://ipe.tutor.adihnursyam.com` | `tutor-ipe` | `.github/workflows/deploy-ipe.yml` | Aktif | 8 modul, 8 materi, 8 set latihan (30 soal konsep, 8 tugas terbimbing, 8 esai), 47 soal ujian dengan 419 langkah, 90 visual, UTS 1/UTS 2/UAS 2023 sampai 2025, bahasa Indonesia dan Inggris |
 | `gmd` | `MS3104` | Getaran Mekanik Dasar | `https://gmd.tutor.adihnursyam.com` | `tutor-gmd` | `.github/workflows/deploy-gmd.yml` | Aktif | 10 bab, 10 materi dan panduan belajar, 38 unit konsep, 10 set latihan (30 soal konsep, 10 tugas terpandu, 10 esai), 25 soal ujian dengan 127 langkah dan 36 visual, 8 set UTS 1/UTS 2/UAS 2023 sampai 2025; UAS 2023 tidak tersedia di sumber. Seluruh 46 bagian tersedia dalam bahasa Indonesia dan Inggris; naskah ujian mempertahankan bahasa aslinya. |
 | `heat-transfer` | `MS3103` | Perpindahan Panas dan Massa | `https://heat-transfer.tutor.adihnursyam.com` | `tutor-heat-transfer` | `.github/workflows/deploy-heat-transfer.yml` | Aktif | 16 bab dan panduan, 16 set latihan, 136 pembahasan ujian (120 pilihan ganda dan 16 esai) UP-1 sampai UP-4 2024/2025; 5 paket mock-up UP-3 dan 3 paket UP-4/UAS (40 pilihan ganda serta 2 paket esai), 52 pembahasan mock, 3 lab interaktif. Bahasa Indonesia dan Inggris. |
+| `kindin` | `MS2105` | Kinematika dan Dinamika | `https://kindin.tutor.adihnursyam.com` | `tutor-kindin` | `.github/workflows/deploy-kindin.yml` | Aktif | 8 bab, panduan belajar, latihan konsep, UTS 1 dan UTS 2 2024–2025, UAS 2024 (28 soal), 2 latihan tambahan MS2111 2023 yang diseleksi; Indonesia dan Inggris; FBD, simulasi engkol-peluncur, gerobak-silinder, serta mekanisme jendela. |
 
 ## Infrastruktur & Secret Bersama
 

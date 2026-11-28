@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { InteractiveVisualFrame } from '../../simulation/interactive-visual-frame';
 import { Pause, Play, RotateCcw } from 'lucide-react';
 import { useTheme } from '@tutor/ui';
 import { AgentButton, AgentSlider } from '../agent-controls';
@@ -162,9 +163,10 @@ export default function InteractiveSimulationBlock({ data }: { data: RenderInter
     return () => { cancelAnimationFrame(frame); window.clearInterval(timer); };
   }, [playing, data.duration]);
 
-  return <section className="my-3 min-w-0 space-y-3 border-y border-border/80 py-3" aria-label={data.title}>
+  return <InteractiveVisualFrame label={data.title} kind="simulation" enabled={!unavailable}>
+    {({titleId,fullscreenButton})=><section className="my-3 mx-auto w-full min-w-0 max-w-screen-xl space-y-3 border-y border-border/80 py-3" aria-labelledby={titleId}>
     <div className="flex min-w-0 items-center justify-between gap-3">
-      <h4 className="min-w-0 break-words text-sm font-semibold text-foreground">{data.title}</h4>
+      <h4 id={titleId} className="min-w-0 break-words text-sm font-semibold text-foreground">{data.title}</h4>
       <div className="flex shrink-0 gap-1">
         <AgentButton variant="ghost" size="xs" aria-label={playing ? t(`Jeda ${data.title}`, `Pause ${data.title}`) : t(`Putar ${data.title}`, `Play ${data.title}`)} disabled={unavailable} onClick={() => {
           if (clock.current >= data.duration) { clock.current = 0; setDisplayTime(0); }
@@ -173,10 +175,11 @@ export default function InteractiveSimulationBlock({ data }: { data: RenderInter
           setPlaying(!playing);
         }}>{playing ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}{playing ? t('Jeda', 'Pause') : t('Putar', 'Play')}</AgentButton>
         <AgentButton variant="icon" size="icon-xs" aria-label={t(`Ulangi ${data.title}`, `Reset ${data.title}`)} onClick={() => { playingRef.current = false; setPlaying(false); clock.current = 0; setDisplayTime(0); setParams(defaults); drawRef.current(); }}><RotateCcw className="size-3.5" /></AgentButton>
+        {fullscreenButton}
       </div>
     </div>
     <MathMarkdown content={data.description} className="text-[13px] text-muted-foreground" />
-    {unavailable ? <p role="status" className="text-sm text-destructive">{t('Peramban ini belum dapat menggambar simulasi.', 'This browser could not draw the simulation.')}</p> : <canvas ref={canvasRef} role="img" aria-label={`${data.title}. ${t('Kontrol waktu dan parameter berada di bawah gambar.', 'Time and parameter controls follow the image.')}`} className="block h-[230px] w-full rounded-sm sm:h-[260px]" />}
+    {unavailable ? <p role="status" className="text-sm text-destructive">{t('Peramban ini belum dapat menggambar simulasi.', 'This browser could not draw the simulation.')}</p> : <canvas ref={canvasRef} role="img" aria-label={`${data.title}. ${t('Kontrol waktu dan parameter berada di bawah gambar.', 'Time and parameter controls follow the image.')}`} className="block h-[var(--simulation-viewport-height,230px)] w-full rounded-sm sm:h-[var(--simulation-viewport-height,260px)]" />}
     {/* Keep names in a wrapping text legend. Drawing them beside moving points
         makes every label collide when signals share the same initial value. */}
     <ul aria-label={t('Keterangan simulasi', 'Simulation legend')} className="flex min-w-0 flex-wrap gap-x-4 gap-y-1.5 text-[13px] text-muted-foreground">
@@ -198,5 +201,6 @@ export default function InteractiveSimulationBlock({ data }: { data: RenderInter
       return <div key={index} className="flex min-w-0 max-w-full flex-wrap gap-x-2"><dt className="min-w-0 break-words text-muted-foreground">{readout.label}</dt><dd className="min-w-0 break-words"><output aria-label={readout.label} ref={(element) => { readoutRefs.current[index] = element; }} className="font-mono text-foreground">{Number.isFinite(value) ? `${formatNumeric(value)}${readout.unit ? ` ${readout.unit}` : ''}` : t('Tidak terdefinisi', 'Undefined')}</output></dd></div>;
     })}</dl>}
     <InteractiveParameterControls title={data.title} sliders={data.sliders} params={params} onChange={setParams} />
-  </section>;
+  </section>}
+  </InteractiveVisualFrame>;
 }

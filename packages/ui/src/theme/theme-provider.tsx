@@ -26,10 +26,14 @@ export function ThemeProvider({
 }) {
   const [theme, setThemeState] = React.useState<ThemeMode>(() => {
     if (typeof window === 'undefined') return defaultTheme;
-    const saved = window.localStorage.getItem(STORAGE_KEY) as ThemeMode | null;
-    return saved === 'light' || saved === 'dark' || saved === 'system'
-      ? saved
-      : defaultTheme;
+    try {
+      const saved = window.localStorage.getItem(STORAGE_KEY);
+      return saved === 'light' || saved === 'dark' || saved === 'system'
+        ? saved
+        : defaultTheme;
+    } catch {
+      return defaultTheme;
+    }
   });
 
   const [systemTheme, setSystemTheme] = React.useState<'light' | 'dark'>(getSystemTheme);
@@ -51,7 +55,7 @@ export function ThemeProvider({
 
   const setTheme = React.useCallback((next: ThemeMode) => {
     setThemeState(next);
-    window.localStorage.setItem(STORAGE_KEY, next);
+    try { window.localStorage.setItem(STORAGE_KEY, next); } catch { /* Keep the theme usable when storage is unavailable. */ }
   }, []);
 
   return (
