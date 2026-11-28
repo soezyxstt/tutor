@@ -320,6 +320,19 @@ test('both tutor languages keep teaching style rules and Socratic/rubric behavio
   }
 });
 
+test('both tutor languages keep engineering structure, visible FBDs, and honest formula references', () => {
+  for (const language of ['id', 'en'] as const) {
+    const prompt = buildTutorSystemPrompt({ language, analysisFormat: 'mechanics', theoryOnly: false });
+    assert.match(prompt, /KNOWN, FIND, SCHEMATIC, GIVEN DATA, ENGINEERING MODELS \(assumptions\), ANALYSIS/);
+    assert.match(prompt, language === 'id' ? /diagram benda bebas yang terlihat sebelum analisis/ : /visible free-body diagram before the analysis/);
+    assert.match(prompt, language === 'id' ? /Jangan mengarang rujukan/ : /Never invent a citation/);
+    assert.match(prompt, language === 'id' ? /subskrip, pecahan, huruf Yunani/ : /subscripts, fractions, Greek letters/);
+    assert.match(prompt, /mechanics/);
+    assert.match(prompt, /false/);
+    assert.match(prompt, language === 'id' ? /kontrak jawaban interaksi yang singkat/ : /short interaction response contract/);
+  }
+});
+
 test('failed discovery uses last good catalog with an explicit stale status', async () => {
   const { env, storage } = fixture();
   await storage.put('model-catalog', { updatedAt: new Date(0).toISOString(), providers: [{ id: 'custom-muse', status: 'live', checkedAt: new Date().toISOString(), count: 1 }], models: [normalizeModel('custom-muse', { id: 'gpt-4o' })] });

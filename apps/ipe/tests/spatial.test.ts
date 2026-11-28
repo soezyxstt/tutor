@@ -5,7 +5,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { createRoot, extend } from '@react-three/fiber';
 import * as THREE from 'three';
 import Spatial, { supportsWebGL2 } from '../src/simulations/spatial';
-import { SpatialLabel } from '../src/simulations/spatial-label';
+import { SpatialLabels } from '../src/simulations/spatial-label';
+import type { DiagramMathLabel, DiagramMathLayerHandle } from '@tutor/core';
 
 async function withCanvas(getContext: (kind: string, options: unknown) => unknown, run: () => void | Promise<void>) {
   const keys = ['document', 'getComputedStyle', 'IS_REACT_ACT_ENVIRONMENT'] as const;
@@ -62,53 +63,47 @@ test('the WebGL2 probe releases its own context and tolerates an unavailable rel
   await withCanvas(() => ({ getExtension: () => { throw new Error('Extension disabled'); } }), () => assert.equal(supportsWebGL2(), true));
 });
 
-test('3D labels redraw with the theme and unmount through R3F without any nested DOM roots', async () => {
+test('3D math labels follow the camera and theme without raster textures or nested DOM roots', async () => {
   extend(THREE);
-  const drawn: Array<{ text: string; color: string }> = [];
-  await withCanvas((kind) => {
-    assert.equal(kind, '2d', 'A native label only creates a detached texture canvas');
-    return {
-      fillStyle: '',
-      measureText: (value: string) => ({ width: value.length * 12 }),
-      fillRect() {},
-      fillText(this: { fillStyle: string }, text: string) { drawn.push({ text, color: this.fillStyle }); },
-    };
-  }, async () => {
+  let latest: readonly DiagramMathLabel[] = [];
+  let cleared = 0;
+  const layer: { current: DiagramMathLayerHandle | null } = { current: {
+    setLabels: labels => { latest = labels; },
+    clear: () => { latest = []; cleared += 1; },
+  } };
+  await withCanvas(() => { throw new Error('Math labels must not create a raster canvas'); }, async () => {
     for (let mount = 0; mount < 2; mount += 1) {
       const canvas = {} as HTMLCanvasElement;
       const scene = new THREE.Scene();
-      const renderer = {
-        domElement: canvas, render() {}, setSize() {}, setPixelRatio() {},
-        shadowMap: {},
-      } as unknown as THREE.WebGLRenderer;
+      const renderer = { domElement: canvas, render() {}, setSize() {}, setPixelRatio() {}, shadowMap: {} } as unknown as THREE.WebGLRenderer;
       const root = createRoot(canvas);
       await root.configure({ gl: renderer, scene, dpr: 1, frameloop: 'never', size: { width: 400, height: 260, top: 0, left: 0 }, camera: { fov: 39 } });
-      const label = (foreground: string) => createElement(StrictMode, null, createElement(SpatialLabel, {
-        label: 'd₂', position: [0.65, -0.15, 0.6], foreground, background: '#f0f3fa',
+      const label = (foreground: string) => createElement(StrictMode, null, createElement(SpatialLabels, {
+        labels: [{ id: 'jet-diameter', label: 'd₂', tex: 'd_2', position: [0.65, -0.15, 0.6] }], layer, foreground,
       }));
-      act(() => { root.render(label('#172344')); });
-      const sprite = scene.children[0] as THREE.Sprite;
-      assert.equal(sprite.isSprite, true);
-      assert.equal(sprite.userData.label, 'd₂');
-      assert.deepEqual(sprite.position.toArray(), [0.65, -0.15, 0.6]);
-      assert.equal(sprite.material.sizeAttenuation, false);
-      assert.equal(sprite.material.depthTest, false);
-      assert.equal(sprite.material.toneMapped, false);
-      const texture = sprite.material.map!;
-      assert.equal(texture.colorSpace, THREE.SRGBColorSpace);
-      let oldDisposals = 0;
-      texture.addEventListener('dispose', () => { oldDisposals += 1; });
-
+      let store: ReturnType<typeof root.render>;
+      act(() => { store = root.render(label('#172344')); });
+      act(() => { store!.getState().advance(0); });
+      assert.equal(scene.children.length, 0, 'Label rendering must not add sprites or textures to the scene');
+      assert.equal(latest.length, 1);
+      assert.equal(latest[0].tex, 'd_2');
+      assert.equal(latest[0].color, '#172344');
+      assert.ok(latest[0].x > 200 && latest[0].x < 400);
+      assert.ok(latest[0].y > 130 && latest[0].y < 260);
+      const x = latest[0].x;
+      const camera = store!.getState().camera;
+      camera.position.set(1, 0, 5);
+      camera.lookAt(0, 0, 0);
+      camera.updateMatrixWorld();
+      act(() => { store!.getState().advance(1); });
+      assert.notEqual(latest[0].x, x, 'The HTML label follows the same world point while orbiting');
       act(() => { root.render(label('#e7efff')); });
-      assert.notEqual(sprite.material.map, texture, 'Theme changes must update a mounted label');
-      assert.equal(oldDisposals, 1, 'R3F disposes the replaced texture');
-      let finalDisposals = 0;
-      sprite.material.map!.addEventListener('dispose', () => { finalDisposals += 1; });
+      act(() => { store!.getState().advance(2); });
+      assert.equal(latest[0].color, '#e7efff');
+      const before = cleared;
       act(() => { root.unmount(); });
-      assert.equal(scene.children.length, 0);
-      assert.equal(finalDisposals, 1, 'R3F disposes the last texture when leaving 3D');
+      assert.ok(cleared > before, 'Leaving the 3D view clears the attached HTML labels');
+      assert.equal(latest.length, 0);
     }
   });
-  assert.ok(drawn.some(({ text, color }) => text === 'd₂' && color === '#172344'));
-  assert.ok(drawn.some(({ text, color }) => text === 'd₂' && color === '#e7efff'));
 });

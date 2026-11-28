@@ -35,6 +35,8 @@ Pertahankan entry UI `TutorApp`, worker `createTutorWorker()`, dependensi `works
 
 ## Langkah 3 — Susun Konten & Simulasi
 - Ikuti skill `author-course-content` untuk mengisi `apps/<slug>/src/content/` (jika soal banyak, pecah per modul/ujian, misal `src/content/m1-konduksi.ts`, `src/content/m2-konveksi.ts`, lalu gabungkan di `src/content/course.ts`).
+- Sebelum menulis, buat matriks cakupan sumber: ujian, nomor soal/subsoal, halaman, gambar, rumpun analisis, dan rumus dasar. Rumpun termodinamika/fluida/perpindahan panas wajib enam bagian **KNOWN, FIND, SCHEMATIC, GIVEN DATA, ENGINEERING MODELS, ANALYSIS**; mekanika terkait wajib FBD kecuali teori murni tanpa benda; teknik lain wajib visual model, asumsi, rumus, dan analisis. Ikuti rincian pada bagian **Format Analisis Teknik Wajib** di skill authoring.
+- Buat satu contoh lengkap per rumpun yang muncul, lalu cek struktur, notasi, FBD/skema, dan catatan kaki formula sebelum memperbanyak konten. Jangan menyalin format contoh tanpa menyesuaikan model fisik dan sumber setiap soal.
 - Jika butuh visualisasi khusus (grafik ECharts, Mafs, solver numerik Canvas, 3D R3F/Rapier), ikuti skill `build-course-simulation`.
 
 ## Langkah 4 — Perbarui `COURSES.md`
@@ -52,6 +54,8 @@ Pastikan:
 - 0 error TypeScript di seluruh workspace.
 - Build produksi selesai bersih tanpa warning broken import.
 - Jalankan `pnpm --filter @tutor/app-<slug> preview` dan verifikasi tampilan desktop & mobile, termasuk pembahasan, pilihan teks, dan kontrol simulasi yang ditambahkan.
+- Rekonsiliasi matriks cakupan dengan konten jadi: semua subsoal, bagian analisis, gambar/FBD, dan catatan kaki rumus harus ada. Periksa halaman sumber pada contoh yang mewakili tiap hukum/model; jangan menganggap jumlah rujukan atau lolos TypeScript membuktikan kebenaran sumber.
+- Uji parse label matematika pada gambar dan ambil tangkapan layar ponsel. Gunakan `DiagramMathLayer`, `SvgMathLabel`, atau `MathExpression` sesuai bidang gambar; jangan meloloskan ASCII atau pseudo-subscript sebagai pengganti notasi. Pastikan animasi hanya memperbarui posisi label, bukan render KaTeX atau React state setiap frame.
 
 ## Langkah 6 — Deploy
 - Commit pada feature branch atau push ke `main` sesuai instruksi pengguna.

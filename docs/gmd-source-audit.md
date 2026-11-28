@@ -10,7 +10,7 @@ Kursus `gmd` memakai UI, latihan, Tutor AI, dan Worker bersama dari repo Tutor. 
 - Pembahasan: 25 soal utama, 96 subbagian akhir, dan 127 langkah. Setiap soal menyertakan tautan berkas, halaman, teks asal, asumsi, langkah, alasan metode, serta jawaban akhir.
 - Materi belajar: 10 bab, 10 materi utama, satu panduan awal, dan 38 unit konsep dengan cek keputusan.
 - Latihan buatan: 30 soal konsep, 10 tugas terpandu, dan 10 esai. Tiap esai memiliki tiga petunjuk bertahap dan rubrik dengan bobot total 100.
-- Visual: 36 penempatan visual interaktif pada materi dan pembahasan. Beberapa visual memakai model yang sama dengan parameter berbeda; jumlah ini bukan jumlah model fisik unik.
+- Visual: 38 penempatan visual interaktif pada materi dan pembahasan. Beberapa visual memakai model yang sama dengan parameter berbeda; jumlah ini bukan jumlah model fisik unik.
 
 | Kelompok tahun | UTS 1 | UTS 2 | UAS | Keterangan |
 | --- | ---: | ---: | ---: | --- |
@@ -32,9 +32,35 @@ Kode lama pada materi adalah MS3110; naskah terbaru memakai MS3104. Header UTS 2
 6. **UAS 2025, soal 3:** tanda kopling mengikuti sudut batang positif ke kiri pada gambar. Titik bawah acuan silinder merupakan simpul linear pada kedua mode. Mode kedua juga memiliki simpul batang 6,25 cm di bawah pin. Keduanya merupakan hasil orde pertama, bukan titik bahan yang persis diam pada gerak hingga.
 7. **Modul 3 dan 4:** momen luas polar penampang poros pejal memakai pangkat empat diameter, `πd⁴/32`.
 8. **Modul 11:** matriks translasi dan rotasi diturunkan ulang dari energi agar tanda suku silang dan kuadrat lengan pada kekakuan rotasi benar.
-9. **Praktikum:** folder tidak memuat panduan praktikum khusus. Pembahasan membedakan teori pengukuran yang sah dari prosedur kelas yang belum diketahui. Definisi diameter dan lilitan aktif pegas memiliki rujukan tambahan ke MW Components serta Institute of Spring Technology pada soal terkait.
+9. **Praktikum:** folder tidak memuat panduan praktikum khusus. Pembahasan membedakan teori pengukuran yang sah dari prosedur kelas yang belum diketahui. Definisi diameter dan lilitan aktif pegas memakai rujukan MW Components; rumus kekakuan pegas memakai Applied Mechanics dari Jönköping University. Penjelasan lilitan aktif pecahan ditandai sebagai penalaran geometri, bukan prosedur praktikum resmi.
 
 Soal yang hanya memberi simbol tetap memiliki jawaban simbolik. Parameter contoh pada simulasi diberi label. Gerak, grafik, dan angka memakai keadaan model yang sama; pembesaran gambar tidak mengubah hasil fisik. Neraca D'Alembert membedakan gaya nyata dari gaya dan kopel inersia.
+
+## Revisi gerak, FBD, dan rujukan rumus
+
+[Mapping rujukan](../apps/gmd/src/content/formula-sources.ts) memberi 237 catatan
+sumber pada seluruh 127 langkah dari 25 soal. Catatan memilih halaman yang
+sesuai dengan langkah, lalu membedakan rumus tercetak, data/geometri soal,
+dan hasil penurunan. Sumber berasal dari 25 berkas atau halaman web, bukan
+salinan seluruh daftar pustaka pada setiap langkah.
+
+Course memakai format `mechanics`. Dua soal praktikum kini memiliki skema
+massa–pegas gantung dengan berat, gaya pegas total, dan neraca setimbang.
+Angka visual itu berstatus contoh. Pada UTS 2 2025 soal 4, grafik 67 ms dan
+FBD model fase berada sebelum analisis; keduanya memakai judul yang berbeda.
+Tidak ada soal yang memakai pengecualian teori tanpa benda.
+
+Pada UTS 2 2025 soal 1, sudut contoh sekitar 1,25 × 10⁻⁵ rad semula menghasilkan
+gerak yang hampir tidak tampak. [Skala tampilan](../apps/gmd/src/simulations/motion-display.ts)
+kini memberi satu faktor tetap untuk seluruh koordinat yang saling terikat.
+Nilai fisik tetap sama. Label skala terlihat; faktor tidak bergantung pada waktu,
+dan slider amplitudo bebas tetap memakai skala yang sama. Mode nol tetap diam
+ketika kecepatan awal nol, sesuai modelnya.
+
+Label diagram dan grafik memakai KaTeX/MathML melalui renderer bersama.
+Pemeriksaan FBD mencakup letak gaya pendulum pada lengan sumber, lengan gravitasi,
+reaksi tumpuan, serta indeks massa/inersia. Catatan menjelaskan ketika FBD
+memakai perubahan gaya setelah keseimbangan statik dikurangkan.
 
 ## Pemeriksaan yang dapat diulang
 
@@ -52,7 +78,8 @@ Tes kursus berada di `apps/gmd/tests/`:
 - `course-content.test.ts`: kelengkapan delapan set ujian, ID, sumber, struktur belajar, umpan balik opsi, rubrik, rumus KaTeX, serta parameter visual.
 - `exams-2023-2024.test.ts`: 12 pemeriksaan hitungan dan hubungan fisik dari sumber.
 - `exams-2025.test.ts`: 12 pemeriksaan data puncak, energi, persamaan gerak, fase, bentuk mode, dan simpul.
-- `visual-models.test.ts`: respons model, energi, residu persamaan, serta bentuk mode yang dipakai visual.
+- `visual-models.test.ts`: respons model, residu persamaan, bentuk mode, skala gerak, batas geometri, notasi, dan lengan gaya pada FBD.
+- `formula-sources.test.ts`: cakupan 127 langkah, penunjuk halaman, status penurunan, serta penempatan skema/FBD.
 
 Pemeriksaan tampilan harus mencakup soal per bab/per ujian, pembukaan langkah dan sumber, jawaban latihan beserta umpan baliknya, kontrol putar/jeda/reset, perubahan parameter, rumus lebar, dan ukuran layar ponsel. Pemeriksaan setelah deploy juga mencakup HTTPS, katalog, serta satu percakapan Tutor AI pada konteks pelajaran.
 

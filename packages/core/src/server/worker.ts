@@ -7,7 +7,7 @@ import type { DurableNamespaceLike } from './admin-state';
 import { resolveTutorSettings } from './tutor-settings';
 import { createGatewayFetch } from './gateway-fetch';
 import { readGeminiToolSignatures } from './gateway-stream';
-import { buildTutorSystemPrompt } from './teaching-prompt';
+import { buildTutorSystemPrompt, type TutorPromptContext } from './teaching-prompt';
 import { tutorAgentTools } from '../ai/agent-tools';
 export { TutorAdminState } from './admin-state';
 import {
@@ -147,19 +147,13 @@ export function createTutorWorker(options: { admin?: boolean } = {}) {
       );
     }
 
-    const body = await c.req.json<{
+    const body = await c.req.json<TutorPromptContext & {
       messages?: Message[];
-      language?: 'id' | 'en';
-      courseTitle?: string;
-      courseCode?: string;
-      itemTitle?: string;
-      anchorLabel?: string;
-      quotedText?: string;
-      simulationId?: string;
-      simulationParams?: string[];
-      uiContext?: string;
     }>().catch(() => null);
-    if (!body || (body.uiContext !== undefined && typeof body.uiContext !== 'string') || !Array.isArray(body.messages) || body.messages.length > 100 || body.messages.some((message) => !message || !['user', 'assistant'].includes(message.role))) {
+    if (!body || (body.uiContext !== undefined && typeof body.uiContext !== 'string') ||
+      (body.analysisFormat !== undefined && !['thermal-fluid', 'mechanics', 'general'].includes(body.analysisFormat)) ||
+      (body.theoryOnly !== undefined && typeof body.theoryOnly !== 'boolean') ||
+      !Array.isArray(body.messages) || body.messages.length > 100 || body.messages.some((message) => !message || !['user', 'assistant'].includes(message.role))) {
       return c.json({ error: 'Invalid conversation.' }, 400);
     }
     const settings = await resolveTutorSettings(c.env);

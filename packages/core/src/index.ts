@@ -5,9 +5,11 @@ export type {
   TextTranslation,
   CourseModule,
   DifficultyLevel,
+  EngineeringFormat,
   EssayPracticeTask,
   ExamHook,
   ExamRef,
+  FormulaSource,
   GuidedPracticeTask,
   LessonItem,
   LessonKind,
@@ -51,6 +53,8 @@ export { MaterialView } from './content/material-view';
 export { PracticeView } from './content/practice-view';
 
 export { SimulationStage } from './simulation/simulation-stage';
+export { DiagramMathLayer, SvgMathLabel } from './simulation/diagram-math-layer';
+export type { DiagramMathLabel, DiagramMathLayerHandle, SvgMathLabelProps } from './simulation/diagram-math-layer';
 export {
   registerSimulation,
   getSimulationComponent,

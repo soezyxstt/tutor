@@ -158,6 +158,7 @@ function LocalizedTutorApp({ source }: { source: CourseConfig }) {
                 <ProblemView
                   courseSlug={course.slug}
                   courseTitle={course.title}
+                  courseAnalysisFormat={course.analysisFormat}
                   problem={activeEntry.item}
                 />
               ) : activeEntry.item.kind === 'practice' ? (

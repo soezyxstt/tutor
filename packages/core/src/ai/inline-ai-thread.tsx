@@ -2,7 +2,7 @@ import * as React from 'react';
 import { useChat } from '@ai-sdk/react';
 import { ArrowUp, BotMessageSquare, RotateCcw, Square, X } from 'lucide-react';
 import { Button, CollapsibleMotion, Textarea, cn } from '@tutor/ui';
-import type { SimulationSpec } from '../types/course';
+import type { EngineeringFormat, SimulationSpec } from '../types/course';
 import { useTutorStore } from '../store/tutor-store';
 import { MathMarkdown } from '../content/math-markdown';
 import { validateAiToolCall } from './ui-sdk/tools';
@@ -23,6 +23,8 @@ export function InlineAiThread({
   contextText,
   simulation,
   stepCount,
+  analysisFormat,
+  theoryOnly,
   apiEndpoint = '/api/ai',
   className,
 }: {
@@ -35,6 +37,8 @@ export function InlineAiThread({
   contextText?: string;
   simulation?: SimulationSpec;
   stepCount?: number;
+  analysisFormat?: EngineeringFormat;
+  theoryOnly?: boolean;
   apiEndpoint?: string;
   className?: string;
 }) {
@@ -59,6 +63,8 @@ export function InlineAiThread({
     courseCode: courseSlug,
     itemTitle,
     anchorLabel,
+    analysisFormat,
+    theoryOnly,
     quotedText: learningContext(contextText, quotedText, simulation, storedParams, simulationContextState),
     simulationId: simulation?.id,
     simulationParams: simulation?.params.map((p) => p.key),

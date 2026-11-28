@@ -2,7 +2,7 @@ import { useParamState } from "./context";
 import { lazy, Suspense, useId, useState, type PointerEvent } from "react";
 import type { Locale, VisualSpec } from "./types";
 import { TextSelect } from "./controls";
-import { Formula } from "./math";
+import { Formula, InlineMathText, SvgMath, texNum } from "./math";
 import { text, num } from "../lib/i18n";
 import { Metric, Svg, pnum, pstr } from "./common";
 import { Plot } from "./plot";
@@ -209,12 +209,8 @@ function Encoder({ spec, locale, dimension }: Props) {
           </g>
           {incremental ? (
             <>
-              <text x="235" y="58" textAnchor="end">
-                A
-              </text>
-              <text x="235" y="124" textAnchor="end">
-                B
-              </text>
+              <SvgMath x="235" y="58" textAnchor="end">{String.raw`A`}</SvgMath>
+              <SvgMath x="235" y="124" textAnchor="end">{String.raw`B`}</SvgMath>
               <polyline
                 points={waveform(0)}
                 fill="none"
@@ -235,12 +231,8 @@ function Encoder({ spec, locale, dimension }: Props) {
                 stroke={ink}
                 strokeDasharray="4 4"
               />
-              <text x="252" y="172">
-                0
-              </text>
-              <text x="465" y="172" textAnchor="end">
-                {num(2 * pitch, locale, 1)}°
-              </text>
+              <SvgMath x="252" y="172">{String.raw`0`}</SvgMath>
+              <SvgMath x="465" y="172" textAnchor="end">{String.raw`${texNum(2 * pitch, locale, 1)}^{\circ}`}</SvgMath>
               <text x="360" y="207" textAnchor="middle">
                 {text(
                   locale,
@@ -254,9 +246,7 @@ function Encoder({ spec, locale, dimension }: Props) {
               <text x="270" y="62">
                 {text(locale, "Kode posisi", "Position code")}
               </text>
-              <text x="270" y="98" style={{ fontSize: 28, fontWeight: 500 }}>
-                {code} / {count - 1}
-              </text>
+              <SvgMath x="270" y="98" style={{ fontSize: 28, fontWeight: 500 }}>{String.raw`${code}\;/\;${count - 1}`}</SvgMath>
               <text x="270" y="136">
                 Gray
               </text>
@@ -267,9 +257,7 @@ function Encoder({ spec, locale, dimension }: Props) {
               >
                 {gray.toString(2).padStart(bits, "0")}
               </text>
-              <text x="270" y="199">
-                Δθ = {num(360 / count, locale, 5)}°
-              </text>
+              <SvgMath x="270" y="199">{String.raw`\Delta\theta=${texNum(360 / count, locale, 5)}^{\circ}`}</SvgMath>
             </>
           )}
         </Svg>
@@ -280,13 +268,13 @@ function Encoder({ spec, locale, dimension }: Props) {
             label={text(locale, "Kode posisi", "Position code")}
             value={String(code)}
           />
-          <Metric label="Δθ" value={num(360 / count, locale, 5)} unit="°" />
+          <Metric label={String.raw`$\Delta\theta$`} value={num(360 / count, locale, 5)} unit="°" />
         </div>
       )}
       {incremental && (
         <div className="metrics">
-          <Metric label="A" value={String(a)} />
-          <Metric label="B" value={String(b)} />
+          <Metric label="$A$" value={String(a)} />
+          <Metric label="$B$" value={String(b)} />
           <Metric
             label={text(
               locale,
@@ -392,15 +380,11 @@ function Resolver({ spec, locale, dimension }: Props) {
             fill="var(--border)"
             stroke={ink}
           />
-          <text x="238" y="123">
-            cos θ
-          </text>
-          <text x="145" y="24">
-            sin θ
-          </text>
+          <SvgMath x="238" y="123">{String.raw`\cos\theta`}</SvgMath>
+          <SvgMath x="145" y="24">{String.raw`\sin\theta`}</SvgMath>
           {[
-            { y: 63, value: c, label: "cos θ" },
-            { y: 151, value: s, label: "sin θ" },
+            { y: 63, value: c, label: String.raw`\cos\theta` },
+            { y: 151, value: s, label: String.raw`\sin\theta` },
           ].map((v) => (
             <g key={v.label}>
               <line x1="310" y1={v.y} x2="470" y2={v.y} stroke="var(--border)" />
@@ -416,19 +400,13 @@ function Resolver({ spec, locale, dimension }: Props) {
                 y1={v.y}
                 x2={390 + 80 * v.value}
                 y2={v.y}
-                stroke={v.label === "cos θ" ? green : brown}
+                stroke={v.label === String.raw`\cos\theta` ? green : brown}
                 strokeWidth="9"
                 strokeLinecap="round"
               />
-              <text x="310" y={v.y - 25}>
-                {v.label} = {num(v.value, locale, 3)}
-              </text>
-              <text x="310" y={v.y + 27}>
-                −1
-              </text>
-              <text x="465" y={v.y + 27} textAnchor="end">
-                +1
-              </text>
+              <SvgMath x="310" y={v.y - 25}>{String.raw`${v.label}=${texNum(v.value, locale, 3)}`}</SvgMath>
+              <SvgMath x="310" y={v.y + 27}>{String.raw`-1`}</SvgMath>
+              <SvgMath x="465" y={v.y + 27} textAnchor="end">{String.raw`+1`}</SvgMath>
             </g>
           ))}
         </Svg>
@@ -436,11 +414,11 @@ function Resolver({ spec, locale, dimension }: Props) {
       {dimension === "3d" && (
         <div className="metrics">
           <Metric
-            label={text(locale, "Amplitudo cos θ", "cos θ amplitude")}
+            label={text(locale, String.raw`Amplitudo $\cos\theta$`, String.raw`$\cos\theta$ amplitude`)}
             value={num(c, locale, 3)}
           />
           <Metric
-            label={text(locale, "Amplitudo sin θ", "sin θ amplitude")}
+            label={text(locale, String.raw`Amplitudo $\sin\theta$`, String.raw`$\sin\theta$ amplitude`)}
             value={num(s, locale, 3)}
           />
         </div>
@@ -487,9 +465,9 @@ function Lvdt({ spec, locale, dimension }: Props) {
           <path d="M45 72H455V122H45Z" fill="var(--surface-subtle)" stroke="var(--primary)" />
           <line x1="20" y1="97" x2="480" y2="97" stroke="var(--border)" />
           {[
-            { x: 145, label: "S₂", color: green },
-            { x: 250, label: "P · AC", color: brown },
-            { x: 355, label: "S₁", color: green },
+            { x: 145, label: "S_2", color: green },
+            { x: 250, label: String.raw`P\; (\mathrm{AC})`, color: brown },
+            { x: 355, label: "S_1", color: green },
           ].map((v) => (
             <g key={v.label}>
               {Array.from({ length: 7 }, (_, i) => (
@@ -504,9 +482,7 @@ function Lvdt({ spec, locale, dimension }: Props) {
                   strokeWidth="2"
                 />
               ))}
-              <text x={v.x} y="37" textAnchor="middle">
-                {v.label}
-              </text>
+              <SvgMath x={v.x} y="37" textAnchor="middle">{v.label}</SvgMath>
             </g>
           ))}
           <rect
@@ -534,17 +510,9 @@ function Lvdt({ spec, locale, dimension }: Props) {
             stroke={brown}
             markerEnd={Math.abs(x) > 0.001 ? "url(#arrow-orange)" : undefined}
           />
-          <text x={core + 8} y="149">
-            x
-          </text>
-          <text x="145" y="180" textAnchor="middle">
-            V₂ = {num(v2, locale, 3)}
-            {physical ? " mV" : ""}
-          </text>
-          <text x="355" y="180" textAnchor="middle">
-            V₁ = {num(v1, locale, 3)}
-            {physical ? " mV" : ""}
-          </text>
+          <SvgMath x={core + 8} y="149">{String.raw`x`}</SvgMath>
+          <SvgMath x="145" y="180" textAnchor="middle">{String.raw`V_2=${texNum(v2, locale, 3)}${physical ? String.raw`\,\mathrm{mV}` : ""}`}</SvgMath>
+          <SvgMath x="355" y="180" textAnchor="middle">{String.raw`V_1=${texNum(v1, locale, 3)}${physical ? String.raw`\,\mathrm{mV}` : ""}`}</SvgMath>
         </Svg>
       )}
       <div className="metrics">
@@ -556,7 +524,7 @@ function Lvdt({ spec, locale, dimension }: Props) {
                   "Keluaran DC setelah demodulasi",
                   "DC output after demodulation",
                 )
-              : "V₁ − V₂"
+              : "$V_1-V_2$"
           }
           value={num(v1 - v2, locale, 3)}
           unit={physical ? "mV" : text(locale, "relatif", "relative")}
@@ -634,21 +602,11 @@ function Potentiometer({ spec, locale }: Props) {
           markerEnd="url(#arrow-orange)"
         />
         <line x1={cursor} y1="145" x2="458" y2="145" stroke={brown} />
-        <text x="456" y="168" textAnchor="end">
-          Vₒ
-        </text>
-        <text x="48" y="47">
-          0 V
-        </text>
-        <text x="452" y="47" textAnchor="end">
-          {num(voltage, locale)} V
-        </text>
-        <text x="70" y="110">
-          x = 0
-        </text>
-        <text x="430" y="110" textAnchor="end">
-          L
-        </text>
+        <SvgMath x="456" y="168" textAnchor="end">{String.raw`V_o`}</SvgMath>
+        <SvgMath x="48" y="47">{String.raw`0\,\mathrm{V}`}</SvgMath>
+        <SvgMath x="452" y="47" textAnchor="end">{String.raw`${texNum(voltage, locale)}\,\mathrm{V}`}</SvgMath>
+        <SvgMath x="70" y="110">{String.raw`x=0`}</SvgMath>
+        <SvgMath x="430" y="110" textAnchor="end">{String.raw`L`}</SvgMath>
       </Svg>
       <div className="metrics">
         <Metric
@@ -731,23 +689,17 @@ function Capacitive({ spec, locale }: Props) {
         <path d="M221 38V18M279 38V18" fill="none" stroke={ink} />
         <circle cx="221" cy="16" r="3" fill="var(--surface-subtle)" stroke={ink} />
         <circle cx="279" cy="16" r="3" fill="var(--surface-subtle)" stroke={ink} />
-        <text x="250" y="20" textAnchor="middle">
-          C
-        </text>
+        <SvgMath x="250" y="20" textAnchor="middle">{String.raw`C`}</SvgMath>
         <path
           d={`M92 ${y}V218`}
           stroke="var(--primary)"
           markerStart={h > 0 ? "url(#arrow-ink)" : undefined}
           markerEnd={h > 0 ? "url(#arrow-ink)" : undefined}
         />
-        <text x="74" y={(y + 218) / 2 + 5}>
-          h
-        </text>
+        <SvgMath x="74" y={(y + 218) / 2 + 5}>{String.raw`h`}</SvgMath>
         <path d={`M409 ${tip}V218`} stroke={ink} />
         <path d={`M401 ${tip}H417M401 218H417`} stroke={ink} />
-        <text x="422" y={(tip + 218) / 2 + 4}>
-          h₀
-        </text>
+        <SvgMath x="422" y={(tip + 218) / 2 + 4}>{String.raw`h_0`}</SvgMath>
         {h >= H * 0.2 && (
           <text x="150" y={Math.min(y + 30, 205)}>
             {text(locale, "cairan", "liquid")}
@@ -764,9 +716,7 @@ function Capacitive({ spec, locale }: Props) {
           markerStart="url(#arrow-ink)"
           markerEnd="url(#arrow-ink)"
         />
-        <text x="250" y="86" textAnchor="middle">
-          d
-        </text>
+        <SvgMath x="250" y="86" textAnchor="middle">{String.raw`d`}</SvgMath>
       </Svg>
       <div className="metrics">
         <Metric
@@ -878,29 +828,23 @@ function Ultrasonic({ spec, locale }: Props) {
           markerStart={h > 0 ? "url(#arrow-ink)" : undefined}
           markerEnd={h > 0 ? "url(#arrow-ink)" : undefined}
         />
-        <text x="78" y={(surface + 220) / 2 + 4}>
-          h
-        </text>
+        <SvgMath x="78" y={(surface + 220) / 2 + 4}>{String.raw`h`}</SvgMath>
         <path d={`M316 45V${surface}`} stroke={ink} strokeDasharray="4 4" />
-        <text x="324" y={(surface + 45) / 2 + 4}>
-          d
-        </text>
+        <SvgMath x="324" y={(surface + 45) / 2 + 4}>{String.raw`d`}</SvgMath>
         <path d="M407 45V220M398 45H415M398 220H415" fill="none" stroke={ink} />
-        <text x="424" y="135">
-          H
-        </text>
+        <SvgMath x="424" y="135">{String.raw`H`}</SvgMath>
         <text x="250" y="241" textAnchor="middle">
           {text(locale, "Dasar / acuan kosong", "Bottom / empty reference")}
         </text>
       </Svg>
       <div className="metrics">
         <Metric
-          label={text(locale, "Tinggi cairan h", "Liquid height h")}
+          label={text(locale, "Tinggi cairan $h$", "Liquid height $h$")}
           value={num(h, locale, 3)}
           unit="m"
         />
         <Metric
-          label={text(locale, "Jarak udara d", "Air gap d")}
+          label={text(locale, "Jarak udara $d$", "Air gap $d$")}
           value={num(d, locale, 3)}
           unit="m"
         />
@@ -939,7 +883,7 @@ function Strain({ spec, locale }: Props) {
     vl = (V * a2) / (a1 + a2),
     vr = (V * d2) / (d1 + d2),
     Vo = vr - vl;
-  const labels = ["A1", "A2", "D1", "D2"];
+  const labels = ["A_1", "A_2", "D_1", "D_2"];
   return (
     <>
       <Svg
@@ -948,9 +892,10 @@ function Strain({ spec, locale }: Props) {
           "Balok kantilever, gauge atas/bawah, beban dan reaksi statik",
           "Cantilever with top/bottom gauges, static load and reactions",
         )}
-        viewBox="0 0 500 175"
+        viewBox="0 0 500 202"
       >
         <rect x="48" y="46" width="13" height="88" fill="var(--border)" />
+        <SvgMath x="54" y="35" textAnchor="middle">{'A'}</SvgMath>
         <path d="M61 82H429V108H61Z" fill="var(--surface-subtle)" stroke={ink} />
         <rect
           x="103"
@@ -980,18 +925,10 @@ function Strain({ spec, locale }: Props) {
           height="7"
           fill={micro >= 0 ? brown : green}
         />
-        <text x="125" y="61" textAnchor="middle">
-          A1
-        </text>
-        <text x="181" y="61" textAnchor="middle">
-          D1
-        </text>
-        <text x="125" y="138" textAnchor="middle">
-          A2
-        </text>
-        <text x="181" y="138" textAnchor="middle">
-          D2
-        </text>
+        <SvgMath x="125" y="61" textAnchor="middle">{String.raw`A_1`}</SvgMath>
+        <SvgMath x="181" y="61" textAnchor="middle">{String.raw`D_1`}</SvgMath>
+        <SvgMath x="125" y="138" textAnchor="middle">{String.raw`A_2`}</SvgMath>
+        <SvgMath x="181" y="138" textAnchor="middle">{String.raw`D_2`}</SvgMath>
         {micro !== 0 && (
           <>
             <path
@@ -1000,18 +937,14 @@ function Strain({ spec, locale }: Props) {
               strokeWidth="2"
               markerEnd="url(#arrow-orange)"
             />
-            <text x="432" y="49">
-              F
-            </text>
+            <SvgMath x="432" y="49">{String.raw`F`}</SvgMath>
             <path
               d={micro > 0 ? "M30 109V62" : "M30 62V109"}
               stroke={ink}
               strokeWidth="2"
               markerEnd="url(#arrow-ink)"
             />
-            <text x="10" y="49">
-              Rᵧ
-            </text>
+            <SvgMath x="10" y="49">{String.raw`R_y`}</SvgMath>
             <path
               d={
                 micro > 0
@@ -1022,15 +955,20 @@ function Strain({ spec, locale }: Props) {
               stroke={ink}
               markerEnd="url(#arrow-ink)"
             />
-            <text x="15" y="173">
-              M
-            </text>
+            <SvgMath x="15" y="191">{String.raw`M_A`}</SvgMath>
           </>
         )}
         <text x="315" y="139" textAnchor="middle">
           {text(locale, "Skema statik", "Static schematic")}
         </text>
+        <path d="M65 165H425" stroke={ink} strokeWidth="1" markerStart="url(#arrow-ink)" markerEnd="url(#arrow-ink)" />
+        <SvgMath x="245" y="191" textAnchor="middle">{'L'}</SvgMath>
       </Svg>
+      <Formula>{String.raw`\sum F_y=R_y-F=0,\qquad\sum M_A=M_A-FL=0,\qquad R_x=0`}</Formula>
+      <p className="visual-note"><InlineMathText>{text(locale,
+        String.raw`Ambil $F$ positif ke bawah, $R_y$ positif ke atas, dan $M_A$ positif berlawanan arah jarum jam. Analisis statik ini mengabaikan berat balok. $F$ dan panjang $L$ tetap simbolik karena soal tidak memberi nilainya; panjang panah hanya skematis.`,
+        String.raw`Take $F$ positive downward, $R_y$ positive upward, and $M_A$ positive counterclockwise. This static model neglects beam weight. $F$ and span $L$ remain symbolic because the source gives no values; arrow lengths are schematic.`,
+      )}</InlineMathText></p>
       <Svg
         label={text(
           locale,
@@ -1062,25 +1000,15 @@ function Strain({ spec, locale }: Props) {
               strokeWidth="2"
               transform={`rotate(${v.rot},${v.x},${v.y})`}
             />
-            <text x={v.x < 250 ? 91 : 409} y={v.y - 3} textAnchor="middle">
-              {labels[v.i]}
-            </text>
-            <text x={v.x < 250 ? 91 : 409} y={v.y + 19} textAnchor="middle">
-              {num(resistances[v.i], locale, 3)} Ω
-            </text>
+            <SvgMath x={v.x < 250 ? 91 : 409} y={v.y - 3} textAnchor="middle">{labels[v.i]}</SvgMath>
+            <SvgMath x={v.x < 250 ? 91 : 409} y={v.y + 19} textAnchor="middle">{String.raw`${texNum(resistances[v.i], locale, 3)}\,\Omega`}</SvgMath>
           </g>
         ))}
         <line x1="125" y1="120" x2="205" y2="120" stroke={ink} />
         <line x1="295" y1="120" x2="375" y2="120" stroke={ink} />
-        <text x="250" y="125" textAnchor="middle">
-          − Vₒ +
-        </text>
-        <text x="250" y="15" textAnchor="middle">
-          +{num(V, locale)} V
-        </text>
-        <text x="250" y="238" textAnchor="middle">
-          0 V
-        </text>
+        <SvgMath x="250" y="125" textAnchor="middle">{String.raw`-\;V_o\;+`}</SvgMath>
+        <SvgMath x="250" y="15" textAnchor="middle">{String.raw`+${texNum(V, locale)}\,\mathrm{V}`}</SvgMath>
+        <SvgMath x="250" y="238" textAnchor="middle">{String.raw`0\,\mathrm{V}`}</SvgMath>
         {[
           [250, 27],
           [125, 120],
@@ -1097,7 +1025,7 @@ function Strain({ spec, locale }: Props) {
           unit="mV"
         />
         <Metric
-          label={text(locale, "Regangan melintang D1", "D1 transverse strain")}
+          label={text(locale, "Regangan melintang $D_1$", "$D_1$ transverse strain")}
           value={num(-nu * micro, locale, 1)}
           unit="με"
         />
@@ -1199,15 +1127,11 @@ function Doppler({ spec, locale }: Props) {
             markerEnd="url(#arrow-orange)"
           />
         )}
-        <text x="115" y="204" textAnchor="middle">
-          f₀ = {num(f0, locale)} Hz
-        </text>
+        <SvgMath x="115" y="204" textAnchor="middle">{String.raw`f_0=${texNum(f0, locale)}\,\mathrm{Hz}`}</SvgMath>
         <text x="405" y="87" textAnchor="middle">
           {text(locale, "Diam", "Stationary")}
         </text>
-        <text x="206" y="55">
-          v cos θ = {num(projection, locale, 2)} m/s
-        </text>
+        <SvgMath x="206" y="55">{String.raw`v\cos\theta=${texNum(projection, locale, 2)}\,\mathrm{m\,s^{-1}}`}</SvgMath>
       </Svg>
       <div className="metrics">
         <Metric
@@ -1236,8 +1160,8 @@ function Doppler({ spec, locale }: Props) {
             color: brown,
           },
         ]}
-        xLabel="θ (°)"
-        yLabel="f (Hz)"
+        xLabel="θ (°)" xMath={String.raw`\theta\;({}^{\circ})`}
+        yLabel="f (Hz)" yMath={String.raw`f\;(\mathrm{Hz})`}
         height={165}
         xMin={0}
         xMax={180}

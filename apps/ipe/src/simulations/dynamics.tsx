@@ -3,10 +3,11 @@ import { useParamState } from "./context";
 import { useMemo } from "react";
 import type { Locale, VisualSpec } from "./types";
 import { TextSelect } from "./controls";
-import { Formula } from "./math";
+import { Formula, InlineMathText, SvgMath, texNum, texUnit } from "./math";
 import { num, text } from "../lib/i18n";
 import { Metric, Playback, Svg, pnum, pstr, useClock } from "./common";
 import { Plot, type Series } from "./plot";
+import { PiezoProofMassFbd } from './mechanics-fbd';
 
 type Props = { spec: VisualSpec; locale: Locale };
 const green = "var(--primary)",
@@ -86,8 +87,9 @@ function FirstOrderVisual({ spec, locale }: Props) {
     <div data-model="first-order" data-time={clock.t} data-output={value}>
       <Plot
         series={series}
-        xLabel="t (s)"
+        xLabel="t (s)" xMath={String.raw`t\;(\mathrm{s})`}
         yLabel={`${label}${unit ? ` (${unit})` : ""}`}
+        yMath={String.raw`${spec.kind === "rtd" ? "R" : String.raw`\text{${label}}`}${unit ? String.raw`\;(${texUnit(unit)})` : ""}`}
         xMin={0}
         xMax={end}
         yMin={Math.min(initial, final) - span * 0.08}
@@ -150,6 +152,7 @@ function SecondOrderVisual({ spec, locale }: Props) {
       },
       {
         name: `+${num(limit * 100, locale, 1)}%`,
+        nameMath: String.raw`+${texNum(limit * 100, locale, 1)}\%`,
         data: [
           [0, 1 + limit],
           [2 * fn, 1 + limit],
@@ -159,6 +162,7 @@ function SecondOrderVisual({ spec, locale }: Props) {
       },
       {
         name: `−${num(limit * 100, locale, 1)}%`,
+        nameMath: String.raw`-${texNum(limit * 100, locale, 1)}\%`,
         data: [
           [0, 1 - limit],
           [2 * fn, 1 - limit],
@@ -178,8 +182,8 @@ function SecondOrderVisual({ spec, locale }: Props) {
     <div data-model="second-order-frequency" data-gain={gain}>
       <Plot
         series={series}
-        xLabel="f (Hz)"
-        yLabel="|G|"
+        xLabel="f (Hz)" xMath={String.raw`f\;(\mathrm{Hz})`}
+        yLabel="|G|" yMath={String.raw`|G|`}
         xMin={0}
         xMax={2 * fn}
         yMin={0}
@@ -245,9 +249,7 @@ function SecondOrderVisual({ spec, locale }: Props) {
           fill="var(--surface-subtle)"
           stroke={ink}
         />
-        <text x="245" y="96" textAnchor="middle">
-          m
-        </text>
+        <SvgMath x="245" y="96" textAnchor="middle">{String.raw`m`}</SvgMath>
         <path
           d="M280 76H381"
           fill="none"
@@ -255,9 +257,7 @@ function SecondOrderVisual({ spec, locale }: Props) {
           strokeWidth="2"
           markerEnd="url(#arrow-green)"
         />
-        <text x="330" y="60" textAnchor="middle">
-          ku
-        </text>
+        <SvgMath x="330" y="60" textAnchor="middle">{String.raw`ku`}</SvgMath>
         <path
           d="M210 68H80"
           fill="none"
@@ -265,9 +265,7 @@ function SecondOrderVisual({ spec, locale }: Props) {
           strokeWidth="2"
           markerEnd="url(#arrow-green)"
         />
-        <text x="130" y="56" textAnchor="middle">
-          kx
-        </text>
+        <SvgMath x="130" y="56" textAnchor="middle">{String.raw`kx`}</SvgMath>
         <path
           d="M210 90H80"
           fill="none"
@@ -275,9 +273,7 @@ function SecondOrderVisual({ spec, locale }: Props) {
           strokeWidth="2"
           markerEnd="url(#arrow-green)"
         />
-        <text x="130" y="83" textAnchor="middle">
-          cẋ
-        </text>
+        <SvgMath x="130" y="83" textAnchor="middle">{String.raw`c\dot{x}`}</SvgMath>
         <path
           d="M210 113H80"
           fill="none"
@@ -286,21 +282,17 @@ function SecondOrderVisual({ spec, locale }: Props) {
           strokeDasharray="5 4"
           markerEnd="url(#arrow-orange)"
         />
-        <text x="130" y="137" textAnchor="middle">
-          mẍ
-        </text>
+        <SvgMath x="130" y="137" textAnchor="middle">{String.raw`m\ddot{x}`}</SvgMath>
         <path
           d="M245 62V22M245 120V159"
           stroke={green}
           strokeWidth="2"
           markerEnd="url(#arrow-green)"
         />
-        <text x="260" y="30">
-          N
-        </text>
-        <text x="260" y="154">
-          mg
-        </text>
+        <SvgMath x="260" y="30">{String.raw`N`}</SvgMath>
+        <SvgMath x="260" y="154">{String.raw`mg`}</SvgMath>
+        <path d="M310 150H380" stroke={ink} strokeWidth="1" markerEnd="url(#arrow-ink)" />
+        <SvgMath x="347" y="169" textAnchor="middle" fontSize={13}>{String.raw`+x`}</SvgMath>
         <text x="220" y="185" textAnchor="middle">
           {text(
             locale,
@@ -310,6 +302,10 @@ function SecondOrderVisual({ spec, locale }: Props) {
         </text>
       </Svg>
       <Formula>{String.raw`ku-kx-c\dot x-m\ddot x=0,\qquad \frac{k}{m}=\omega_n^2,\quad\frac{c}{m}=2\zeta\omega_n`}</Formula>
+      <p className="visual-note"><InlineMathText>{text(locale,
+        String.raw`Arah positif $x$ ke kanan. Masukan setara $u=F/k$ memberi gaya $ku$. Panah pegas, redaman, dan inersia menunjukkan arah acuan untuk $x,\dot x,\ddot x>0$.`,
+        String.raw`Positive $x$ points right. The equivalent input $u=F/k$ supplies force $ku$. Spring, damping, and inertia arrows show reference directions for $x,\dot x,\ddot x>0$.`,
+      )}</InlineMathText></p>
       <p className="visual-note">
         {text(
           locale,
@@ -387,18 +383,10 @@ function BandwidthVisual({ spec, locale }: Props) {
         <text x="49" y="24">
           {text(locale, "Sensitivitas", "Sensitivity")}
         </text>
-        <text x="250" y="70" textAnchor="middle">
-          {sensitivity} mV/g
-        </text>
-        <text x={px(fmin)} y="198" textAnchor="middle">
-          {num(fmin, locale, 0)}
-        </text>
-        <text x={px(fmax)} y="198" textAnchor="middle">
-          {num(fmax, locale, 0)}
-        </text>
-        <text x="457" y="219" textAnchor="end">
-          f (Hz)
-        </text>
+        <SvgMath x="250" y="70" textAnchor="middle">{String.raw`${sensitivity}\,\mathrm{mV}/g`}</SvgMath>
+        <SvgMath x={px(fmin)} y="198" textAnchor="middle">{String.raw`${texNum(fmin, locale, 0)}`}</SvgMath>
+        <SvgMath x={px(fmax)} y="198" textAnchor="middle">{String.raw`${texNum(fmax, locale, 0)}`}</SvgMath>
+        <SvgMath x="457" y="219" textAnchor="end">{String.raw`f\;(\mathrm{Hz})`}</SvgMath>
         <text x="248" y="147" textAnchor="middle">
           {text(locale, "Rentang nominal", "Nominal range")}
         </text>
@@ -461,6 +449,7 @@ function BandwidthVisual({ spec, locale }: Props) {
           "The below-band curve is qualitative. Above the band, resonance frequency and exact sensitivity are unknown.",
         )}
       </p>
+      <PiezoProofMassFbd locale={locale} />
     </>
   );
 }
@@ -513,12 +502,8 @@ function VerticalForce({
           />
         </>
       )}
-      <text x={x} y="229" textAnchor="middle" fill={color}>
-        {label}
-      </text>
-      <text x={x} y="250" textAnchor="middle" fontSize="13">
-        {num(value, locale, 3)}
-      </text>
+      <SvgMath x={x} y="229" textAnchor="middle" fill={color}>{label}</SvgMath>
+      <SvgMath x={x} y="250" textAnchor="middle" fontSize="13">{String.raw`${texNum(value, locale, 3)}`}</SvgMath>
       {raw > 77 && (
         <text x={x + 7} y={end} fontSize="12">
           …
@@ -590,9 +575,7 @@ function SeismicVisual({ spec, locale }: Props) {
           />
           <path d="M40 198H215" stroke={ink} strokeWidth="3" />
           <path d="M65 110H190" stroke="var(--border)" strokeDasharray="3 3" />
-          <text x="205" y="115">
-            z=0
-          </text>
+          <SvgMath x="205" y="115">{String.raw`z=0`}</SvgMath>
           <rect
             x="94"
             y="33"
@@ -631,25 +614,13 @@ function SeismicVisual({ spec, locale }: Props) {
             stroke={green}
             strokeWidth="2"
           />
-          <text x="128" y={massY + 12} textAnchor="middle">
-            m₁ + m₂
-          </text>
-          <text x="94" y="182">
-            k
-          </text>
-          <text x="174" y="172">
-            c
-          </text>
+          <SvgMath x="128" y={massY + 12} textAnchor="middle">{String.raw`m_1+m_2`}</SvgMath>
+          <SvgMath x="94" y="182">{String.raw`k`}</SvgMath>
+          <SvgMath x="174" y="172">{String.raw`c`}</SvgMath>
           <path d="M29 160V95" stroke={ink} markerEnd="url(#arrow-ink)" />
-          <text x="28" y="85" textAnchor="middle">
-            +z
-          </text>
-          <text x="130" y="225" textAnchor="middle">
-            {text(locale, "Ac. rumah a(t)", "Base acceleration a(t)")}
-          </text>
-          <text x="130" y="249" textAnchor="middle">
-            {num(state.a, locale, 3)} m/s²
-          </text>
+          <SvgMath x="28" y="85" textAnchor="middle">{String.raw`+z`}</SvgMath>
+          <SvgMath x="130" y="225" textAnchor="middle" fontSize={14}>{String.raw`\text{${text(locale, "Percepatan rumah", "Base acceleration")}}\;a(t)`}</SvgMath>
+          <SvgMath x="130" y="249" textAnchor="middle">{String.raw`${texNum(state.a, locale, 3)}\,\mathrm{m\,s^{-2}}`}</SvgMath>
         </Svg>
         <Svg
           label={text(
@@ -671,34 +642,34 @@ function SeismicVisual({ spec, locale }: Props) {
             fill="var(--surface-subtle)"
             stroke={ink}
           />
-          <text x="130" y="122" textAnchor="middle">
-            m
-          </text>
+          <SvgMath x="130" y="122" textAnchor="middle">{String.raw`m`}</SvgMath>
+          <path d="M249 92V52" stroke={ink} strokeWidth="1" markerEnd="url(#arrow-ink)" />
+          <SvgMath x="249" y="43" textAnchor="middle" fontSize={12}>{String.raw`+`}</SvgMath>
           <VerticalForce
             x={43}
             value={fs}
-            label="Fₛ"
+            label="F_s"
             scale={forceScale}
             locale={locale}
           />
           <VerticalForce
             x={101}
             value={fg}
-            label="−mg"
+            label="-mg"
             scale={forceScale}
             locale={locale}
           />
           <VerticalForce
             x={159}
             value={fc}
-            label="F꜀"
+            label="F_c"
             scale={forceScale}
             locale={locale}
           />
           <VerticalForce
             x={217}
             value={fi}
-            label="−mẍ"
+            label={String.raw`-m\ddot{x}`}
             scale={forceScale}
             locale={locale}
             inertia
@@ -708,13 +679,17 @@ function SeismicVisual({ spec, locale }: Props) {
       <Playback clock={clock} locale={locale} />
       <div className="metrics">
         <Metric
-          label={text(locale, "Simpangan relatif z", "Relative displacement z")}
+          label={text(locale, "Simpangan relatif $z$", "Relative displacement $z$")}
           value={num(state.z * 1000, locale, 4)}
           unit="mm"
         />
-        <Metric label="E(t)" value={num(voltage * 1000, locale, 4)} unit="mV" />
+        <Metric label="$E(t)$" value={num(voltage * 1000, locale, 4)} unit="mV" />
       </div>
       
+      <p className="visual-note"><InlineMathText>{text(locale,
+        String.raw`Arah positif ke atas. Posisi massa $x$ dan rumah $y$ memberi simpangan relatif $z=x-y$; percepatan rumah $a=\ddot y$. Maka $F_s=mg-kz$, $F_c=-c\dot z$, dan inersia $-m\ddot x=-m(\ddot z+a)$. Panah mengikuti tanda gaya saat ini.`,
+        String.raw`Positive motion points upward. Mass position $x$ and housing position $y$ give relative displacement $z=x-y$; base acceleration is $a=\ddot y$. Thus $F_s=mg-kz$, $F_c=-c\dot z$, and inertia is $-m\ddot x=-m(\ddot z+a)$. Arrows follow each force's current sign.`,
+      )}</InlineMathText></p>
       <Formula>{String.raw`\underbrace{(mg-kz)-mg-c\dot z-m(\ddot z+a)}_{\sum F_{\mathrm{real}}-m\ddot x}=0,\quad E=Sz`}</Formula>
       {outOfRange && (
         <p role="status" className="visual-note">
@@ -823,12 +798,8 @@ export function VibrometerVisual({ spec, locale }: Props) {
           fill="var(--surface-subtle)"
           stroke={ink}
         />
-        <text x="116" y="105" textAnchor="middle">
-          S
-        </text>
-        <text x="244" y="105" textAnchor="middle">
-          N
-        </text>
+        <SvgMath x="116" y="105" textAnchor="middle">{String.raw`\mathrm{S}`}</SvgMath>
+        <SvgMath x="244" y="105" textAnchor="middle">{String.raw`\mathrm{N}`}</SvgMath>
         <path
           d={`M154 ${y - 16}H206V${y + 30}H154Z`}
           fill="none"
@@ -846,15 +817,11 @@ export function VibrometerVisual({ spec, locale }: Props) {
           {text(locale, "Magnet tetap", "Fixed magnets")}
         </text>
         <path d="M321 119V47" stroke={ink} markerEnd="url(#arrow-ink)" />
-        <text x="322" y="34" textAnchor="middle">
-          +x
-        </text>
+        <SvgMath x="322" y="34" textAnchor="middle">{String.raw`+x`}</SvgMath>
         <text x="398" y="73" textAnchor="middle">
           {text(locale, "Kumparan", "Coil")}
         </text>
-        <text x="398" y="102" textAnchor="middle">
-          x = {num(x * 1000, locale, 6)} mm
-        </text>
+        <SvgMath x="398" y="102" textAnchor="middle">{String.raw`x=${texNum(x * 1000, locale, 6)}\,\mathrm{mm}`}</SvgMath>
       </Svg>
       <Playback
         clock={clock}
@@ -862,7 +829,7 @@ export function VibrometerVisual({ spec, locale }: Props) {
         digits={frequency > 100 ? 5 : 3}
       />
       <div className="metrics">
-        <Metric label="E(t)" value={num(e * 1000, locale, 4)} unit="mV" />
+        <Metric label="$E(t)$" value={num(e * 1000, locale, 4)} unit="mV" />
         <Metric
           label={text(locale, "Amplitudo tegangan", "Voltage amplitude")}
           value={num(eAmp * 1000, locale, 4)}
@@ -872,8 +839,8 @@ export function VibrometerVisual({ spec, locale }: Props) {
 
       <Plot
         series={series}
-        xLabel={`t (${timeUnit})`}
-        yLabel="E (mV)"
+        xLabel={`t (${timeUnit})`} xMath={String.raw`t\;(\mathrm{${timeUnit}})`}
+        yLabel="E (mV)" yMath={String.raw`E\;(\mathrm{mV})`}
         height={175}
         xMin={0}
         xMax={(4 / frequency) * timeScale}

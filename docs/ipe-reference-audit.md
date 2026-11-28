@@ -194,3 +194,40 @@ the native course records and the reviewed source map.
 | `2024-uas-q6` | 2, 3, 14 | - | 15, 16, 17 |
 | `2023-uts2-q3` | 3, 12, 13 | - | 14, 15, 16, 17, 21, 22, 23 |
 | `2023-uas-q4` | - | 7, 8, 10 | 15, 16, 18, 19, 23 |
+
+
+## Engineering structure, formula notes, and diagram notation
+
+The [step reference map](../apps/ipe/src/content/formula-sources.ts) now gives
+all 419 steps a selected reference and an explanation of its use. There are
+476 entries: 467 point to the three supplied course PDFs, and nine point to
+primary web sources from OpenStax, PCB, and Emerson. The notes distinguish
+printed formulas, derived relationships, conceptual support, and continuation
+of an earlier step. Labels and notes have full English overlays; source URLs
+and PDF page numbers remain invariant. Repeated references to the same page
+within one step share a single note.
+
+The [format map](../apps/ipe/src/content/engineering-formats.ts) applies
+KNOWN, FIND, SCHEMATIC, GIVEN DATA, ENGINEERING MODELS (assumptions), and
+ANALYSIS to six flow problems and the 2024 Midterm 1 heat-balance problem.
+It preserves original data and assumptions, then adds the quantities and model
+choices already stated in the source problem or its worked explanation.
+Both languages contain the added sections.
+
+Four problems use the mechanics format with a visible FBD: the 2023 final
+seismic instrument, 2025 Midterm 1 force sensor, 2025 Midterm 2 cantilever,
+and 2025 final piezoelectric accelerometer. Symbolic realizations are marked
+as such; no separate mass, stiffness, damping, or beam-load value is invented.
+The 2024 final low-pass instrument retains its supplied transfer model.
+
+All 90 visual placements retain their source parameters and captions.
+Mathematical labels in SVG, plots, tooltips, and 3D views use KaTeX/MathML.
+The 3D labels follow projected camera coordinates rather than raster text.
+The force and inertial terms state their positive-coordinate conventions.
+
+The regression tests are `formula-sources.test.ts`,
+`engineering-formats.test.ts`, `diagram-math.test.ts`, and `spatial.test.ts`
+in `apps/ipe/tests/`. The original migration baseline is unchanged;
+`content.test.ts` still checks the original statements, calculations, answers,
+visual data, and translations, while allowing reviewed data/assumption additions
+only on the seven explicitly listed thermal/fluid problems.

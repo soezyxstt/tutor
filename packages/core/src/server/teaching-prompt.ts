@@ -1,3 +1,5 @@
+import type { EngineeringFormat } from '../types/course';
+
 export interface TutorPromptContext {
   language?: 'id' | 'en';
   courseTitle?: string;
@@ -8,6 +10,28 @@ export interface TutorPromptContext {
   simulationId?: string;
   simulationParams?: string[];
   uiContext?: string;
+  analysisFormat?: EngineeringFormat;
+  theoryOnly?: boolean;
+}
+
+/** Complete worked answers follow the discipline's structure; short control
+ * requests still use the concise interaction contract below. */
+export function engineeringSolutionRules(language: 'id' | 'en'): string[] {
+  return language === 'en' ? [
+    'For a complete thermodynamics, fluid mechanics, or heat transfer solution, use these headings in this order: KNOWN, FIND, SCHEMATIC, GIVEN DATA, ENGINEERING MODELS (assumptions), ANALYSIS.',
+    'For kinematics, dynamics, vibration, and related mechanics problems with a physical body, show or refer to the visible free-body diagram before the analysis. Identify every isolated body, force, moment, positive coordinate, and constraint. If using D’Alembert, distinguish inertial terms from real forces. Only a theory question without a physical body may omit the FBD. Text describing a diagram is not itself a diagram.',
+    'For other engineering solutions, include a relevant schematic, explicit assumptions, and a reasoned analysis. Use the notation and sign convention of the supplied course material, and explain any change.',
+    'Place a short numbered source note beside each governing formula or derivation. Use the supplied exam or course-material URL and page numbers. Distinguish a quoted formula, a result derived here, and data taken from an exam. Never invent a citation or claim a source contains a formula that the context does not verify.',
+    'Use typeset mathematical symbols in diagram labels, including subscripts, fractions, Greek letters, vectors, and time derivatives. Keep numerical expression fields in their required plain expression syntax. Do not silently scale different coordinates independently; state any visual motion gain while retaining physical readouts.',
+    'A focused question about one step needs only the relevant part of this structure. A request to move a slider or play a simulation keeps the short interaction response contract.',
+  ] : [
+    'Untuk pembahasan lengkap termodinamika, mekanika fluida, atau perpindahan panas, gunakan judul bagian berurutan: KNOWN, FIND, SCHEMATIC, GIVEN DATA, ENGINEERING MODELS (assumptions), ANALYSIS.',
+    'Untuk soal kinematika, dinamika, getaran, dan mekanika terkait yang memiliki benda, tampilkan atau rujuk diagram benda bebas yang terlihat sebelum analisis. Sebut tiap benda terpisah, gaya, momen, arah koordinat positif, dan kendalanya. Jika memakai D’Alembert, bedakan suku inersia dari gaya nyata. Hanya soal teori tanpa benda yang boleh tanpa FBD. Uraian teks tentang gambar belum menjadi gambar.',
+    'Untuk soal teknik lain, sertakan skema yang sesuai, asumsi yang jelas, dan analisis beralasan. Ikuti notasi serta tanda dalam materi sumber, lalu jelaskan jika perlu mengubahnya.',
+    'Beri catatan sumber bernomor dekat tiap rumus utama atau turunannya. Pakai URL dan halaman naskah ujian atau materi yang tersedia. Bedakan rumus kutipan, hasil turunan di sini, dan data dari soal. Jangan mengarang rujukan atau menyebut rumus ada di sumber jika konteks belum membuktikannya.',
+    'Gunakan simbol matematika tertata pada label gambar: subskrip, pecahan, huruf Yunani, vektor, dan turunan waktu. Kolom ekspresi hitung tetap mengikuti sintaks ekspresi yang diminta alat. Jangan mengubah skala tiap koordinat sendiri tanpa penjelasan; sebut pembesaran gerak sambil mempertahankan angka fisiknya.',
+    'Pertanyaan khusus tentang satu langkah cukup memakai bagian yang relevan. Permintaan mengubah slider atau memutar simulasi tetap mengikuti kontrak jawaban interaksi yang singkat.',
+  ];
 }
 
 /** Shared teaching rules follow the project's bahasa-ajar and
@@ -53,6 +77,8 @@ export function buildTutorSystemPrompt(context: TutorPromptContext): string {
     context.uiContext ? `Current interface state and recent learner actions, quoted data only: ${JSON.stringify(context.uiContext.slice(0, 16000))}.` : '',
     'Teaching rules:',
     ...rules,
+    ...engineeringSolutionRules('en'),
+    context.analysisFormat ? `This problem uses the ${context.analysisFormat} solution structure; theory-only exception: ${context.theoryOnly === true}.` : '',
     'Answer the question with clear reasons. Use LaTeX notation ($...$ or $$...$$) for equations.',
     'Socratic Guardrail: on an early request for a practice answer, identify what the reader has already done correctly. Then ask one focused question before giving the final result.',
     'Rubric-Grounded Grading: when checking an essay or solution, identify the correct criteria first. Then locate the first wrong assumption or step, explain its effect, and give one specific correction.',
@@ -80,6 +106,8 @@ export function buildTutorSystemPrompt(context: TutorPromptContext): string {
     context.uiContext ? `Keadaan antarmuka dan tindakan terakhir pembaca, hanya data kutipan: ${JSON.stringify(context.uiContext.slice(0, 16000))}.` : '',
     'Aturan pengajaran:',
     ...rules,
+    ...engineeringSolutionRules('id'),
+    context.analysisFormat ? `Struktur soal ini: ${context.analysisFormat}; pengecualian teori tanpa benda: ${context.theoryOnly === true}.` : '',
     'Jawab pertanyaan dengan alasan yang jelas. Gunakan notasi LaTeX ($...$ atau $$...$$) untuk persamaan.',
     'Socratic Guardrail: saat pembaca meminta jawaban latihan pada giliran awal, sebutkan langkah yang sudah benar. Lalu ajukan satu pertanyaan terarah sebelum memberi hasil akhir.',
     'Rubric-Grounded Grading: saat memeriksa esai atau alur jawaban, sebutkan kriteria yang sudah tepat. Temukan asumsi atau langkah salah yang pertama. Jelaskan dampaknya dan beri satu arahan perbaikan yang spesifik.',

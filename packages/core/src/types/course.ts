@@ -4,6 +4,9 @@ export type DifficultyLevel = 'dasar' | 'menengah' | 'lanjut';
 
 export type LessonKind = 'material' | 'practice' | 'problem';
 
+/** Select the engineering solution structure without inferring it from a course title. */
+export type EngineeringFormat = 'thermal-fluid' | 'mechanics' | 'general';
+
 export interface SimulationParamDef {
   key: string;
   label: string;
@@ -51,8 +54,18 @@ export interface SolutionStep {
   checkpoint?: StepCheckpoint;
   /** Optional collapsible "Kenapa cara ini?" drawer separating What from Why */
   rationale?: StepRationale;
+  /** Primary references for the formula or derivation used in this step. */
+  formulaSources?: FormulaSource[];
   /** A visual tied to this step, using the same shared controls and AI parameter state. */
   simulation?: SimulationSpec;
+}
+
+export interface FormulaSource {
+  label: string;
+  url: string;
+  pages?: number[];
+  /** State whether this is a quoted formula, a derivation, or source data. */
+  note?: string;
 }
 
 export interface MaterialDerivation {
@@ -190,6 +203,12 @@ export interface ProblemItem {
   };
   /** Source-grounded explanations, translated with the rest of the lesson. */
   sourceNotes?: string[];
+  /** Override the course's engineering solution structure for this problem. */
+  analysisFormat?: EngineeringFormat;
+  /** Only a concept question without a body/system can omit a mechanics FBD. */
+  theoryOnly?: boolean;
+  /** Concise physical situation for KNOWN; detailed quantities belong in given. */
+  known?: string;
   assumptions?: string[];
   exam?: ExamRef;
   difficulty: DifficultyLevel;
@@ -216,7 +235,7 @@ export interface CourseModule {
 }
 
 /** Translation overlays only replace display text; stable IDs, answer keys and physics stay in the source. */
-type TranslationInvariant = 'id' | 'key' | 'slug' | 'kind' | 'type' | 'mode' | 'code' | 'domain' | 'difficulty' | 'correctOptionId' | 'misconceptionTag' | 'latex' | 'unit' | 'data' | 'sourceDetails' | 'relatedProblemId';
+type TranslationInvariant = 'id' | 'key' | 'slug' | 'kind' | 'type' | 'mode' | 'code' | 'domain' | 'difficulty' | 'correctOptionId' | 'misconceptionTag' | 'latex' | 'unit' | 'data' | 'sourceDetails' | 'relatedProblemId' | 'analysisFormat' | 'theoryOnly' | 'url';
 export type TextTranslation<T> = T extends string ? string
   : T extends readonly (infer E)[] ? E extends string ? string[]
     : Array<TextTranslation<E> & (E extends { id: string } ? { id: string } : E extends { key: string } ? { key: string } : unknown)>
@@ -245,6 +264,8 @@ export interface CourseConfig {
   semester?: string;
   enableShowcase?: boolean;
   sourceLanguage?: Locale;
+  /** Default solution structure; mixed courses may override it per problem. */
+  analysisFormat?: EngineeringFormat;
   translations?: Partial<Record<Locale, CourseTranslation>>;
   catalog?: { listed?: boolean; status?: 'published' | 'draft' | 'showcase'; order?: number };
   modules: CourseModule[];

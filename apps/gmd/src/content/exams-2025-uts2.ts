@@ -195,6 +195,7 @@ c. [10%] How much is the theoretical phase angle when the system is operated at 
 [Figure 4 marks 67 ms between a positive peak and the second following positive peak.]`, [reference('viscous', [7, 8]), reference('harmonic', [4, 5, 6, 7])]),
   sourceNotes: ['Untuk redaman hingga, fase di atas frekuensi alami tidak tepat 180° pada setiap frekuensi. Nilai 180° adalah batas model tanpa redaman atau pendekatan jauh di atas resonansi.'],
   simulation: mechanicsSpec('2025-uts2-q4-visual', '2025-uts2-q4-trace'),
+  simulations: [mechanicsSpec('2025-uts2-q4-phase-visual', '2025-uts2-q4')],
   steps: [
     step('2025-uts2-q4-s1', 'Hitung interval puncak', R`Di antara dua puncak bertanda, masih ada satu puncak positif. Artinya, panah mencakup dua perjalanan dari puncak ke puncak.
 
@@ -216,7 +217,7 @@ $$\phi=\operatorname{atan2}(2\zeta r,1-r^2).$$
 
 Jika $r>1$ dan $\zeta>0$, penyebut $1-r^2$ negatif, sehingga $90^\circ<\phi<180^\circ$. Saat $r=1$, fase tepat $90^\circ$. Jika $\zeta\to0$ untuk $r>1$ tetap, fase mendekati $180^\circ$.
 
-Jadi, jawaban pendek ujian adalah **sekitar 180° untuk pendekatan redaman nol**, dengan batas penting bahwa dekat resonansi dan redaman hingga nilainya belum 180°.`, { simulation: mechanicsSpec('2025-uts2-q4-phase-visual', '2025-uts2-q4'), rationale: { whyThisMethod: 'Atan2 memperhitungkan tanda kedua komponen hambatan dinamik.', whyNotAlternative: 'Arctan dari rasio saja dapat memilih kuadran yang salah ketika r>1.', commonPitfall: 'Redaman sangat kecil tetap dapat memengaruhi fase ketika r sangat dekat dengan 1.' } }),
+Jadi, jawaban pendek ujian adalah **sekitar 180° untuk pendekatan redaman nol**, dengan batas penting bahwa dekat resonansi dan redaman hingga nilainya belum 180°.`, { rationale: { whyThisMethod: 'Atan2 memperhitungkan tanda kedua komponen hambatan dinamik.', whyNotAlternative: 'Arctan dari rasio saja dapat memilih kuadran yang salah ketika r>1.', commonPitfall: 'Redaman sangat kecil tetap dapat memengaruhi fase ketika r sangat dekat dengan 1.' } }),
     step('2025-uts2-q4-s4', 'Hubungkan fase dengan arah gerak', R`Pada batas $\phi=180^\circ$, $x(t)=-X\sin\omega t$. Saat gaya mencapai puncak positif, perpindahan mencapai puncak negatif. **Perpindahan berlawanan fase dengan gaya**.
 
 Kondisi ini tidak berarti massa selalu bergerak melawan gaya. Kecepatan dan percepatan berbeda fase dari perpindahan. Jauh di atas resonansi, inersia mendominasi: $m\ddot x\approx F$, sehingga percepatan mendekati sefase dengan gaya dan perpindahan berlawanan fase.`, { rationale: { whyThisMethod: 'Beda fase yang dihitung menghubungkan gaya dengan perpindahan. Menurunkan perpindahan menjadi kecepatan dan percepatan mencegah arti fase disamakan dengan arah gerak pada setiap saat.', commonPitfall: 'Perpindahan yang berlawanan fase dengan gaya tidak berarti percepatan juga berlawanan fase.' } }),

@@ -5,6 +5,11 @@
 .ipe-simulation .science-svg { font-family:var(--font-sans); font-size:17px; fill:var(--foreground); }
 .ipe-simulation .science-svg text { dominant-baseline:alphabetic; }
 .ipe-simulation .science-svg .small-label { font-size:14px; fill:var(--muted-foreground); }
+.ipe-simulation .science-svg [data-diagram-math] .katex { padding:0; overflow:visible; display:inline-block; }
+.ipe-simulation .ipe-plot-y-label, .ipe-simulation .ipe-plot-x-label { position:absolute; left:44px; right:20px; pointer-events:none; font-size:12px; line-height:1.2; color:var(--muted-foreground); }
+.ipe-simulation .ipe-plot-y-label { top:0; }
+.ipe-simulation .ipe-plot-x-label { bottom:1px; text-align:center; }
+.ipe-simulation .ipe-plot-y-label .katex, .ipe-simulation .ipe-plot-x-label .katex { padding:0; }
 .ipe-simulation .metrics { display:flex; flex-wrap:wrap; gap:1rem; justify-content:space-around; margin:.75rem 0; }
 .ipe-simulation .metric { display:flex; flex-direction:column; gap:.15rem; min-width:0; }
 .ipe-simulation .metric > span { font-size:.75rem; color:var(--muted-foreground); }
@@ -19,6 +24,7 @@
 .ipe-simulation .spatial-canvas { height:260px; width:100%; position:relative; overflow:hidden; background:var(--surface-subtle); }
 .ipe-simulation .spatial-caption { position:absolute; left:5px; right:5px; bottom:4px; color:var(--foreground); background:color-mix(in srgb, var(--surface-subtle) 90%, transparent); font-size:.75rem; pointer-events:none; }
 .ipe-simulation .spatial-label { font-size:.75rem; padding:1px 4px; background:var(--surface-subtle); color:var(--foreground); white-space:nowrap; pointer-events:none; }
+.ipe-simulation .spatial-canvas .tutor-diagram-math-label { padding:2px 4px; background:color-mix(in srgb, var(--surface-subtle) 90%, transparent); }
 .ipe-simulation .plot-legend { display:flex; flex-wrap:wrap; gap:.5rem 1rem; font-size:.75rem; color:var(--muted-foreground); }
 .ipe-simulation .plot-legend > span { display:flex; align-items:center; gap:.35rem; }
 @media (max-width:460px) { .ipe-simulation .metrics { gap:.75rem; justify-content:flex-start; } .ipe-simulation .metric { max-width:100%; } .ipe-simulation .spatial-canvas { height:230px; } }
