@@ -87,6 +87,20 @@ export function EngineeringPlot({
   }, []);
 
   useEffect(() => {
+    const tickLocale = locale === 'id' ? 'id-ID' : 'en-US';
+    const tickNumbers = new Intl.NumberFormat(tickLocale, {
+      maximumSignificantDigits: 5,
+      useGrouping: false,
+    });
+    const scientificTicks = new Intl.NumberFormat(tickLocale, {
+      notation: 'scientific',
+      maximumSignificantDigits: 3,
+    });
+    const formatTick = (value: number) => {
+      const magnitude = Math.abs(value);
+      return (magnitude > 0 && (magnitude < 1e-3 || magnitude >= 1e5)
+        ? scientificTicks : tickNumbers).format(value);
+    };
     chart.current?.setOption(
       {
         animation: false,
@@ -169,6 +183,7 @@ export function EngineeringPlot({
           axisTick: { show: false },
           splitLine: { lineStyle: { color: resolveColor('var(--border)') } },
           axisLabel: {
+            formatter: formatTick,
             color: resolveColor('var(--muted-foreground)'),
             hideOverlap: true,
           },
@@ -182,6 +197,7 @@ export function EngineeringPlot({
           splitNumber: 4,
           axisLine: { show: false },
           axisLabel: {
+            formatter: formatTick,
             color: resolveColor('var(--muted-foreground)'),
             hideOverlap: true,
           },

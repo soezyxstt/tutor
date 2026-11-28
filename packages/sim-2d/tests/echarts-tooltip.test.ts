@@ -3,7 +3,7 @@ import test from 'node:test';
 import { MessageChannel as NodeMessageChannel } from 'node:worker_threads';
 import { JSDOM } from 'jsdom';
 
-test('real SVG axis tooltips distinguish gaps, zero, and small finite values in both locales', async () => {
+test('real SVG labels and tooltips preserve numeric meaning with compact localized axes', async () => {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="app"></div></body></html>', { pretendToBeVisual: true });
   const browser = dom.window;
   const descriptors = new Map<string, PropertyDescriptor | undefined>();
@@ -74,6 +74,29 @@ test('real SVG axis tooltips distinguish gaps, zero, and small finite values in 
       assert.ok(html.includes(`<div>Finite: ${locale === 'id' ? '0,5' : '0.5'}</div>`), html);
       assert.ok(html.includes('<div>Zero: 0</div>'), html);
       assert.ok(html.includes(`<div>Small: ${locale === 'id' ? '0,000000012346' : '0.000000012346'}</div>`), html);
+
+      for (const bounds of [
+        { xMax: 1.1340000000000001, yMin: 0, yMax: 89.65609195681854, labels: locale === 'id' ? ['1,134', '89,656'] : ['1.134', '89.656'] },
+        { xMax: 9.87654e7, yMin: -3.45678e-8, yMax: 0, labels: locale === 'id' ? ['9,88E7', '-3,46E-8'] : ['9.88E7', '-3.46E-8'] },
+      ]) {
+        const data = [[0, bounds.yMin], [bounds.xMax, bounds.yMax]];
+        await React.act(async () => {
+          root.render(React.createElement(EngineeringPlot, {
+            series: [{ name: 'Endpoints', data }], locale, xLabel: 'f (Hz)', yLabel: 'M',
+            xMin: 0, xMax: bounds.xMax, yMin: bounds.yMin, yMax: bounds.yMax,
+          }));
+        });
+        chart.resize({ width: 320, height: 300 });
+        const labels = [...surface.querySelectorAll('svg text')].map(label => label.textContent);
+        for (const expected of ['0', ...bounds.labels]) assert.ok(labels.includes(expected), JSON.stringify({ expected, labels }));
+        assert.ok(!labels.includes('1.1340000000000001'));
+        assert.ok(!labels.includes('89.65609195681854'));
+        const option = chart.getOption();
+        assert.equal((option.xAxis as Array<{ max: number }>)[0].max, bounds.xMax);
+        assert.equal((option.yAxis as Array<{ min: number; max: number }>)[0].min, bounds.yMin);
+        assert.equal((option.yAxis as Array<{ min: number; max: number }>)[0].max, bounds.yMax);
+        assert.deepEqual((option.series as Array<{ data: number[][] }>)[0].data, data);
+      }
     }
   } finally {
     await React.act(async () => { root.unmount(); });
