@@ -1,0 +1,6 @@
+.mm-lab{color:var(--foreground);--mm-accent:var(--primary,currentColor);font-variant-numeric:tabular-nums;container-type:inline-size;padding:.5rem;max-width:60rem;margin:auto;width:100%;box-sizing:border-box}
+.mm-grid{display:grid;gap:.6rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.mm-panel{margin:0;border:1px solid var(--border);border-radius:.75rem;padding:.65rem;min-width:0;background:var(--card)}
+.mm-panel figcaption{font-size:.82rem;font-weight:600}.mm-panel svg{width:100%;display:block;height:auto;overflow:visible}.mm-panel svg text{fill:currentColor;font:12px system-ui}
+.mm-read{display:flex;gap:.35rem .9rem;flex-wrap:wrap;font-size:.87rem;margin:.65rem .1rem}.mm-note{font-size:.78rem;color:var(--muted-foreground);line-height:1.5}
+@container(max-width:33rem){.mm-grid{grid-template-columns:1fr}}
