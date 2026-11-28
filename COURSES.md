@@ -19,6 +19,7 @@ Semua mata kuliah memakai UI dan Tutor AI bersama dari `@tutor/core` dan `@tutor
 | `starter` | `MK1001` | Template Starter | `https://starter.tutor.adihnursyam.com` | `tutor-starter` | *(template — tidak di-deploy)* | Template | Template bersih untuk `pnpm new-course` |
 | `ipe` | `MS3105` | Instrumentasi, Pengukuran & Eksperimen | `https://ipe.tutor.adihnursyam.com` | `tutor-ipe` | `.github/workflows/deploy-ipe.yml` | Aktif | 8 modul, 8 materi, 8 set latihan (30 soal konsep, 8 tugas terbimbing, 8 esai), 47 soal ujian dengan 419 langkah, 90 visual, UTS 1/UTS 2/UAS 2023 sampai 2025, bahasa Indonesia dan Inggris |
 | `gmd` | `MS3104` | Getaran Mekanik Dasar | `https://gmd.tutor.adihnursyam.com` | `tutor-gmd` | `.github/workflows/deploy-gmd.yml` | Aktif | 10 bab, 10 materi dan panduan belajar, 38 unit konsep, 10 set latihan (30 soal konsep, 10 tugas terpandu, 10 esai), 25 soal ujian dengan 127 langkah dan 36 visual, 8 set UTS 1/UTS 2/UAS 2023 sampai 2025; UAS 2023 tidak tersedia di sumber. Seluruh 46 bagian tersedia dalam bahasa Indonesia dan Inggris; naskah ujian mempertahankan bahasa aslinya. |
+| `kindin` | `MS2105` | Kinematika dan Dinamika | `https://kindin.tutor.adihnursyam.com` | `tutor-kindin` | `.github/workflows/deploy-kindin.yml` | PR, belum deploy | 8 bab, panduan belajar, latihan konsep, UTS 1 dan UTS 2 2024–2025, UAS 2024; Indonesia dan Inggris; FBD, simulasi engkol-peluncur, gerobak-silinder, serta mekanisme jendela. |
 
 ## Infrastruktur & Secret Bersama
 
