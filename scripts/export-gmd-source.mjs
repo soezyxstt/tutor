@@ -20,7 +20,7 @@ try {
     for (const child of Object.values(value)) visit(child);
   };
   visit(source.modules);
-  await writeFile(process.argv[2], JSON.stringify({ ...source, visualTitles }, null, 2));
+  await writeFile(process.argv[2], JSON.stringify({ ...source, visualTitles, reviewedTranslation: translations?.en }, null, 2));
 } finally {
   await rm(temporary, { recursive: true, force: true });
 }
