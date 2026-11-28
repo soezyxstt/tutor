@@ -43,7 +43,7 @@ function TabsContent({
   return (
     <TabsPrimitive.Content
       data-slot="tabs-content"
-      className={cn('mt-4 outline-none', className)}
+      className={cn('tutor-tabs-content mt-4 outline-none', className)}
       {...props}
     />
   );

@@ -78,6 +78,37 @@ test('all tutor and UI SDK tools retain compatible optional schemas through the 
   }
 });
 
+test('the AI route accepts mathematics and sends math-only teaching rules to the provider', async (t) => {
+  const captured: Record<string, any>[] = [];
+  t.mock.method(globalThis, 'fetch', async (_input: RequestInfo | URL, init?: RequestInit) => {
+    captured.push(JSON.parse(String(init?.body)));
+    return successfulCompletion();
+  });
+  const app = createTutorWorker();
+  const env: TutorWorkerEnv = { TUTOR_CONFIG_URL: 'disabled', OPENAI_API_KEY: 'test-only-key', AI_MODEL: 'openai/gpt-4o-mini', AI_FALLBACK_MODELS: '' };
+  for (const language of ['id', 'en'] as const) {
+    const response = await app.request('/api/ai', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: [{ role: 'user', content: 'Check this matrix calculation.' }], analysisFormat: 'mathematics', theoryOnly: true, language }),
+    }, env);
+    assert.equal(response.status, 200, `${language}: mathematics must pass request validation.`);
+    assert.match(await response.text(), /Penjelasan tutor tersedia/);
+    const payload = captured.at(-1)!;
+    const system = payload.messages.filter((message: any) => ['system', 'developer'].includes(message.role)).map((message: any) => message.content).join('\n');
+    assert.match(system, language === 'en' ? /Problem, Solution, Answer and check/ : /Soal, Pembahasan, Jawaban dan cek/);
+    assert.doesNotMatch(system, /KNOWN|SCHEMATIC|FBD|free-body|benda bebas|theory-only exception|pengecualian teori/);
+    const description = payload.tools.find((entry: any) => entry.function.name === 'renderInteractiveSimulation')?.function.description;
+    assert.match(description, /domains, and relevant conditions/);
+    assert.match(description, /physical units and assumptions when modeling a physical application/);
+  }
+  const invalid = await app.request('/api/ai', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ messages: [{ role: 'user', content: 'Hello.' }], analysisFormat: 'not-a-format' }),
+  }, env);
+  assert.equal(invalid.status, 400);
+  assert.equal(captured.length, 2, 'Invalid analysis formats must not reach the provider.');
+});
+
 test('Gemini tool-only fallback renders through the SDK client and preserves signatures on continuation and later questions', async (t) => {
   const captured: Record<string, any>[] = [];
   const toolCallId = 'call_7962365673455179679';

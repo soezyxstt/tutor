@@ -50,7 +50,7 @@ Hitung $T_1$, $T_2$, dan $T_3$ menggunakan metode **Eliminasi Gauss**.`,
       steps: [
         step(
           'ms23u1-s1',
-          'Bentuk matriks diperbesar dan tukar baris agar pivot = 1',
+          'Susun matriks diperbesar dan pilih pivot satu',
           tex`Susun matriks diperbesar $[A\mid\mathbf{b}]$, lalu tukar $R_1 \leftrightarrow R_2$ agar elemen pivot kolom pertama bernilai $1$:
 $$\left[\begin{array}{ccc|c}1 & 2 & 4 & 2{,}4\\ 5 & 6 & 5 & 7{,}0\\ 4 & 2 & 0 & 4{,}0\end{array}\right].$$`,
           'Memilih baris dengan koefisien $1$ sebagai baris pivot menghindari pecahan di tahap eliminasi kolom pertama.',
@@ -132,7 +132,7 @@ $$x_h(t) = (C_1 + C_2 t)e^{-3t}.$$`,
         ),
         step(
           'ms23f1-s2',
-          'Terapkan aturan modifikasi multiplisitas 2 untuk x_p(t)',
+          'Sesuaikan tebakan untuk akar kembar',
           tex`Karena $e^{-3t}$ dan $te^{-3t}$ keduanya sudah menjadi bagian $x_h$, pilih $x_p(t) = A t^2 e^{-3t}$.
 Hitung turunannya:
 $$\dot{x}_p = A(2t - 3t^2)e^{-3t},\qquad \ddot{x}_p = A(2 - 12t + 9t^2)e^{-3t}.$$
@@ -180,8 +180,9 @@ $$x(t) = 2t^2 e^{-3t}.$$`,
       ],
       statement: tex`**Sumber mata kuliah:** MS2102 Analisis Teknik Dasar (*Basic Engineering Analysis*, **Kurikulum 2019**): UAS 6 Desember 2023, No. 2 (bobot 25%).
 
-a. Carilah Transformasi Laplace dari fungsi $x(t)$ yang diberikan oleh grafik garis lurus dari $(0, 5)$ ke $(5, 10)$ untuk $0 \le t \le 5$, dan $x(t) = 0$ untuk $t > 5$.
-b. Dengan menggunakan Transformasi Laplace, tentukan solusi persamaan diferensial:
+**a.** Carilah Transformasi Laplace dari fungsi $x(t)$ yang diberikan oleh grafik garis lurus dari $(0, 5)$ ke $(5, 10)$ untuk $0 \le t \le 5$, dan $x(t) = 0$ untuk $t > 5$.
+
+**b.** Dengan menggunakan Transformasi Laplace, tentukan solusi persamaan diferensial:
 $$\dot{x} + 6x = 5,\qquad x(0) = 0.$$`,
       given: [
         tex`(a) $x(t) = 5 + t$ pada $0 \le t \le 5$, dan $x(t) = 0$ untuk $t > 5$`,
@@ -202,7 +203,7 @@ $$\dot{x} + 6x = 5,\qquad x(0) = 0.$$`,
       steps: [
         step(
           'ms23f2-s1',
-          'Bagian (a): Ekspresikan x(t) dan hitung integral Laplace',
+          'Bagian (a): Susun fungsi dan hitung integral Laplace',
           tex`Dari grafik, gradien garis adalah $\frac{10 - 5}{5 - 0} = 1$ dengan titik potong $5$, sehingga $x(t) = 5 + t$ pada $[0, 5]$ dan $0$ untuk $t > 5$.
 Gunakan definisi integral Laplace langsung (batas atas terpotong di $t = 5$):
 $$X(s) = \int_0^5 (5 + t)e^{-st}\,dt = \left[-\frac{5 + t}{s}e^{-st} - \frac{1}{s^2}e^{-st}\right]_0^5$$
@@ -212,7 +213,7 @@ $$X(s) = \left(-\frac{10}{s} - \frac{1}{s^2}\right)e^{-5s} + \frac{5}{s} + \frac
         ),
         step(
           'ms23f2-s2',
-          'Bagian (b): Transformasi Laplace dan inversi pada x\' + 6x = 5',
+          'Bagian (b): Terapkan Laplace dan cari inversnya',
           tex`Transformasikan kedua ruas dengan $x(0) = 0$:
 $$sX(s) - 0 + 6X(s) = \frac{5}{s} \implies X(s) = \frac{5}{s(s + 6)}.$$
 Pecahan parsial:
@@ -238,9 +239,9 @@ $$x(t) = \frac{5}{6}\left(1 - e^{-6t}\right).$$`,
       tags: ['MS2202', 'Kurikulum 2019', 'PDB tunggal', 'koefisien tak tentu'],
       theoryOnly: true,
       known:
-        'PDB orde dua koefisien konstan berakar kembar $r = -2$ dengan gaya pemaksa harmonik $2\\sin(3t)$, diselesaikan tanpa transformasi Laplace.',
+        'PDB orde dua koefisien konstan berakar kembar $r = -2$ dengan ruas kanan sinusoidal $2\\sin(3t)$, diselesaikan tanpa transformasi Laplace.',
       assumptions: [
-        'Tebakan koefisien tak tentu untuk pemaksa sinusoidal memuat suku sinus dan kosinus sekaligus.',
+        'Tebakan solusi khusus memuat suku sinus dan kosinus karena suku turunan pertama menghubungkan keduanya.',
       ],
       statement: tex`**Sumber mata kuliah:** MS2202 Dinamika Sistem (*System Dynamics*, **Kurikulum 2019**): UTS 1 (3 April 2024), No. 2 (bobot 10%).
 
@@ -262,7 +263,7 @@ $$\ddot{x} + 4\dot{x} + 4x = 2\sin(3t).$$`,
       steps: [
         step(
           'ds24u1q2-s1',
-          'Tentukan solusi homogen x_h(t)',
+          'Tentukan solusi homogen',
           tex`Persamaan karakteristik: $r^2 + 4r + 4 = (r + 2)^2 = 0 \implies r_1 = r_2 = -2$.
 Maka solusi homogennya adalah:
 $$x_h(t) = (C_1 + C_2 t)e^{-2t}.$$`,
@@ -271,7 +272,7 @@ $$x_h(t) = (C_1 + C_2 t)e^{-2t}.$$`,
         ),
         step(
           'ds24u1q2-s2',
-          'Cari solusi khusus x_p(t) dengan koefisien tak tentu',
+          'Cari solusi khusus dengan koefisien tak tentu',
           tex`Karena ruas kanan $2\sin(3t)$ tidak berimpit dengan $x_h$, pilih tebakan:
 $$x_p(t) = A\cos(3t) + B\sin(3t).$$
 Turunan: $\dot{x}_p = -3A\sin 3t + 3B\cos 3t$ dan $\ddot{x}_p = -9A\cos 3t - 9B\sin 3t$.
@@ -290,7 +291,7 @@ $$\begin{cases}-5A + 12B = 0\\ -12A - 5B = 2\end{cases} \implies A = -\frac{24}{
         ),
       ],
       finalAnswer: tex`$x(t) = (C_1 + C_2 t)e^{-2t} - \frac{24}{169}\cos(3t) - \frac{10}{169}\sin(3t)$.`,
-      takeaway: 'Penyebut $169 = (-5)^2 + 12^2$ adalah kuadrat magnitudo impedansi kompleks $|(3i)^2 + 4(3i) + 4|^2$.',
+      takeaway: 'Suku turunan pertama menghubungkan sinus dan kosinus, sehingga tebakan solusi khusus memuat keduanya. Penyebut $169 = (-5)^2 + 12^2$ berasal dari determinan SPL untuk koefisien $A$ dan $B$.',
     },
     {
       id: 'alpd-dinsis-uts1-24-q3',
@@ -312,8 +313,10 @@ $$\begin{cases}-5A + 12B = 0\\ -12A - 5B = 2\end{cases} \implies A = -\frac{24}{
 
 Suatu sistem dinamik memenuhi persamaan diferensial:
 $$\frac{d^2 x(t)}{dt^2} + 4\frac{dx(t)}{dt} + 3x(t) = f(t)$$
-a. Tentukan fungsi transfer sistem $G(s) = X(s)/F(s)$.
-b. Gunakan transformasi Laplace untuk memperoleh $x(t)$ dengan kondisi awal $x(0) = 1$, $\dot{x}(0) = 0$, dan masukan $f(t)$ berupa *unit step*.`,
+
+**a.** Tentukan fungsi transfer sistem $G(s) = X(s)/F(s)$.
+
+**b.** Gunakan transformasi Laplace untuk memperoleh $x(t)$ dengan kondisi awal $x(0) = 1$, $\dot{x}(0) = 0$, dan masukan $f(t)$ berupa *unit step*.`,
       given: [
         tex`$\ddot{x} + 4\dot{x} + 3x = f(t)$`,
         tex`$x(0) = 1,\; \dot{x}(0) = 0,\; f(t) = u_s(t) \implies F(s) = 1/s$`,
@@ -333,7 +336,7 @@ b. Gunakan transformasi Laplace untuk memperoleh $x(t)$ dengan kondisi awal $x(0
       steps: [
         step(
           'ds24u1q3-s1',
-          'Bagian (a): Tentukan fungsi transfer G(s)',
+          'Bagian (a): Tentukan fungsi transfer',
           tex`Dengan kondisi awal nol, transformasi Laplace menghasilkan $(s^2 + 4s + 3)X(s) = F(s)$, sehingga:
 $$G(s) = \frac{X(s)}{F(s)} = \frac{1}{s^2 + 4s + 3} = \frac{1}{(s + 1)(s + 3)}.$$`,
           'Fungsi transfer hanya bergantung pada koefisien PDB, selalu dievaluasi pada syarat awal nol.',
@@ -384,8 +387,10 @@ $$x(t) = \frac{1}{3} + e^{-t} - \frac{1}{3}e^{-3t}.$$`,
 Diberikan persamaan gerak suatu sistem mekanik:
 $$2\frac{d^2 x(t)}{dt^2} + 3\frac{dx(t)}{dt} + 25x(t) = 3\frac{df(t)}{dt}$$
 dengan $x(t)$ keluaran dan $f(t)$ masukan sistem.
-a. Tentukan fungsi transfer sistem.
-b. Tentukan representasi ruang keadaan (sistem PDB orde satu) berupa matriks $A, B, C,$ dan $D$.`,
+
+**a.** Tentukan fungsi transfer sistem.
+
+**b.** Tentukan representasi ruang keadaan (sistem PDB orde satu) berupa matriks $A, B, C,$ dan $D$.`,
       given: [tex`$2\ddot{x} + 3\dot{x} + 25x = 3\dot{f}(t)$`],
       asked: 'Fungsi transfer $G(s) = X(s)/F(s)$ (a) dan matriks ruang keadaan $A, B, C, D$ (b).',
       sourceDetails: sourceFile(
@@ -402,7 +407,7 @@ b. Tentukan representasi ruang keadaan (sistem PDB orde satu) berupa matriks $A,
       steps: [
         step(
           'ds24u2q5-s1',
-          'Bagian (a): Tentukan fungsi transfer G(s)',
+          'Bagian (a): Tentukan fungsi transfer',
           tex`Transformasikan pada syarat awal nol:
 $$(2s^2 + 3s + 25)X(s) = 3s F(s) \implies G(s) = \frac{X(s)}{F(s)} = \frac{3s}{2s^2 + 3s + 25} = \frac{\frac{3}{2}s}{s^2 + \frac{3}{2}s + \frac{25}{2}}.$$`,
           'Membagi pembilang dan penyebut dengan koefisien tertinggi $2$ menyiapkan bentuk monik untuk konversi ruang keadaan.',
@@ -446,9 +451,12 @@ Cek balik: $C(sI - A)^{-1}B = \frac{\frac{3}{2}s}{s^2 + \frac{3}{2}s + \frac{25}
 Diberikan persamaan gerak suatu sistem mekanik:
 $$\frac{d^2 x(t)}{dt^2} + 5\frac{dx(t)}{dt} + 6x(t) = \frac{dy(t)}{dt} + y(t)$$
 dengan $x(t)$ keluaran dan $y(t)$ masukan.
-a. Tentukan fungsi transfer sistem.
-b. Tentukan representasi ruang keadaan (sistem PDB orde satu) berupa matriks $A, B, C,$ dan $D$.
-c. Dengan kondisi awal $x(0) = 0$, $\dot{x}(0) = 1$, dan $y(0) = 0$, gunakan transformasi Laplace untuk mencari $x(t)$ jika $y(t)$ adalah *unit step*.`,
+
+**a.** Tentukan fungsi transfer sistem.
+
+**b.** Tentukan representasi ruang keadaan (sistem PDB orde satu) berupa matriks $A, B, C,$ dan $D$.
+
+**c.** Dengan kondisi awal $x(0) = 0$, $\dot{x}(0) = 1$, dan $y(0) = 0$, gunakan transformasi Laplace untuk mencari $x(t)$ jika $y(t)$ adalah *unit step*.`,
       given: [
         tex`$\ddot{x} + 5\dot{x} + 6x = \dot{y} + y$`,
         tex`$x(0) = 0,\; \dot{x}(0) = 1,\; y(0) = 0,\; y(t) = u_s(t)$`,

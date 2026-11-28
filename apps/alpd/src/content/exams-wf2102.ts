@@ -25,8 +25,10 @@ export const problemsWf2102: Record<string, ProblemItem[]> = {
       ],
       statement: tex`Diberikan himpunan vektor berikut (bobot 15%):
 $$S = \{(6, -2, 4),\; (1, 0, -2),\; (5, -1, -2)\}$$
-a. Tunjukkan dan tentukan apakah set di atas bebas linier atau tidak bebas linier.
-b. Tentukan basis yang dapat digunakan untuk mendefinisikan set di atas.`,
+
+**a.** Tunjukkan dan tentukan apakah set di atas bebas linier atau tidak bebas linier.
+
+**b.** Tentukan basis yang dapat digunakan untuk mendefinisikan set di atas.`,
       given: [
         tex`$\mathbf{v}_1 = (6, -2, 4)$`,
         tex`$\mathbf{v}_2 = (1, 0, -2)$`,
@@ -107,9 +109,12 @@ Alternatif setara (basis ruang baris dari RREF $V^T$): $\{(1, 0, -2),\; (0, 1, -
       ],
       statement: tex`Diketahui suatu sistem persamaan linier berikut (bobot 35%):
 $$\begin{bmatrix}2 & -6 & 2\\ 2 & -4 & 5\\ 1 & -1 & -5\end{bmatrix}\begin{bmatrix}x_1\\ x_2\\ x_3\end{bmatrix} = \begin{bmatrix}2 - 2x_1\\ -1 + x_3\\ -3x_2\end{bmatrix}$$
-a. Hitung solusinya dengan menggunakan operasi baris elementer (OBE).
-b. Hitung solusinya dengan menggunakan dekomposisi LU.
-c. Hitung determinan matriks koefisien sistem persamaan linier di atas berdasarkan langkah perhitungan (a).`,
+
+**a.** Hitung solusinya dengan menggunakan operasi baris elementer (OBE).
+
+**b.** Hitung solusinya dengan menggunakan dekomposisi LU.
+
+**c.** Hitung determinan matriks koefisien sistem persamaan linier di atas berdasarkan langkah perhitungan (a).`,
       given: [
         tex`Persamaan 1: $2x_1 - 6x_2 + 2x_3 = 2 - 2x_1$`,
         tex`Persamaan 2: $2x_1 - 4x_2 + 5x_3 = -1 + x_3$`,
@@ -130,7 +135,7 @@ c. Hitung determinan matriks koefisien sistem persamaan linier di atas berdasark
       steps: [
         step(
           'wf24u1-s1',
-          'Rapikan SPL ke bentuk baku Ax = b',
+          'Rapikan SPL ke bentuk matriks',
           tex`Pindahkan seluruh suku variabel dari ruas kanan ke ruas kiri:
 - Baris 1: $(2+2)x_1 - 6x_2 + 2x_3 = 2 \implies 4x_1 - 6x_2 + 2x_3 = 2$
 - Baris 2: $2x_1 - 4x_2 + (5-1)x_3 = -1 \implies 2x_1 - 4x_2 + 4x_3 = -1$
@@ -215,8 +220,10 @@ $$\det(A) = \det(U) = u_{11}\,u_{22}\,u_{33} = (4)(-1)(5) = -20.$$`,
       statement: tex`Diketahui suatu sistem persamaan linier berikut (bobot 15%):
 $$(s + 2)X_1 + 2sX_2 = F_1$$
 $$(s^2 - 4)X_1 - 6X_2 = F_2$$
-a. Tentukan $X_1$ dan $X_2$ sebagai fungsi $F_1$ dan $F_2$.
-b. Tentukan fungsi $X_2 / F_1$.`,
+
+**a.** Tentukan $X_1$ dan $X_2$ sebagai fungsi $F_1$ dan $F_2$.
+
+**b.** Tentukan fungsi $X_2 / F_1$.`,
       given: [
         tex`$(s + 2)X_1 + 2sX_2 = F_1$`,
         tex`$(s^2 - 4)X_1 - 6X_2 = F_2$`,
@@ -236,17 +243,18 @@ b. Tentukan fungsi $X_2 / F_1$.`,
       steps: [
         step(
           'wf24u3-s1',
-          'Tulis dalam bentuk matriks dan hitung determinan utama Δ(s)',
+          'Susun matriks dan hitung determinan utama',
           tex`Bentuk matriks sistemnya adalah:
 $$\begin{bmatrix}s+2 & 2s\\ s^2-4 & -6\end{bmatrix}\begin{bmatrix}X_1\\ X_2\end{bmatrix} = \begin{bmatrix}F_1\\ F_2\end{bmatrix}.$$
 Faktorkan $s^2 - 4 = (s-2)(s+2)$ agar determinan mudah disederhanakan:
-$$\Delta(s) = -6(s+2) - 2s(s^2-4) = -2(s+2)\big[3 + s(s-2)\big] = -2(s+2)(s^2 - 2s + 3) = -2(s^3 - s + 6).$$`,
+$$\Delta(s) = -6(s+2) - 2s(s^2-4) = -2(s+2)\big[3 + s(s-2)\big] = -2(s+2)(s^2 - 2s + 3) = -2(s^3 - s + 6).$$
+Aturan Cramer memberi solusi tunggal jika $\Delta(s)\ne0$. Untuk $s$ kompleks, syarat ini mengecualikan $s=-2$ dan $s=1\pm i\sqrt2$.`,
           'Memfaktorkan $(s+2)$ sejak awal menghindarkan ekspansi polinomial panjang dan langsung memperlihatkan faktor persekutuan yang bisa dicoret pada $X_2$.',
           'Lupa memfaktorkan $s^2 - 4 = (s-2)(s+2)$ membuat penyederhanaan $X_2$ terlewat.',
         ),
         step(
           'wf24u3-s2',
-          'Hitung X1 dan X2 dengan Aturan Cramer (Jawaban a)',
+          'Hitung kedua peubah dengan aturan Cramer (Jawaban a)',
           tex`Hitung determinan pembilang untuk $X_1$ dan $X_2$:
 $$\Delta_1 = \det\begin{bmatrix}F_1 & 2s\\ F_2 & -6\end{bmatrix} = -6F_1 - 2sF_2 = -2(3F_1 + sF_2)$$
 $$\Delta_2 = \det\begin{bmatrix}s+2 & F_1\\ (s-2)(s+2) & F_2\end{bmatrix} = (s+2)\big[F_2 - (s-2)F_1\big].$$
@@ -258,14 +266,14 @@ $$X_2 = \frac{\Delta_2}{\Delta} = \frac{(s-2)F_1 - F_2}{2(s^2 - 2s + 3)}.$$`,
         ),
         step(
           'wf24u3-s3',
-          'Tentukan rasio X2 / F1 (Jawaban b)',
+          'Tentukan rasio keluaran terhadap masukan (Jawaban b)',
           tex`Dengan menetapkan masukan kedua $F_2 = 0$ pada ekspresi $X_2$:
 $$\frac{X_2}{F_1} = \frac{s - 2}{2(s^2 - 2s + 3)} = \frac{s - 2}{2s^2 - 4s + 6}.$$`,
           'Fungsi transfer $X_2/F_1$ mengukur respons keluaran $X_2$ terhadap masukan $F_1$ saat masukan lainnya nol.',
           'Membiarkan faktor $(s+2)$ belum dicoret membuat bentuk fungsi transfer belum paling sederhana.',
         ),
       ],
-      finalAnswer: tex`(a) $X_1 = \frac{3F_1 + sF_2}{s^3 - s + 6}$, $X_2 = \frac{(s-2)F_1 - F_2}{2(s^2 - 2s + 3)}$. (b) $\frac{X_2}{F_1} = \frac{s - 2}{2(s^2 - 2s + 3)}$ (untuk $F_2 = 0$, $s \neq -2$).`,
+      finalAnswer: tex`(a) $X_1 = \frac{3F_1 + sF_2}{s^3 - s + 6}$, $X_2 = \frac{(s-2)F_1 - F_2}{2(s^2 - 2s + 3)}$. (b) $\frac{X_2}{F_1} = \frac{s - 2}{2(s^2 - 2s + 3)}$. Hasil ini memakai syarat $\Delta(s)\ne0$; untuk rasio pada (b), tetapkan $F_2=0$.`,
       takeaway: 'Untuk SPL $2\\times 2$ berparameter $s$, Aturan Cramer yang dipadukan dengan pemfaktoran aljabar adalah jalur tercepat dan paling bersih.',
     },
   ],
@@ -290,10 +298,14 @@ $$\frac{X_2}{F_1} = \frac{s - 2}{2(s^2 - 2s + 3)} = \frac{s - 2}{2s^2 - 4s + 6}.
       ],
       statement: tex`Diketahui persamaan kuadratik $Q(\vec{x}) = \vec{x}^T A \vec{x}$ dengan (bobot 35%):
 $$A = \begin{bmatrix}4 & -1 & -2\\ 5 & -5 & 2\\ 2 & 4 & 7\end{bmatrix}$$
-a. Tentukan formulasi kuadratik $Q(x)$.
-b. Jika $B$ adalah matriks simetrik yang memberikan nilai fungsi kuadratik $Q(x) = x^T B x$ yang sama, tentukan Eigenvalue dan Eigenvector $B$ (salah satu Eigenvalue $B$ adalah $-6{,}08$).
-c. Diagonalisasi $B$ dan tunjukkan fungsi transformasi yang menghubungkan variabel baru dengan variabel asal, serta bentuk baru $Q(\vec{y}) = \vec{y}^T D \vec{y}$.
-d. Hitung nilai $Q(x)$ untuk $\vec{x} = [3,\; 0,\; -1]^T$ dan tunjukkan hasil perhitungan yang sama pada $Q(y)$.`,
+
+**a.** Tentukan formulasi kuadratik $Q(x)$.
+
+**b.** Jika $B$ adalah matriks simetrik yang memberikan nilai fungsi kuadratik $Q(x) = x^T B x$ yang sama, tentukan Eigenvalue dan Eigenvector $B$ (salah satu Eigenvalue $B$ adalah $-6{,}08$).
+
+**c.** Diagonalisasi $B$ dan tunjukkan fungsi transformasi yang menghubungkan variabel baru dengan variabel asal, serta bentuk baru $Q(\vec{y}) = \vec{y}^T D \vec{y}$.
+
+**d.** Hitung nilai $Q(x)$ untuk $\vec{x} = [3,\; 0,\; -1]^T$ dan tunjukkan hasil perhitungan yang sama pada $Q(y)$.`,
       given: [
         tex`$A = \begin{bmatrix}4 & -1 & -2\\ 5 & -5 & 2\\ 2 & 4 & 7\end{bmatrix}$`,
         tex`Petunjuk soal: salah satu nilai eigen $B$ adalah $\lambda_1 \approx -6{,}08$`,
@@ -315,7 +327,7 @@ d. Hitung nilai $Q(x)$ untuk $\vec{x} = [3,\; 0,\; -1]^T$ dan tunjukkan hasil pe
       steps: [
         step(
           'wf24u2-s1',
-          'Ekspansi formulasi kuadratik Q(x) dan bentuk matriks simetris B (Jawaban a & awal b)',
+          'Uraikan bentuk kuadrat dan susun matriks simetris (Jawaban a dan awal b)',
           tex`Kalikan $Q(\vec{x}) = \vec{x}^T A \vec{x}$:
 $$Q(\vec{x}) = 4x_1^2 + (-1+5)x_1x_2 + (-2+2)x_1x_3 - 5x_2^2 + (2+4)x_2x_3 + 7x_3^2$$
 $$Q(\vec{x}) = 4x_1^2 - 5x_2^2 + 7x_3^2 + 4x_1x_2 + 6x_2x_3.$$
@@ -358,7 +370,7 @@ $$Q(\vec{y}) = \vec{y}^T D \vec{y} \approx -6{,}0845\,y_1^2 + 4{,}3157\,y_2^2 + 
         ),
         step(
           'wf24u2-s4',
-          'Hitung Q(x) dan verifikasi kesamaan dengan Q(y) (Jawaban d)',
+          'Cek nilai bentuk kuadrat pada kedua koordinat (Jawaban d)',
           tex`Pada $\vec{x}=[3,0,-1]^T$, kita dapat nilai eksak langsung:
 $$Q(\vec{x})=4(3)^2-5(0)^2+7(-1)^2+4(3)(0)+6(0)(-1)=43.$$
 Sekarang pakai vektor eigen empat desimal untuk menghitung $\vec{y}=P^T\vec{x}$:
@@ -398,9 +410,12 @@ Jadi perubahan koordinat menjaga nilai fungsi, sedangkan pembulatan menambah sel
         'Solusi dicari pada domain $t \\ge 0$ dengan memenuhi seluruh syarat awal yang diberikan.',
       ],
       statement: tex`Tentukan solusi persamaan diferensial berikut menggunakan metode yang ditentukan (bobot 30%):
-a. $\dfrac{dy}{dt} + 3y = 9t,\quad y(0) = 2$ *(metode integrating factor)*
-b. $\dfrac{d^2 y}{dt^2} + 5\dfrac{dy}{dt} - 14y = e^{2t},\quad y(0) = 1,\; y'(0) = 2$ *(metode undetermined coefficient)*
-c. $\dfrac{d^2 y}{dt^2} + 9y = 2t,\quad y(0) = 0,\; y'(0) = 1$ *(metode variasi parameter)*`,
+
+**a.** $\dfrac{dy}{dt} + 3y = 9t,\quad y(0) = 2$ *(metode integrating factor)*
+
+**b.** $\dfrac{d^2 y}{dt^2} + 5\dfrac{dy}{dt} - 14y = e^{2t},\quad y(0) = 1,\; y'(0) = 2$ *(metode undetermined coefficient)*
+
+**c.** $\dfrac{d^2 y}{dt^2} + 9y = 2t,\quad y(0) = 0,\; y'(0) = 1$ *(metode variasi parameter)*`,
       given: [
         tex`(a) $y' + 3y = 9t$, $y(0) = 2$`,
         tex`(b) $y'' + 5y' - 14y = e^{2t}$, $y(0) = 1$, $y'(0) = 2$`,
@@ -421,7 +436,7 @@ c. $\dfrac{d^2 y}{dt^2} + 9y = 2t,\quad y(0) = 0,\; y'(0) = 1$ *(metode variasi 
       steps: [
         step(
           'wf25f1-s1',
-          'Bagian (a): Metode faktor integrasi pada y\' + 3y = 9t',
+          'Bagian (a): Terapkan faktor integrasi',
           tex`Faktor integrasi adalah $\mu(t) = e^{\int 3\,dt} = e^{3t}$. Kalikan kedua ruas:
 $$\frac{d}{dt}\!\left(e^{3t}y\right) = 9t e^{3t}.$$
 Integralkan parsial ruas kanan ($\int 9t e^{3t}\,dt = 3t e^{3t} - e^{3t} + C$):
@@ -454,7 +469,7 @@ $$y(t) = \frac{1}{81}e^{-7t} + \frac{80}{81}e^{2t} + \frac{1}{9}t e^{2t}.$$`,
         ),
         step(
           'wf25f1-s3',
-          'Bagian (c): Metode variasi parameter pada y\'\' + 9y = 2t',
+          'Bagian (c): Terapkan variasi parameter',
           tex`Akar karakteristik $r^2 + 9 = 0 \implies r = \pm 3i$, sehingga basis homogen $y_1 = \cos(3t)$ dan $y_2 = \sin(3t)$ dengan Wronskian:
 $$W = \det\begin{bmatrix}\cos 3t & \sin 3t\\ -3\sin 3t & 3\cos 3t\end{bmatrix} = 3.$$
 Rumus variasi parameter $y_p = u_1 y_1 + u_2 y_2$:
@@ -488,8 +503,10 @@ $$y(t) = \frac{2}{9}t + \frac{7}{27}\sin(3t).$$`,
         'Transformasi Laplace menggunakan pasangan standar pada halaman 2 naskah UAS WF2102 2025.',
       ],
       statement: tex`Selesaikan persamaan diferensial berikut dengan metode yang ditentukan (bobot 20%):
-a. $\ddot{x} + 4\dot{x} + 5x = 8;\quad x(0) = 10,\; \dot{x}(0) = 4$ *(metode transformasi Laplace)*
-b. $\ddot{x} - 2\dot{x} + 10x = 5;\quad x(0) = 1,\; \dot{x}(0) = 1$ *(metode candidate of solution)*`,
+
+**a.** $\ddot{x} + 4\dot{x} + 5x = 8;\quad x(0) = 10,\; \dot{x}(0) = 4$ *(metode transformasi Laplace)*
+
+**b.** $\ddot{x} - 2\dot{x} + 10x = 5;\quad x(0) = 1,\; \dot{x}(0) = 1$ *(metode candidate of solution)*`,
       given: [
         tex`(a) $\ddot{x} + 4\dot{x} + 5x = 8$, $x(0) = 10$, $\dot{x}(0) = 4$`,
         tex`(b) $\ddot{x} - 2\dot{x} + 10x = 5$, $x(0) = 1$, $\dot{x}(0) = 1$`,
@@ -537,7 +554,7 @@ Cek: $x(0) = \frac{8+42}{5} = 10$ dan $\dot{x}(0) = -2(\frac{42}{5}) + \frac{104
         ),
         step(
           'wf25f2-s3',
-          'Bagian (b): Metode kandidat solusi pada x\'\' - 2x\' + 10x = 5',
+          'Bagian (b): Tentukan kandidat solusi',
           tex`1. **Solusi homogen** (kandidat $x = e^{rt}$):
 $$r^2 - 2r + 10 = 0 \implies r = \frac{2 \pm \sqrt{4 - 40}}{2} = 1 \pm 3i.$$
 Maka $x_h(t) = e^t\big(C_1\cos 3t + C_2\sin 3t\big)$.
@@ -577,8 +594,10 @@ $$x(t) = \frac{1}{2} + e^t\left(\frac{1}{2}\cos 3t + \frac{1}{6}\sin 3t\right).$
 $$\dot{x}_1 - 3x_1 - 4x_2 = e^{2t}(3 - 2e^{-2t}x_2)$$
 $$\dot{x}_2 - 2x_1 - 3x_2 = 2t$$
 $$\vec{x} = [x_1\;\; x_2]^T,\qquad \vec{x}(0) = [-1\;\; 1]^T$$
-b. Bentuk fungsi eksponensial $e^{At}$ dengan menggunakan teknik diagonalisasi matriks $A$.
-c. Hitung solusi homogen persamaan diferensial di atas.`,
+
+**b.** Bentuk fungsi eksponensial $e^{At}$ dengan menggunakan teknik diagonalisasi matriks $A$.
+
+**c.** Hitung solusi homogen persamaan diferensial di atas.`,
       given: [
         tex`$\dot{x}_1 - 3x_1 - 4x_2 = e^{2t}(3 - 2e^{-2t}x_2)$`,
         tex`$\dot{x}_2 - 2x_1 - 3x_2 = 2t$`,
@@ -654,9 +673,12 @@ $$\vec{x}_h(t) = e^{At}\vec{x}(0) = \frac{1}{2}\begin{bmatrix}e^{5t} + e^t & e^{
       ],
       statement: tex`Perhatikan persamaan diferensial berikut (bobot 25%):
 $$\frac{d^2 y}{dt^2} + 2\frac{dy}{dt} - 15y = 2t,\qquad y(0) = 0,\; y'(0) = 1$$
-a. Konversi persamaan di atas menjadi bentuk sistem persamaan diferensial biasa orde satu.
-b. Hitung matriks fundamental sistem persamaan diferensial berdasarkan hasil dari 4a.
-c. Hitung solusi total sistem persamaan diferensial di atas.`,
+
+**a.** Konversi persamaan di atas menjadi bentuk sistem persamaan diferensial biasa orde satu.
+
+**b.** Hitung matriks fundamental sistem persamaan diferensial berdasarkan hasil dari 4a.
+
+**c.** Hitung solusi total sistem persamaan diferensial di atas.`,
       given: [
         tex`$y'' + 2y' - 15y = 2t$`,
         tex`$y(0) = 0,\; y'(0) = 1$`,
@@ -684,7 +706,7 @@ $$\begin{bmatrix}\dot{x}_1\\ \dot{x}_2\end{bmatrix} = \begin{bmatrix}0 & 1\\ 15 
         ),
         step(
           'wf25f4-s2',
-          'Hitung nilai eigen, vektor eigen, dan matriks fundamental Φ(t) (Jawaban b)',
+          'Hitung pasangan eigen dan matriks fundamental (Jawaban b)',
           tex`Persamaan karakteristik $A$: $\det(A - \lambda I) = \lambda^2 + 2\lambda - 15 = (\lambda - 3)(\lambda + 5) = 0 \implies \lambda_1 = -5,\; \lambda_2 = 3$.
 Vektor eigen:
 - $\lambda_1 = -5$: $\mathbf{v}_1 = \begin{bmatrix}-1\\ 5\end{bmatrix}$

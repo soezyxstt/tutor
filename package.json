@@ -10,6 +10,7 @@
     "build:catalog": "pnpm --filter @tutor/app-catalog build",
     "catalog:generate": "node scripts/generate-catalog.mjs",
     "test": "node scripts/test.mjs",
+    "test:motion": "node scripts/check-interaction-motion.mjs",
     "dev:demo": "pnpm --filter @tutor/app-demo dev",
     "build:demo": "pnpm --filter @tutor/app-demo build",
     "preview:demo": "pnpm --filter @tutor/app-demo preview",
@@ -21,6 +22,7 @@
     "new-course": "node scripts/new-course.mjs"
   },
   "devDependencies": {
-    "esbuild": "^0.25.12"
+    "esbuild": "^0.25.12",
+    "playwright": "1.62.1"
   }
 }

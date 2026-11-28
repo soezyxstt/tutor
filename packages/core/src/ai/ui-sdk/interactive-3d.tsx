@@ -1,4 +1,5 @@
 import { useLanguage } from '../../i18n/language-provider';
+import { InteractiveVisualFrame } from '../../simulation/interactive-visual-frame';
 import * as React from 'react';
 import { RotateCcw } from 'lucide-react';
 import { useTheme } from '@tutor/ui';
@@ -249,10 +250,11 @@ export default function Interactive3DBlock({
     return () => window.cancelAnimationFrame(frame);
   }, [redraw, resolvedTheme]);
 
-  return (
-    <div className="my-2.5 min-w-0 space-y-2.5 border-y border-border/80 py-3">
+  return <InteractiveVisualFrame label={data.title} kind="scene-3d">
+    {({titleId,fullscreenButton})=><section className="my-2.5 mx-auto w-full min-w-0 max-w-screen-xl space-y-2.5 border-y border-border/80 py-3" aria-labelledby={titleId}>
       <div className="flex min-w-0 items-center justify-between gap-2">
-        <h4 className="min-w-0 break-words text-sm font-semibold text-foreground">{data.title}</h4>
+        <h4 id={titleId} className="min-w-0 break-words text-sm font-semibold text-foreground">{data.title}</h4>
+        <div className="flex shrink-0 items-center gap-1">
         <AgentButton
           variant="icon"
           size="icon-xs"
@@ -265,6 +267,8 @@ export default function Interactive3DBlock({
         >
           <RotateCcw className="size-3" />
         </AgentButton>
+          {fullscreenButton}
+        </div>
       </div>
 
       <canvas
@@ -289,10 +293,10 @@ export default function Interactive3DBlock({
         }}
         onPointerCancel={() => { dragRef.current = null; }}
         onLostPointerCapture={() => { dragRef.current = null; }}
-        className="block h-[220px] w-full cursor-grab rounded-md active:cursor-grabbing touch-none"
+        className="block h-[var(--simulation-viewport-height,220px)] w-full cursor-grab rounded-md active:cursor-grabbing touch-none"
       />
 
       <InteractiveParameterControls title={data.title} sliders={data.sliders} params={params} onChange={setParams} />
-    </div>
-  );
+  </section>}
+  </InteractiveVisualFrame>;
 }

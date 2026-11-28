@@ -1,5 +1,9 @@
 .ipe-simulation { min-width: 0; color: var(--foreground); }
 .ipe-simulation .visual-toolbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.5rem; margin-bottom:.5rem; font-size:.75rem; }
+.ipe-simulation .response-view-options { border:0; padding:0; margin:0 0 .5rem; min-width:0; }
+.ipe-simulation .response-view-options legend { padding:0; margin-bottom:.25rem; color:var(--muted-foreground); font-size:.75rem; }
+.ipe-simulation .response-view-options > div { display:flex; flex-wrap:wrap; gap:.25rem; }
+.ipe-simulation .response-view-options button[aria-pressed="true"] { color:var(--primary); background:var(--surface-subtle); }
 .ipe-simulation .visual-stage { min-width:0; }
 .ipe-simulation .science-svg { display:block; width:100%; height:auto; overflow:visible; }
 .ipe-simulation .science-svg { font-family:var(--font-sans); font-size:17px; fill:var(--foreground); }

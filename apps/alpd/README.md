@@ -2,6 +2,12 @@
 
 Paket Indonesia dan Inggris ini memuat delapan bab silabus, latihan, dan 15 pembahasan soal pilihan dari 2023 sampai 2025. App memakai UI, navigasi, dan Tutor AI bersama dari `@tutor/core`. Kumpulan soal ini merupakan pilihan untuk belajar, bukan salinan lengkap semua soal yang terkait silabus.
 
+## Alur pembahasan matematika
+
+ALPD memakai `analysisFormat: 'mathematics'`: **Soal → Pembahasan → Jawaban dan pemeriksaan**. Langkah mengikuti subsoal dan metode matematika, baik hitungan maupun bukti. Catatan memuat syarat yang perlu, seperti domain, determinan tak nol, normalisasi, dan kondisi awal. Visual membantu membaca konsep atau hasil.
+
+Format **Known → Find → Schematic → Given Data → Engineering Models → Analysis** berlaku untuk mata kuliah energi, bukan ALPD. Materi, latihan, dan Tutor AI ALPD mengikuti alur matematika yang sama.
+
 ## Pilihan soal dan sumber
 
 Audit pada 29 November 2026 memeriksa isi tujuh folder sumber. Semua 15 soal yang masuk paket cocok dengan nomor, data, dan subsoal pada naskah asli. Nomor halaman mengikuti urutan halaman PDF, mulai dari 1; foto UTS memiliki satu halaman.

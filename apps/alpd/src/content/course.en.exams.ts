@@ -14,8 +14,10 @@ export const enExams: Record<string, Record<string, LessonTranslation>> = {
       ],
       statement: tex`Given the following set of vectors (15%):
 $$S = \{(6, -2, 4),\; (1, 0, -2),\; (5, -1, -2)\}$$
-a. Show and determine whether the set above is linearly dependent or independent.
-b. Determine a basis that can be used to define the set above.`,
+
+**a.** Show and determine whether the set above is linearly dependent or independent.
+
+**b.** Determine a basis that can be used to define the set above.`,
       given: [
         tex`$\mathbf{v}_1=(6,-2,4)$`,
         tex`$\mathbf{v}_2=(1,0,-2)$`,
@@ -96,9 +98,12 @@ Another basis of the same plane is $\{(1,0,-2),(0,1,-8)\}$. You can obtain it fr
       ],
       statement: tex`Given the following system of linear equations (35%):
 $$\begin{bmatrix}2 & -6 & 2\\ 2 & -4 & 5\\ 1 & -1 & -5\end{bmatrix}\begin{bmatrix}x_1\\ x_2\\ x_3\end{bmatrix} = \begin{bmatrix}2 - 2x_1\\ -1 + x_3\\ -3x_2\end{bmatrix}$$
-a. Compute the solution using Elementary Row Operations (ERO).
-b. Compute the solution using LU decomposition.
-c. Compute the determinant of the coefficient matrix based on the procedure taken in (a).`,
+
+**a.** Compute the solution using Elementary Row Operations (ERO).
+
+**b.** Compute the solution using LU decomposition.
+
+**c.** Compute the determinant of the coefficient matrix based on the procedure taken in (a).`,
       given: [
         tex`Equation 1: $2x_1-6x_2+2x_3=2-2x_1$`,
         tex`Equation 2: $2x_1-4x_2+5x_3=-1+x_3$`,
@@ -111,15 +116,19 @@ c. Compute the determinant of the coefficient matrix based on the procedure take
       steps: [
         {
           id: 'wf24u1-s1',
-          title: 'Rearrange into standard form Ax = b',
+          title: 'Rearrange the system into matrix form',
           content: tex`Before elimination, collect every unknown on the left:
 - Equation 1: $(2+2)x_1-6x_2+2x_3=2$.
 - Equation 2: $2x_1-4x_2+(5-1)x_3=-1$.
 - Equation 3: $x_1+(-1+3)x_2-5x_3=0$.
 
 Now the right-hand side contains constants only:
-$$A=\begin{bmatrix}4&-6&2\\2&-4&4\\1&2&-5\end{bmatrix},\qquad
-\mathbf b=\begin{bmatrix}2\\-1\\0\end{bmatrix}.$$
+
+$$
+A=\begin{bmatrix}4&-6&2\\2&-4&4\\1&2&-5\end{bmatrix},\qquad
+\mathbf b=\begin{bmatrix}2\\-1\\0\end{bmatrix}.
+$$
+
 We use this collected matrix for all three parts.`,
           hint: 'Every variable term must reside in $A\\mathbf{x}$ before elimination.',
           rationale: {
@@ -154,8 +163,12 @@ Work upward from the last row:
           id: 'wf24u1-s3',
           title: 'Form LU decomposition and solve (Answer b)',
           content: tex`Keep the elimination multipliers $\ell_{21}=1/2$, $\ell_{31}=1/4$, and $\ell_{32}=-7/2$. They give $A=LU$:
-$$L=\begin{bmatrix}1&0&0\\1/2&1&0\\1/4&-7/2&1\end{bmatrix},\qquad
-U=\begin{bmatrix}4&-6&2\\0&-1&3\\0&0&5\end{bmatrix}.$$
+
+$$
+L=\begin{bmatrix}1&0&0\\1/2&1&0\\1/4&-7/2&1\end{bmatrix},\qquad
+U=\begin{bmatrix}4&-6&2\\0&-1&3\\0&0&5\end{bmatrix}.
+$$
+
 First solve $L\mathbf y=\mathbf b$:
 - $y_1=2$.
 - $\frac12(2)+y_2=-1$, so $y_2=-2$.
@@ -169,7 +182,7 @@ Back-substitution gives $(x_1,x_2,x_3)=(-5/2,-5/2,-3/2)$, matching part (a).`,
         },
         {
           id: 'wf24u1-s4',
-          title: 'Compute det(A) from U (Answer c)',
+          title: 'Compute the determinant from the triangular matrix (Answer c)',
           content: tex`Our row operations only added multiples of other rows. We did not swap or scale any rows, so they preserve the determinant:
 $$\det(A)=\det(U)=u_{11}u_{22}u_{33}=(4)(-1)(5)=-20.$$
 You can also check this from $A=LU$: the unit diagonal of $L$ gives $\det(L)=1$, so $\det(A)=\det(L)\det(U)=\det(U)$.`,
@@ -203,7 +216,7 @@ Calculate $T_1, T_2,$ and $T_3$ using **Gaussian Elimination**.`,
       steps: [
         {
           id: 'ms23u1-s1',
-          title: 'Form augmented matrix and swap R1 and R2 for unit pivot',
+          title: 'Form the augmented matrix and choose a unit pivot',
           content: tex`The coefficient of $T_1$ is $1$ in the second equation, so use that row first. Swap $R_1$ and $R_2$ in the augmented matrix:
 $$\left[\begin{array}{ccc|c}1&2&4&2.4\\5&6&5&7.0\\4&2&0&4.0\end{array}\right].$$
 The unknown order stays $(T_1,T_2,T_3)$. Only the equation order changes.`,
@@ -252,8 +265,10 @@ Thus $(T_1,T_2,T_3)\approx(0.9231,0.1538,0.2923)$. As a check, the original thir
       ],
       statement: tex`Observe the following system of linear equations (15%):
 $$(s + 2)X_1 + 2sX_2 = F_1,\qquad (s^2 - 4)X_1 - 6X_2 = F_2$$
-a. Determine $X_1$ and $X_2$ as functions of $F_1$ and $F_2$.
-b. Determine the function $X_2 / F_1$.`,
+
+**a.** Determine $X_1$ and $X_2$ as functions of $F_1$ and $F_2$.
+
+**b.** Determine the function $X_2 / F_1$.`,
       given: [
         tex`$(s+2)X_1+2sX_2=F_1$`,
         tex`$(s^2-4)X_1-6X_2=F_2$`,
@@ -263,22 +278,26 @@ b. Determine the function $X_2 / F_1$.`,
       steps: [
         {
           id: 'wf24u3-s1',
-          title: 'Compute and factor the main determinant Δ(s)',
+          title: 'Compute and factor the main determinant',
           content: tex`Write the coefficient matrix, then factor $s^2-4$:
 $$A(s)=\begin{bmatrix}s+2&2s\\s^2-4&-6\end{bmatrix},\qquad s^2-4=(s-2)(s+2).$$
 Its determinant is
-$$\begin{aligned}
+
+$$
+\begin{aligned}
 \Delta(s)&=-6(s+2)-2s(s^2-4)\\
 &=-2(s+2)\big[3+s(s-2)\big]\\
 &=-2(s+2)(s^2-2s+3)=-2(s^3-s+6).
-\end{aligned}$$
+\end{aligned}
+$$
+
 Cramer's rule gives a unique solution when $\Delta(s)\ne0$.`,
           hint: 'Factoring $(s+2)$ early simplifies cancellation.',
           rationale: { whyThisMethod: 'Reveals the common factor $(s+2)$ directly.', commonPitfall: tex`Factor $s^2-4=(s-2)(s+2)$ before simplifying the determinant.` },
         },
         {
           id: 'wf24u3-s2',
-          title: 'Apply Cramer’s Rule for X1 and X2 (Answer a)',
+          title: 'Apply Cramer’s rule to both unknowns (Answer a)',
           content: tex`Replace one coefficient column at a time with the right-hand side:
 $$\Delta_1=\det\begin{bmatrix}F_1&2s\\F_2&-6\end{bmatrix}=-2(3F_1+sF_2),$$
 $$\Delta_2=\det\begin{bmatrix}s+2&F_1\\(s-2)(s+2)&F_2\end{bmatrix}=(s+2)[F_2-(s-2)F_1].$$
@@ -291,16 +310,20 @@ We canceled $s+2$ in the second expression under the existing condition $\Delta(
         },
         {
           id: 'wf24u3-s3',
-          title: 'Evaluate X2 / F1 (Answer b)',
+          title: 'Find the output-to-input ratio (Answer b)',
           content: tex`The ratio measures the output caused by input $F_1$ alone, so set $F_2=0$:
-$$X_2=\frac{s-2}{2(s^2-2s+3)}F_1,\qquad
-\frac{X_2}{F_1}=\frac{s-2}{2(s^2-2s+3)}.$$
+
+$$
+X_2=\frac{s-2}{2(s^2-2s+3)}F_1,\qquad
+\frac{X_2}{F_1}=\frac{s-2}{2(s^2-2s+3)}.
+$$
+
 The derivation uses the nonzero-determinant condition. For complex $s$, the excluded values are $s=-2$ and $s=1\pm i\sqrt2$.`,
           hint: 'Transfer function uses single input $F_1$ with $F_2=0$.',
           rationale: { whyThisMethod: 'Standard single-input transfer function definition.', commonPitfall: tex`Set $F_2=0$ and retain the nonzero-determinant condition used in deriving the ratio.` },
         },
       ],
-      finalAnswer: tex`(a) $X_1 = \frac{3F_1 + sF_2}{s^3 - s + 6}$, $X_2 = \frac{(s-2)F_1 - F_2}{2(s^2 - 2s + 3)}$; (b) $\frac{X_2}{F_1} = \frac{s-2}{2(s^2-2s+3)}$.`,
+      finalAnswer: tex`(a) $X_1 = \frac{3F_1 + sF_2}{s^3 - s + 6}$, $X_2 = \frac{(s-2)F_1 - F_2}{2(s^2 - 2s + 3)}$; (b) $\frac{X_2}{F_1} = \frac{s-2}{2(s^2-2s+3)}$. These results use $\Delta(s)\ne0$; for the ratio in (b), set $F_2=0$.`,
       takeaway: 'Cramer’s Rule paired with factoring is ideal for $2\\times 2$ Laplace-domain linear systems.',
     },
   },
@@ -316,10 +339,14 @@ The derivation uses the nonzero-determinant condition. For complex $s$, the excl
         tex`We normalize the eigenvectors, so the exact matrix $P$ is orthogonal: $P^{-1}=P^T$ and $\vec{y}=P^T\vec{x}$.`,
       ],
       statement: tex`Consider $Q(\vec{x}) = \vec{x}^T A \vec{x}$ where $A = \begin{bmatrix}4 & -1 & -2\\ 5 & -5 & 2\\ 2 & 4 & 7\end{bmatrix}$ (35%):
-a. Determine the quadratic formulation $Q(x)$.
-b. For the symmetric matrix $B$ giving the same $Q(x) = x^T B x$, determine the eigenvalues and eigenvectors of $B$ (one eigenvalue is $-6.08$).
-c. Diagonalize $B$, show the coordinate transformation, and write $Q(\vec{y}) = \vec{y}^T D \vec{y}$.
-d. Compute $Q(x)$ for $\vec{x} = [3, 0, -1]^T$ and show the same value using $Q(y)$.`,
+
+**a.** Determine the quadratic formulation $Q(x)$.
+
+**b.** For the symmetric matrix $B$ giving the same $Q(x) = x^T B x$, determine the eigenvalues and eigenvectors of $B$ (one eigenvalue is $-6.08$).
+
+**c.** Diagonalize $B$, show the coordinate transformation, and write $Q(\vec{y}) = \vec{y}^T D \vec{y}$.
+
+**d.** Compute $Q(x)$ for $\vec{x} = [3, 0, -1]^T$ and show the same value using $Q(y)$.`,
       given: [
         tex`$A=\begin{bmatrix}4&-1&-2\\5&-5&2\\2&4&7\end{bmatrix}$`,
         tex`Exam hint: one eigenvalue of $B$ is $\lambda_1\approx-6.08$`,
@@ -333,7 +360,7 @@ d. Compute $Q(x)$ for $\vec{x} = [3, 0, -1]^T$ and show the same value using $Q(
       steps: [
         {
           id: 'wf24u2-s1',
-          title: 'Expand Q(x) and form symmetric B (Answer a)',
+          title: 'Expand the quadratic form and form its symmetric matrix (Answer a)',
           content: tex`In $\vec{x}^TA\vec{x}$, each pair of off-diagonal entries contributes to the same cross term:
 $$Q(\vec{x})=4x_1^2+(-1+5)x_1x_2+(-2+2)x_1x_3-5x_2^2+(2+4)x_2x_3+7x_3^2.$$
 Combining terms gives
@@ -361,13 +388,17 @@ The exact roots sum to $6$ and multiply to $-204$. Four-decimal values instead g
         },
         {
           id: 'wf24u2-s3',
-          title: 'Unit eigenvectors, orthogonal P, and Q(y) (Answers b & c)',
+          title: 'Normalize eigenvectors and change coordinates (Answers b and c)',
           content: tex`From rows 1 and 3 of $(B-\lambda_i I)\mathbf v_i=\mathbf0$, we get
 $$v_1=\frac{2}{\lambda_i-4}v_2,\qquad v_3=\frac{3}{\lambda_i-7}v_2.$$
 Choose a nonzero $v_2$, then divide each vector by its length. One set of unit eigenvectors is
-$$\hat{\mathbf v}_1\approx\begin{bmatrix}0.1898\\-0.9570\\0.2194\end{bmatrix},\quad
+
+$$
+\hat{\mathbf v}_1\approx\begin{bmatrix}0.1898\\-0.9570\\0.2194\end{bmatrix},\quad
 \hat{\mathbf v}_2\approx\begin{bmatrix}0.9731\\0.1536\\-0.1717\end{bmatrix},\quad
-\hat{\mathbf v}_3\approx\begin{bmatrix}0.1306\\0.2461\\0.9604\end{bmatrix}.$$
+\hat{\mathbf v}_3\approx\begin{bmatrix}0.1306\\0.2461\\0.9604\end{bmatrix}.
+$$
+
 Set $P=[\hat{\mathbf v}_1\;\hat{\mathbf v}_2\;\hat{\mathbf v}_3]$ and $D=\operatorname{diag}(\lambda_1,\lambda_2,\lambda_3)$. The exact vectors give $P^TP=I$ and $B=PDP^T$; the displayed vectors approximate these identities.
 
 With $\vec{x}=P\vec{y}$, we have $\vec{y}=P^T\vec{x}$ and
@@ -377,13 +408,17 @@ $$Q(\vec{y})=\vec{y}^TD\vec{y}\approx-6.0845y_1^2+4.3157y_2^2+7.7687y_3^2.$$`,
         },
         {
           id: 'wf24u2-s4',
-          title: 'Evaluate Q(x) and verify Q(y) at [3, 0, -1]^T (Answer d)',
+          title: 'Check the quadratic value in both coordinate systems (Answer d)',
           content: tex`At $\vec{x}=[3,0,-1]^T$, direct substitution gives the exact value
 $$Q(\vec{x})=4(3)^2+7(-1)^2=43.$$
 Using the four-decimal vectors for $\vec{y}=P^T\vec{x}$ gives
 $$y_1\approx0.1898(3)-0.2194=0.3500,$$
-$$y_2\approx0.9731(3)+0.1717=3.0910,\qquad
-y_3\approx0.1306(3)-0.9604=-0.5686.$$
+
+$$
+y_2\approx0.9731(3)+0.1717=3.0910,\qquad
+y_3\approx0.1306(3)-0.9604=-0.5686.
+$$
+
 The rounded calculation is
 $$Q(\vec{y})\approx-6.0845(0.3500)^2+4.3157(3.0910)^2+7.7687(-0.5686)^2\approx42.9997.$$
 The exact equality follows from the coordinate change:
@@ -406,9 +441,12 @@ The small numerical difference comes from rounding, not a change in the quadrati
       known: 'Three single-ODE IVPs requiring three specific analytical methods.',
       assumptions: ['Solutions evaluated for $t \\ge 0$ satisfying all initial conditions.'],
       statement: tex`Compute the solutions using the suggested methods (30%):
-a. $\dfrac{dy}{dt} + 3y = 9t,\; y(0) = 2$ *(integrating factor)*
-b. $\dfrac{d^2y}{dt^2} + 5\dfrac{dy}{dt} - 14y = e^{2t},\; y(0)=1,\; y'(0)=2$ *(undetermined coefficients)*
-c. $\dfrac{d^2y}{dt^2} + 9y = 2t,\; y(0)=0,\; y'(0)=1$ *(variation of parameters)*`,
+
+**a.** $\dfrac{dy}{dt} + 3y = 9t,\; y(0) = 2$ *(integrating factor)*
+
+**b.** $\dfrac{d^2y}{dt^2} + 5\dfrac{dy}{dt} - 14y = e^{2t},\; y(0)=1,\; y'(0)=2$ *(undetermined coefficients)*
+
+**c.** $\dfrac{d^2y}{dt^2} + 9y = 2t,\; y(0)=0,\; y'(0)=1$ *(variation of parameters)*`,
       given: [
         tex`(a) $y'+3y=9t$, $y(0)=2$`,
         tex`(b) $y''+5y'-14y=e^{2t}$, $y(0)=1$, $y'(0)=2$`,
@@ -419,7 +457,7 @@ c. $\dfrac{d^2y}{dt^2} + 9y = 2t,\; y(0)=0,\; y'(0)=1$ *(variation of parameters
       steps: [
         {
           id: 'wf25f1-s1',
-          title: 'Part (a): Integrating factor for y\' + 3y = 9t',
+          title: 'Part (a): Apply the integrating factor',
           content: tex`We want the left side to become a derivative of a product. Choose the integrating factor $\mu(t)=e^{\int3\,dt}=e^{3t}$:
 $$\frac{d}{dt}(e^{3t}y)=9te^{3t}.$$
 Integration by parts gives $\int9te^{3t}\,dt=(3t-1)e^{3t}+C$. Divide by $e^{3t}$:
@@ -453,7 +491,7 @@ $$y(t)=\frac1{81}e^{-7t}+\frac{80}{81}e^{2t}+\frac19te^{2t}.$$`,
         },
         {
           id: 'wf25f1-s3',
-          title: 'Part (c): Variation of parameters for y\'\' + 9y = 2t',
+          title: 'Part (c): Apply variation of parameters',
           content: tex`The homogeneous basis is $y_1=\cos(3t)$ and $y_2=\sin(3t)$. Its Wronskian is
 $$W=\det\begin{bmatrix}\cos3t&\sin3t\\-3\sin3t&3\cos3t\end{bmatrix}=3.$$
 For variation of parameters, set $y_p=u_1y_1+u_2y_2$:
@@ -477,8 +515,10 @@ $$y(t)=\frac29t+\frac7{27}\sin(3t).$$`,
       known: 'Two complex-root second-order IVPs with constant forcing.',
       assumptions: ['Uses standard Laplace pairs from page 2 of the WF2102 Final 2025 paper.'],
       statement: tex`Solve using the suggested methods (20%):
-a. $\ddot{x} + 4\dot{x} + 5x = 8;\; x(0)=10,\; \dot{x}(0)=4$ *(Laplace transform)*
-b. $\ddot{x} - 2\dot{x} + 10x = 5;\; x(0)=1,\; \dot{x}(0)=1$ *(candidate of solution)*`,
+
+**a.** $\ddot{x} + 4\dot{x} + 5x = 8;\; x(0)=10,\; \dot{x}(0)=4$ *(Laplace transform)*
+
+**b.** $\ddot{x} - 2\dot{x} + 10x = 5;\; x(0)=1,\; \dot{x}(0)=1$ *(candidate of solution)*`,
       given: [
         tex`(a) $\ddot{x}+4\dot{x}+5x=8$, $x(0)=10$, $\dot{x}(0)=4$`,
         tex`(b) $\ddot{x}-2\dot{x}+10x=5$, $x(0)=1$, $\dot{x}(0)=1$`,
@@ -494,8 +534,12 @@ $$(s^2X-10s-4)+4(sX-10)+5X=\frac8s.$$
 Collect $X$:
 $$(s^2+4s+5)X=10s+44+\frac8s.$$
 For partial fractions, write
-$$X=\frac{10s^2+44s+8}{s(s^2+4s+5)}
-=\frac As+\frac{Bs+C}{s^2+4s+5}.$$
+
+$$
+X=\frac{10s^2+44s+8}{s(s^2+4s+5)}
+=\frac As+\frac{Bs+C}{s^2+4s+5}.
+$$
+
 Matching numerator coefficients gives $5A=8$, $A+B=10$, and $4A+C=44$. Therefore
 $$A=\frac85,\qquad B=\frac{42}5,\qquad C=\frac{188}5.$$`,
           hint: 'Include $-4x(0) = -40$ from $4\\dot{x}$.',
@@ -515,7 +559,7 @@ Check $x(0)=(8+42)/5=10$ and $\dot{x}(0)=-2(42/5)+104/5=4$. Substitution into th
         },
         {
           id: 'wf25f2-s3',
-          title: 'Part (b): Candidate solution for x\'\' - 2x\' + 10x = 5',
+          title: 'Part (b): Find a candidate solution',
           content: tex`Try $x=e^{rt}$ for the homogeneous equation:
 $$r^2-2r+10=0,\qquad r=1\pm3i.$$
 Thus $x_h=e^t(C_1\cos3t+C_2\sin3t)$. For constant forcing $5$, try a constant $x_p=K$. Substitution gives $10K=5$, so $K=1/2$.
@@ -549,7 +593,7 @@ Solve without Laplace transform: $\ddot{x} + 6\dot{x} + 9x = 4e^{-3t}$, $x(0) = 
       steps: [
         {
           id: 'ms23f1-s1',
-          title: 'Homogeneous solution for repeated root r = -3',
+          title: 'Find the homogeneous solution for a repeated root',
           content: tex`Try $x=e^{rt}$ in the homogeneous equation:
 $$r^2+6r+9=(r+3)^2=0.$$
 The root $r=-3$ occurs twice. Two independent solutions are $e^{-3t}$ and $te^{-3t}$, giving
@@ -560,13 +604,21 @@ The extra factor $t$ keeps the second function independent of the first.`,
         },
         {
           id: 'ms23f1-s2',
-          title: 'Multiplicity-2 modification guess x_p = A t^2 e^{-3t}',
+          title: 'Adjust the trial solution for a repeated root',
           content: tex`Both $e^{-3t}$ and $te^{-3t}$ already lie in $x_h$, so try $x_p=At^2e^{-3t}$.
-$$\dot{x}_p=A(2t-3t^2)e^{-3t},\qquad
-\ddot{x}_p=A(2-12t+9t^2)e^{-3t}.$$
+
+$$
+\dot{x}_p=A(2t-3t^2)e^{-3t},\qquad
+\ddot{x}_p=A(2-12t+9t^2)e^{-3t}.
+$$
+
 Substitute these expressions:
-$$\ddot{x}_p+6\dot{x}_p+9x_p
-=A[(2-12t+9t^2)+6(2t-3t^2)+9t^2]e^{-3t}.$$
+
+$$
+\ddot{x}_p+6\dot{x}_p+9x_p
+=A[(2-12t+9t^2)+6(2t-3t^2)+9t^2]e^{-3t}.
+$$
+
 The terms containing $t$ and $t^2$ cancel, leaving $2Ae^{-3t}=4e^{-3t}$. Hence $A=2$.`,
           hint: 'Both $e^{-3t}$ and $te^{-3t}$ lie in $x_h$.',
           rationale: { whyThisMethod: 'Multiplying by $t^2$ clears both homogeneous modes.', commonPitfall: tex`The trial $Ate^{-3t}$ still belongs to the homogeneous solution and gives a zero left-hand side.` },
@@ -580,7 +632,7 @@ The terms containing $t$ and $t^2$ cancel, leaving $2Ae^{-3t}=4e^{-3t}$. Hence $
         },
         {
           id: 'ms23f1-s3',
-          title: 'Apply initial conditions to x_h + x_p',
+          title: 'Apply initial conditions to the total solution',
           content: tex`The total solution is $x=(C_1+C_2t+2t^2)e^{-3t}$. The condition $x(0)=0$ gives $C_1=0$.
 With that value,
 $$\dot{x}=(C_2+4t-3C_2t-6t^2)e^{-3t}.$$
@@ -602,8 +654,9 @@ Its initial value and initial derivative both vanish. Substitution into the ODE 
       assumptions: ['Laplace integral evaluated for $s > 0$.'],
       statement: tex`**Source course:** MS2102 Basic Engineering Analysis (**2019 Curriculum**): Final 6 December 2023, No. 2 (25%).
 
-a. Find the Laplace transform of $x(t)$ given by the line from $(0,5)$ to $(5,10)$ on $0\le t\le 5$, and $0$ for $t > 5$.
-b. Using Laplace transform, solve $\dot{x} + 6x = 5$, $x(0) = 0$.`,
+**a.** Find the Laplace transform of $x(t)$ given by the line from $(0,5)$ to $(5,10)$ on $0\le t\le 5$, and $0$ for $t > 5$.
+
+**b.** Using Laplace transform, solve $\dot{x} + 6x = 5$, $x(0) = 0$.`,
       given: [
         tex`(a) $x(t)=5+t$ for $0\le t\le5$, and $x(t)=0$ for $t>5$`,
         tex`(b) $\dot{x}+6x=5$, $x(0)=0$`,
@@ -613,21 +666,29 @@ b. Using Laplace transform, solve $\dot{x} + 6x = 5$, $x(0) = 0$.`,
       steps: [
         {
           id: 'ms23f2-s1',
-          title: 'Part (a): Direct Laplace integral on [0, 5]',
+          title: 'Part (a): Evaluate the Laplace integral',
           content: tex`The line's slope is $(10-5)/(5-0)=1$, so $x(t)=5+t$ on $[0,5]$. Outside that interval, the function vanishes.
 The Laplace integral therefore ends at $5$:
-$$X(s)=\int_0^5(5+t)e^{-st}\,dt
-=\left[-\frac{5+t}{s}e^{-st}-\frac1{s^2}e^{-st}\right]_0^5.$$
+
+$$
+X(s)=\int_0^5(5+t)e^{-st}\,dt
+=\left[-\frac{5+t}{s}e^{-st}-\frac1{s^2}e^{-st}\right]_0^5.
+$$
+
 Evaluate the endpoints:
-$$X(s)=\frac5s+\frac1{s^2}-\left(\frac{10}s+\frac1{s^2}\right)e^{-5s}
-=\frac{5s+1-(10s+1)e^{-5s}}{s^2}.$$
+
+$$
+X(s)=\frac5s+\frac1{s^2}-\left(\frac{10}s+\frac1{s^2}\right)e^{-5s}
+=\frac{5s+1-(10s+1)e^{-5s}}{s^2}.
+$$
+
 For a step-function check, write $x(t)=(5+t)[u_s(t)-u_s(t-5)]$. The shifted term uses $5+t=10+(t-5)$.`,
           hint: 'Upper limit truncates cleanly at $t=5$.',
           rationale: { whyThisMethod: 'Direct integration avoids shifting-algebra sign mistakes.', commonPitfall: tex`For a time shift, $(5+t)u_s(t-5)=[10+(t-5)]u_s(t-5)$; the shifted constant is $10$.` },
         },
         {
           id: 'ms23f2-s2',
-          title: 'Part (b): Laplace transform and inversion for x\' + 6x = 5',
+          title: 'Part (b): Apply the Laplace transform and invert',
           content: tex`Apply the derivative rule with $x(0)=0$:
 $$sX(s)-0+6X(s)=\frac5s,\qquad X(s)=\frac5{s(s+6)}.$$
 Split the two simple poles:
@@ -647,7 +708,7 @@ Check $x(0)=0$, $\dot{x}+6x=5$, and the long-time limit $x\to5/6$.`,
       source: 'MS2202 System Dynamics (2019 Curriculum) · Midterm 1 2024 No. 2',
       tags: ['MS2202', '2019 Curriculum', 'single ODE', 'undetermined coefficients'],
       known: 'Constant-coefficient ODE $\\ddot{x}+4\\dot{x}+4x=2\\sin(3t)$ to be solved without Laplace transform.',
-      assumptions: ['Sinusoidal particular guess includes both $\\cos(3t)$ and $\\sin(3t)$.'],
+      assumptions: ['The trial particular solution includes both sine and cosine because the first-derivative term couples them.'],
       statement: tex`**Source course:** MS2202 System Dynamics (**2019 Curriculum**): Midterm 1 (3 April 2024), No. 2 (10%).
 
 Without using Laplace transform, determine the general solution $x(t)$ for $\ddot{x} + 4\dot{x} + 4x = 2\sin(3t)$.`,
@@ -694,7 +755,7 @@ No initial conditions are given, so $C_1$ and $C_2$ remain arbitrary. Substituti
         },
       ],
       finalAnswer: tex`$x(t) = (C_1 + C_2 t)e^{-2t} - \frac{24}{169}\cos(3t) - \frac{10}{169}\sin(3t)$.`,
-      takeaway: 'Whenever damping ($\\dot{x}$) is present, sinusoidal forcing always requires both sine and cosine in $x_p$.',
+      takeaway: 'The first-derivative term couples sine and cosine, so the trial particular solution includes both. The denominator $169 = (-5)^2 + 12^2$ is the determinant of the linear system for the coefficients $A$ and $B$.',
     },
     'alpd-dinsis-uts1-24-q3': {
       title: 'MS2202 (2019 Curriculum) Midterm 1 2024 No. 3: Transfer function & Laplace step response',
@@ -705,8 +766,10 @@ No initial conditions are given, so $C_1$ and $C_2$ remain arbitrary. Substituti
       statement: tex`**Source course:** MS2202 System Dynamics (**2019 Curriculum**): Midterm 1 (3 April 2024), No. 3 (15%).
 
 Given $\ddot{x} + 4\dot{x} + 3x = f(t)$:
-a. Find the transfer function $G(s) = X(s)/F(s)$.
-b. Use Laplace transform to obtain $x(t)$ with $x(0)=1$, $\dot{x}(0)=0$, and unit-step $f(t)$.`,
+
+**a.** Find the transfer function $G(s) = X(s)/F(s)$.
+
+**b.** Use Laplace transform to obtain $x(t)$ with $x(0)=1$, $\dot{x}(0)=0$, and unit-step $f(t)$.`,
       given: [
         tex`$\ddot{x}+4\dot{x}+3x=f(t)$`,
         tex`$x(0)=1,\quad\dot{x}(0)=0,\quad f(t)=u_s(t),\quad F(s)=1/s$`,
@@ -716,7 +779,7 @@ b. Use Laplace transform to obtain $x(t)$ with $x(0)=1$, $\dot{x}(0)=0$, and uni
       steps: [
         {
           id: 'ds24u1q3-s1',
-          title: 'Part (a): Transfer function G(s)',
+          title: 'Part (a): Find the transfer function',
           content: tex`A transfer function describes the response with zero initial conditions. Under that condition, the Laplace transform gives
 $$(s^2+4s+3)X(s)=F(s).$$
 Therefore
@@ -731,12 +794,20 @@ We include the nonzero initial value only when finding the total response in par
           content: tex`Insert $x(0)=1$, $\dot{x}(0)=0$, and $F(s)=1/s$:
 $$(s^2X-s)+4(sX-1)+3X=\frac1s.$$
 After collecting terms,
-$$X(s)=\frac{s^2+4s+1}{s(s+1)(s+3)}
-=\frac As+\frac B{s+1}+\frac C{s+3}.$$
+
+$$
+X(s)=\frac{s^2+4s+1}{s(s+1)(s+3)}
+=\frac As+\frac B{s+1}+\frac C{s+3}.
+$$
+
 Evaluate each numerator after canceling its corresponding pole:
-$$A=\frac{1}{(1)(3)}=\frac13,\qquad
+
+$$
+A=\frac{1}{(1)(3)}=\frac13,\qquad
 B=\frac{1-4+1}{(-1)(2)}=1,\qquad
-C=\frac{9-12+1}{(-3)(-2)}=-\frac13.$$
+C=\frac{9-12+1}{(-3)(-2)}=-\frac13.
+$$
+
 Thus
 $$x(t)=\frac13+e^{-t}-\frac13e^{-3t}.$$
 The solution gives $x(0)=1$, $\dot{x}(0)=0$, and $\ddot{x}+4\dot{x}+3x=1$ for $t>0$.`,
@@ -758,8 +829,10 @@ The solution gives $x(0)=1$, $\dot{x}(0)=0$, and $\ddot{x}+4\dot{x}+3x=1$ for $t
       assumptions: ['Hidden $-2x_2$ term on the RHS is moved into $A$ before diagonalizing.'],
       statement: tex`Consider the system of ODEs (25%):
 $$\dot{x}_1 - 3x_1 - 4x_2 = e^{2t}(3 - 2e^{-2t}x_2),\qquad \dot{x}_2 - 2x_1 - 3x_2 = 2t,\qquad \vec{x}(0) = [-1\;\; 1]^T$$
-b. Form $e^{At}$ using matrix diagonalization.
-c. Compute the homogeneous solution of the system.`,
+
+**b.** Form $e^{At}$ using matrix diagonalization.
+
+**c.** Compute the homogeneous solution of the system.`,
       given: [
         tex`$\dot{x}_1-3x_1-4x_2=e^{2t}(3-2e^{-2t}x_2)$`,
         tex`$\dot{x}_2-2x_1-3x_2=2t$`,
@@ -774,11 +847,20 @@ c. Compute the homogeneous solution of the system.`,
           content: tex`Expand the first right-hand side before collecting coefficients:
 $$e^{2t}(3-2e^{-2t}x_2)=3e^{2t}-2x_2.$$
 The term $-2x_2$ changes the coefficient of $x_2$:
-$$\dot{x}_1=3x_1+(4-2)x_2+3e^{2t},\qquad
-\dot{x}_2=2x_1+3x_2+2t.$$
+
+$$
+\dot{x}_1=3x_1+(4-2)x_2+3e^{2t},\qquad
+\dot{x}_2=2x_1+3x_2+2t.
+$$
+
 We obtain $\dot{\vec{x}}=A\vec{x}+\vec{g}(t)$ with
-$$A=\begin{bmatrix}3&2\\2&3\end{bmatrix},\qquad
-\vec{g}(t)=\begin{bmatrix}3e^{2t}\\2t\end{bmatrix}.$$`,
+
+$$
+A=\begin{bmatrix}3&2\\2&3\end{bmatrix},\qquad
+\vec{g}(t)=\begin{bmatrix}3e^{2t}\\2t\end{bmatrix}.
+$$
+
+`,
           hint: 'Distribute $e^{2t}$ to see $e^{2t}e^{-2t}=1$.',
           rationale: { whyThisMethod: 'Reveals the true symmetric coefficient matrix $A$.', commonPitfall: tex`Expand $e^{2t}(3-2e^{-2t}x_2)$ before reading off $a_{12}$. The correct entry is $2$.` },
         },
@@ -788,12 +870,20 @@ $$A=\begin{bmatrix}3&2\\2&3\end{bmatrix},\qquad
           content: tex`The characteristic equation is
 $$\det(A-\lambda I)=(3-\lambda)^2-4=(\lambda-1)(\lambda-5)=0.$$
 For $\lambda_1=1$, the eigenvector equation gives $v_1+v_2=0$; choose $[-1,1]^T$. For $\lambda_2=5$, it gives $v_1=v_2$; choose $[1,1]^T$.
-$$P=\begin{bmatrix}-1&1\\1&1\end{bmatrix},\quad D=\begin{bmatrix}1&0\\0&5\end{bmatrix},\quad
-P^{-1}=\frac12\begin{bmatrix}-1&1\\1&1\end{bmatrix}.$$
+
+$$
+P=\begin{bmatrix}-1&1\\1&1\end{bmatrix},\quad D=\begin{bmatrix}1&0\\0&5\end{bmatrix},\quad
+P^{-1}=\frac12\begin{bmatrix}-1&1\\1&1\end{bmatrix}.
+$$
+
 Multiply $Pe^{Dt}P^{-1}$:
-$$e^{At}=\frac12\begin{bmatrix}-e^t&e^{5t}\\e^t&e^{5t}\end{bmatrix}
+
+$$
+e^{At}=\frac12\begin{bmatrix}-e^t&e^{5t}\\e^t&e^{5t}\end{bmatrix}
 \begin{bmatrix}-1&1\\1&1\end{bmatrix}
-=\frac12\begin{bmatrix}e^{5t}+e^t&e^{5t}-e^t\\e^{5t}-e^t&e^{5t}+e^t\end{bmatrix}.$$
+=\frac12\begin{bmatrix}e^{5t}+e^t&e^{5t}-e^t\\e^{5t}-e^t&e^{5t}+e^t\end{bmatrix}.
+$$
+
 At $t=0$, the result is $I$; its derivative at $t=0$ is $A$.`,
           hint: 'Check $e^{A\\cdot 0} = I$.',
           rationale: { whyThisMethod: 'Diagonalization turns $e^{At}$ into a $2\\times 2$ product.', commonPitfall: tex`Keep the eigenvalue order in $D$ aligned with the eigenvector columns in $P$.` },
@@ -804,9 +894,13 @@ At $t=0$, the result is $I$; its derivative at $t=0$ is $A$.`,
           content: tex`The general homogeneous solution is
 $$\vec{x}_h=c_1\begin{bmatrix}-1\\1\end{bmatrix}e^t+c_2\begin{bmatrix}1\\1\end{bmatrix}e^{5t}.$$
 For the zero-input response with the stated initial vector, multiply by $e^{At}$:
-$$\vec{x}_h(t)=e^{At}\begin{bmatrix}-1\\1\end{bmatrix}
+
+$$
+\vec{x}_h(t)=e^{At}\begin{bmatrix}-1\\1\end{bmatrix}
 =\frac12\begin{bmatrix}-(e^{5t}+e^t)+(e^{5t}-e^t)\\-(e^{5t}-e^t)+(e^{5t}+e^t)\end{bmatrix}
-=\begin{bmatrix}-e^t\\e^t\end{bmatrix}.$$
+=\begin{bmatrix}-e^t\\e^t\end{bmatrix}.
+$$
+
 The initial vector lies entirely along the $\lambda=1$ eigenvector, so the $e^{5t}$ term vanishes in this homogeneous response. The nonzero forcing would add a particular response; part (c) asks only for the homogeneous one.`,
           hint: 'Notice $\\vec{x}(0)$ aligns directly with the $\\lambda_1=1$ eigenvector.',
           rationale: { whyThisMethod: 'Direct multiplication by $e^{At}$ enforces $\\vec{x}_h(0)=\\vec{x}(0)$.', commonPitfall: tex`Write the general homogeneous solution first. The forced system also has a particular response.` },
@@ -822,9 +916,12 @@ The initial vector lies entirely along the $\lambda=1$ eigenvector, so the $e^{5
       known: 'Nonhomogeneous second-order IVP $y\'\' + 2y\' - 15y = 2t$, $y(0)=0, y\'(0)=1$.',
       assumptions: ['Standard state variables $x_1 = y$ and $x_2 = y\'$.'],
       statement: tex`Consider $\dfrac{d^2y}{dt^2} + 2\dfrac{dy}{dt} - 15y = 2t$, $y(0)=0, y'(0)=1$ (25%):
-a. Convert into a first-order system of ODEs.
-b. Compute the fundamental matrix from 4a.
-c. Compute the total solution of the system.`,
+
+**a.** Convert into a first-order system of ODEs.
+
+**b.** Compute the fundamental matrix from 4a.
+
+**c.** Compute the total solution of the system.`,
       given: [
         tex`$y''+2y'-15y=2t$`,
         tex`$y(0)=0,\quad y'(0)=1$`,
@@ -836,16 +933,20 @@ c. Compute the total solution of the system.`,
           id: 'wf25f4-s1',
           title: 'Convert to first-order system (Answer a)',
           content: tex`Choose $x_1=y$ and $x_2=y'$. Then $\dot{x}_1=x_2$, while the original equation gives $\dot{x}_2=15x_1-2x_2+2t$:
-$$\dot{\vec{x}}=\begin{bmatrix}0&1\\15&-2\end{bmatrix}\vec{x}
+
+$$
+\dot{\vec{x}}=\begin{bmatrix}0&1\\15&-2\end{bmatrix}\vec{x}
 +\begin{bmatrix}0\\2t\end{bmatrix},\qquad
-\vec{x}(0)=\begin{bmatrix}0\\1\end{bmatrix}.$$
+\vec{x}(0)=\begin{bmatrix}0\\1\end{bmatrix}.
+$$
+
 The first state tracks $y$ and the second tracks its derivative.`,
           hint: 'Flip signs when moving $2y\' - 15y$ to the RHS.',
           rationale: { whyThisMethod: 'Standard companion-matrix conversion.', commonPitfall: tex`Moving $2y'-15y$ to the right changes both signs.` },
         },
         {
           id: 'wf25f4-s2',
-          title: 'Fundamental matrix Φ(t) (Answer b)',
+          title: 'Form the fundamental matrix (Answer b)',
           content: tex`The characteristic equation is
 $$\det(A-\lambda I)=\lambda^2+2\lambda-15=(\lambda+5)(\lambda-3)=0.$$
 The first eigenvector row gives $v_2=\lambda v_1$. We can therefore choose $[-1,5]^T$ for $\lambda=-5$ and $[1,3]^T$ for $\lambda=3$.
@@ -853,8 +954,13 @@ The first eigenvector row gives $v_2=\lambda v_1$. We can therefore choose $[-1,
 Place the corresponding vector solutions in columns:
 $$\Phi(t)=\begin{bmatrix}-e^{-5t}&e^{3t}\\5e^{-5t}&3e^{3t}\end{bmatrix}.$$
 Its determinant is $-8e^{-2t}\ne0$, so the columns are independent. Since $\Phi(0)\ne I$, normalize it:
-$$e^{At}=\Phi(t)\Phi^{-1}(0)=\frac18
-\begin{bmatrix}5e^{3t}+3e^{-5t}&e^{3t}-e^{-5t}\\15e^{3t}-15e^{-5t}&3e^{3t}+5e^{-5t}\end{bmatrix}.$$`,
+
+$$
+e^{At}=\Phi(t)\Phi^{-1}(0)=\frac18
+\begin{bmatrix}5e^{3t}+3e^{-5t}&e^{3t}-e^{-5t}\\15e^{3t}-15e^{-5t}&3e^{3t}+5e^{-5t}\end{bmatrix}.
+$$
+
+`,
           hint: 'Verify $\\det(\\Phi(0)) = -8 \\neq 0$.',
           rationale: { whyThisMethod: 'Columns are linearly independent homogeneous solutions.', commonPitfall: tex`For a fundamental matrix with $\Phi(0)\ne I$, include $\Phi^{-1}(0)$ in the initial-state term.` },
         },
@@ -864,13 +970,21 @@ $$e^{At}=\Phi(t)\Phi^{-1}(0)=\frac18
           content: tex`First compute the inverse matrix:
 $$\Phi^{-1}(t)=\frac18\begin{bmatrix}-3e^{5t}&e^{5t}\\5e^{-3t}&e^{-3t}\end{bmatrix}.$$
 Multiplication by $\vec{g}(t)=[0,2t]^T$ leaves two scalar integrals:
-$$\vec{u}(t)=\int_0^t\Phi^{-1}(\tau)\vec{g}(\tau)\,d\tau
-=\frac14\begin{bmatrix}\int_0^t\tau e^{5\tau}\,d\tau\\\int_0^t\tau e^{-3\tau}\,d\tau\end{bmatrix}.$$
+
+$$
+\vec{u}(t)=\int_0^t\Phi^{-1}(\tau)\vec{g}(\tau)\,d\tau
+=\frac14\begin{bmatrix}\int_0^t\tau e^{5\tau}\,d\tau\\\int_0^t\tau e^{-3\tau}\,d\tau\end{bmatrix}.
+$$
+
 Integration by parts gives
-$$\vec{u}(t)=\frac14\begin{bmatrix}
+
+$$
+\vec{u}(t)=\frac14\begin{bmatrix}
 \frac{5t-1}{25}e^{5t}+\frac1{25}\\
 -\frac{3t+1}{9}e^{-3t}+\frac19
-\end{bmatrix}.$$
+\end{bmatrix}.
+$$
+
 Now add the initial-state response: $\vec{x}=e^{At}\vec{x}(0)+\Phi(t)\vec{u}(t)$.
 $$y(t)=-\frac2{15}t-\frac4{225}+\frac{11}{72}e^{3t}-\frac{27}{200}e^{-5t},$$
 $$y'(t)=-\frac2{15}+\frac{11}{24}e^{3t}+\frac{27}{40}e^{-5t}.$$
@@ -891,8 +1005,10 @@ At $t=0$, $y=(-32+275-243)/1800=0$ and $y'=(-16+55+81)/120=1$. Differentiation c
       statement: tex`**Source course:** MS2202 System Dynamics (**2019 Curriculum**): Midterm 2 (22 April 2024), No. 5 (15%).
 
 Given $2\ddot{x} + 3\dot{x} + 25x = 3\dot{f}(t)$:
-a. Find the transfer function $G(s)$.
-b. Find the state-space representation ($A, B, C, D$).`,
+
+**a.** Find the transfer function $G(s)$.
+
+**b.** Find the state-space representation ($A, B, C, D$).`,
       given: [
         tex`$2\ddot{x}+3\dot{x}+25x=3\dot{f}(t)$`,
       ],
@@ -901,12 +1017,16 @@ b. Find the state-space representation ($A, B, C, D$).`,
       steps: [
         {
           id: 'ds24u2q5-s1',
-          title: 'Part (a): Transfer function G(s)',
+          title: 'Part (a): Find the transfer function',
           content: tex`For the zero-initial-condition transfer function,
 $$(2s^2+3s+25)X(s)=3sF(s).$$
 Divide both sides by the coefficient polynomial:
-$$G(s)=\frac{X(s)}{F(s)}=\frac{3s}{2s^2+3s+25}
-=\frac{(3/2)s}{s^2+(3/2)s+25/2}.$$
+
+$$
+G(s)=\frac{X(s)}{F(s)}=\frac{3s}{2s^2+3s+25}
+=\frac{(3/2)s}{s^2+(3/2)s+25/2}.
+$$
+
 Dividing all coefficients by $2$ makes the leading denominator coefficient equal to $1$.`,
           hint: 'Normalize the denominator to monic form.',
           rationale: { whyThisMethod: 'Prepares coefficients directly for canonical state-space form.', commonPitfall: tex`Divide the numerator and every denominator coefficient by $2$ when making the denominator monic.` },
@@ -919,9 +1039,13 @@ $$\ddot{z}+\frac32\dot{z}+\frac{25}2z=f(t),\qquad x(t)=\frac32\dot{z}(t).$$
 The auxiliary variable lets us write the state equation using $f$, without $\dot{f}$. Choose $x_1=z$ and $x_2=\dot{z}$:
 $$\dot{x}_1=x_2,\qquad \dot{x}_2=-\frac{25}2x_1-\frac32x_2+f,\qquad x=\frac32x_2.$$
 Thus
-$$A=\begin{bmatrix}0&1\\-25/2&-3/2\end{bmatrix},\quad
+
+$$
+A=\begin{bmatrix}0&1\\-25/2&-3/2\end{bmatrix},\quad
 B=\begin{bmatrix}0\\1\end{bmatrix},\quad
-C=\begin{bmatrix}0&3/2\end{bmatrix},\quad D=[0].$$
+C=\begin{bmatrix}0&3/2\end{bmatrix},\quad D=[0].
+$$
+
 The output $x$ differs from the two-state vector $\vec{x}$. Check the input-output relation:
 $$C(sI-A)^{-1}B=\frac{(3/2)s}{s^2+(3/2)s+25/2}=G(s).$$`,
           hint: 'Check $C(sI-A)^{-1}B = G(s)$.',
@@ -943,9 +1067,12 @@ $$C(sI-A)^{-1}B=\frac{(3/2)s}{s^2+(3/2)s+25/2}=G(s).$$`,
       statement: tex`**Source course:** MS2202 System Dynamics (**2019 Curriculum**): Final (10 June 2024), No. 2 (20%).
 
 Given $\ddot{x} + 5\dot{x} + 6x = \dot{y} + y$:
-a. Find the transfer function.
-b. Find the state-space matrices $A, B, C, D$.
-c. With $x(0)=0, \dot{x}(0)=1, y(0)=0$, use Laplace transform to find $x(t)$ for unit-step $y(t)$.`,
+
+**a.** Find the transfer function.
+
+**b.** Find the state-space matrices $A, B, C, D$.
+
+**c.** With $x(0)=0, \dot{x}(0)=1, y(0)=0$, use Laplace transform to find $x(t)$ for unit-step $y(t)$.`,
       given: [
         tex`$\ddot{x}+5\dot{x}+6x=\dot{y}+y$`,
         tex`As written in the paper: $x(0)=0,\quad\dot{x}(0)=1,\quad y(0)=0,\quad y(t)=u_s(t)$`,
@@ -961,8 +1088,12 @@ $$(s^2+5s+6)X=(s+1)Y,\qquad G(s)=\frac{s+1}{(s+2)(s+3)}.$$
 To form a first-order system, choose an auxiliary variable satisfying
 $$\ddot{z}+5\dot{z}+6z=y,\qquad x=z+\dot{z}.$$
 Set $x_1=z$ and $x_2=\dot{z}$. Then $\dot{x}_1=x_2$, $\dot{x}_2=-6x_1-5x_2+y$, and the output is $x=x_1+x_2$:
-$$A=\begin{bmatrix}0&1\\-6&-5\end{bmatrix},\quad
-B=\begin{bmatrix}0\\1\end{bmatrix},\quad C=\begin{bmatrix}1&1\end{bmatrix},\quad D=[0].$$
+
+$$
+A=\begin{bmatrix}0&1\\-6&-5\end{bmatrix},\quad
+B=\begin{bmatrix}0\\1\end{bmatrix},\quad C=\begin{bmatrix}1&1\end{bmatrix},\quad D=[0].
+$$
+
 Multiplying $C(sI-A)^{-1}B$ reproduces the transfer function.`,
           hint: 'Read $C$ from numerator $1 + 1\\cdot s$.',
           rationale: { whyThisMethod: 'Direct canonical mapping from monic transfer function.', commonPitfall: tex`In this realization, the entries of $C$ follow ascending powers of $s$, starting with the constant.` },
@@ -975,9 +1106,13 @@ $$(s^2X-1)+5sX+6X=(sY-0)+Y.$$
 Therefore
 $$X(s)=\frac{2s+1}{s(s+2)(s+3)}.$$
 Partial fractions give
-$$A=\frac1{(2)(3)}=\frac16,\quad
+
+$$
+A=\frac1{(2)(3)}=\frac16,\quad
 B=\frac{-4+1}{(-2)(1)}=\frac32,\quad
-C=\frac{-6+1}{(-3)(-1)}=-\frac53.$$
+C=\frac{-6+1}{(-3)(-1)}=-\frac53.
+$$
+
 Inverting yields
 $$x(t)=\frac16+\frac32e^{-2t}-\frac53e^{-3t}.$$
 The input derivative is an impulse. Integrating across $t=0$ gives $\dot{x}(0^+)-\dot{x}(0^-)=1$, so the solution has $\dot{x}(0^+)=2$. It also satisfies $x(0^+)=0$ and $\ddot{x}+5\dot{x}+6x=1$ for $t>0$.

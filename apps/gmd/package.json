@@ -16,6 +16,7 @@
     "@tutor/core": "workspace:*",
     "@tutor/sim-2d": "workspace:*",
     "@tutor/ui": "workspace:*",
+    "echarts": "^6.1.0",
     "katex": "^0.16.22",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"

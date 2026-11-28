@@ -1,15 +1,15 @@
 import * as React from 'react';
 import { BotMessageSquare, ChevronRight, HelpCircle } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, Button, CollapsibleMotion, Textarea } from '@tutor/ui';
-import type { EssayPracticeTask, PracticeItem } from '../types/course';
+import type { EngineeringFormat, EssayPracticeTask, PracticeItem } from '../types/course';
 import { useLanguage } from '../i18n/language-provider';
 import { useTutorStore } from '../store/tutor-store';
 import { InlineAiThread } from '../ai/inline-ai-thread';
 import { MathMarkdown } from './math-markdown';
 import { DecisionCheck } from './decision-check';
 
-function EssayTask({ task, itemKey, courseSlug, courseTitle, itemTitle }: {
-  task: EssayPracticeTask; itemKey: string; courseSlug: string; courseTitle?: string; itemTitle: string;
+function EssayTask({ task, itemKey, courseSlug, courseTitle, courseAnalysisFormat, itemTitle }: {
+  task: EssayPracticeTask; itemKey: string; courseSlug: string; courseTitle?: string; courseAnalysisFormat?: EngineeringFormat; itemTitle: string;
 }) {
   const { t } = useLanguage();
   const taskKey = `${itemKey}:essay:${task.id}`;
@@ -71,12 +71,12 @@ function EssayTask({ task, itemKey, courseSlug, courseTitle, itemTitle }: {
         })}><BotMessageSquare className="size-3.5" />{t('Tinjau bersama AI', 'Review with AI')}</Button>
       </div>
       <CollapsibleMotion open={showOutline}><div className="border-l-2 border-primary/40 pl-4"><MathMarkdown content={task.verifiedOutline} className="text-sm" /></div></CollapsibleMotion>
-      <InlineAiThread anchorId={taskKey} anchorLabel={task.title} courseSlug={courseSlug} courseTitle={courseTitle} itemKey={itemKey} itemTitle={itemTitle} />
+      <InlineAiThread anchorId={taskKey} anchorLabel={task.title} courseSlug={courseSlug} courseTitle={courseTitle} itemKey={itemKey} itemTitle={itemTitle} analysisFormat={courseAnalysisFormat} />
     </div>
   );
 }
 
-export function FadedPractice({ courseSlug, courseTitle, practice }: { courseSlug: string; courseTitle?: string; practice: PracticeItem }) {
+export function FadedPractice({ courseSlug, courseTitle, courseAnalysisFormat, practice }: { courseSlug: string; courseTitle?: string; courseAnalysisFormat?: EngineeringFormat; practice: PracticeItem }) {
   const { t } = useLanguage();
   const itemKey = `${courseSlug}:${practice.id}`;
   return (
@@ -102,12 +102,14 @@ export function FadedPractice({ courseSlug, courseTitle, practice }: { courseSlu
       {!!practice.essayTasks?.length && (
         <section className="space-y-2" aria-label={t('Latihan mandiri', 'Independent practice')}>
           <h2 className="text-base font-semibold">{t('Susun jawaban Anda', 'Build your own response')}</h2>
-          <p className="text-sm text-muted-foreground">{t('Jelaskan pilihan model dan urutan langkah. Buka petunjuk saat perlu.', 'Explain your model choice and sequence of steps. Open a hint when you need one.')}</p>
+          <p className="text-sm text-muted-foreground">{courseAnalysisFormat === 'mathematics'
+            ? t('Jelaskan metode dan langkah hitung atau bukti. Buka petunjuk saat perlu.', 'Explain your method and calculation or proof steps. Open a hint when you need one.')
+            : t('Jelaskan pilihan model dan urutan langkah. Buka petunjuk saat perlu.', 'Explain your model choice and sequence of steps. Open a hint when you need one.')}</p>
           <Accordion type="multiple">
             {practice.essayTasks.map((task) => (
               <AccordionItem key={`${itemKey}:${task.id}`} value={task.id}>
                 <AccordionTrigger>{task.title}</AccordionTrigger>
-                <AccordionContent><EssayTask key={`${itemKey}:${task.id}`} task={task} itemKey={itemKey} courseSlug={courseSlug} courseTitle={courseTitle} itemTitle={practice.title} /></AccordionContent>
+                <AccordionContent><EssayTask key={`${itemKey}:${task.id}`} task={task} itemKey={itemKey} courseSlug={courseSlug} courseTitle={courseTitle} courseAnalysisFormat={courseAnalysisFormat} itemTitle={practice.title} /></AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>

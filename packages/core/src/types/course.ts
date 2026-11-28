@@ -5,7 +5,7 @@ export type DifficultyLevel = 'dasar' | 'menengah' | 'lanjut';
 export type LessonKind = 'material' | 'practice' | 'problem';
 
 /** Select the engineering solution structure without inferring it from a course title. */
-export type EngineeringFormat = 'thermal-fluid' | 'mechanics' | 'general';
+export type EngineeringFormat = 'thermal-fluid' | 'mechanics' | 'general' | 'mathematics';
 
 export interface SimulationParamDef {
   key: string;
@@ -207,7 +207,7 @@ export interface ProblemItem {
   };
   /** Source-grounded explanations, translated with the rest of the lesson. */
   sourceNotes?: string[];
-  /** Override the course's engineering solution structure for this problem. */
+  /** Override the course's subject-specific solution structure for this problem. */
   analysisFormat?: EngineeringFormat;
   /** Only a concept question without a body/system can omit a mechanics FBD. */
   theoryOnly?: boolean;
@@ -237,6 +237,7 @@ export interface MockChoiceQuestion extends PracticeQuestion {
   title?: string;
   topic?: string;
   difficulty?: DifficultyLevel;
+  solutionId?: string;
   sources?: FormulaSource[];
 }
 

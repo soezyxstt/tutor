@@ -25,10 +25,11 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
   const [activeSection, setActiveSection] = React.useState('question');
   const analysisFormat = problem.analysisFormat ?? courseAnalysisFormat ?? 'general';
   const thermalFluid = analysisFormat === 'thermal-fluid';
+  const mathematics = analysisFormat === 'mathematics';
   const needsFbd = analysisFormat === 'mechanics' && !problem.theoryOnly;
   const diagramLabel = needsFbd
     ? t('Skema dan diagram benda bebas', 'Schematic and free-body diagram')
-    : t('Skema dan simulasi', 'Diagram and simulation');
+    : mathematics ? t('Visual pendukung', 'Supporting visual') : t('Skema dan simulasi', 'Diagram and simulation');
   const simulations = [
     ...(problem.simulation ? [problem.simulation] : []),
     ...(problem.simulations ?? []),
@@ -44,9 +45,9 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
       { id: 'schematic', label: 'SCHEMATIC' },
       { id: 'given', label: 'GIVEN DATA' },
       { id: 'models', label: 'ENGINEERING MODELS' },
-    ] : hasSetup ? [{ id: 'setup', label: t('Data dan model', 'Data and model') }] : []),
-    { id: 'analysis', label: thermalFluid ? 'ANALYSIS' : t('Analisis', 'Analysis') },
-    { id: 'result', label: t('Hasil', 'Result') },
+    ] : !mathematics && hasSetup ? [{ id: 'setup', label: t('Data dan model', 'Data and model') }] : []),
+    { id: 'analysis', label: thermalFluid ? 'ANALYSIS' : mathematics ? t('Pembahasan', 'Solution') : t('Analisis', 'Analysis') },
+    { id: 'result', label: mathematics ? t('Jawaban', 'Answer') : t('Hasil', 'Result') },
   ];
 
   React.useEffect(() => {
@@ -101,7 +102,7 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
     })}
     </Accordion>
   </div>;
-  const setupAi = <InlineAiThread anchorId={setupAnchor} anchorLabel={t('Data dan model', 'Data and model')}
+  const setupAi = <InlineAiThread anchorId={setupAnchor} anchorLabel={mathematics ? t('Catatan penyelesaian', 'Solution notes') : t('Data dan model', 'Data and model')}
     courseSlug={courseSlug} courseTitle={courseTitle} itemKey={itemKey} itemTitle={problem.title}
     contextText={problemContext} simulation={simulations[0]} stepCount={problem.steps.length} analysisFormat={analysisFormat} theoryOnly={problem.theoryOnly} />;
 
@@ -218,7 +219,7 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
           {assumptions}
           {setupAi}
         </section>
-      </> : hasSetup && (
+      </> : !mathematics && hasSetup && (
         <section id={sectionId('setup')} data-reading-section="setup" aria-labelledby={sectionId('setup-heading')}
           data-ai-anchor={setupAnchor} className="mt-6 scroll-mt-28 space-y-4 border-t border-border pt-5">
           <h2 id={sectionId('setup-heading')} className="text-base font-semibold">{t('Data dan model', 'Data and model')}</h2>
@@ -246,17 +247,25 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
       <div id={sectionId('analysis')} data-reading-section="analysis" className="scroll-mt-28">
         <StepDisclosure courseSlug={courseSlug} courseTitle={courseTitle} itemKey={itemKey} steps={problem.steps}
           problemTitle={problem.title} problemContext={problemContext} simulation={simulations[0]}
-          heading={thermalFluid ? 'ANALYSIS' : t('Analisis', 'Analysis')} analysisFormat={analysisFormat} theoryOnly={problem.theoryOnly} />
+          introduction={mathematics ? <>
+            {!!problem.assumptions?.length && <div data-ai-anchor={setupAnchor} className="space-y-2 border-l-2 border-primary/50 pl-3.5">
+              <h3 className="text-sm font-semibold">{t('Catatan penyelesaian', 'Solution notes')}</h3>
+              {assumptions}
+              {setupAi}
+            </div>}
+            {diagrams}
+          </> : undefined}
+          heading={thermalFluid ? 'ANALYSIS' : mathematics ? t('Pembahasan', 'Solution') : t('Analisis', 'Analysis')} analysisFormat={analysisFormat} theoryOnly={problem.theoryOnly} />
       </div>
 
       <section id={sectionId('result')} data-reading-section="result" aria-labelledby={sectionId('result-heading')}
         data-ai-anchor={resultAnchor} className="mt-6 scroll-mt-28 space-y-4 border-t border-border pt-5">
-        <h2 id={sectionId('result-heading')} className="text-base font-semibold">{t('Hasil dan pemeriksaan', 'Result and review')}</h2>
+        <h2 id={sectionId('result-heading')} className="text-base font-semibold">{mathematics ? t('Jawaban dan pemeriksaan', 'Answer and checks') : t('Hasil dan pemeriksaan', 'Result and review')}</h2>
         <Callout tone="answer" label={t('Jawaban akhir', 'Final answer')}><MathMarkdown content={problem.finalAnswer} /></Callout>
         {problem.takeaway && <Callout tone="tip" label={t('Yang perlu diingat', 'What to remember')}>
           <MathMarkdown content={problem.takeaway} className="text-sm" />
         </Callout>}
-        <InlineAiThread anchorId={resultAnchor} anchorLabel={t('Hasil dan pemeriksaan', 'Result and review')}
+        <InlineAiThread anchorId={resultAnchor} anchorLabel={mathematics ? t('Jawaban dan pemeriksaan', 'Answer and checks') : t('Hasil dan pemeriksaan', 'Result and review')}
           courseSlug={courseSlug} courseTitle={courseTitle} itemKey={itemKey} itemTitle={problem.title}
           contextText={[problemContext, problem.finalAnswer, problem.takeaway].filter(Boolean).join('\n\n')}
           simulation={simulations[0]} stepCount={problem.steps.length} analysisFormat={analysisFormat} theoryOnly={problem.theoryOnly} />

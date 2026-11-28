@@ -56,7 +56,7 @@ const modules: CourseModule[] = topics.map(([key, title], index) => ({
 
 export const course: CourseConfig = {
   slug: 'alpd',
-  analysisFormat: 'general',
+  analysisFormat: 'mathematics',
   sourceLanguage: 'id',
   catalog: { status: 'published' },
   code: 'WF2102',

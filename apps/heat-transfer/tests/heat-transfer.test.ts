@@ -3,6 +3,10 @@ import test from 'node:test';
 import katex from 'katex';
 import { course } from '../src/content/course';
 import { historicalProblems } from '../src/content/historical';
+import { up4ChoiceExam, up4ChoiceSeeds, up4ChoiceSolutions } from '../src/content/mock-up4-choice';
+import { courseWithoutMockSolutions } from '../../../packages/core/src/mock/mock-access';
+import { resolveCourseLocale } from '../../../packages/core/src/i18n/course-localization';
+import { mockExamSignature, scoreMockAttempt, setMockAnswer, startMockAttempt } from '../../../packages/core/src/mock/mock-attempt';
 import { advanceThermalTime, lumpedState, plateFlux, wallState, TRANSIENT_END } from '../src/simulations/thermal-models';
 
 const close = (actual: number, expected: number, tolerance = 1e-9) =>
@@ -32,12 +36,12 @@ test('all supplied historical papers survive topic grouping exactly once', () =>
 
 test('mock packs retain the imported UP3 bank and the two UAS paper patterns', () => {
   const packs = course.mockExams ?? [];
-  assert.equal(packs.length, 7);
+  assert.equal(packs.length, 8);
   const up3 = packs.filter(pack => pack.term === 'UP-3');
   assert.equal(up3.length, 5);
   assert.equal(up3.flatMap(pack => pack.questions).filter(question => question.kind === 'choice').length, 40);
   assert.equal(new Set(up3.flatMap(pack => pack.questions).filter(question => question.kind === 'essay').map(question => question.id)).size, 8);
-  const uas = packs.filter(pack => pack.term === 'UP-4');
+  const uas = packs.filter(pack => pack.term === 'UP-4' && pack.questions.every(question => question.kind === 'essay'));
   assert.deepEqual(uas.map(pack => pack.durationMinutes), [60, 70]);
   for (const pack of uas) {
     assert.ok(pack.aliases?.includes('UAS'));
@@ -45,6 +49,62 @@ test('mock packs retain the imported UP3 bank and the two UAS paper patterns', (
     assert.ok(pack.questions.every(question => question.kind === 'essay'));
     assert.equal(pack.questions.reduce((total, question) => total + question.points, 0), 100);
   }
+});
+
+test('the UAS MC pack covers 40 original questions with its source-based scope and weights', () => {
+  assert.equal(up4ChoiceExam.questions.length, 40);
+  assert.equal(up4ChoiceExam.durationMinutes, 50);
+  assert.equal(up4ChoiceExam.questions.reduce((sum, question) => sum + question.points, 0), 100);
+  assert.equal(up4ChoiceExam.term, 'UP-4');
+  assert.ok(up4ChoiceExam.aliases?.includes('UAS'));
+  assert.deepEqual(up4ChoiceSeeds.map(seed => seed.number), Array.from({ length: 40 }, (_, index) => index + 1));
+  const countBy = (key: 'module' | 'demand' | 'points') => Object.fromEntries(
+    [...new Set(up4ChoiceSeeds.map(seed => seed[key]))].map(value => [value, up4ChoiceSeeds.filter(seed => seed[key] === value).length]),
+  );
+  assert.deepEqual(countBy('module'), { 14: 12, 15: 14, 16: 14 });
+  assert.deepEqual(countBy('demand'), { reasoning: 26, model: 10, calculation: 4 });
+  assert.deepEqual(countBy('points'), { 2: 23, 3: 14, 4: 3 });
+  for (const question of up4ChoiceExam.questions) {
+    assert.equal(question.kind, 'choice');
+    if (question.kind !== 'choice') continue;
+    assert.equal(question.options.length, 4);
+    assert.equal(question.options.filter(option => option.id === question.correctOptionId).length, 1);
+    assert.ok(question.options.every(option => option.feedback?.trim()));
+    assert.ok(question.options.filter(option => option.id !== question.correctOptionId).every(option => option.misconceptionTag));
+    assert.ok(question.sources?.some(source => /UP[ -]?[12]/i.test(source.label)), `${question.id}: missing historical pattern reference`);
+    assert.ok(question.sources?.some(source => /PindahPanasMassa-1[456]/.test(source.label) && source.pages?.length), `${question.id}: missing lecture page`);
+  }
+});
+
+test('all 40 UAS choices link to complete thermal solutions without leaking into study navigation', () => {
+  const visible = new Set(courseWithoutMockSolutions(course).modules.flatMap(module => module.items.map(item => item.id)));
+  assert.equal(up4ChoiceSolutions.length, 40);
+  for (const solution of up4ChoiceSolutions) {
+    assert.ok(!visible.has(solution.id), solution.id);
+    assert.equal(solution.analysisFormat, 'thermal-fluid');
+    assert.ok(solution.known && solution.asked && solution.given?.length && solution.assumptions?.length);
+    assert.equal(solution.simulation?.type, 'heat-transfer-uas-diagram');
+    assert.equal(solution.simulation?.playback, false);
+    assert.ok(solution.steps.length >= 2);
+    assert.ok(solution.steps.every(step => step.formulaSources?.length));
+    assert.ok(up4ChoiceExam.questions.some(question => question.solutionId === solution.id));
+  }
+});
+
+test('UAS language switching preserves the 100-point attempt and worked-solution links', () => {
+  const localization = resolveCourseLocale(course, 'en');
+  const english = localization.course.mockExams!.find(exam => exam.id === up4ChoiceExam.id)!;
+  assert.ok(!localization.missingMockExamIds.includes(up4ChoiceExam.id));
+  assert.ok(up4ChoiceSolutions.every(solution => !localization.missingItemIds.includes(solution.id)));
+  assert.equal(mockExamSignature(english), mockExamSignature(up4ChoiceExam));
+  let attempt = startMockAttempt(up4ChoiceExam, 0);
+  for (const question of up4ChoiceExam.questions) {
+    if (question.kind === 'choice') attempt = setMockAnswer(attempt, question, question.correctOptionId, 1);
+  }
+  assert.equal(scoreMockAttempt(english, attempt).earnedPoints, 100);
+  assert.equal(scoreMockAttempt(english, attempt).correct, 40);
+  assert.deepEqual(english.questions.map(question => question.solutionId), up4ChoiceExam.questions.map(question => question.solutionId));
+  assert.ok(english.questions.every(question => /[a-z]/i.test(question.prompt)));
 });
 
 test('both languages contain valid math and no escaped control characters', () => {

@@ -19,7 +19,7 @@ export const materials: Record<'m1' | 'm2' | 'm3' | 'm4' | 'm5' | 'm6' | 'm7' | 
       latex: tex`c_1\mathbf{v}_1 + c_2\mathbf{v}_2 + \dots + c_k\mathbf{v}_k = \mathbf{0} \implies c_1 = \dots = c_k = 0,\qquad T(\alpha\mathbf{u} + \beta\mathbf{v}) = \alpha T(\mathbf{u}) + \beta T(\mathbf{v})`,
       note: 'Himpunan vektor bebas linier jika satu-satunya kombinasi linier yang menghasilkan vektor nol adalah solusi trivial. Setiap transformasi linier $T: \\mathbb{R}^n \\to \\mathbb{R}^m$ dapat ditulis sebagai $T(\\mathbf{x}) = A\\mathbf{x}$.',
     },
-    body: tex`Ruang vektor (ruang linier) $V$ atas $\mathbb{R}$ adalah himpunan vektor yang tertutup terhadap penjumlahan vektor dan perkalian skalar serta memenuhi delapan aksioma ruang vektor. Dalam analisis teknik, vektor bisa berupa titik gaya di $\mathbb{R}^3$, sinyal diskrit, maupun fungsi solusi persamaan diferensial.
+    body: tex`Ruang vektor (ruang linier) $V$ atas $\mathbb{R}$ adalah himpunan vektor yang tertutup terhadap penjumlahan vektor dan perkalian skalar serta memenuhi delapan aksioma ruang vektor. Contohnya meliputi $\mathbb{R}^3$, ruang polinomial, dan ruang solusi PDB linier homogen pada interval yang sama.
 
 Himpunan $\{\mathbf{v}_1,\dots,\mathbf{v}_k\}$ disebut **basis** bagi subruang $W$ bila himpunan tersebut **bebas linier** dan **merentang (span)** seluruh $W$. Jumlah vektor dalam basis disebut **dimensi** ($\dim W$), yang sama dengan **rank** matriks pembentuknya.
 
@@ -218,16 +218,16 @@ Referensi: [MS2102 Bab 3 Aljabar Linier dan Matriks, hlm. 12 sampai 23, 29 sampa
     derivations: [
       {
         id: 'alpd-m2-d1',
-        title: 'Rumus invers matriks $2\\times 2$ dan metode adjoin (kofaktor)',
+        title: 'Rumus invers matriks dan metode kofaktor',
         content: tex`Untuk matriks $2\times 2$:
 $$A = \begin{bmatrix}a & b\\ c & d\end{bmatrix} \implies A^{-1} = \frac{1}{ad - bc}\begin{bmatrix}d & -b\\ -c & a\end{bmatrix},\quad ad - bc \neq 0.$$
 Secara umum untuk $n\times n$ nonsingular, $A^{-1} = \frac{1}{\det(A)}\operatorname{adj}(A) = \frac{1}{\det(A)}C^T$, dengan $C_{ij} = (-1)^{i+j}M_{ij}$ adalah kofaktor matriks $A$.`,
       },
     ],
     checkpoints: [
-      'Saya selalu merapikan variabel di ruas kanan ke ruas kiri sebelum menulis matriks $A$.',
-      'Saya dapat membentuk $L$ dan $U$ langsung dari faktor pengali OBE tanpa menghitung ulang.',
-      'Saya dapat menggunakan Aturan Cramer untuk SPL berparameter $s$.',
+      'Saya merapikan semua variabel ke ruas kiri sebelum menyusun matriks koefisien.',
+      'Saya dapat membentuk kedua faktor LU langsung dari pengali operasi baris.',
+      'Saya dapat memakai aturan Cramer untuk sistem persamaan berparameter.',
     ],
   }),
 
@@ -303,8 +303,8 @@ Referensi: [MS2102 Bab 3 Aljabar Linier dan Matriks, hlm. 24 sampai 28](https://
       },
     ],
     checkpoints: [
-      'Saya dapat menghitung determinan matriks $3\\times 3$ dan $n\\times n$ dengan ekspansi kofaktor.',
-      'Saya selalu melacak jumlah tukar baris dan faktor skala saat mengambil $\\det(A)$ dari langkah OBE.',
+      'Saya dapat menghitung determinan matriks persegi dengan ekspansi kofaktor.',
+      'Saya melacak pertukaran dan skala baris saat menghitung determinan.',
     ],
   }),
 
@@ -381,8 +381,8 @@ Jadi $(\lambda_1 - \lambda_2)(\mathbf{v}_1^T \mathbf{v}_2) = 0$. Karena $\lambda
       },
     ],
     checkpoints: [
-      'Saya dapat menyusun $\\det(A - \\lambda I) = 0$ dan memverifikasi akar dengan trace serta determinan.',
-      'Saya dapat menyelesaikan $(A - \\lambda I)\\mathbf{v} = \\mathbf{0}$ untuk memperoleh vektor eigen tak nol.',
+      'Saya dapat menyusun persamaan karakteristik dan mengecek akarnya dengan trace serta determinan.',
+      'Saya dapat mencari vektor eigen tak nol dari sistem homogen untuk tiap nilai eigen.',
     ],
   }),
 
@@ -413,7 +413,7 @@ Referensi: [MS2102 Bab 3 Aljabar Linier dan Matriks, hlm. 51 sampai 55](https://
     microUnits: [
       microUnit(
         'alpd-m5-u1',
-        'Menjaga konsistensi urutan kolom $P$ dan diagonal $D$',
+        'Cocokkan urutan vektor dan nilai eigen',
         'Kesalahan paling umum dalam diagonalisasi adalah menukar urutan $\\lambda_1, \\lambda_2$ di $D$ tanpa ikut menukar kolom vektor eigen di $P$, atau lupa menormalisasi vektor eigen saat ingin memakai $P^{-1} = P^T$.',
         tex`Jika $P = [\mathbf{v}_1\;\mathbf{v}_2\;\dots\;\mathbf{v}_n]$, maka $AP = [\lambda_1\mathbf{v}_1\;\dots\;\lambda_n\mathbf{v}_n] = PD$. Untuk diagonalisasi ortogonal, wajib normalkan $\hat{\mathbf{v}}_j = \mathbf{v}_j / \|\mathbf{v}_j\|$ agar $P^T P = I$.`,
         'Untuk matriks tak simetris, $P^{-1} \\neq P^T$ meskipun vektor eigennya dinormalisasi; hitung $P^{-1}$ secara eksplisit.',
@@ -441,14 +441,14 @@ Referensi: [MS2102 Bab 3 Aljabar Linier dan Matriks, hlm. 51 sampai 55](https://
     derivations: [
       {
         id: 'alpd-m5-d1',
-        title: 'Mengapa $e^{At} = P e^{Dt} P^{-1}$?',
+        title: 'Menghitung eksponensial matriks lewat diagonalisasi',
         content: tex`Dari definisi deret pangkat matriks $e^{At} = \sum_{k=0}^{\infty} \frac{(At)^k}{k!}$, substitusikan $A^k = P D^k P^{-1}$:
 $$e^{At} = \sum_{k=0}^{\infty} \frac{t^k}{k!} P D^k P^{-1} = P \left(\sum_{k=0}^{\infty} \frac{(Dt)^k}{k!}\right) P^{-1} = P \operatorname{diag}\!\left(e^{\lambda_1 t},\dots,e^{\lambda_n t}\right) P^{-1}.$$`,
       },
     ],
     checkpoints: [
-      'Saya selalu mengecek kecocokan urutan kolom $P$ terhadap elemen diagonal $D$.',
-      'Saya menormalisasi vektor eigen matriks simetris agar dapat menggunakan $P^{-1} = P^T$.',
+      'Saya mencocokkan urutan kolom vektor eigen dengan urutan nilai eigennya.',
+      'Saya membentuk basis eigen ortonormal sebelum mengganti invers matriks modal dengan transposnya.',
     ],
   }),
 
@@ -487,7 +487,7 @@ Referensi: [UTS WF2102 2024 No. 2](https://drive.google.com/file/d/1eN2C0S59aMbp
     microUnits: [
       microUnit(
         'alpd-m6-u1',
-        'Mengapa matriks $A$ harus disimetrisasikan sebelum dicari nilai eigennya',
+        'Mengapa bentuk kuadrat memakai matriks simetris?',
         'Dua matriks berbeda dapat menghasilkan polinomial $Q(\\mathbf{x})$ yang sama, tetapi hanya matriks simetris $B = \\frac{1}{2}(A + A^T)$ yang menjamin diagonalisasi ortogonal $\\mathbf{x} = P\\mathbf{y}$ dengan $P^T = P^{-1}$.',
         tex`Untuk skalar $Q(\mathbf{x}) = \mathbf{x}^T A \mathbf{x}$, berlaku $Q^T = Q$, sehingga $\mathbf{x}^T A \mathbf{x} = \mathbf{x}^T A^T \mathbf{x} = \mathbf{x}^T \left(\frac{A + A^T}{2}\right)\mathbf{x}$.`,
         'Jangan pernah mengambil nilai eigen langsung dari matriks $A$ yang tidak simetris untuk mereduksi bentuk kuadrat ke bentuk diagonal $\\mathbf{y}^T D \\mathbf{y}$.',
@@ -521,14 +521,14 @@ Referensi: [UTS WF2102 2024 No. 2](https://drive.google.com/file/d/1eN2C0S59aMbp
     derivations: [
       {
         id: 'alpd-m6-d1',
-        title: 'Verifikasi kesamaan nilai $Q(\\mathbf{x}) = Q(\\mathbf{y})$',
+        title: 'Cek nilai bentuk kuadrat setelah ganti koordinat',
         content: tex`Karena $B = P D P^T$ dan transformasi variabel baru adalah $\mathbf{x} = P\mathbf{y} \iff \mathbf{y} = P^T \mathbf{x}$, maka untuk sembarang vektor numerik $\mathbf{x}_0$:
 $$Q(\mathbf{x}_0) = \mathbf{x}_0^T B \mathbf{x}_0 = (P\mathbf{y}_0)^T (P D P^T) (P\mathbf{y}_0) = \mathbf{y}_0^T D \mathbf{y}_0 = \lambda_1 y_1^2 + \lambda_2 y_2^2 + \dots + \lambda_n y_n^2.$$`,
       },
     ],
     checkpoints: [
-      'Saya dapat membentuk matriks simetris $B = \\frac{1}{2}(A + A^T)$ dari $Q(\\mathbf{x}) = \\mathbf{x}^T A \\mathbf{x}$.',
-      'Saya dapat mentransformasi $\\mathbf{x} = P\\mathbf{y}$ dengan $P$ ortogonal dan mengecek kesamaan nilai $Q(\\mathbf{x}) = Q(\\mathbf{y})$.',
+      'Saya dapat membuat matriks simetris yang mewakili bentuk kuadrat.',
+      'Saya dapat mengganti koordinat memakai basis ortonormal dan mengecek bahwa nilai bentuk kuadrat tetap sama.',
     ],
   }),
 
@@ -733,7 +733,7 @@ Kita cukup menyimpan bentuk implisit; tidak perlu memilih akar kuadrat sebelum c
       },
       {
         id: 'alpd-m7-d1',
-        title: 'Tiga kasus kandidat solusi PDB orde dua homogen $ay\'\' + by\' + cy = 0$',
+        title: 'Tiga jenis akar pada PDB homogen orde dua',
         content: tex`Substitusi $y = e^{rt}$ menghasilkan $ar^2 + br + c = 0$ dengan diskriminan $\Delta = b^2 - 4ac$:
 1. **Akar real berbeda ($r_1 \neq r_2$):** $y_h(t) = C_1 e^{r_1 t} + C_2 e^{r_2 t}$.
 2. **Akar real kembar ($r_1 = r_2 = r$):** $y_h(t) = (C_1 + C_2 t)e^{rt}$.
@@ -749,7 +749,7 @@ Kita cukup menyimpan bentuk implisit; tidak perlu memilih akar kuadrat sebelum c
   m8: material({
     id: 'alpd-m8-material',
     slug: 'solusi-sistem-persamaan-diferensial-biasa',
-    title: 'Solusi sistem PDB: matriks fundamental, eksponensial $e^{At}$, dan variasi parameter',
+    title: 'Matriks fundamental, eksponensial, dan solusi sistem PDB',
     estimatedMinutes: 24,
     tags: ['sistem PDB', 'ruang keadaan', 'matriks fundamental', 'matriks eksponensial', 'variasi parameter'],
     examHook: {
@@ -779,7 +779,7 @@ Referensi: [UAS WF2102 2025 No. 3 sampai 4](https://drive.google.com/file/d/1rSq
     microUnits: [
       microUnit(
         'alpd-m8-u1',
-        'Membedakan matriks fundamental $\\Phi(t)$ dan matriks eksponensial $e^{At}$',
+        'Bedakan matriks fundamental dan eksponensial',
         'Matriks fundamental $\\Phi(t)$ cukup berisi $n$ vektor solusi homogen yang bebas linier sebagai kolomnya (sehingga $\\Phi(0) = P$ belum tentu $I$). Matriks eksponensial $e^{At}$ adalah versi khususnya yang bernilai $I$ pada $t = 0$.',
         tex`Jika $A = P D P^{-1}$, maka $\Phi(t) = P e^{Dt}$ adalah salah satu matriks fundamental, sedangkan $$e^{At} = \Phi(t)\Phi^{-1}(0) = P e^{Dt} P^{-1}.$$`,
         'Jangan langsung mengalikan $\\Phi(t)\\mathbf{x}(0)$ sebagai solusi homogen! Tanpa mengalikan $\\Phi^{-1}(0)$, hasil pada $t=0$ adalah $P\\mathbf{x}(0) \\neq \\mathbf{x}(0)$.',
@@ -821,8 +821,8 @@ $$e^{-At}\mathbf{x}(t) - \mathbf{x}(0) = \int_0^t e^{-A\tau}\mathbf{g}(\tau)\,d\
       },
     ],
     checkpoints: [
-      'Saya dapat mengonversi PDB orde dua ke sistem orde satu $\\dot{\\mathbf{x}} = A\\mathbf{x} + \\mathbf{g}(t)$.',
-      'Saya dapat menyusun $\\Phi(t)$, menghitung $e^{At} = P e^{Dt} P^{-1}$, dan menyelesaikan integral variasi parameter.',
+      'Saya dapat mengubah PDB orde dua menjadi sistem orde satu.',
+      'Saya dapat membentuk matriks fundamental, menghitung eksponensial matriks, dan memakai variasi parameter.',
     ],
   }),
 };

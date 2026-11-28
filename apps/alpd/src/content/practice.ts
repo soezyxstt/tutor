@@ -218,9 +218,9 @@ Mahasiswa menyimpulkan: *"Karena pivot berada pada kolom 1 dan 2, maka basis rua
     essayTasks: [
       {
         id: 'alpd-m2-e1',
-        title: 'Selesaikan SPL $3\\times 3$ dengan Dekomposisi LU Doolittle',
+        title: 'Selesaikan tiga persamaan dengan dekomposisi LU Doolittle',
         prompt: tex`Gunakan dekomposisi LU (Doolittle) untuk menyelesaikan $2x_1 + x_2 + x_3 = 5$, $4x_1 + 3x_2 + 3x_3 = 13$, dan $-2x_1 + x_2 + 2x_3 = 4$. Verifikasi hasil dengan substitusi balik.`,
-        sections: ['Matriks A dan b', 'Faktorisasi A = LU', 'Substitusi Maju Ly = b', 'Substitusi Mundur Ux = y & Cek'],
+        sections: ['Matriks koefisien dan ruas kanan', 'Faktorisasi LU', 'Substitusi maju', 'Substitusi mundur dan pemeriksaan'],
         hints: [
           'Lakukan eliminasi maju pada kolom 1 ($\\ell_{21}=2, \\ell_{31}=-1$) lalu kolom 2 ($\\ell_{32}=2$).',
           'Pastikan $L U = A$ sebelum melanjutkan ke substitusi maju $L\\mathbf{y} = \\mathbf{b}$.',
@@ -228,7 +228,7 @@ Mahasiswa menyimpulkan: *"Karena pivot berada pada kolom 1 dan 2, maka basis rua
         ],
         rubric: [
           { id: 'r1', label: 'Faktorisasi L dan U benar', weight: 40, fullCredit: 'Diperoleh $L$ dan $U$ yang memenuhi $LU = A$.' },
-          { id: 'r2', label: 'Substitusi maju $L\\mathbf{y}=\\mathbf{b}$', weight: 25, fullCredit: 'Menemukan $\\mathbf{y} = (5, 3, 3)^T$ dengan benar.' },
+          { id: 'r2', label: 'Substitusi maju', weight: 25, fullCredit: 'Menemukan $\\mathbf{y} = (5, 3, 3)^T$ dengan benar.' },
           { id: 'r3', label: 'Substitusi mundur dan verifikasi', weight: 35, fullCredit: 'Menemukan $x_3=3, x_2=0, x_1=1$ dan mengecek ketiga persamaan awal.' },
         ],
         verifiedOutline: tex`$L = \begin{bmatrix}1 & 0 & 0\\ 2 & 1 & 0\\ -1 & 2 & 1\end{bmatrix}$, $U = \begin{bmatrix}2 & 1 & 1\\ 0 & 1 & 1\\ 0 & 0 & 1\end{bmatrix}$. Dari $L\mathbf{y}=\mathbf{b}$ didapat $y_1=5, y_2=3, y_3=3$. Dari $U\mathbf{x}=\mathbf{y}$ didapat $x_3=3, x_2=0, x_1=1$. (Cek: $2(1)+0+3=5$, $4+0+9=13$, $-2+0+6=4$.)`,
@@ -428,7 +428,7 @@ Untuk $\lambda = 5$: $(A - 5I)\mathbf{v} = \begin{bmatrix}-1 & 2\\ 1 & -2\end{bm
     essayTasks: [
       {
         id: 'alpd-m4-e1',
-        title: 'Tentukan nilai eigen dan vektor eigen matriks simetris $3\\times 3$',
+        title: 'Cari nilai dan vektor eigen matriks simetris',
         prompt: tex`Hitung seluruh nilai eigen dan vektor eigen dari $A = \begin{bmatrix}2 & 1 & 0\\ 1 & 2 & 0\\ 0 & 0 & 5\end{bmatrix}$, lalu buktikan bahwa ketiga vektor eigen saling ortogonal.`,
         sections: ['Persamaan Karakteristik', 'Nilai Eigen & Cek Trace/Det', 'Vektor Eigen', 'Uji Ortogonalitas'],
         hints: [
@@ -505,7 +505,7 @@ Untuk $\lambda = 5$: $(A - 5I)\mathbf{v} = \begin{bmatrix}-1 & 2\\ 1 & -2\end{bm
       {
         id: 'alpd-m5-g1',
         mode: 'complete-the-bridge',
-        title: 'Lengkapi perhitungan $e^{At} = P e^{Dt} P^{-1}$',
+        title: 'Lengkapi perhitungan eksponensial matriks',
         prompt: 'Untuk $A = \\begin{bmatrix}3 & 2\\\\ 2 & 3\\end{bmatrix}$, kita punya $P = \\begin{bmatrix}-1 & 1\\\\ 1 & 1\\end{bmatrix}$ dan $D = \\begin{bmatrix}1 & 0\\\\ 0 & 5\\end{bmatrix}$.',
         workSample: tex`$$P^{-1} = \frac{1}{-2}\begin{bmatrix}1 & -1\\ -1 & -1\end{bmatrix} = \frac{1}{2}\begin{bmatrix}-1 & 1\\ 1 & 1\end{bmatrix}.$$
 Maka $e^{At} = P e^{Dt} P^{-1} = \frac{1}{2}\begin{bmatrix}-e^t & e^{5t}\\ e^t & e^{5t}\end{bmatrix}\begin{bmatrix}-1 & 1\\ 1 & 1\end{bmatrix}$.`,
@@ -533,9 +533,9 @@ Maka $e^{At} = P e^{Dt} P^{-1} = \frac{1}{2}\begin{bmatrix}-e^t & e^{5t}\\ e^t &
     essayTasks: [
       {
         id: 'alpd-m5-e1',
-        title: 'Diagonalisasi matriks dan hitung $A^4$',
+        title: 'Diagonalisasi dan pangkat empat matriks',
         prompt: tex`Diagonalisasi matriks $A = \begin{bmatrix}1 & 2\\ 0 & 3\end{bmatrix}$ menjadi $P D P^{-1}$, lalu gunakan hasilnya untuk menghitung $A^4$.`,
-        sections: ['Nilai Eigen', 'Vektor Eigen & Matriks P', 'Invers P', 'Perhitungan A^4'],
+        sections: ['Nilai Eigen', 'Vektor Eigen & Matriks P', 'Invers P', 'Pangkat empat matriks'],
         hints: [
           'Matriks segitiga atas langsung menampilkan nilai eigen pada diagonal utamanya: $\\lambda_1 = 1, \\lambda_2 = 3$.',
           'Cari vektor eigen untuk masing-masing nilai eigen dan susun menjadi kolom $P$.',
@@ -543,8 +543,8 @@ Maka $e^{At} = P e^{Dt} P^{-1} = \frac{1}{2}\begin{bmatrix}-e^t & e^{5t}\\ e^t &
         ],
         rubric: [
           { id: 'r1', label: 'Nilai eigen dan vektor eigen', weight: 35, fullCredit: 'Menemukan $\\lambda=1 \\to (1,0)^T$ dan $\\lambda=3 \\to (1,1)^T$.' },
-          { id: 'r2', label: 'Penyusunan $P, D, P^{-1}$ konsisten', weight: 35, fullCredit: 'Menulis $P=\\begin{bmatrix}1 & 1\\\\ 0 & 1\\end{bmatrix}$, $P^{-1}=\\begin{bmatrix}1 & -1\\\\ 0 & 1\\end{bmatrix}$, $D=\\operatorname{diag}(1,3)$.' },
-          { id: 'r3', label: 'Hasil akhir $A^4$', weight: 30, fullCredit: 'Memperoleh $A^4 = \\begin{bmatrix}1 & 80\\\\ 0 & 81\\end{bmatrix}$.' },
+          { id: 'r2', label: 'Susunan matriks modal, diagonal, dan invers', weight: 35, fullCredit: 'Menulis $P=\\begin{bmatrix}1 & 1\\\\ 0 & 1\\end{bmatrix}$, $P^{-1}=\\begin{bmatrix}1 & -1\\\\ 0 & 1\\end{bmatrix}$, $D=\\operatorname{diag}(1,3)$.' },
+          { id: 'r3', label: 'Hasil pangkat empat matriks', weight: 30, fullCredit: 'Memperoleh $A^4 = \\begin{bmatrix}1 & 80\\\\ 0 & 81\\end{bmatrix}$.' },
         ],
         verifiedOutline: tex`$P = \begin{bmatrix}1 & 1\\ 0 & 1\end{bmatrix}$, $D = \begin{bmatrix}1 & 0\\ 0 & 3\end{bmatrix}$, $P^{-1} = \begin{bmatrix}1 & -1\\ 0 & 1\end{bmatrix}$. Maka $A^4 = P\begin{bmatrix}1 & 0\\ 0 & 81\end{bmatrix}P^{-1} = \begin{bmatrix}1 & 80\\ 0 & 81\end{bmatrix}$.`,
       },
@@ -604,7 +604,7 @@ Maka $e^{At} = P e^{Dt} P^{-1} = \frac{1}{2}\begin{bmatrix}-e^t & e^{5t}\\ e^t &
       {
         id: 'alpd-m6-g1',
         mode: 'spot-the-error',
-        title: 'Periksa transformasi variabel $\\mathbf{y}$ saat menguji $Q(\\mathbf{x}) = Q(\\mathbf{y})$',
+        title: 'Periksa arah transformasi koordinat',
         prompt: 'Untuk bentuk kuadrat dengan $\\mathbf{x} = P\\mathbf{y}$ ($P$ ortogonal), mahasiswa ingin menghitung nilai $Q(\\mathbf{y})$ pada titik $\\mathbf{x}_0 = [3, 0, -1]^T$.',
         workSample: tex`Mahasiswa menghitung $\mathbf{y}_0 = P \mathbf{x}_0$, lalu mensubstitusikan hasilnya ke $Q(\mathbf{y}_0) = \lambda_1 y_1^2 + \lambda_2 y_2^2 + \lambda_3 y_3^2$, namun nilainya berbeda dari $Q(\mathbf{x}_0) = 43$.`,
         question: mcq(
@@ -631,9 +631,9 @@ Maka $e^{At} = P e^{Dt} P^{-1} = \frac{1}{2}\begin{bmatrix}-e^t & e^{5t}\\ e^t &
     essayTasks: [
       {
         id: 'alpd-m6-e1',
-        title: 'Reduksi bentuk kuadrat $2\\times 2$ ke sumbu utama',
+        title: 'Ubah bentuk kuadrat ke sumbu utama',
         prompt: tex`Diberikan $Q(\mathbf{x}) = \mathbf{x}^T \begin{bmatrix}3 & 4\\ 0 & 3\end{bmatrix}\mathbf{x}$. (a) Tulis polinomial $Q(x_1, x_2)$ dan matriks simetris $B$, (b) diagonalisasi $B$ secara ortogonal untuk mendapatkan $Q(\mathbf{y})$, dan (c) verifikasi pada $\mathbf{x} = (2, -1)^T$.`,
-        sections: ['Ekspansi & Matriks Simetris B', 'Eigen & Matriks Ortogonal P', 'Bentuk Diagonal Q(y)', 'Verifikasi Numerik'],
+        sections: ['Ekspansi & Matriks Simetris B', 'Eigen & Matriks Ortogonal P', 'Bentuk diagonal', 'Verifikasi Numerik'],
         hints: [
           'Bentuk $B = \\frac{1}{2}(A + A^T) = \\begin{bmatrix}3 & 2\\\\ 2 & 3\\end{bmatrix}$.',
           'Cari nilai eigen ($1$ dan $5$) serta vektor eigen satuan (bagi panjang dengan $\\sqrt{2}$).',
@@ -642,7 +642,7 @@ Maka $e^{At} = P e^{Dt} P^{-1} = \frac{1}{2}\begin{bmatrix}-e^t & e^{5t}\\ e^t &
         rubric: [
           { id: 'r1', label: 'Polinomial dan matriks simetris B', weight: 25, fullCredit: 'Menulis $Q = 3x_1^2 + 4x_1 x_2 + 3x_2^2$ dan $B = \\begin{bmatrix}3 & 2\\\\ 2 & 3\\end{bmatrix}$.' },
           { id: 'r2', label: 'Diagonalisasi ortogonal P dan D', weight: 45, fullCredit: 'Menemukan $\\lambda=1, 5$ dan $P = \\frac{1}{\\sqrt{2}}\\begin{bmatrix}-1 & 1\\\\ 1 & 1\\end{bmatrix}$, $Q(\\mathbf{y}) = y_1^2 + 5y_2^2$.' },
-          { id: 'r3', label: 'Verifikasi di $\\mathbf{x} = (2, -1)^T$', weight: 30, fullCredit: 'Menunjukkan $Q(\\mathbf{x}) = 12 - 8 + 3 = 7$ dan $Q(\\mathbf{y}) = (-3/\\sqrt{2})^2 + 5(1/\\sqrt{2})^2 = 9/2 + 5/2 = 7$.' },
+          { id: 'r3', label: 'Cek pada titik yang diberikan', weight: 30, fullCredit: 'Menunjukkan $Q(\\mathbf{x}) = 12 - 8 + 3 = 7$ dan $Q(\\mathbf{y}) = (-3/\\sqrt{2})^2 + 5(1/\\sqrt{2})^2 = 9/2 + 5/2 = 7$.' },
         ],
         verifiedOutline: tex`$Q(\mathbf{x}) = 3x_1^2 + 4x_1 x_2 + 3x_2^2$, $B = \begin{bmatrix}3 & 2\\ 2 & 3\end{bmatrix}$, $\lambda_1 = 1, \lambda_2 = 5$, $P = \frac{1}{\sqrt{2}}\begin{bmatrix}-1 & 1\\ 1 & 1\end{bmatrix}$, $Q(\mathbf{y}) = y_1^2 + 5y_2^2$. Pada $\mathbf{x}=[2,-1]^T$: $Q(\mathbf{x})=7$ dan $\mathbf{y}=P^T\mathbf{x}=\frac{1}{\sqrt{2}}[-3, 1]^T \implies Q(\mathbf{y}) = 9/2 + 5/2 = 7$.`,
       },
@@ -808,7 +808,7 @@ Maka $e^{At} = P e^{Dt} P^{-1} = \frac{1}{2}\begin{bmatrix}-e^t & e^{5t}\\ e^t &
       {
         id: 'alpd-m8-g1',
         mode: 'complete-the-bridge',
-        title: 'Uji validitas matriks eksponensial $e^{At}$',
+        title: 'Cek hasil eksponensial matriks',
         prompt: 'Untuk $A = \\begin{bmatrix}0 & 1\\\\ 15 & -2\\end{bmatrix}$, diperoleh calon matriks eksponensial $e^{At} = \\frac{1}{8}\\begin{bmatrix}5e^{3t} + 3e^{-5t} & e^{3t} - e^{-5t}\\\\ 15e^{3t} - 15e^{-5t} & 3e^{3t} + 5e^{-5t}\\end{bmatrix}$.',
         workSample: tex`Uji dua syarat identitas matriks eksponensial:
 1. $e^{A\cdot 0} = \frac{1}{8}\begin{bmatrix}8 & 0\\ 0 & 8\end{bmatrix} = I$.
@@ -837,9 +837,9 @@ Maka $e^{At} = P e^{Dt} P^{-1} = \frac{1}{2}\begin{bmatrix}-e^t & e^{5t}\\ e^t &
     essayTasks: [
       {
         id: 'alpd-m8-e1',
-        title: 'Hitung solusi homogen sistem PDB $2\\times 2$ lewat $e^{At}$',
+        title: 'Selesaikan sistem homogen dengan dua variabel',
         prompt: tex`Diberikan sistem homogen $\dot{\mathbf{x}} = \begin{bmatrix}1 & 2\\ 2 & 1\end{bmatrix}\mathbf{x}$ dengan $\mathbf{x}(0) = [2, 0]^T$. Hitung $e^{At}$ menggunakan diagonalisasi dan tentukan $\mathbf{x}(t)$.`,
-        sections: ['Eigen & Diagonalisasi', 'Matriks Eksponensial e^{At}', 'Solusi Homogen x(t)', 'Verifikasi Syarat Awal'],
+        sections: ['Eigen & Diagonalisasi', 'Eksponensial matriks', 'Solusi homogen', 'Verifikasi Syarat Awal'],
         hints: [
           'Nilai eigennya $\\lambda_1 = -1$ dan $\\lambda_2 = 3$ dengan vektor eigen $[-1,1]^T$ dan $(1,1)^T$.',
           'Hitung $e^{At} = P e^{Dt} P^{-1}$ dan pastikan $e^{A\\cdot 0} = I$.',
@@ -847,8 +847,8 @@ Maka $e^{At} = P e^{Dt} P^{-1} = \frac{1}{2}\begin{bmatrix}-e^t & e^{5t}\\ e^t &
         ],
         rubric: [
           { id: 'r1', label: 'Nilai eigen dan vektor eigen', weight: 30, fullCredit: 'Menemukan $\\lambda=-1, 3$ dan matriks $P$.' },
-          { id: 'r2', label: 'Pembentukan $e^{At}$', weight: 40, fullCredit: 'Memperoleh $e^{At} = \\frac{1}{2}\\begin{bmatrix}e^{-t}+e^{3t} & e^{3t}-e^{-t}\\\\ e^{3t}-e^{-t} & e^{-t}+e^{3t}\\end{bmatrix}$.' },
-          { id: 'r3', label: 'Solusi $\\mathbf{x}(t)$ dan cek $t=0$', weight: 30, fullCredit: 'Memperoleh $\\mathbf{x}(t) = (e^{-t}+e^{3t},\\; e^{3t}-e^{-t})^T$ dan mengecek $\\mathbf{x}(0)=(2,0)^T$.' },
+          { id: 'r2', label: 'Pembentukan eksponensial matriks', weight: 40, fullCredit: 'Memperoleh $e^{At} = \\frac{1}{2}\\begin{bmatrix}e^{-t}+e^{3t} & e^{3t}-e^{-t}\\\\ e^{3t}-e^{-t} & e^{-t}+e^{3t}\\end{bmatrix}$.' },
+          { id: 'r3', label: 'Solusi dan pemeriksaan kondisi awal', weight: 30, fullCredit: 'Memperoleh $\\mathbf{x}(t) = (e^{-t}+e^{3t},\\; e^{3t}-e^{-t})^T$ dan mengecek $\\mathbf{x}(0)=(2,0)^T$.' },
         ],
         verifiedOutline: tex`$e^{At} = \frac{1}{2}\begin{bmatrix}e^{-t}+e^{3t} & e^{3t}-e^{-t}\\ e^{3t}-e^{-t} & e^{-t}+e^{3t}\end{bmatrix}$, sehingga $\mathbf{x}(t) = e^{At}\begin{bmatrix}2\\ 0\end{bmatrix} = \begin{bmatrix}e^{-t} + e^{3t}\\ e^{3t} - e^{-t}\end{bmatrix}$.`,
       },

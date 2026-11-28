@@ -1,0 +1,51 @@
+@layer ui-sdk;
+@import 'tailwindcss';
+@import 'katex/dist/katex.min.css';
+@import '@tutor/ui/styles.css';
+
+@source '../../../packages/ui/src';
+@source '../../../packages/core/src';
+@source './';
+
+/* Both planar and spatial views use the same visual language for motion. */
+:root {
+  --kinematic-velocity: #00625a;
+  --kinematic-acceleration: #8c246e;
+}
+.dark {
+  --kinematic-velocity: #5de0cc;
+  --kinematic-acceleration: #f3abdc;
+}
+
+/* Free-body panels use the available reading width, not a fixed top-left SVG.
+   In fullscreen, scale a single figure by the drawing viewport as well. */
+.kindin-fbd-grid {
+  --fbd-max: 30rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.kindin-fbd-grid[data-single] { --fbd-max: 34rem; }
+.kindin-fbd-panel {
+  flex: 1 1 min(100%, 18rem);
+  min-width: 0;
+  max-width: var(--fbd-max);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface-subtle);
+  padding: clamp(0.5rem, 2vw, 1rem);
+}
+.kindin-fbd-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: var(--simulation-viewport-height, 23rem);
+  margin-inline: auto;
+}
+.kindin-fbd-grid[data-single] .kindin-fbd-svg {
+  max-height: var(--simulation-viewport-height, 19rem);
+}

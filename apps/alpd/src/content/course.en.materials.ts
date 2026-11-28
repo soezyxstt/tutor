@@ -6,7 +6,7 @@ export const enMaterialsAndPractices: Record<string, Record<string, LessonTransl
     'alpd-study-guide': {
       title: 'Study guide and exam coverage map (2023 to 2025)',
       tags: ['guide', 'syllabus', 'exam coverage'],
-      body: `Start with each chapter summary to build a clear mental model of linear algebra and differential equations. If you are preparing for midterms or finals, open the **By exam** tab in the sidebar to jump straight to a specific paper.
+      body: `Start with each chapter summary to review the main concepts of linear algebra and differential equations. If you are preparing for midterms or finals, open the **By exam** tab in the sidebar to choose a specific paper.
 
 ## Recommended study flow
 
@@ -14,6 +14,10 @@ export const enMaterialsAndPractices: Record<string, Record<string, LessonTransl
 2. **Classify the ODE first.** Distinguish first-order ODEs (separable, exact, integrating factor), constant-coefficient second-order ODEs (candidate solution, undetermined coefficients, variation of parameters, Laplace), and first-order ODE systems.
 3. **Follow the worked steps actively.** Answer each decision checkpoint before revealing the rationale or final step.
 4. **Practice across three tiers.** Start with analytical MCQs, spot errors in guided tasks, then write structured essays against a 100% rubric.
+
+## How to write your answer
+
+Answer each subpart and show the calculations or proof that support your answer. State the method and relevant mathematical conditions, such as the domain or initial conditions. Give the final result, then check it in a suitable way, such as substitution into the original equation.
 
 ## Exam coverage (2023 to 2025)
 
@@ -59,7 +63,7 @@ This package covers 15 selected problems from the current **WF2102 Linear Algebr
         label: 'Linear independence & linear transformation conditions',
         note: 'A vector set is linearly independent if only the trivial combination produces the zero vector. Every linear map $T: \\mathbb{R}^n \\to \\mathbb{R}^m$ acts as $T(\\mathbf{x}) = A\\mathbf{x}$.',
       },
-      body: tex`A real vector space (linear space) $V$ is a set closed under vector addition and scalar multiplication satisfying the eight vector-space axioms. In engineering analysis, vectors may represent forces in $\mathbb{R}^3$, discrete signals, or ODE solution functions.
+      body: tex`A real vector space (linear space) $V$ is a set closed under vector addition and scalar multiplication satisfying the eight vector-space axioms. Examples include $\mathbb{R}^3$, polynomial spaces, and the solution space of a homogeneous linear ODE on a common interval.
 
 A set $\{\mathbf{v}_1,\dots,\mathbf{v}_k\}$ is a **basis** for subspace $W$ if it is **linearly independent** and **spans** $W$. The number of basis vectors is the **dimension** ($\dim W$), equal to the **rank** of the spanning matrix.
 
@@ -258,9 +262,9 @@ References: [MS2102 Ch. 3 Linear Algebra and Matrices, pp. 12 to 23, 29 to 35](h
         },
       ],
       checkpoints: [
-        'I always collect all variable terms on the LHS before writing $A$.',
-        'I can construct $L$ and $U$ directly from ERO multipliers.',
-        'I can apply Cramer’s Rule to symbolic $s$-domain systems.',
+        'I collect all variable terms on the left before building the coefficient matrix.',
+        'I can construct both LU factors directly from row-operation multipliers.',
+        'I can apply Cramer’s Rule to systems with a symbolic parameter.',
       ],
     },
     'alpd-m2-practice': {
@@ -309,7 +313,7 @@ References: [MS2102 Ch. 3 Linear Algebra and Matrices, pp. 12 to 23, 29 to 35](h
           id: 'alpd-m2-e1',
           title: 'Solve a 3x3 linear system via Doolittle LU',
           prompt: tex`Use Doolittle LU decomposition to solve $2x_1 + x_2 + x_3 = 5$, $4x_1 + 3x_2 + 3x_3 = 13$, and $-2x_1 + x_2 + 2x_3 = 4$, and verify by back-substitution.`,
-          sections: ['Matrices A and b', 'LU Factorization', 'Forward Substitution Ly = b', 'Backward Substitution Ux = y & Check'],
+          sections: ['Coefficient matrix and right-hand side', 'LU Factorization', 'Forward substitution', 'Backward substitution and check'],
           hints: [
             'Eliminate column 1 ($\\ell_{21}=2, \\ell_{31}=-1$), then column 2 ($\\ell_{32}=2$).',
             'Check $LU = A$ before solving $L\\mathbf{y} = \\mathbf{b}$.',
@@ -317,7 +321,7 @@ References: [MS2102 Ch. 3 Linear Algebra and Matrices, pp. 12 to 23, 29 to 35](h
           ],
           rubric: [
             { id: 'r1', label: 'Correct L and U factors', fullCredit: 'Obtains $L$ and $U$ satisfying $LU = A$.' },
-            { id: 'r2', label: 'Forward substitution Ly = b', fullCredit: 'Finds $\\mathbf{y} = [5, 3, 3]^T$.' },
+            { id: 'r2', label: 'Forward substitution', fullCredit: 'Finds $\\mathbf{y} = [5, 3, 3]^T$.' },
             { id: 'r3', label: 'Backward substitution and check', fullCredit: 'Finds $x_3=3, x_2=0, x_1=1$ and verifies all 3 equations.' },
           ],
           verifiedOutline: tex`$L = \begin{bmatrix}1&0&0\\ 2&1&0\\ -1&2&1\end{bmatrix}$, $U = \begin{bmatrix}2&1&1\\ 0&1&1\\ 0&0&1\end{bmatrix}$, $\mathbf{y}=[5,3,3]^T$, $\mathbf{x}=[1,0,3]^T$.`,
@@ -378,7 +382,7 @@ References: [MS2102 Ch. 3 Linear Algebra and Matrices, pp. 24 to 28](https://dri
       ],
       checkpoints: [
         'I can compute determinants using cofactor expansion and row reduction.',
-        'I track every row swap and scaling factor when computing $\\det(A)$ from ERO.',
+        'I track row swaps and scaling factors when computing a determinant.',
       ],
     },
     'alpd-m3-practice': {
@@ -493,7 +497,7 @@ References: [MS2102 Ch. 3 Linear Algebra and Matrices, pp. 51 to 55](https://dri
       ],
       checkpoints: [
         'I verify eigenvalues using trace and determinant.',
-        'I solve $(A - \\lambda I)\\mathbf{v} = \\mathbf{0}$ and check $A\\mathbf{v} = \\lambda\\mathbf{v}$.',
+        'I find nonzero eigenvectors from each homogeneous system and check each eigenpair.',
       ],
     },
     'alpd-m4-practice': {
@@ -596,13 +600,13 @@ References: [MS2102 Ch. 3, pp. 51 to 55](https://drive.google.com/file/d/1t5g_1P
       derivations: [
         {
           id: 'alpd-m5-d1',
-          title: 'Why $e^{At} = P e^{Dt} P^{-1}$?',
+          title: 'Computing a matrix exponential through diagonalization',
           content: tex`Substituting $A^k = P D^k P^{-1}$ into $\sum_{k=0}^\infty \frac{(At)^k}{k!}$ factors $P$ and $P^{-1}$ outside the series, leaving $P \operatorname{diag}(e^{\lambda_1 t},\dots,e^{\lambda_n t}) P^{-1}$.`,
         },
       ],
       checkpoints: [
-        'I match column order in $P$ to eigenvalue order in $D$.',
-        'I normalize eigenvectors of symmetric matrices before using $P^T = P^{-1}$.',
+        'I match eigenvector column order to eigenvalue order.',
+        'I build an orthonormal eigenbasis before replacing the modal matrix inverse with its transpose.',
       ],
     },
     'alpd-m5-practice': {
@@ -633,7 +637,7 @@ References: [MS2102 Ch. 3, pp. 51 to 55](https://drive.google.com/file/d/1t5g_1P
       guidedTasks: [
         {
           id: 'alpd-m5-g1',
-          title: 'Complete $e^{At} = P e^{Dt} P^{-1}$',
+          title: 'Complete the matrix exponential calculation',
           prompt: 'For $A = \\begin{bmatrix}3&2\\\\ 2&3\\end{bmatrix}$, $P = \\begin{bmatrix}-1&1\\\\ 1&1\\end{bmatrix}$, $D = \\operatorname{diag}(1, 5)$.',
           workSample: tex`$e^{At} = \frac{1}{2}\begin{bmatrix}-e^t & e^{5t}\\ e^t & e^{5t}\end{bmatrix}\begin{bmatrix}-1 & 1\\ 1 & 1\end{bmatrix}$.`,
           question: {
@@ -649,9 +653,9 @@ References: [MS2102 Ch. 3, pp. 51 to 55](https://drive.google.com/file/d/1t5g_1P
       essayTasks: [
         {
           id: 'alpd-m5-e1',
-          title: 'Diagonalize a matrix and compute A^4',
+          title: 'Diagonalize a matrix and compute its fourth power',
           prompt: tex`Diagonalize $A = \begin{bmatrix}1&2\\ 0&3\end{bmatrix}$ as $PDP^{-1}$ and compute $A^4$.`,
-          sections: ['Eigenvalues', 'Eigenvectors & P', 'Inverse of P', 'Compute A^4'],
+          sections: ['Eigenvalues', 'Eigenvectors & P', 'Inverse of P', 'Compute the fourth power'],
           hints: [
             'Triangular matrices display eigenvalues directly on the diagonal: $1$ and $3$.',
             'Find eigenvectors for $\\lambda=1$ and $\\lambda=3$.',
@@ -659,8 +663,8 @@ References: [MS2102 Ch. 3, pp. 51 to 55](https://drive.google.com/file/d/1t5g_1P
           ],
           rubric: [
             { id: 'r1', label: 'Eigenvalues and eigenvectors', fullCredit: 'Finds $[1,0]^T$ and $[1,1]^T$.' },
-            { id: 'r2', label: 'Consistent P, D, P^{-1}', fullCredit: 'Correct matrices $P, D, P^{-1}$.' },
-            { id: 'r3', label: 'Final A^4', fullCredit: 'Obtains $A^4 = \\begin{bmatrix}1&80\\\\ 0&81\\end{bmatrix}$.' },
+            { id: 'r2', label: 'Consistent modal, diagonal, and inverse matrices', fullCredit: 'Correct matrices $P, D, P^{-1}$.' },
+            { id: 'r3', label: 'Final fourth power', fullCredit: 'Obtains $A^4 = \\begin{bmatrix}1&80\\\\ 0&81\\end{bmatrix}$.' },
           ],
           verifiedOutline: tex`$A^4 = \begin{bmatrix}1&1\\ 0&1\end{bmatrix}\begin{bmatrix}1&0\\ 0&81\end{bmatrix}\begin{bmatrix}1&-1\\ 0&1\end{bmatrix} = \begin{bmatrix}1&80\\ 0&81\end{bmatrix}$.`,
         },
@@ -714,13 +718,13 @@ References: [WF2102 Midterm 2024 No. 2](https://drive.google.com/file/d/1eN2C0S5
       derivations: [
         {
           id: 'alpd-m6-d1',
-          title: 'Verifying invariance $Q(\\mathbf{x}) = Q(\\mathbf{y})$',
+          title: 'Check the quadratic value after changing coordinates',
           content: tex`With $\mathbf{x} = P\mathbf{y}$ and $B = PDP^T$, $\mathbf{x}^T B\mathbf{x} = \mathbf{y}^T P^T (PDP^T) P\mathbf{y} = \mathbf{y}^T D\mathbf{y} = \sum \lambda_i y_i^2$.`,
         },
       ],
       checkpoints: [
-        'I can construct $B = \\frac{1}{2}(A+A^T)$ from any quadratic form.',
-        'I can verify $Q(\\mathbf{x}) = Q(\\mathbf{y})$ using $\\mathbf{y} = P^T\\mathbf{x}$.',
+        'I can build the symmetric matrix representing a quadratic form.',
+        'I can change coordinates with an orthonormal basis and check that the quadratic value stays the same.',
       ],
     },
     'alpd-m6-practice': {
@@ -768,7 +772,7 @@ References: [WF2102 Midterm 2024 No. 2](https://drive.google.com/file/d/1eN2C0S5
           id: 'alpd-m6-e1',
           title: 'Reduce a 2x2 quadratic form to principal axes',
           prompt: tex`Given $Q(\mathbf{x}) = \mathbf{x}^T \begin{bmatrix}3&4\\ 0&3\end{bmatrix}\mathbf{x}$, find $Q(x_1, x_2)$ and symmetric $B$, orthogonally diagonalize $B$ to get $Q(\mathbf{y})$, and verify at $\mathbf{x}=[2,-1]^T$.`,
-          sections: ['Expansion & Symmetric B', 'Eigen & Orthogonal P', 'Diagonal Form Q(y)', 'Numerical Verification'],
+          sections: ['Expansion & Symmetric B', 'Eigen & Orthogonal P', 'Diagonal form', 'Numerical Verification'],
           hints: [
             'Form $B = \\begin{bmatrix}3&2\\\\ 2&3\\end{bmatrix}$.',
             'Find eigenvalues $1, 5$ and unit eigenvectors (divide by $\\sqrt{2}$).',
@@ -777,7 +781,7 @@ References: [WF2102 Midterm 2024 No. 2](https://drive.google.com/file/d/1eN2C0S5
           rubric: [
             { id: 'r1', label: 'Polynomial and symmetric B', fullCredit: '$3x_1^2 + 4x_1 x_2 + 3x_2^2$ and $B = \\begin{bmatrix}3&2\\\\ 2&3\\end{bmatrix}$.' },
             { id: 'r2', label: 'Orthogonal diagonalization', fullCredit: '$\\lambda=1,5$, $P=\\frac{1}{\\sqrt{2}}\\begin{bmatrix}-1&1\\\\ 1&1\\end{bmatrix}$, $Q(\\mathbf{y})=y_1^2+5y_2^2$.' },
-            { id: 'r3', label: 'Numerical check at [2, -1]^T', fullCredit: 'Shows $Q(\\mathbf{x})=7$ and $Q(\\mathbf{y})=9/2+5/2=7$.' },
+            { id: 'r3', label: 'Check at the given point', fullCredit: 'Shows $Q(\\mathbf{x})=7$ and $Q(\\mathbf{y})=9/2+5/2=7$.' },
           ],
           verifiedOutline: tex`$Q(\mathbf{x}) = 3x_1^2 + 4x_1 x_2 + 3x_2^2$, $Q(\mathbf{y}) = y_1^2 + 5y_2^2$, and both evaluate to $7$ at $\mathbf{x}=[2,-1]^T$.`,
         },
@@ -920,13 +924,13 @@ We can keep the implicit form. There is no need to choose a square-root branch b
         },
         {
           id: 'alpd-m7-d1',
-          title: 'Three homogeneous cases for $ay\'\' + by\' + cy = 0$',
+          title: 'Three root types for a second-order homogeneous ODE',
           content: tex`1. Distinct real roots: $C_1 e^{r_1 t} + C_2 e^{r_2 t}$. 2. Repeated root: $(C_1 + C_2 t)e^{rt}$. 3. Complex conjugate $\alpha\pm i\beta$: $e^{\alpha t}(C_1\cos\beta t + C_2\sin\beta t)$.`,
         },
       ],
       checkpoints: [
         'I can pick the fastest valid method for first- and second-order ODEs.',
-        'I check resonance/overlap before guessing $y_p$ and apply ICs to $y_h + y_p$.',
+        'I check overlap with the homogeneous solution before choosing a particular solution and apply initial conditions to the total solution.',
       ],
     },
     'alpd-m7-practice': {
@@ -994,7 +998,7 @@ We can keep the implicit form. There is no need to choose a square-root branch b
 
   'alpd-m8': {
     'alpd-m8-material': {
-      title: 'Systems of ODEs: fundamental matrix, matrix exponential $e^{At}$, and variation of parameters',
+      title: 'Fundamental matrices, exponentials, and ODE systems',
       tags: ['ODE system', 'state space', 'fundamental matrix', 'matrix exponential', 'variation of parameters'],
       examHook: {
         prompt: 'WF2102 Final 2025 No. 3 to 4 combines diagonalization for $e^{At}$ with converting a second-order ODE into a first-order system and solving it completely. How do Chapters 1 to 5 unite here?',
@@ -1017,7 +1021,7 @@ References: [WF2102 Final 2025 No. 3 to 4](https://drive.google.com/file/d/1rSqI
       microUnits: [
         {
           id: 'alpd-m8-u1',
-          title: 'Distinguishing the fundamental matrix $\\Phi(t)$ from $e^{At}$',
+          title: 'Distinguish fundamental matrices from matrix exponentials',
           intuition: '$\\Phi(0) = P$ is not generally the identity matrix; only $e^{At} = \\Phi(t)\\Phi^{-1}(0)$ equals $I$ at $t=0$.',
           formal: tex`If $A = PDP^{-1}$, then $\Phi(t) = P e^{Dt}$ and $e^{At} = \Phi(t)\Phi^{-1}(0) = P e^{Dt} P^{-1}$.`,
           validityBounds: 'Never write $\\mathbf{x}_h(t) = \\Phi(t)\\mathbf{x}_0$ without $\\Phi^{-1}(0)$.',
@@ -1040,8 +1044,8 @@ References: [WF2102 Final 2025 No. 3 to 4](https://drive.google.com/file/d/1rSqI
         },
       ],
       checkpoints: [
-        'I can convert a second-order ODE into $\\dot{\\mathbf{x}} = A\\mathbf{x} + \\mathbf{g}(t)$.',
-        'I can compute $\\Phi(t)$, $e^{At}$, and variation-of-parameters integrals accurately.',
+        'I can convert a second-order ODE into a first-order system.',
+        'I can build a fundamental matrix, compute a matrix exponential, and apply variation of parameters.',
       ],
     },
     'alpd-m8-practice': {
@@ -1071,7 +1075,7 @@ References: [WF2102 Final 2025 No. 3 to 4](https://drive.google.com/file/d/1rSqI
       guidedTasks: [
         {
           id: 'alpd-m8-g1',
-          title: 'Check a candidate matrix exponential $e^{At}$',
+          title: 'Check a candidate matrix exponential',
           prompt: 'Check $e^{At} = \\frac{1}{8}\\begin{bmatrix}5e^{3t}+3e^{-5t} & e^{3t}-e^{-5t}\\\\ 15e^{3t}-15e^{-5t} & 3e^{3t}+5e^{-5t}\\end{bmatrix}$ for $A = \\begin{bmatrix}0&1\\\\ 15&-2\\end{bmatrix}$.',
           workSample: tex`At $t=0$: $e^{A\cdot 0} = I$, and $\left.\frac{d}{dt}e^{At}\right|_{t=0} = \frac{1}{8}\begin{bmatrix}0 & 8\\ 120 & -16\end{bmatrix}$.`,
           question: {
@@ -1087,9 +1091,9 @@ References: [WF2102 Final 2025 No. 3 to 4](https://drive.google.com/file/d/1rSqI
       essayTasks: [
         {
           id: 'alpd-m8-e1',
-          title: 'Solve a 2x2 homogeneous ODE system via e^{At}',
+          title: 'Solve a homogeneous system with two variables',
           prompt: tex`Given $\dot{\mathbf{x}} = \begin{bmatrix}1&2\\ 2&1\end{bmatrix}\mathbf{x}$ with $\mathbf{x}(0)=[2,0]^T$, compute $e^{At}$ via diagonalization and find $\mathbf{x}(t)$.`,
-          sections: ['Eigen & Diagonalization', 'Matrix Exponential e^{At}', 'Homogeneous Solution x(t)', 'IC Check'],
+          sections: ['Eigen & Diagonalization', 'Matrix exponential', 'Homogeneous Solution x(t)', 'IC Check'],
           hints: [
             'Eigenvalues are $-1$ and $3$ with eigenvectors $[-1,1]^T$ and $[1,1]^T$.',
             'Compute $P e^{Dt} P^{-1}$ and check $e^{A\\cdot 0} = I$.',
@@ -1097,7 +1101,7 @@ References: [WF2102 Final 2025 No. 3 to 4](https://drive.google.com/file/d/1rSqI
           ],
           rubric: [
             { id: 'r1', label: 'Eigenvalues and eigenvectors', fullCredit: 'Finds $\\lambda=-1, 3$ and $P$.' },
-            { id: 'r2', label: 'Matrix exponential e^{At}', fullCredit: 'Computes $\\frac{1}{2}\\begin{bmatrix}e^{-t}+e^{3t}&e^{3t}-e^{-t}\\\\ e^{3t}-e^{-t}&e^{-t}+e^{3t}\\end{bmatrix}$.' },
+            { id: 'r2', label: 'Matrix exponential', fullCredit: 'Computes $\\frac{1}{2}\\begin{bmatrix}e^{-t}+e^{3t}&e^{3t}-e^{-t}\\\\ e^{3t}-e^{-t}&e^{-t}+e^{3t}\\end{bmatrix}$.' },
             { id: 'r3', label: 'Solution x(t) and IC check', fullCredit: 'Obtains $[e^{-t}+e^{3t}, e^{3t}-e^{-t}]^T$ and verifies at $t=0$.' },
           ],
           verifiedOutline: tex`$\mathbf{x}(t) = e^{At}\begin{bmatrix}2\\ 0\end{bmatrix} = \begin{bmatrix}e^{-t}+e^{3t}\\ e^{3t}-e^{-t}\end{bmatrix}$.`,

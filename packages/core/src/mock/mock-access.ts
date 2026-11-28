@@ -14,7 +14,7 @@ export type MockSolutionAccess =
 
 export function mockSolutionIds(course: CourseConfig): Set<string> {
   return new Set((course.mockExams ?? []).flatMap((exam) =>
-    exam.questions.flatMap((question) => question.kind === 'essay' ? [question.solutionId] : [])
+    exam.questions.flatMap((question) => question.solutionId ? [question.solutionId] : [])
   ));
 }
 
@@ -38,7 +38,7 @@ export function mockSolutionAccess(
   now = Date.now(),
 ): MockSolutionAccess {
   const related = (course.mockExams ?? []).filter((exam) =>
-    exam.questions.some((question) => question.kind === 'essay' && question.solutionId === itemId)
+    exam.questions.some((question) => !!question.solutionId && question.solutionId === itemId)
   );
   if (!related.length) return { kind: 'lesson' };
 

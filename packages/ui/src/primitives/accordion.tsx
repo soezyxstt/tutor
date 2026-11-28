@@ -34,7 +34,7 @@ function AccordionTrigger({
         {...props}
       >
         <span>{children}</span>
-        <ChevronDown className="size-3.5 shrink-0 text-muted-foreground transition-transform duration-200" />
+        <ChevronDown className="size-3.5 shrink-0 text-muted-foreground transition-transform duration-200 motion-reduce:transition-none" />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   );

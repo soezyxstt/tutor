@@ -80,11 +80,11 @@ test('complete translations preserve step order, stable navigation IDs, and answ
 
 test('mock exam translations retain answer keys, solution links, timers and scores', () => {
   const config = { ...source, mockExams: [{ id: 'mock', title: 'Ujian', term: 'UP-4', aliases: ['UAS'], durationMinutes: 60, description: 'Deskripsi', instructions: ['Petunjuk'], formulaSheet: 'Rumus', questions: [
-    { id: 'mc', kind: 'choice', prompt: 'Pilih', points: 5, options: [{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }], correctOptionId: 'a', explanation: 'Alasan' },
+    { id: 'mc', kind: 'choice', prompt: 'Pilih', points: 5, options: [{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }], correctOptionId: 'a', explanation: 'Alasan', solutionId: 'mc-solution' },
     { id: 'es', kind: 'essay', title: 'Esai', prompt: 'Jelaskan', points: 95, solutionId: 'p1', rubric: [{ id: 'r', label: 'Alur', weight: 100, fullCredit: 'Tunjukkan' }] },
   ] }], translations: { en: { mockExams: { mock: { title: 'Exam', term: 'UP-4', aliases: ['UAS'], durationMinutes: 1, description: 'Description', instructions: ['Instructions'], formulaSheet: 'Formulas', questions: [
     { id: 'es', title: 'Essay', prompt: 'Explain', points: 999, solutionId: 'changed', rubric: [{ id: 'r', label: 'Reasoning', weight: 1, fullCredit: 'Show' }] },
-    { id: 'mc', prompt: 'Choose', options: [{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }], correctOptionId: 'b', explanation: 'Reason' },
+    { id: 'mc', prompt: 'Choose', options: [{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }], correctOptionId: 'b', explanation: 'Reason', solutionId: 'changed-choice-solution' },
   ] } } } } };
   const result = resolveCourseLocale(config, 'en');
   assert.deepEqual(result.missingMockExamIds, []);
@@ -94,6 +94,7 @@ test('mock exam translations retain answer keys, solution links, timers and scor
   assert.equal(exam.formulaSheet, 'Formulas');
   assert.deepEqual(exam.questions.map((question) => question.id), ['mc', 'es']);
   assert.equal(exam.questions[0].correctOptionId, 'a');
+  assert.equal(exam.questions[0].solutionId, 'mc-solution');
   assert.equal(exam.questions[1].solutionId, 'p1');
   assert.equal(exam.questions[1].points, 95);
   assert.equal(exam.questions[1].rubric[0].weight, 100);

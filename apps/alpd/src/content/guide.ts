@@ -7,7 +7,7 @@ export const studyGuide: MaterialItem = {
   title: 'Panduan belajar dan peta soal ujian (2023 sampai 2025)',
   estimatedMinutes: 5,
   tags: ['panduan', 'silabus', 'cakupan ujian'],
-  body: `Mulai dari ringkasan materi tiap bab untuk membangun kerangka berpikir aljabar linear dan persamaan diferensial. Jika kamu bersiap menghadapi UTS atau UAS, buka tab **Per Ujian** pada daftar isi untuk langsung memilih naskah soal yang ingin dipelajari.
+  body: `Mulai dari ringkasan tiap bab untuk mengenali konsep utama aljabar linear dan persamaan diferensial. Jika kamu bersiap menghadapi UTS atau UAS, buka tab **Per Ujian** pada daftar isi untuk langsung memilih naskah soal yang ingin dipelajari.
 
 ## Alur belajar yang disarankan
 
@@ -15,6 +15,10 @@ export const studyGuide: MaterialItem = {
 2. **Kenali kelas PDB terlebih dahulu.** Pisahkan PDB orde satu (separable, eksak, faktor integrasi), PDB orde dua koefisien konstan (kandidat solusi, koefisien tak tentu, variasi parameter, Laplace), dan sistem PDB orde satu.
 3. **Ikuti pembahasan langkah demi langkah.** Coba cek keputusan sebelum membuka alasan pemilihan metode dan hasil akhir.
 4. **Uji pemahaman dengan latihan 3 tingkat.** Mulai dari soal konsep singkat, lanjut ke analisis kesalahan, lalu kerjakan esai terstruktur dengan rubrik.
+
+## Cara menulis jawaban
+
+Kerjakan tiap subsoal dan tunjukkan langkah hitung atau bukti yang mendukung jawaban. Sebutkan metode serta syarat matematika yang relevan, seperti domain atau syarat awal. Nyatakan hasil akhir, lalu periksa dengan cara yang sesuai, misalnya substitusi ke persamaan semula.
 
 ## Cakupan soal ujian (2023 sampai 2025)
 
