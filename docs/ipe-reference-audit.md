@@ -198,6 +198,13 @@ the native course records and the reviewed source map.
 
 ## Engineering structure, formula notes, and diagram notation
 
+The shared formula-reference display now starts collapsed, following
+[PR #12](https://github.com/soezyxstt/tutor/pull/12). Each step shows a small
+**Formula references (count)** summary; opening it reveals the source titles,
+page numbers, links, and derivation notes. The renderer test checks the initial
+closed state and preserves the source locators. The IPE deployment completed
+successfully with this shared change.
+
 The [step reference map](../apps/ipe/src/content/formula-sources.ts) now gives
 all 419 steps a selected reference and an explanation of its use. There are
 476 entries: 467 point to the three supplied course PDFs, and nine point to
@@ -250,3 +257,45 @@ The total remains 90 visual placements, with no copies. Production review
 confirmed the cantilever FBD with its reactions and force/moment balances
 above the Analysis section. The baseline test allows exactly these two
 relocations while preserving the original source fingerprints.
+
+## Playback coverage
+
+The active course has **52 timed visuals and 38 static diagrams**, all starting
+paused. The playback adapter updates the persisted course specifications as
+well as their English control labels. It keeps the original IDs, fixed source
+data, captions, and existing numeric control bounds and defaults. Static
+diagrams retain their parameter controls without showing a Play button.
+
+- Orifice, venturi, and Pitot tracers move with the computed flow. The throat
+  speed follows continuity; zero discharge stops every tracer. The display
+  clock uses a fixed scale based on the original case, so increasing discharge
+  visibly increases speed.
+- Encoder and resolver angles start at the source angle. Their added rotation
+  rate is explicitly an example. LVDT motion starts at the source displacement
+  and keeps the core position and output voltage in step.
+- Ultrasonic pulses travel to the liquid surface and return within the selected
+  round-trip time. The display identifies its slower playback clock.
+- Frequency-response examples show time traces with the same gain and signed
+  phase as the frequency model. Their normalized or illustrative input is
+  stated beside the plot. Seismic and vibrometer models retain their physical
+  displacement and voltage relationships.
+- Symbolic FBDs, calibration tables, circuits, and other static models do not
+  receive invented motion. They remain available before the relevant analysis.
+
+The motion tests cover source initial conditions, volume continuity, zero-flow
+and doubled-flow cases, pulse timing, phase quadrants, actual-course playback
+flags, and English control coverage. The original content fingerprints remain
+independent of these playback tests.
+
+Release checks passed: `pnpm validate` reported 0 errors and 0 warnings;
+`pnpm typecheck` and `pnpm build` exited successfully; `pnpm test` passed all
+233 tests. The playback suite mounts the real shared `SimulationStage`,
+registry, store, `AgentButton`, and native-range `AgentSlider`. It checks
+Play/Pause/Reset, keyboard seeking, parameter edits, and a single Play click
+after restoring the 100% cursor. Scene tests check actual R3F object transforms
+with a test renderer, including fixed supports and zero-flow particles.
+
+A new production browser review remains unverified: the browser connection
+failed before inspection (`Debugger unattached`). This does not replace the
+earlier production checks above, and the automated scene tests do not establish
+the final WebGL appearance on a real device.

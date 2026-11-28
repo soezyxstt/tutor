@@ -17,6 +17,7 @@ import {
 import { Metric, Playback, Svg, parr, pnum, pstr, useClock } from "./common";
 import { Plot, type Series } from "./plot";
 import { ForceSensorFbd } from './mechanics-fbd';
+import { HarmonicPlayback } from './harmonic-playback';
 
 type Props = { spec: VisualSpec; locale: Locale };
 const green = "var(--primary)",
@@ -142,6 +143,17 @@ export function FrequencyVisual({ spec, locale }: Props) {
           ? String.raw`M=\frac{1}{\sqrt{1+(2\pi f\tau)^2}},\quad \phi=-\tan^{-1}(2\pi f\tau)`
           : String.raw`M=\frac{1}{\sqrt{(1-r^2)^2+(2\zeta r)^2}},\quad r=f/f_n`}
       </Formula>
+      <p className="visual-note"><InlineMathText>{text(locale,
+        String.raw`Gelombang berikut memakai $M=\frac{|G(f)|}{|G(0)|}$. Kita membagi keluaran dengan gain DC agar rasio amplitudonya sama dengan grafik frekuensi.`,
+        String.raw`The waveforms below use $M=\frac{|G(f)|}{|G(0)|}$. We divide the output by the DC gain so its amplitude ratio matches the frequency plot.`,
+      )}</InlineMathText></p>
+      <HarmonicPlayback
+        frequency={f}
+        gain={response.magnitude}
+        gainSymbol="M"
+        phaseRadians={response.phase * Math.PI / 180}
+        locale={locale}
+      />
       {stageSpec?.id === '2025-uts1-q3-visual' && <ForceSensorFbd locale={locale} />}
     </div>
   );
@@ -293,8 +305,8 @@ export function ThermalCycleVisual({ spec, locale }: Props) {
       <p className="visual-note">
         {text(
           locale,
-          `Garis putus-putus: suhu lingkungan. Garis utuh: bacaan sensor. Pada ${switchTime} s, lingkungan berubah tetapi suhu sensor tetap menyambung. τ di udara ${tauCold} s lebih besar daripada τ di air mendidih ${tauHot} s, jadi pendinginan lebih lambat. Waktu tayang 10×.`,
-          `Dashed line: surrounding temperature. Solid line: sensor reading. At ${switchTime} s, the surroundings change while the sensor temperature remains continuous. Air has τ = ${tauCold} s versus ${tauHot} s in boiling water, so cooling is slower. Playback speed: 10×.`,
+          `Garis putus-putus: suhu lingkungan. Garis utuh: bacaan sensor. Pada ${switchTime} s, lingkungan berubah tetapi suhu sensor tetap menyambung. τ di udara ${tauCold} s lebih besar daripada τ di air mendidih ${tauHot} s, jadi pendinginan lebih lambat.`,
+          `Dashed line: surrounding temperature. Solid line: sensor reading. At ${switchTime} s, the surroundings change while the sensor temperature remains continuous. Air has τ = ${tauCold} s versus ${tauHot} s in boiling water, so cooling is slower.`,
         )}
       </p>
       <Formula>{String.raw`\tau\,\frac{dT_o}{dt}+T_o=T_i,\qquad e=T_o-T_i`}</Formula>
@@ -730,6 +742,12 @@ export function LowPassVisual({ spec, locale }: Props) {
 
 
       <Formula>{String.raw`f_c=\frac{1}{2\pi RC},\qquad H(s)=\frac{${active === "active" ? "1+R_f/R_g" : "1"}}{1+sRC}`}</Formula>
+      <HarmonicPlayback
+        frequency={f}
+        gain={magnitude}
+        phaseRadians={-Math.atan2(f, fc)}
+        locale={locale}
+      />
       <p className="visual-note">
         {text(
           locale,

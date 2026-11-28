@@ -4,7 +4,7 @@ import type { Locale, VisualSpec } from "./types";
 import { Button } from "@tutor/ui";
 import { Formula, SvgMath } from "./math";
 import { text, num } from "../lib/i18n";
-import { pstr, pnum, parr, Svg, Metric } from "./common";
+import { pstr, pnum, parr, Svg, Metric, Playback, useClock } from "./common";
 import { Plot } from "./plot";
 export function SystemVisual({
   spec,
@@ -287,31 +287,47 @@ export function SignalVisual({
   locale: Locale;
 }) {
   const [f, setF] = useParamState("frequency", pnum(spec, "frequency", 2));
+  const validFrequency = Number.isFinite(f) && f > 0;
+  const duration = validFrequency ? 2 / f : 1;
+  const clock = useClock(duration, validFrequency ? 1 / (4 * f) : 0);
+  const value = validFrequency ? Math.sin(2 * Math.PI * f * clock.t) : 0;
   const points = Array.from({ length: 201 }, (_, i) => [
-    i / 100,
-    Math.sin((2 * Math.PI * f * i) / 100),
+    duration * i / 200,
+    validFrequency ? Math.sin(2 * Math.PI * f * duration * i / 200) : 0,
   ]);
+  if (!validFrequency) {
+    return <p role="status">{text(locale,
+      "Pilih frekuensi positif untuk melihat dua siklus sinus. Pada f = 0, rumus sinus ini bernilai nol sepanjang waktu.",
+      "Choose a positive frequency to view two sine cycles. At f = 0, this sine formula stays zero at all times.",
+    )}</p>;
+  }
   return (
-    <>
+    <div data-model="signal" data-time={clock.t} data-output={value}>
       <Plot
         locale={locale}
-        series={[{ name: text(locale, "Sinyal", "Signal"), data: points }]}
+        series={[
+          { name: text(locale, "Sinyal", "Signal"), data: points },
+          { name: text(locale, "Saat ini", "Current reading"), data: [[clock.t, value]], type: "scatter", color: "var(--warning)" },
+        ]}
         xLabel="t (s)" xMath={String.raw`t\;(\mathrm{s})`}
         yLabel="V" yMath={String.raw`V`}
         xMin={0}
-        xMax={2}
+        xMax={duration}
         yMin={-1.2}
         yMax={1.2}
       />
-
+      <Playback clock={clock} locale={locale} digits={4} />
+      <div className="metrics">
+        <Metric label={text(locale, "Tegangan saat ini", "Current voltage")} value={num(value, locale, 4)} unit="V" />
+      </div>
       <Formula>{String.raw`v(t)=\sin(2\pi ft)\ \mathrm V`}</Formula>
       <p className="visual-note">
         {text(
           locale,
-          "Contoh sinyal sinus, amplitudo 1 V. Grafik memperlihatkan seluruh rekaman, bukan animasi waktu.",
-          "Example sine wave with 1 V amplitude. The plot shows a complete record, not a time animation.",
+          "Contoh sinyal sinus dengan amplitudo 1 V. Titik bergerak menunjukkan tegangan saat ini dalam dua siklus. Amplitudo ini hanya contoh, bukan data ujian.",
+          "Example sine wave with 1 V amplitude. The moving point shows the current voltage across two cycles. The amplitude is illustrative, not exam data.",
         )}
       </p>
-    </>
+    </div>
   );
 }

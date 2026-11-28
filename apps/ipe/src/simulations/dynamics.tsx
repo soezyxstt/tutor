@@ -8,6 +8,7 @@ import { num, text } from "../lib/i18n";
 import { Metric, Playback, Svg, pnum, pstr, useClock } from "./common";
 import { Plot, type Series } from "./plot";
 import { PiezoProofMassFbd } from './mechanics-fbd';
+import { HarmonicPlayback } from './harmonic-playback';
 
 type Props = { spec: VisualSpec; locale: Locale };
 const green = "var(--primary)",
@@ -35,7 +36,8 @@ function FirstOrderVisual({ spec, locale }: Props) {
     stepTime = pnum(spec, "stepTime", 0);
   const [tau, setTau] = useParamState("tau", sourceTau);
   const end = stepTime + Math.max(6 * tau, 0.5);
-  const clock = useClock(end);
+  const displaySpeed = (stepTime + Math.max(6 * sourceTau, 0.5)) / 12;
+  const clock = useClock(end, displaySpeed);
   const unit = pstr(spec, "unit", spec.kind === "rtd" ? "Ω" : ""),
     label = spec.kind === "rtd" ? "R" : text(locale, "Keluaran", "Output");
   const response = (t: number) =>
@@ -232,6 +234,12 @@ function SecondOrderVisual({ spec, locale }: Props) {
         </p>
       )}
       <Formula>{String.raw`|G(j\omega)|=\frac{1}{\sqrt{(1-r^2)^2+(2\zeta r)^2}},\quad r=\frac{f}{f_n}`}</Formula>
+      <HarmonicPlayback
+        frequency={frequency}
+        gain={gain}
+        phaseRadians={phase * Math.PI / 180}
+        locale={locale}
+      />
       <Svg
         label={text(
           locale,
@@ -523,8 +531,8 @@ function SeismicVisual({ spec, locale }: Props) {
     fn = Math.sqrt(k / m) / (2 * Math.PI);
   const [frequency, setFrequency] = useParamState("frequency", sourceF),
     [amplitude, setAmplitude] = useParamState("acceleration", sourceA);
-  const speed = Math.min(1, 1 / Math.max(frequency, 0.1)),
-    clock = useClock(4 / Math.max(frequency, 0.1), speed);
+  const clockFrequency = Number.isFinite(frequency) && frequency > 0 ? frequency : 1;
+  const clock = useClock(4 / clockFrequency, 1 / (2 * clockFrequency));
   const state = seismicState(m, k, c, amplitude, frequency, clock.t),
     voltage = S * state.z;
   const fg = -m * 9.81,
@@ -540,13 +548,13 @@ function SeismicVisual({ spec, locale }: Props) {
       (v) => Math.abs(v) * forceScale > 77,
     ),
     maxA = Math.max(sourceA, (k / m) * travel * 1.2);
-  if (!(m > 0 && k > 0 && c >= 0 && travel > 0))
+  if (!(m > 0 && k > 0 && c >= 0 && travel > 0 && frequency > 0 && Number.isFinite(frequency)))
     return (
       <p role="status">
         {text(
           locale,
-          "Parameter massa, pegas, redaman, atau batas gerak tidak valid.",
-          "Mass, spring, damping, or travel-limit parameters are invalid.",
+          "Massa, kekakuan, batas gerak, dan frekuensi harus positif; redaman tidak boleh negatif.",
+          "Mass, stiffness, travel limit, and frequency must be positive; damping cannot be negative.",
         )}
       </p>
     );
@@ -706,13 +714,6 @@ function SeismicVisual({ spec, locale }: Props) {
           "Respons sinus tunak; tampilan mengikuti rumah sensor. Eksitasi contoh bukan data tambahan soal. Garis putus-putus menunjukkan inersia.",
           "Steady sinusoidal response, viewed from the housing. The example excitation is not extra exam data. Dashed arrows show inertia.",
         )}{" "}
-        {speed < 1
-          ? text(
-              locale,
-              `Waktu tayang ${num(speed, locale, 4)}×.`,
-              `Playback speed ${num(speed, locale, 4)}×.`,
-            )
-          : ""}{" "}
         {forceClipped
           ? text(
               locale,
@@ -732,8 +733,8 @@ export function VibrometerVisual({ spec, locale }: Props) {
     fmin = pnum(spec, "minFrequency", 10),
     fmax = pnum(spec, "maxFrequency", 2000);
   const [frequency, setFrequency] = useParamState("frequency", sourceF);
-  const speed = Math.min(1, 1 / frequency),
-    clock = useClock(4 / frequency, speed);
+  const clockFrequency = Number.isFinite(frequency) && frequency > 0 ? frequency : 1;
+  const clock = useClock(4 / clockFrequency, 1 / (2 * clockFrequency));
   const w = 2 * Math.PI * frequency,
     xAmp = A / (w * w),
     vAmp = A / w,
@@ -764,13 +765,21 @@ export function VibrometerVisual({ spec, locale }: Props) {
     ],
     [frequency, K, A, clock.t, locale],
   );
+  if (!(frequency > 0 && Number.isFinite(frequency))) {
+    return <p role="status">{text(locale,
+      "Frekuensi harus positif untuk gerak sinus dengan percepatan puncak tetap.",
+      "Frequency must be positive for sinusoidal motion with fixed peak acceleration.",
+    )}</p>;
+  }
   return (
     <div
       data-model="vibrometer"
       data-time={clock.t}
       data-displacement={x}
+      data-displacement-amplitude={xAmp}
       data-velocity={v}
       data-voltage={e}
+      data-voltage-amplitude={eAmp}
     >
       <Svg
         label={text(
@@ -852,8 +861,8 @@ export function VibrometerVisual({ spec, locale }: Props) {
       <p className="visual-note">
         {text(
           locale,
-          `Gerak kinematik dengan percepatan puncak tetap. Skala simpangan tetap; pada frekuensi tinggi, geraknya sangat kecil. Waktu tayang ${num(speed, locale, 5)}×.`,
-          `Prescribed motion with fixed peak acceleration. Displacement scale stays fixed; high-frequency motion is very small. Playback speed ${num(speed, locale, 5)}×.`,
+          "Gerak kinematik dengan percepatan puncak tetap. Skala simpangan tetap; pada frekuensi tinggi, geraknya sangat kecil.",
+          "Prescribed motion with fixed peak acceleration. Displacement scale stays fixed; high-frequency motion is very small.",
         )}
       </p>
     </div>

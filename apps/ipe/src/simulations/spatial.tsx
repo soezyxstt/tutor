@@ -8,6 +8,7 @@ import { text, num } from "../lib/i18n";
 import { SpatialLabels, type SpatialLabelData } from "./spatial-label";
 import { DiagramMathLayer, type DiagramMathLayerHandle } from '@tutor/core';
 import { InlineMathText, texNum } from './math';
+import { flowProfile, type FlowNode } from './motion-models';
 
 export function supportsWebGL2() {
   if (typeof document === "undefined") return false;
@@ -112,30 +113,30 @@ function Flow({
   beta,
   jetBeta,
   venturi,
+  particles = [],
 }: {
   beta: number;
   jetBeta: number;
   venturi: boolean;
+  particles?: FlowNode[];
 }) {
-  const rs = [1, 1, 1, beta, beta, 1, 1],
-    xs = [-2, -1.7, -0.8, -0.2, 0.3, 1.3, 2];
-  const flowXs = [-2, -1.2, -0.4, 0, 0.5, 1.2, 2],
-    flowRadii = [1, 1, beta, beta, venturi ? beta : jetBeta, 1, 1];
+  const nodes = flowProfile(beta, jetBeta, venturi);
   return (
-    <group>
+    <group name="flow-model">
       {venturi ? (
-        <group>
-          {xs.slice(0, -1).map((x, i) => (
+        <group name="flow-wall">
+          {nodes.slice(0, -1).map((left, i) => (
             <mesh
               key={i}
-              position={[(x + xs[i + 1]) / 2, 0, 0]}
+              name={`flow-wall-segment-${i}`}
+              position={[2 * (left.x + nodes[i + 1].x) - 2, 0, 0]}
               rotation={[0, 0, Math.PI / 2]}
             >
               <cylinderGeometry
                 args={[
-                  rs[i],
-                  rs[i + 1],
-                  xs[i + 1] - x,
+                  left.radius,
+                  nodes[i + 1].radius,
+                  4 * (nodes[i + 1].x - left.x),
                   48,
                   1,
                   true,
@@ -154,59 +155,96 @@ function Flow({
           ))}
         </group>
       ) : (
-        <Tube cut />
+        <group name="flow-wall"><Tube cut /></group>
       )}
       {!venturi && (
-        <mesh rotation={[0, Math.PI / 2, 0]}>
-          <ringGeometry args={[beta, 1.05, 64]} />
-          <meshStandardMaterial color="#5b6753" side={2} />
-        </mesh>
+        <group name="orifice-plate">
+          {[-0.08, 0.08].map((x) => (
+            <mesh key={x} position={[x, 0, 0]} rotation={[0, Math.PI / 2, 0]}>
+              <ringGeometry args={[beta, 1.05, 64]} />
+              <meshStandardMaterial color="#5b6753" side={2} />
+            </mesh>
+          ))}
+          <mesh rotation={[0, 0, Math.PI / 2]}>
+            <cylinderGeometry args={[beta, beta, 0.16, 48, 1, true]} />
+            <meshStandardMaterial color="#5b6753" side={2} />
+          </mesh>
+        </group>
       )}
       {[-0.55, 0, 0.55].map((z, i) => (
         <Line
           key={i}
-          points={flowXs.map(
-            (x, j) => [x, 0.04, z * flowRadii[j]] as [number, number, number],
+          name={`flow-path-${i}`}
+          points={nodes.map(
+            ({ x, radius }) => [4 * x - 2, 0.04 * radius, z * radius] as [number, number, number],
           )}
           color="#71944f"
           lineWidth={2}
         />
+      ))}
+      {particles.map(({ x, radius }, i) => (
+        <group key={i} name={`flow-packet-${i}`} position={[4 * x - 2, 0, 0]}>
+          {[-0.55, 0, 0.55].map((lane, j) => (
+            <mesh
+              key={j}
+              name={`flow-particle-${i}-${j}`}
+              position={[0, 0.04 * radius, lane * radius]}
+              scale={Math.min(0.045, 0.12 * radius)}
+            >
+              <sphereGeometry args={[1, 12, 8]} />
+              <meshStandardMaterial color="#d8bf86" roughness={0.35} />
+            </mesh>
+          ))}
+        </group>
       ))}
     </group>
   );
 }
 function Encoder({ angle, marks }: { angle: number; marks: number }) {
   return (
-    <group rotation={[0, 0, (angle * Math.PI) / 180]}>
-      <mesh rotation={[Math.PI / 2, 0, 0]}>
-        <cylinderGeometry args={[1.35, 1.35, 0.1, 64]} />
-        <meshStandardMaterial color="#526449" metalness={0.3} roughness={0.5} />
-      </mesh>
-      {Array.from({ length: marks }, (_, i) => {
-        const a = (i * 2 * Math.PI) / marks;
-        return (
-          <mesh
-            key={i}
-            position={[1.15 * Math.cos(a), 1.15 * Math.sin(a), 0.06]}
-            rotation={[0, 0, a]}
-          >
-            <boxGeometry args={[0.15, 0.04, 0.03]} />
-            <meshStandardMaterial color="#e7eadf" />
-          </mesh>
-        );
-      })}
-      <mesh position={[0, 0, 0.25]} rotation={[Math.PI / 2, 0, 0]}>
-        <cylinderGeometry args={[0.12, 0.12, 0.6, 24]} />
-        <meshStandardMaterial color="#b5b7b0" metalness={0.6} />
-      </mesh>
-      <Line
-        points={[
-          [0, 0, 0.1],
-          [1.3, 0, 0.1],
-        ]}
-        color="#d8bf86"
-        lineWidth={3}
-      />
+    <group name="encoder-model">
+      <group name="encoder-disc" rotation={[0, 0, (angle * Math.PI) / 180]}>
+        <mesh rotation={[Math.PI / 2, 0, 0]}>
+          <cylinderGeometry args={[1.35, 1.35, 0.1, 64]} />
+          <meshStandardMaterial color="#526449" metalness={0.3} roughness={0.5} />
+        </mesh>
+        {Array.from({ length: marks }, (_, i) => {
+          const a = (-i * 2 * Math.PI) / marks;
+          return (
+            <mesh
+              key={i}
+              name={`encoder-mark-${i}`}
+              position={[1.15 * Math.cos(a), 1.15 * Math.sin(a), 0.06]}
+              rotation={[0, 0, a]}
+            >
+              <boxGeometry args={[0.15, 0.04, 0.03]} />
+              <meshStandardMaterial color="#e7eadf" />
+            </mesh>
+          );
+        })}
+        <mesh position={[0, 0, 0.25]} rotation={[Math.PI / 2, 0, 0]}>
+          <cylinderGeometry args={[0.12, 0.12, 0.6, 24]} />
+          <meshStandardMaterial color="#b5b7b0" metalness={0.6} />
+        </mesh>
+        <Line
+          points={[
+            [0, 0, 0.1],
+            [1.3, 0, 0.1],
+          ]}
+          color="#d8bf86"
+          lineWidth={3}
+        />
+      </group>
+      <group name="encoder-reader" position={[1.48, 0, 0.12]}>
+        <mesh>
+          <boxGeometry args={[0.22, 0.3, 0.26]} />
+          <meshStandardMaterial color="#9b7951" roughness={0.6} />
+        </mesh>
+        <mesh position={[-0.13, 0, 0]}>
+          <boxGeometry args={[0.05, 0.13, 0.13]} />
+          <meshStandardMaterial color="#d8bf86" roughness={0.35} />
+        </mesh>
+      </group>
     </group>
   );
 }
@@ -215,58 +253,60 @@ function Resolver({ angle }: { angle: number }) {
     c = Math.cos(theta),
     s = Math.sin(theta);
   return (
-    <group>
-      <mesh position={[0, 0, -0.1]}>
-        <torusGeometry args={[1.65, 0.12, 16, 72]} />
-        <meshStandardMaterial color="#8f9b86" roughness={0.6} />
-      </mesh>
-      {/* The four fixed poles form two perpendicular stator winding axes. */}
-      {[0, 1, 2, 3].map((i) => (
-        <group key={i} rotation={[0, 0, (i * Math.PI) / 2]}>
-          <mesh position={[1.39, 0, 0]}>
-            <boxGeometry args={[0.42, 0.52, 0.42]} />
-            <meshStandardMaterial color="#aab59f" roughness={0.7} />
-          </mesh>
-          {[-0.12, -0.04, 0.04, 0.12].map((offset) => (
-            <mesh
-              key={offset}
-              position={[1.39 + offset, 0, 0]}
-              rotation={[0, Math.PI / 2, 0]}
-            >
-              <torusGeometry args={[0.3, 0.035, 8, 28]} />
-              <meshStandardMaterial
-                color={i % 2 === 0 ? "#648450" : "#aa8050"}
-                metalness={0.25}
-                roughness={0.4}
-              />
+    <group name="resolver-model">
+      <group name="resolver-stator">
+        <mesh position={[0, 0, -0.1]}>
+          <torusGeometry args={[1.65, 0.12, 16, 72]} />
+          <meshStandardMaterial color="#8f9b86" roughness={0.6} />
+        </mesh>
+        {/* The four fixed poles form two perpendicular stator winding axes. */}
+        {[0, 1, 2, 3].map((i) => (
+          <group key={i} rotation={[0, 0, (i * Math.PI) / 2]}>
+            <mesh position={[1.39, 0, 0]}>
+              <boxGeometry args={[0.42, 0.52, 0.42]} />
+              <meshStandardMaterial color="#aab59f" roughness={0.7} />
             </mesh>
-          ))}
-        </group>
-      ))}
-      <Line
-        points={[
-          [-1.08, 0, -0.26],
-          [1.08, 0, -0.26],
-        ]}
-        color="#a9b59e"
-        dashed
-        dashSize={0.08}
-        gapSize={0.06}
-        lineWidth={1}
-      />
-      <Line
-        points={[
-          [0, -1.08, -0.26],
-          [0, 1.08, -0.26],
-        ]}
-        color="#c3af91"
-        dashed
-        dashSize={0.08}
-        gapSize={0.06}
-        lineWidth={1}
-      />
+            {[-0.12, -0.04, 0.04, 0.12].map((offset) => (
+              <mesh
+                key={offset}
+                position={[1.39 + offset, 0, 0]}
+                rotation={[0, Math.PI / 2, 0]}
+              >
+                <torusGeometry args={[0.3, 0.035, 8, 28]} />
+                <meshStandardMaterial
+                  color={i % 2 === 0 ? "#648450" : "#aa8050"}
+                  metalness={0.25}
+                  roughness={0.4}
+                />
+              </mesh>
+            ))}
+          </group>
+        ))}
+        <Line
+          points={[
+            [-1.08, 0, -0.26],
+            [1.08, 0, -0.26],
+          ]}
+          color="#a9b59e"
+          dashed
+          dashSize={0.08}
+          gapSize={0.06}
+          lineWidth={1}
+        />
+        <Line
+          points={[
+            [0, -1.08, -0.26],
+            [0, 1.08, -0.26],
+          ]}
+          color="#c3af91"
+          dashed
+          dashSize={0.08}
+          gapSize={0.06}
+          lineWidth={1}
+        />
+      </group>
       {/* Only the rotor, its excitation winding, and the shaft follow theta. */}
-      <group rotation={[0, 0, theta]}>
+      <group name="resolver-rotor" rotation={[0, 0, theta]}>
         <mesh>
           <boxGeometry args={[2.05, 0.35, 0.3]} />
           <meshStandardMaterial
@@ -323,15 +363,17 @@ function Resolver({ angle }: { angle: number }) {
 }
 function Lvdt({ x }: { x: number }) {
   return (
-    <group>
-      <Tube radius={0.55} length={3.8} cut />
-      {[-1.2, 0, 1.2].map((v, i) => (
-        <mesh key={v} position={[v, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
-          <torusGeometry args={[0.58, 0.11, 12, 36]} />
-          <meshStandardMaterial color={i === 1 ? "#9b7951" : "#7c9570"} />
-        </mesh>
-      ))}
-      <mesh position={[x * 0.07, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
+    <group name="lvdt-model">
+      <group name="lvdt-windings">
+        <Tube radius={0.55} length={3.8} cut />
+        {[-1.2, 0, 1.2].map((v, i) => (
+          <mesh key={v} position={[v, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
+            <torusGeometry args={[0.58, 0.11, 12, 36]} />
+            <meshStandardMaterial color={i === 1 ? "#9b7951" : "#7c9570"} />
+          </mesh>
+        ))}
+      </group>
+      <mesh name="lvdt-core" position={[x * 0.07, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
         <cylinderGeometry args={[0.2, 0.2, 2.6, 32]} />
         <meshStandardMaterial color="#7b8187" metalness={0.8} roughness={0.3} />
       </mesh>
@@ -346,6 +388,24 @@ function Lvdt({ x }: { x: number }) {
     </group>
   );
 }
+
+/** All motion comes from the parent clock, shared with the 2D view. */
+export function SpatialScene({
+  kind, value = 0, beta = 0.6, jetBeta = beta, marks = 16, flowParticles = [],
+}: {
+  kind: string;
+  value?: number;
+  beta?: number;
+  jetBeta?: number;
+  marks?: number;
+  flowParticles?: FlowNode[];
+}) {
+  return kind === "orifice" || kind === "venturi" ? (
+    <Flow beta={beta} jetBeta={jetBeta} venturi={kind === "venturi"} particles={flowParticles} />
+  ) : kind === "lvdt" ? <Lvdt x={value} />
+    : kind === "resolver" ? <Resolver angle={value} />
+      : kind === "encoder" ? <Encoder angle={value} marks={marks} /> : null;
+}
 export default function Spatial({
   kind,
   value = 0,
@@ -354,6 +414,7 @@ export default function Spatial({
   bits = 8,
   encoderMode = "absolute",
   pulses = 16,
+  flowParticles = [],
   locale,
 }: {
   kind: string;
@@ -363,6 +424,7 @@ export default function Spatial({
   bits?: number;
   encoderMode?: "absolute" | "incremental";
   pulses?: number;
+  flowParticles?: FlowNode[];
   locale: Locale;
 }) {
   useThemeRevision();
@@ -423,13 +485,13 @@ export default function Spatial({
       encoderMode === "incremental"
         ? text(
             locale,
-            `Cakram skematis: ${marks} tanda tampilan; hitungan memakai ${divisions} pulsa/putaran.`,
-            `Schematic disk: ${marks} display marks; counting uses ${divisions} pulses/turn.`,
+            `Cakram skematis: ${marks} tanda tampilan; hitungan memakai ${divisions} pulsa/putaran. Pembaca tetap di kanan cakram.`,
+            `Schematic disk: ${marks} display marks; counting uses ${divisions} pulses/turn. The reader stays to the right of the disk.`,
           )
         : text(
             locale,
-            `Cakram skematis: ${marks} tanda tampilan; hitungan tetap ${positions} kode (${bits} bit).`,
-            `Schematic disk: ${marks} display marks; counting retains ${positions} codes (${bits} bits).`,
+            `Cakram skematis: ${marks} tanda tampilan; hitungan tetap ${positions} kode (${bits} bit). Pembaca tetap di kanan cakram.`,
+            `Schematic disk: ${marks} display marks; counting retains ${positions} codes (${bits} bits). The reader stays to the right of the disk.`,
           ),
   };
   return (
@@ -488,19 +550,7 @@ export default function Spatial({
             <ambientLight intensity={1.6} />
             <directionalLight position={[3, 5, 4]} intensity={2.2} />
             <Suspense fallback={null}>
-              {kind === "orifice" || kind === "venturi" ? (
-                <Flow
-                  beta={beta}
-                  jetBeta={jetBeta}
-                  venturi={kind === "venturi"}
-                />
-              ) : kind === "lvdt" ? (
-                <Lvdt x={value} />
-              ) : kind === "resolver" ? (
-                <Resolver angle={value} />
-              ) : kind === "encoder" ? (
-                <Encoder angle={value} marks={marks} />
-              ) : null}
+              <SpatialScene kind={kind} value={value} beta={beta} jetBeta={jetBeta} marks={marks} flowParticles={flowParticles} />
               <SpatialLabels labels={labels} layer={mathLayer} foreground={foreground} />
             </Suspense>
             <OrbitControls

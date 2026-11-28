@@ -3,8 +3,9 @@ import { lazy, Suspense } from "react";
 import type { Locale, VisualSpec } from "./types";
 import { flowModel } from "../lib/models";
 import { text, num } from "../lib/i18n";
-import { Svg, Metric, pnum, pstr } from "./common";
-import { Formula, SvgMath } from "./math";
+import { Svg, Metric, Playback, pnum, pstr, useClock } from "./common";
+import { Formula, InlineMathText, SvgMath } from "./math";
+import { flowAreaIntegral, flowParticles, flowProfile, positiveModulo, type FlowNode } from './motion-models';
 
 const Spatial = lazy(() => import("./spatial"));
 const labelStyle = { fontSize: 16, fill: "var(--primary)" };
@@ -139,6 +140,8 @@ function FlowSection({
   manometer,
   h,
   hMax,
+  nodes,
+  particles,
 }: {
   locale: Locale;
   beta: number;
@@ -148,20 +151,19 @@ function FlowSection({
   manometer: boolean;
   h: number;
   hMax: number;
+  nodes: FlowNode[];
+  particles: FlowNode[];
 }) {
   const center = 90,
     halfPipe = 45;
   const holeHalf = halfPipe * beta;
   const jetHalf = holeHalf * Math.sqrt(vena ? Cc : 1);
-  const plateX = 163,
-    plateEnd = 175,
-    jetX = 220;
+  const positionX = (x: number) => 20 + 296 * x;
+  const plateX = positionX(nodes[2].x),
+    plateEnd = positionX(nodes[3].x),
+    jetX = venturi ? (plateX + plateEnd) / 2 : positionX(nodes[4].x);
   const pipe = venturi
-    ? "M12 45 H100 L185 " +
-      (center - holeHalf) +
-      " H235 L290 45 H328 V135 H290 L235 " +
-      (center + holeHalf) +
-      " H185 L100 135 H12 Z"
+    ? `M12 45 ${nodes.map(node => `L${positionX(node.x)} ${center - halfPipe * node.radius}`).join(' ')} H328 V135 ${[...nodes].reverse().map(node => `L${positionX(node.x)} ${center + halfPipe * node.radius}`).join(' ')} H12 Z`
     : "M12 45 H328 V135 H12 Z";
   const label = text(
     locale,
@@ -203,37 +205,7 @@ function FlowSection({
             data-hole-diameter-ratio={beta}
           />
           <path
-            d={
-              "M" +
-              plateEnd +
-              " " +
-              (center - holeHalf) +
-              " C190 " +
-              (center - jetHalf) +
-              " 204 " +
-              (center - jetHalf) +
-              " " +
-              jetX +
-              " " +
-              (center - jetHalf) +
-              " C251 " +
-              (center - jetHalf) +
-              " 286 51 318 51 M" +
-              plateEnd +
-              " " +
-              (center + holeHalf) +
-              " C190 " +
-              (center + jetHalf) +
-              " 204 " +
-              (center + jetHalf) +
-              " " +
-              jetX +
-              " " +
-              (center + jetHalf) +
-              " C251 " +
-              (center + jetHalf) +
-              " 286 129 318 129"
-            }
+            d={[-1, 1].map(side => nodes.slice(3).map((node, i) => `${i ? 'L' : 'M'}${positionX(node.x)} ${center + side * halfPipe * node.radius}`).join(' ')).join(' ')}
             fill="none"
             stroke="var(--muted-foreground)"
             strokeWidth="1.5"
@@ -242,52 +214,10 @@ function FlowSection({
           />
         </>
       )}
-      {[-0.65, -0.32, 0, 0.32, 0.65].map((f) => (
-        <path
-          key={f}
-          d={
-            venturi
-              ? "M20 " +
-                (center + f * 40) +
-                " H94 C131 " +
-                (center + f * 40) +
-                " 162 " +
-                (center + f * holeHalf) +
-                " 195 " +
-                (center + f * holeHalf) +
-                " H225 C260 " +
-                (center + f * holeHalf) +
-                " 282 " +
-                (center + f * 40) +
-                " 316 " +
-                (center + f * 40)
-              : "M20 " +
-                (center + f * 40) +
-                " C99 " +
-                (center + f * 40) +
-                " 129 " +
-                (center + f * holeHalf) +
-                " 171 " +
-                (center + f * holeHalf) +
-                " C189 " +
-                (center + f * jetHalf) +
-                " 204 " +
-                (center + f * jetHalf) +
-                " 220 " +
-                (center + f * jetHalf) +
-                " C258 " +
-                (center + f * jetHalf) +
-                " 282 " +
-                (center + f * 40) +
-                " 316 " +
-                (center + f * 40)
-          }
-          fill="none"
-          stroke="var(--primary)"
-          strokeWidth="1.35"
-          markerEnd="url(#arrow-green)"
-        />
-      ))}
+      {[-0.65, 0, 0.65].map(lane => <g key={lane}>
+        <polyline points={nodes.map(node => `${positionX(node.x)},${center + lane * 40 * node.radius}`).join(' ')} fill="none" stroke="var(--primary)" strokeWidth="1" opacity=".55" markerEnd="url(#arrow-green)" />
+        {particles.map((particle, i) => <circle key={i} data-flow-particle={`${lane}:${i}`} data-position={particle.x} cx={positionX(particle.x)} cy={center + lane * 40 * particle.radius} r="3" fill="var(--primary)" />)}
+      </g>)}
       <path
         d="M35 49 V131"
         stroke="var(--muted-foreground)"
@@ -324,7 +254,7 @@ function FlowSection({
         markerStart="url(#arrow-ink)"
         markerEnd="url(#arrow-ink)"
       />
-      <SvgMath x="230" y="96" style={labelStyle}>{vena && !venturi ? "d_c" : "d"}</SvgMath>
+      <SvgMath x={jetX + 10} y="96" style={labelStyle}>{vena && !venturi ? "d_c" : "d"}</SvgMath>
       <text x="51" y="24" textAnchor="middle" style={labelStyle}>
         {text(locale, "Hulu", "Upstream")}
       </text>
@@ -360,7 +290,7 @@ function FlowSection({
           <GlassTube d="M80 136 V165" />
           <GlassTube
             d={
-              "M220 " +
+              "M" + jetX + " " +
               (venturi ? center + holeHalf + 1 : 136) +
               " V151 H260 V165"
             }
@@ -423,8 +353,16 @@ export function FlowVisual({
   const Re = mu > 0 ? (rho * model.v1 * D) / mu : null;
   const hStepMm = 10 ** Math.floor(Math.log10((hMax * 1000) / 200));
   const assumed = pnum(spec, "viscosityMissing", 0) === 1 || !hasCd;
+  const jetBeta = vena ? beta * Math.sqrt(Cc) : beta;
+  const nodes = flowProfile(beta, jetBeta, venturi);
+  const sourceBeta = pnum(spec, 'd', D * .6) / D;
+  const sourceFlow = flowModel(D, D * sourceBeta, rho, Math.max(initialDp, 1), Math.max(pnum(spec, 'Cd', 1), .01), Cc, vena);
+  const sourceNodes = flowProfile(sourceBeta, vena ? sourceBeta * Math.sqrt(Cc) : sourceBeta, venturi);
+  const transit = 4 * D * flowAreaIntegral(sourceNodes) / sourceFlow.v1;
+  const clock = useClock(3 * transit, transit / 4);
+  const particles = flowParticles(nodes, D, model.v1, clock.t);
   return (
-    <>
+    <div data-model="flow" data-time={clock.t} data-flow-discharge={model.Q} data-flow-speed={clock.speed}>
       {dimension === "3d" ? (
         <div className="visual-stage">
           <Suspense
@@ -437,7 +375,8 @@ export function FlowVisual({
             <Spatial
               kind={venturi ? "venturi" : "orifice"}
               beta={beta}
-              jetBeta={vena ? beta * Math.sqrt(Cc) : beta}
+              jetBeta={jetBeta}
+              flowParticles={particles}
               locale={locale}
             />
           </Suspense>
@@ -452,8 +391,11 @@ export function FlowVisual({
           manometer={manometer}
           h={h}
           hMax={hMax}
+          nodes={nodes}
+          particles={particles}
         />
       )}
+      <Playback clock={clock} locale={locale} digits={4} />
       <div className="metrics">
         <Metric
           label={
@@ -487,6 +429,7 @@ export function FlowVisual({
       {vena && <Formula>{"A_2=C_cA_0,\\qquad d_c=d_0\\sqrt{C_c}"}</Formula>}
       {manometer && <Formula>{"\\Delta p=(\\rho_{Hg}-\\rho)gh"}</Formula>}
       <p className="visual-note" style={noteStyle}>
+        <InlineMathText>{text(locale, 'Titik mengikuti $Q=A(x)v(x)$ pada jalur aksial contoh sepanjang $4D$. Skala waktu tetap saat parameter berubah; aliran nol membuat titik diam. ', 'Markers follow $Q=A(x)v(x)$ along an illustrative axial length of $4D$. The time scale stays fixed when parameters change; zero flow stops the markers. ')}</InlineMathText>
         {text(
           locale,
           "Cd mengikuti nilai yang dipilih; perubahan Re tidak menghitung ulang Cd dari tabel.",
@@ -506,7 +449,7 @@ export function FlowVisual({
             )
           : text(locale, " Penampang skematis.", " Schematic section.")}
       </p>
-    </>
+    </div>
   );
 }
 
@@ -532,8 +475,11 @@ export function PitotVisual({
   const mu = typeof spec.params?.mu === "number" ? pnum(spec, "mu", 0) : 0;
   const Re = mu > 0 ? (rho * vavg * D) / mu : null;
   const stepMm = 10 ** Math.floor(Math.log10((hMax * 1000) / 200));
+  const referenceV = Math.sqrt(2 * (rm - rho) * g * Math.max(initialH, .0001) / rho);
+  const transit = 4 * D / referenceV;
+  const clock = useClock(3 * transit, transit / 4);
   return (
-    <>
+    <div data-model="pitot-flow" data-time={clock.t} data-local-velocity={v}>
       <Svg
         label={text(
           locale,
@@ -543,6 +489,7 @@ export function PitotVisual({
         viewBox="0 0 340 260"
       >
         <path d="M12 35 H328 M12 105 H328" stroke="var(--muted-foreground)" strokeWidth="2.5" />
+        {[48, 94].map(y => Array.from({ length: 7 }, (_, i) => <circle key={`${y}:${i}`} data-flow-particle={`${y}:${i}`} cx={20 + 296 * positiveModulo((i + .25) / 7 + v * clock.t / (4 * D), 1)} cy={y} r="3" fill="var(--primary)" />))}
         <path
           d="M28 70 H88"
           stroke="var(--primary)"
@@ -570,6 +517,7 @@ export function PitotVisual({
         <path d="M102 156 H127" stroke="var(--muted-foreground)" />
         <SvgMath x="38" y="187" style={smallStyle}>{h > 0 ? "p_0>p" : "p_0=p"}</SvgMath>
       </Svg>
+      <Playback clock={clock} locale={locale} digits={4} />
       <div className="metrics">
         <Metric
           label={text(locale, "Beda tekanan", "Pressure difference")}
@@ -594,12 +542,13 @@ export function PitotVisual({
         </Formula>
       )}
       <p className="visual-note" style={noteStyle}>
+        <InlineMathText>{text(locale, 'Titik menunjukkan kecepatan lokal $v$ pada jalur contoh sepanjang $4D$; ini bukan profil kecepatan seluruh pipa. ', 'Markers show local velocity $v$ over an illustrative path of $4D$; they do not represent the full pipe velocity profile. ')}</InlineMathText>
         {text(
           locale,
           "Tinggi manometer dan diameter pipa memakai skala berbeda. Tekanan stagnasi terhubung ke kaki kiri; tekanan statis ke kaki kanan.",
           "Manometer height and pipe diameter use different scales. The left leg reads stagnation pressure; the right leg reads static pressure.",
         )}
       </p>
-    </>
+    </div>
   );
 }

@@ -13,6 +13,7 @@ export function useClock(end = 10, speed = 1) {
   const { playing, resetSignal, params, setPlaying, setParam } = useSimulation();
   const clock = useMemo(() => ({ t: 0, snapshot: 0, listeners: new Set<() => void>(), ended: false }), []);
   const positionSync = useMemo(createTimePositionSync, []);
+  const previousTick = useRef(0);
   const config = useRef({ end, speed, playing, setParam });
   config.current = { end, speed, playing, setParam };
   const publish = useCallback((syncPosition = true) => {
@@ -50,13 +51,15 @@ export function useClock(end = 10, speed = 1) {
     previousPhysics.current = physicsKey;
   }, [physicsKey, reset]);
   useEffect(() => {
-    if (playing && clock.ended) { clock.t = 0; clock.ended = false; publish(); }
-  }, [playing, clock, publish]);
+    previousTick.current = performance.now();
+    if (playing && !(speed > 0 && Number.isFinite(speed))) setPlaying?.(false);
+    if (playing && (clock.ended || clock.t >= config.current.end)) { clock.t = 0; clock.ended = false; publish(); }
+  }, [playing, speed, clock, publish, setPlaying]);
   useEffect(() => {
-    let previous = performance.now();
+    previousTick.current = performance.now();
     const timer = window.setInterval(() => {
-      const now = performance.now(), dt = Math.min((now - previous) / 1000, 0.2);
-      previous = now;
+      const now = performance.now(), dt = Math.min((now - previousTick.current) / 1000, 0.2);
+      previousTick.current = now;
       if (!config.current.playing || document.hidden || clock.ended) return;
       clock.t = Math.min(config.current.end, clock.t + dt * config.current.speed);
       if (clock.t >= config.current.end) { clock.ended = true; setPlaying?.(false); }
@@ -64,10 +67,10 @@ export function useClock(end = 10, speed = 1) {
     }, 100);
     return () => window.clearInterval(timer);
   }, [clock, publish, setPlaying]);
-  return { t, end, setT: seek, playing, setPlaying: (value: boolean) => setPlaying?.(value), reset };
+  return { t, end, speed, setT: seek, playing, setPlaying: (value: boolean) => setPlaying?.(value), reset };
 }
 export function Playback({ clock, locale, digits = 2 }: { clock: ReturnType<typeof useClock>; locale: Locale; digits?: number }) {
-  return <p className="ipe-clock"><MathExpression latex={String.raw`t=${texNum(clock.t, locale, digits)}\,\mathrm{s}`} /></p>;
+  return <p className="ipe-clock"><MathExpression latex={String.raw`t=${texNum(clock.t, locale, digits)}\,\mathrm{s}`} />{clock.speed !== 1 && clock.speed > 0 && <>{' · '}<MathExpression latex={String.raw`1\,\mathrm{s}_{\text{${locale === 'id' ? 'tayang' : 'display'}}}=${texNum(clock.speed, locale, 6)}\,\mathrm{s}_{\text{${locale === 'id' ? 'fisik' : 'physical'}}}`} /></>}</p>;
 }
 export function Metric({ label, value, unit }: { label: string; value: string; unit?: string }) {
   const numeric = /^[+\-−]?(?:[\d.,]+|∞)°?$/.test(value);
