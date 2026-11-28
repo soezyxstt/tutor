@@ -12,6 +12,7 @@ import { learningContext } from './learning-context';
 import { useSimulationContextState } from '../simulation/simulation-registry';
 import { isTutorAgentTool, runTutorAgentTool, settleTutorUi, tutorUiContext } from './agent-runtime';
 import { updateAuthoredSimulationParams } from './authored-simulation-tool';
+import { useStreamDisplay } from './use-stream-display';
 
 export function InlineAiThread({
   anchorId,
@@ -55,7 +56,6 @@ export function InlineAiThread({
   const [inputValue, setInputValue] = React.useState('');
   const [failed, setFailed] = React.useState(false);
   const turn = React.useRef(new AbortController());
-  React.useEffect(() => () => turn.current.abort(), []);
 
   const requestContext = {
     language: locale,
@@ -100,7 +100,30 @@ export function InlineAiThread({
     onError: () => setFailed(true),
   });
 
+  React.useEffect(() => () => {
+    turn.current.abort();
+    stop();
+  }, [anchorId, stop]);
+
   const isBusy = status === 'submitted' || status === 'streaming';
+  // Throttle presentation only. Throttling useChat's message updates can leave
+  // its automatic next request with an incomplete set of tool results.
+  const displayMessages = useStreamDisplay(messages, status === 'streaming');
+  const messageViews = React.useMemo(() => displayMessages.map((message) => (
+    <div key={message.id} className="space-y-1">
+      <div className="text-[11px] font-semibold text-muted-foreground">{message.role === 'user' ? t('Anda', 'You') : t('Tutor AI', 'AI tutor')}</div>
+      {message.parts?.length ? message.parts.map((part, index) => {
+        if (part.type === 'text') return <MathMarkdown key={`text-${index}`} content={part.text} className="text-[13.5px] leading-relaxed" />;
+        if (part.type !== 'tool-invocation' || part.toolInvocation.state === 'partial-call') return null;
+        const call = part.toolInvocation;
+        if (isTutorAgentTool(call.toolName)) return null;
+        const result = call.state === 'result' && call.result && typeof call.result === 'object' ? call.result as { ok?: boolean } : undefined;
+        const checked = validateAiToolCall(call.toolName, call.args);
+        if (!checked.ok || result?.ok === false) return <p key={call.toolCallId} role="status" className="text-xs text-muted-foreground">{t('Interaksi ini belum bisa dijalankan. Tutor dapat memperbaikinya pada langkah berikutnya.', 'This interaction could not run. The tutor can correct it in the next step.')}</p>;
+        return <AiToolInvocationView key={call.toolCallId} invocation={checked.invocation} />;
+      }) : message.content && <MathMarkdown content={message.content} className="text-[13.5px] leading-relaxed" />}
+    </div>
+  )), [displayMessages, t]);
   const stopTurn = React.useCallback(() => { turn.current.abort(); stop(); }, [stop]);
   const sendPrompt = React.useCallback(async (text: string) => {
     const trimmed = text.trim();
@@ -149,7 +172,7 @@ export function InlineAiThread({
         {quotedText && (
           <blockquote className="mb-3 border-l-2 border-border pl-2.5 text-xs italic text-muted-foreground">&ldquo;{quotedText}&rdquo;</blockquote>
         )}
-        {messages.length === 0 ? (
+        {displayMessages.length === 0 ? (
           <div className="mb-3 flex flex-wrap gap-x-4 gap-y-1">
             {quickPrompts.map((prompt) => (
               <button key={prompt} type="button" onClick={() => void sendPrompt(prompt)} className="cursor-pointer py-0.5 text-left text-xs text-primary transition-colors hover:underline">{prompt}</button>
@@ -157,21 +180,7 @@ export function InlineAiThread({
           </div>
         ) : (
           <div className="mb-3 space-y-4" aria-live="polite">
-            {messages.map((message) => (
-                <div key={message.id} className="space-y-1">
-                  <div className="text-[11px] font-semibold text-muted-foreground">{message.role === 'user' ? t('Anda', 'You') : t('Tutor AI', 'AI tutor')}</div>
-                  {message.parts?.length ? message.parts.map((part, index) => {
-                    if (part.type === 'text') return <MathMarkdown key={`text-${index}`} content={part.text} className="text-[13.5px] leading-relaxed" />;
-                    if (part.type !== 'tool-invocation' || part.toolInvocation.state === 'partial-call') return null;
-                    const call = part.toolInvocation;
-                    if (isTutorAgentTool(call.toolName)) return null;
-                    const result = call.state === 'result' && call.result && typeof call.result === 'object' ? call.result as { ok?: boolean } : undefined;
-                    const checked = validateAiToolCall(call.toolName, call.args);
-                    if (!checked.ok || result?.ok === false) return <p key={call.toolCallId} role="status" className="text-xs text-muted-foreground">{t('Interaksi ini belum bisa dijalankan. Tutor dapat memperbaikinya pada langkah berikutnya.', 'This interaction could not run. The tutor can correct it in the next step.')}</p>;
-                    return <AiToolInvocationView key={call.toolCallId} invocation={checked.invocation} />;
-                  }) : message.content && <MathMarkdown content={message.content} className="text-[13.5px] leading-relaxed" />}
-                </div>
-            ))}
+            {messageViews}
             {isBusy && <div role="status" className="text-xs text-muted-foreground">{t('Menyusun penjelasan…', 'Preparing an explanation…')}</div>}
           </div>
         )}

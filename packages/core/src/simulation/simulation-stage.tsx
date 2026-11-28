@@ -27,7 +27,7 @@ export function SimulationStage({
   const resetSimParams = useTutorStore((s) => s.resetSimParams);
   const openInlineAi = useTutorStore((s) => s.openInlineAi);
 
-  const [playing, setPlaying] = React.useState(true);
+  const [playing, setPlaying] = React.useState(() => spec.playback !== false && (spec.defaultPlaying ?? true));
   const [resetSignal, setResetSignal] = React.useState(0);
 
   const defaults = React.useMemo(() => {
@@ -51,14 +51,14 @@ export function SimulationStage({
   }, [spec.params, simKey, setSimParam]);
 
   return (
-    <figure className="space-y-3 border-y border-border py-4">
+    <figure data-simulation-id={spec.id} data-playback={spec.playback === false ? 'static' : 'animated'} className="space-y-3 border-y border-border py-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <figcaption className="min-w-0 text-sm font-medium text-foreground">
           {spec.title}
         </figcaption>
 
         <div className="flex shrink-0 items-center gap-1">
-          <AgentButton
+          {spec.playback !== false && <AgentButton
             variant="icon"
             size="icon-sm"
             aria-label={`${spec.title}: ${playing ? t('Jeda simulasi', 'Pause simulation') : t('Jalankan simulasi', 'Play simulation')}`}
@@ -66,7 +66,7 @@ export function SimulationStage({
             onClick={() => setPlaying((p) => !p)}
           >
             {playing ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
-          </AgentButton>
+          </AgentButton>}
           <AgentButton
             variant="icon"
             size="icon-sm"
@@ -112,7 +112,7 @@ export function SimulationStage({
               key={spec.id}
               spec={spec}
               params={activeParams}
-              playing={playing}
+              playing={spec.playback !== false && playing}
               resetSignal={resetSignal}
               setParam={setParam}
               setPlaying={setPlaying}

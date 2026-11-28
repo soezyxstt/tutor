@@ -84,3 +84,20 @@ Tes kursus berada di `apps/gmd/tests/`:
 Pemeriksaan tampilan harus mencakup soal per bab/per ujian, pembukaan langkah dan sumber, jawaban latihan beserta umpan baliknya, kontrol putar/jeda/reset, perubahan parameter, rumus lebar, dan ukuran layar ponsel. Pemeriksaan setelah deploy juga mencakup HTTPS, katalog, serta satu percakapan Tutor AI pada konteks pelajaran.
 
 File PDF dan foto asal tetap berada di Drive. Repo menyimpan isi belajar, rujukan, dan bukti uji; berkas sumber mentah tidak disalin ke repo.
+
+## Hasil pemeriksaan situs, 28 November 2026
+
+[PR #10](https://github.com/soezyxstt/tutor/pull/10) dan
+[PR #11](https://github.com/soezyxstt/tutor/pull/11) sudah terbit melalui workflow
+GMD. Pemeriksaan langsung pada UTS 2 2025 soal 1 menunjukkan waktu dan
+simpangan berubah saat diputar. Jeda mempertahankan keduanya; reset mengembalikan
+waktu ke nol. Skala gerak contoh 8.340,553 tampil pada gambar, sedangkan
+amplitudo fisik tetap sekitar 1,2457 × 10⁻⁵ rad.
+
+Pada lebar layar 380 px, lebar dokumen 374 px. Rumus panjang UTS 1 2025 soal 1
+bergulir di dalam kotaknya hingga ujung kanan; halaman tidak melebar.
+Gambar, grafik, dan hasil pada contoh tersebut tidak memiliki galat KaTeX.
+Pemeriksaan lanjutan memisahkan label engsel, reaksi, dan kopel inersia pada
+FBD batang. Latihan dasar memberi umpan balik berbeda untuk jawaban salah dan
+benar, lalu memperbarui skor sesuai pilihan. Katalog menautkan domain GMD
+dan menampilkan 11 materi, 10 latihan, serta 25 pembahasan.

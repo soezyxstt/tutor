@@ -46,6 +46,7 @@ test('thermal and fluid solutions show the six engineering sections in the requi
     assert.ok(doc.querySelector('[data-reading-section="given"] math'));
     assert.ok(doc.querySelector('[data-reading-section="models"]')?.textContent?.includes(problem.assumptions![0]));
     const refs = doc.querySelector('[aria-label="Formula references"]')!;
+    assert.equal(refs.querySelector('details')?.open, false, 'Formula sources start collapsed.');
     assert.equal(refs.querySelector('a')?.getAttribute('href'), problem.steps[0].formulaSources![0].url);
     assert.ok(refs.textContent?.includes('[1]Course notes · pp. 6, 7'));
     assert.ok(refs.textContent?.includes(problem.steps[0].formulaSources![0].note!));
@@ -66,15 +67,32 @@ test('mechanics names its free-body diagram, with explicit theory-only and per-p
 });
 
 test('translation cannot replace the engineering format or formula source URL and page numbers', () => {
-  const original = { ...problem, analysisFormat: 'mechanics' as const, theoryOnly: false };
+  const original = { ...problem, analysisFormat: 'mechanics' as const, theoryOnly: false,
+    simulation: { ...problem.simulation!, playback: false, defaultPlaying: false } };
   const translated = localizeLesson(original, {
     analysisFormat: 'general', theoryOnly: true,
+    simulation: { playback: true, defaultPlaying: true },
     steps: [{ id: 'energy', formulaSources: [{ label: 'Materi kuliah', url: 'https://example.org/wrong.pdf', pages: [99], note: 'Gunakan asumsi pada model.' }] }],
   } as never).item as ProblemItem;
   assert.equal(translated.analysisFormat, 'mechanics');
   assert.equal(translated.theoryOnly, false);
+  assert.equal(translated.simulation?.playback, false);
+  assert.equal(translated.simulation?.defaultPlaying, false);
   assert.equal(translated.steps[0].formulaSources![0].url, original.steps[0].formulaSources![0].url);
   assert.deepEqual(translated.steps[0].formulaSources![0].pages, [6, 7]);
   assert.equal(translated.steps[0].formulaSources![0].label, 'Materi kuliah');
   assert.equal(translated.steps[0].formulaSources![0].note, 'Gunakan asumsi pada model.');
+});
+
+test('static diagrams omit playback controls while animated diagrams can start paused', () => {
+  const staticDiagram = render({ ...problem, simulation: { ...problem.simulation!, playback: false } }, 'mechanics');
+  const pausedDiagram = render({ ...problem, simulation: { ...problem.simulation!, playback: true, defaultPlaying: false } }, 'mechanics');
+  const legacyDiagram = render(problem, 'mechanics');
+  try {
+    const names = (dom: JSDOM) => [...dom.window.document.querySelectorAll('figure button')].map(button => button.getAttribute('aria-label') ?? '');
+    assert.ok(names(staticDiagram).some(name => name.includes('Reset simulation parameters')));
+    assert.ok(!names(staticDiagram).some(name => /Play simulation|Pause simulation/.test(name)));
+    assert.ok(names(pausedDiagram).some(name => name.includes('Play simulation')));
+    assert.ok(names(legacyDiagram).some(name => name.includes('Pause simulation')));
+  } finally { staticDiagram.window.close(); pausedDiagram.window.close(); legacyDiagram.window.close(); }
 });

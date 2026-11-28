@@ -327,6 +327,8 @@ test('both tutor languages keep engineering structure, visible FBDs, and honest 
     assert.match(prompt, language === 'id' ? /diagram benda bebas yang terlihat sebelum analisis/ : /visible free-body diagram before the analysis/);
     assert.match(prompt, language === 'id' ? /Jangan mengarang rujukan/ : /Never invent a citation/);
     assert.match(prompt, language === 'id' ? /subskrip, pecahan, huruf Yunani/ : /subscripts, fractions, Greek letters/);
+    assert.match(prompt, /atan2/);
+    assert.match(prompt, language === 'id' ? /rujuk judul gambarnya/ : /point to its visible title/);
     assert.match(prompt, /mechanics/);
     assert.match(prompt, /false/);
     assert.match(prompt, language === 'id' ? /kontrak jawaban interaksi yang singkat/ : /short interaction response contract/);

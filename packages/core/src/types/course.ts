@@ -23,6 +23,10 @@ export interface SimulationSpec {
   title: string;
   caption?: string;
   params: SimulationParamDef[];
+  /** False for a static schematic or chart that has no time evolution. */
+  playback?: boolean;
+  /** Initial playback state; omitted keeps the existing autoplay behavior. */
+  defaultPlaying?: boolean;
   /** Fixed source settings (modes, sample arrays, geometry), never translated or AI-edited. */
   data?: Record<string, string | number | number[]>;
 }
@@ -235,7 +239,7 @@ export interface CourseModule {
 }
 
 /** Translation overlays only replace display text; stable IDs, answer keys and physics stay in the source. */
-type TranslationInvariant = 'id' | 'key' | 'slug' | 'kind' | 'type' | 'mode' | 'code' | 'domain' | 'difficulty' | 'correctOptionId' | 'misconceptionTag' | 'latex' | 'unit' | 'data' | 'sourceDetails' | 'relatedProblemId' | 'analysisFormat' | 'theoryOnly' | 'url';
+type TranslationInvariant = 'id' | 'key' | 'slug' | 'kind' | 'type' | 'mode' | 'code' | 'domain' | 'difficulty' | 'correctOptionId' | 'misconceptionTag' | 'latex' | 'unit' | 'data' | 'sourceDetails' | 'relatedProblemId' | 'analysisFormat' | 'theoryOnly' | 'url' | 'playback' | 'defaultPlaying';
 export type TextTranslation<T> = T extends string ? string
   : T extends readonly (infer E)[] ? E extends string ? string[]
     : Array<TextTranslation<E> & (E extends { id: string } ? { id: string } : E extends { key: string } ? { key: string } : unknown)>

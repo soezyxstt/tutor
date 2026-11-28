@@ -1,0 +1,96 @@
+{
+  "tools": [
+    {
+      "toolName": "showFormulaBreakdown",
+      "args": {
+        "title": "Persamaan gerak sudut kecil sistem batang berengsel dengan rotor tak seimbang",
+        "latex": "I_O\\,\\ddot\\theta + c\\left(\\frac{L}{4}\\right)^2\\dot\\theta + k\\left(\\frac{L}{2}\\right)^2\\theta = m r_1 \\omega^2 L\\,\\sin(\\omega t)",
+        "symbols": [
+          {
+            "symbol": "\\theta(t)",
+            "meaning": "sudut kecil batang terhadap posisi setimbang horizontal",
+            "unit": "rad"
+          },
+          {
+            "symbol": "\\dot\\theta,\\,\\ddot\\theta",
+            "meaning": "kecepatan sudut dan percepatan sudut",
+            "unit": "rad/s, rad/s^2"
+          },
+          {
+            "symbol": "I_O",
+            "meaning": "momen inersia total sistem terhadap engsel kiri",
+            "unit": "kg\\,m^2"
+          },
+          {
+            "symbol": "c",
+            "meaning": "koefisien redaman vertikal pada titik $L/4$",
+            "unit": "N\\,s/m"
+          },
+          {
+            "symbol": "k",
+            "meaning": "kekakuan pegas vertikal pada titik $L/2$",
+            "unit": "N/m"
+          },
+          {
+            "symbol": "L",
+            "meaning": "panjang batang kaku",
+            "unit": "m"
+          },
+          {
+            "symbol": "m",
+            "meaning": "massa tak seimbang rotor",
+            "unit": "kg"
+          },
+          {
+            "symbol": "r_1",
+            "meaning": "eksentrisitas rotor",
+            "unit": "m"
+          },
+          {
+            "symbol": "\\omega",
+            "meaning": "kecepatan sudut putar rotor, sekaligus frekuensi paksa",
+            "unit": "rad/s"
+          },
+          {
+            "symbol": "m r_1 \\omega^2\\sin(\\omega t)",
+            "meaning": "komponen gaya vertikal eksitasi dari rotor",
+            "unit": "N"
+          }
+        ]
+      }
+    },
+    {
+      "toolName": "showStepDerivation",
+      "args": {
+        "title": "Hubungan geometri kecil dan pembentukan suku momen",
+        "steps": [
+          {
+            "expression": "y(x,t)=x\\,\\theta(t)",
+            "rule": "Untuk sudut kecil, titik pada jarak $x$ dari engsel berpindah vertikal sebesar $x\\theta$."
+          },
+          {
+            "expression": "y_k(t)=\\frac{L}{2}\\theta(t),\\qquad y_c(t)=\\frac{L}{4}\\theta(t),\\qquad y_M(t)=L\\theta(t)",
+            "rule": "Kita terapkan hubungan itu pada lokasi pegas, peredam, dan massa mesin di ujung batang."
+          },
+          {
+            "expression": "F_k=k\\,y_k=k\\frac{L}{2}\\theta,\\qquad F_c=c\\,\\dot y_c=c\\frac{L}{4}\\dot\\theta",
+            "rule": "Gaya pegas sebanding simpangan, sedangkan gaya peredam sebanding kecepatan relatif vertikal."
+          },
+          {
+            "expression": "M_k=F_k\\frac{L}{2}=k\\left(\\frac{L}{2}\\right)^2\\theta,\\qquad M_c=F_c\\frac{L}{4}=c\\left(\\frac{L}{4}\\right)^2\\dot\\theta",
+            "rule": "Setiap gaya vertikal menghasilkan momen terhadap engsel sebesar gaya kali lengan momennya."
+          },
+          {
+            "expression": "M_u=\\big(mr_1\\omega^2\\sin\\omega t\\big)L",
+            "rule": "Gaya eksitasi rotor bekerja pada rumah mesin di ujung, sehingga momennya terhadap engsel bernilai gaya kali $L$."
+          },
+          {
+            "expression": "I_O\\ddot\\theta + c\\left(\\frac{L}{4}\\right)^2\\dot\\theta + k\\left(\\frac{L}{2}\\right)^2\\theta = mr_1\\omega^2L\\sin\\omega t",
+            "rule": "Dengan menjumlahkan momen terhadap engsel untuk getaran kecil di sekitar setimbang, kita memperoleh persamaan gerak. Bentuk ini konsisten dengan data soal dan ringkasan materi [1][2]."
+          }
+        ]
+      }
+    }
+  ],
+  "answer": "Kita mulai dari gambaran fisiknya dulu, lalu simbol persamaannya.\n\n### Inti soal\nBatang kaku panjang $L$ berputar kecil terhadap engsel kiri. Mesin bermassa total $M=500\\ \\mathrm{kg}$ berada di ujung kanan batang. Di tengah batang ada pegas $k$, dan pada seperempat panjang ada peredam $c$.\n\nDi dalam mesin ada rotor tak seimbang. Rotor ini memberi gaya periodik vertikal:\n$$\nF(t)=mr_1\\omega^2\\sin \\omega t\n$$\n\nKarena gaya itu bekerja di ujung batang, gaya tersebut menimbulkan **momen pemaksa** terhadap engsel. Jadi, sistem ini adalah **getaran paksa rotasi satu derajat kebebasan**, dengan koordinat umum:\n$$\n\\theta(t)\n$$\n\n---\n\n## FBD yang perlu Anda bayangkan\nUntuk soal ini, benda yang kita ambil adalah **seluruh batang + mesin** sebagai satu benda kaku.\n\nGaya luar yang penting untuk persamaan dinamik sudut kecil:\n\n1. **Gaya pegas** di titik $L/2$  \n   Arahnya melawan simpangan titik itu.\n\n2. **Gaya peredam** di titik $L/4$  \n   Arahnya melawan kecepatan titik itu.\n\n3. **Gaya eksitasi rotor** di ujung $L$  \n   Besarnya:\n   $$\n   F_u(t)=mr_1\\omega^2\\sin\\omega t\n   $$\n\n4. **Reaksi engsel** di kiri  \n   Ada, tetapi untuk persamaan momen terhadap engsel, reaksinya hilang dari persamaan karena lengannya nol.\n\nCatatan penting, berat tidak masuk ke persamaan getaran kecil jika kita ukur terhadap posisi setimbang horizontal. Berat hanya memengaruhi setimbang statik.\n\n---\n\n## Hubungan geometri kecil\nKalau batang berputar kecil sebesar $\\theta$, titik pada jarak $x$ dari engsel berpindah vertikal:\n$$\ny(x,t)=x\\,\\theta(t)\n$$\n\nJadi:\n\n- di pegas, $x=L/2$:\n  $$\n  y_k=\\frac{L}{2}\\theta\n  $$\n\n- di peredam, $x=L/4$:\n  $$\n  y_c=\\frac{L}{4}\\theta\n  $$\n\n- di ujung mesin, $x=L$:\n  $$\n  y_M=L\\theta\n  $$\n\nIni langkah paling penting, karena dari sini semua gaya dan momen terbentuk.\n\n---\n\n## Gaya pegas dan peredam\nKarena pegas menahan gerak vertikal titik $L/2$:\n$$\nF_k=k\\,y_k=k\\frac{L}{2}\\theta\n$$\n\nKarena peredam menahan kecepatan vertikal titik $L/4$:\n$$\nF_c=c\\,\\dot y_c=c\\frac{L}{4}\\dot\\theta\n$$\n\nLalu keduanya menghasilkan momen terhadap engsel:\n\n$$\nM_k=F_k\\frac{L}{2}=k\\left(\\frac{L}{2}\\right)^2\\theta\n$$\n\n$$\nM_c=F_c\\frac{L}{4}=c\\left(\\frac{L}{4}\\right)^2\\dot\\theta\n$$\n\nMomen eksitasi rotor:\n$$\nM_u=F_uL=\\big(mr_1\\omega^2\\sin\\omega t\\big)L\n$$\n\n---\n\n## Persamaan gerak\nDengan menjumlahkan momen terhadap engsel kiri, kita peroleh:\n$$\nI_O\\ddot\\theta + c\\left(\\frac{L}{4}\\right)^2\\dot\\theta + k\\left(\\frac{L}{2}\\right)^2\\theta\n=\nmr_1\\omega^2L\\sin(\\omega t)\n$$\n\nInilah persamaan gerak utama soal.\n\n---\n\n## Arti setiap simbol\nBerikut makna simbol yang sering membingungkan.\n\n### Variabel gerak\n- $\\theta(t)$: sudut kecil batang terhadap posisi setimbang horizontal, satuan rad\n- $\\dot\\theta(t)$: kecepatan sudut, satuan rad/s\n- $\\ddot\\theta(t)$: percepatan sudut, satuan rad/s$^2$\n\n### Geometri\n- $L$: panjang batang, satuan m\n\n### Sifat elemen penahan\n- $k$: kekakuan pegas vertikal, satuan N/m\n- $c$: koefisien redaman viskos vertikal, satuan N·s/m\n\n### Massa rotor tak seimbang\n- $m$: massa tak seimbang rotor, satuan kg\n- $r_1$: eksentrisitas rotor, jarak pusat massa rotor ke sumbu putar, satuan m\n- $\\omega$: kecepatan putar rotor, satuan rad/s\n\n### Gaya eksitasi\n- $F(t)=mr_1\\omega^2\\sin\\omega t$: komponen gaya vertikal dari rotor, satuan N\n\n### Inersia rotasi\n- $I_O$: momen inersia total sistem terhadap engsel kiri, satuan kg·m$^2$\n\n---\n\n## Bentuk $I_O$\nKarena massa mesin dianggap terkonsentrasi di ujung batang, dan batang seragam, maka:\n$$\nI_O = I_{\\text{batang, terhadap engsel}} + I_{\\text{mesin, titik di ujung}}\n$$\n\nUntuk batang:\n$$\nI_{\\text{batang, pusat}}=J_G=\\frac{m_1L^2}{12}\n$$\n\nDengan teorema sumbu sejajar:\n$$\nI_{\\text{batang, engsel}} = J_G + m_1\\left(\\frac{L}{2}\\right)^2\n= \\frac{m_1L^2}{12}+\\frac{m_1L^2}{4}\n= \\frac{m_1L^2}{3}\n$$\n\nUntuk mesin di ujung:\n$$\nI_{\\text{mesin}}=ML^2\n$$\n\nJadi:\n$$\nI_O=\\frac{m_1L^2}{3}+ML^2\n$$\n\nPerhatikan, **$M$ sudah mencakup rotor**, jadi massa rotor tidak ditambahkan lagi.\n\n---\n\n## Mengapa bentuknya mirip sistem translasi 1-DOF\nKalau pada sistem translasi biasa kita punya:\n$$\nm\\ddot x + c\\dot x + kx = F_0\\sin\\omega t\n$$\n\nMaka di sini bentuk rotasinya:\n$$\nI_O\\ddot\\theta + c_\\theta \\dot\\theta + k_\\theta \\theta = M_0\\sin\\omega t\n$$\n\ndengan:\n\n- massa ekuivalen rotasi $\\to I_O$\n- redaman rotasi ekuivalen:\n  $$\n  c_\\theta=c\\left(\\frac{L}{4}\\right)^2\n  $$\n- kekakuan rotasi ekuivalen:\n  $$\n  k_\\theta=k\\left(\\frac{L}{2}\\right)^2\n  $$\n- momen pemaksa:\n  $$\n  M_0=mr_1\\omega^2L\n  $$\n\nIni membantu saat mencari respons tunak.\n\n---\n\n## Respons tunak yang nanti dipakai\nUntuk eksitasi sinus, respons tunaknya berbentuk:\n$$\n\\theta(t)=\\Theta \\sin(\\omega t-\\phi)\n$$\n\ndengan amplitudo:\n$$\n\\Theta=\n\\frac{mr_1\\omega^2L}\n{\\sqrt{\\left[k\\left(\\frac{L}{2}\\right)^2-I_O\\omega^2\\right]^2+\\left[c\\left(\\frac{L}{4}\\right)^2\\omega\\right]^2}}\n$$\n\ndan fase:\n$$\n\\phi=\n\\tan^{-1}\\left(\n\\frac{c\\left(\\frac{L}{4}\\right)^2\\omega}\n{k\\left(\\frac{L}{2}\\right)^2-I_O\\omega^2}\n\\right)\n$$\n\nKalau Anda ingin, kita bisa bahas asal rumus amplitudo ini dari bentuk standar getaran paksa.\n\n---\n\n## Gaya vertikal ke lantai melalui pegas dan peredam\nSoal bagian akhir meminta **gaya ke lantai melalui pegas dan peredam saja**, bukan reaksi engsel.\n\nGaya lewat pegas:\n$$\nF_k(t)=k\\frac{L}{2}\\theta(t)\n$$\n\nGaya lewat peredam:\n$$\nF_c(t)=c\\frac{L}{4}\\dot\\theta(t)\n$$\n\nKarena $\\theta(t)=\\Theta\\sin(\\omega t-\\phi)$, maka:\n$$\n\\dot\\theta(t)=\\omega\\Theta\\cos(\\omega t-\\phi)\n$$\n\nSehingga:\n$$\nF_k(t)=k\\frac{L}{2}\\Theta\\sin(\\omega t-\\phi)\n$$\n\n$$\nF_c(t)=c\\frac{L}{4}\\omega\\Theta\\cos(\\omega t-\\phi)\n$$\n\nKeduanya beda fase $90^\\circ$, jadi amplitudo total gaya ke lantai adalah:\n$$\nF_T=\n\\sqrt{\n\\left(k\\frac{L}{2}\\Theta\\right)^2\n+\n\\left(c\\frac{L}{4}\\omega\\Theta\\right)^2\n}\n$$\n\nItu hasil amplitudo gabungan melalui pegas dan peredam.\n\n---\n\n## Sumber yang relevan\n[1] Modul 8, massa tak seimbang pada rotor, PDF hlm. 2 sampai 4:  \nhttps://drive.google.com/file/d/1znzYKBMfVkmftJfrWc7kNVYDeRFaXh1o/view\n\n[2] Modul 9, isolasi getaran, PDF hlm. 3 sampai 5:  \nhttps://drive.google.com/file/d/18zS_l8SLGj\n"
+}
