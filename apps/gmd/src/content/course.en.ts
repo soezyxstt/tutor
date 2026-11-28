@@ -184,6 +184,9 @@ export const english: CourseTranslation = {
             "I can distinguish source data from simulation example values.",
             "I check the assumptions before applying a formula."
           ]
+        },
+        "2025-uts1-q3": {
+          "title": "Added mass and helical spring dimensions"
         }
       }
     },
@@ -198,6 +201,9 @@ export const english: CourseTranslation = {
         },
         "gmd-2023-uts1-2": {
           "title": "Rolling sphere and bell-crank lever"
+        },
+        "2025-uts1-q1": {
+          "title": "Rack, two gears, and a centrally supported rod"
         }
       }
     },
@@ -221,6 +227,12 @@ export const english: CourseTranslation = {
         },
         "gmd-2024-uas-1": {
           "title": "Identify spring stiffness and damping in a hinged beam"
+        },
+        "2025-uts1-q2": {
+          "title": "Find damping and stiffness from two angular peaks"
+        },
+        "2025-uas-q1": {
+          "title": "Initial response of a rod pinned at one-quarter length"
         }
       }
     },
@@ -249,6 +261,12 @@ export const english: CourseTranslation = {
         },
         "gmd-2023-uts2-1": {
           "title": "Forced pendulum and wall force"
+        },
+        "2025-uts2-q4": {
+          "title": "Read two periods and the phase above resonance"
+        },
+        "2025-uas-q2": {
+          "title": "Two-radius pulley under harmonic forcing"
         }
       }
     },
@@ -263,6 +281,9 @@ export const english: CourseTranslation = {
         },
         "gmd-2024-uas-2": {
           "title": "Counter-rotating rotors and floor force"
+        },
+        "2025-uts2-q1": {
+          "title": "Unbalanced rotor on an end-pivoted rod"
         }
       }
     },
@@ -314,6 +335,15 @@ export const english: CourseTranslation = {
         },
         "gmd-2024-uas-3": {
           "title": "Two-mass approximation of axial rod vibration"
+        },
+        "2025-uts2-q2": {
+          "title": "Rolling cylinder and suspended mass"
+        },
+        "2025-uts2-q3": {
+          "title": "Two free disks connected by a torsional shaft"
+        },
+        "2025-uas-q3": {
+          "title": "Rolling cylinder with a suspended rod"
         }
       }
     },
