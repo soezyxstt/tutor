@@ -1,7 +1,8 @@
 import * as React from 'react';
 import { AgentButton, DiagramMathLayer, MathExpression, SvgMathLabel, useLanguage, type DiagramMathLabel, type DiagramMathLayerHandle, type SimulationRendererProps } from '@tutor/core';
+import { readEngineeringColors } from '@tutor/sim-2d/theme';
 import { freeResponse, symmetricModes } from '../lib/models';
-import { drawFbd, drawMechanism, type Colors } from './drawing';
+import { drawFbd, drawMechanism } from './drawing';
 import { getScene } from './scenes';
 import { motionDisplay } from './motion-display';
 import { evaluateScene, modelWithControls } from './state';
@@ -22,10 +23,7 @@ function readoutNumber(value:number){
   return Number.isFinite(value)?value.toLocaleString('en-US',{maximumSignificantDigits:5}):'∞';
 }
 
-function theme():Colors{
-  const style=getComputedStyle(document.documentElement),get=(key:string,fallback:string)=>style.getPropertyValue(key).trim()||fallback;
-  return {ink:get('--foreground','#1c1917'),muted:get('--muted-foreground','#57534e'),line:get('--border','#d6d3d1'),surface:get('--surface-subtle','#f5f5f4'),accent:get('--primary','#216750'),inertia:get('--muted-foreground','#57534e')};
-}
+const theme = readEngineeringColors;
 
 export default function MechanicsRenderer(props:SimulationRendererProps){
   return props.spec?.data?.scene==='2025-uts2-q4-trace'?<BumpTrace {...props}/>:<MechanicalScene {...props}/>;

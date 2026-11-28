@@ -122,6 +122,7 @@ on:
       - 'apps/${slug}/**'
       - 'packages/ui/**'
       - 'packages/core/**'
+      - 'packages/sim-*/**'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
       - 'package.json'

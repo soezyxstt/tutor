@@ -1,0 +1,44 @@
+{
+  "name": "@tutor/sim-3d",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./capabilities": "./src/capabilities.ts",
+    "./spatial-labels": "./src/spatial-labels.tsx",
+    "./viewport": "./src/spatial-viewport.tsx",
+    "./surface-plot": "./src/surface-plot.tsx",
+    "./vector-field": "./src/vector-field.tsx",
+    "./slice-plane": "./src/slice-plane.tsx",
+    "./tsl": "./src/tsl-compute.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@tutor/core": "workspace:*",
+    "@tutor/sim-numeric": "workspace:*",
+    "@tutor/ui": "workspace:*"
+  },
+  "peerDependencies": {
+    "@react-three/drei": "^10.0.0",
+    "@react-three/fiber": "^9.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "^0.187.0",
+    "three-stdlib": "^2.36.0"
+  },
+  "devDependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.187.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "three": "^0.187.0",
+    "three-stdlib": "^2.36.1",
+    "typescript": "^5.8.3"
+  }
+}

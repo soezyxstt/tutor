@@ -8,15 +8,23 @@ const directory = await mkdtemp(join('packages/core/node_modules', '.tutor-tests
 try {
   const serverTest = join(directory, 'admin.test.mjs');
   await build({ entryPoints: ['tests/admin.test.ts'], bundle: true, platform: 'node', format: 'esm', outfile: serverTest, logLevel: 'warning' });
-  const coreTests = [];
-  for (const filename of (await readdir('packages/core/tests')).filter((name) => /\.test\.(?:mjs|tsx?)$/.test(name)).sort()) {
-    const input = join('packages/core/tests', filename);
-    if (filename.endsWith('.mjs')) {
-      coreTests.push(input);
-    } else {
-      const output = join(directory, `core-${filename.replace(/\.tsx?$/, '.cjs')}`);
-      await build({ entryPoints: [input], bundle: true, platform: 'node', format: 'cjs', external: ['jsdom'], outfile: output, logLevel: 'warning' });
-      coreTests.push(output);
+  const packageTests = [];
+  for (const pkg of await readdir('packages', { withFileTypes: true })) {
+    if (!pkg.isDirectory()) continue;
+    const testDirectory = join('packages', pkg.name, 'tests');
+    const entries = await readdir(testDirectory).catch((error) => {
+      if (error.code === 'ENOENT') return [];
+      throw error;
+    });
+    for (const filename of entries.filter((name) => /\.test\.(?:mjs|tsx?)$/.test(name)).sort()) {
+      const input = join(testDirectory, filename);
+      if (filename.endsWith('.mjs')) {
+        packageTests.push(input);
+      } else {
+        const output = join(directory, `${pkg.name}-${filename.replace(/\.tsx?$/, '.cjs')}`);
+        await build({ entryPoints: [input], bundle: true, platform: 'node', format: 'cjs', external: ['jsdom'], outfile: output, logLevel: 'warning' });
+        packageTests.push(output);
+      }
     }
   }
   const courseTests = [];
@@ -33,7 +41,7 @@ try {
       courseTests.push(output);
     }
   }
-  const result = spawnSync(process.execPath, ['--experimental-strip-types', '--test', serverTest, 'tests/admin.workerd.mjs', 'tests/catalog.test.mjs', 'tests/contrast.test.mjs', 'tests/new-course.test.mjs', 'tests/cleanup-course-previews.test.mjs', ...coreTests, ...courseTests], { stdio: 'inherit' });
+  const result = spawnSync(process.execPath, ['--experimental-strip-types', '--test', serverTest, 'tests/admin.workerd.mjs', 'tests/catalog.test.mjs', 'tests/contrast.test.mjs', 'tests/new-course.test.mjs', 'tests/cleanup-course-previews.test.mjs', ...packageTests, ...courseTests], { stdio: 'inherit' });
   process.exitCode = result.status ?? 1;
 } finally {
   await rm(directory, { recursive: true, force: true });

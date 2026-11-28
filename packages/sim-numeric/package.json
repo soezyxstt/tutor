@@ -1,0 +1,23 @@
+{
+  "name": "@tutor/sim-numeric",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./math": "./src/math.ts",
+    "./ode": "./src/ode.ts",
+    "./linear": "./src/linear.ts",
+    "./cas": "./src/cas.ts",
+    "./loaders": "./src/wasm-loaders.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "math": "^0.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}

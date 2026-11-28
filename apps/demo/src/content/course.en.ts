@@ -239,6 +239,26 @@ $$\mu_{s,\min} = \frac{1}{3}\tan\theta = \frac{1}{3}\tan 30^\circ \approx 0.192.
           ],
           finalAnswer:math`The center-of-mass acceleration is **$a_{\text{cm}} = \frac{2}{3}g\sin\theta \approx 3.27\,\text{m/s}^2$**. Rolling without slipping requires **$\mu_s \ge \mu_{s,\min} = \frac{1}{3}\tan 30^\circ \approx 0.192$**.`,
         },
+        'mat-medan-skalar-pilot': {
+          title: '2D & 3D Scalar Field Visualization Pilot',
+          tags: ['pilot', 'contour', '3d'],
+          keyFormula: {
+            label: 'Scalar field and flux gradient',
+            note: 'Test field for 2D marching-squares contours (d3-contour) and 3D surface, vector field, and slice plane (@tutor/sim-3d).',
+          },
+          body: math`This page exercises the shared \`@tutor/sim-2d/contour\` and \`@tutor/sim-3d\` packages behind a lazy boundary in \`apps/demo\` before rolling them out to new engineering courses such as Heat Transfer or Multivariable Calculus.
+
+Use the buttons below to switch between the 2D isotherm contour map and the 3D surface with gradient vectors $-\nabla T$ and an interactive slice plane.`,
+          simulation: {
+            title: '2D & 3D Temperature Field Pilot',
+            caption: 'Adjust amplitude, spread, or slice position to test 2D contour and 3D surface updates.',
+            params: [
+              { key: 'amplitude', label: 'Amplitude (A)' },
+              { key: 'spread', label: 'Spread (σ)' },
+              { key: 'sliceZ', label: 'Slice Position (z)' },
+            ],
+          },
+        },
       },
     },
   },

@@ -1,79 +1,13 @@
-import { resolveColor, useThemeRevision } from "./theme";
-import { Component, Suspense, useRef, useState, type ReactNode } from "react";
-import { Canvas } from "@react-three/fiber";
-import { OrbitControls, Line } from "@react-three/drei";
-import type { OrbitControls as OrbitType } from "three-stdlib";
+import { Line } from "@react-three/drei";
+import { supportsWebGL2 } from "@tutor/sim-3d/capabilities";
+import { SpatialViewport } from "@tutor/sim-3d/viewport";
+import type { SpatialLabelData } from "@tutor/sim-3d/spatial-labels";
 import type { Locale } from "./types";
 import { text, num } from "../lib/i18n";
-import { SpatialLabels, type SpatialLabelData } from "./spatial-label";
-import { DiagramMathLayer, type DiagramMathLayerHandle } from '@tutor/core';
 import { InlineMathText, texNum } from './math';
 import { flowProfile, type FlowNode } from './motion-models';
 
-export function supportsWebGL2() {
-  if (typeof document === "undefined") return false;
-  let context: WebGL2RenderingContext | null = null;
-  try {
-    // Three requires WebGL2. Keep unsupported browsers out of Canvas's nested
-    // renderer entirely, including its failed initialization/teardown path.
-    context = document.createElement("canvas").getContext("webgl2", {
-      alpha: true,
-      antialias: true,
-      powerPreference: "high-performance",
-    });
-    return context !== null;
-  } catch {
-    return false;
-  } finally {
-    // This detached probe must not consume a context needed by the real scene.
-    try {
-      context?.getExtension("WEBGL_lose_context")?.loseContext();
-    } catch {
-      // Context-release extensions are optional; detection is still valid.
-    }
-  }
-}
-
-function WebGLFallback({ locale }: { locale: Locale }) {
-  return (
-    <div
-      role="status"
-      style={{
-        height: "100%",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: 24,
-        textAlign: "center",
-        fontSize: 13,
-        lineHeight: 1.7,
-        color: "var(--muted-foreground)",
-      }}
-    >
-      {text(
-        locale,
-        "3D memerlukan WebGL. Pilih 2D untuk melanjutkan.",
-        "3D requires WebGL. Select 2D to continue.",
-      )}
-    </div>
-  );
-}
-class CanvasBoundary extends Component<
-  { children: ReactNode; locale: Locale },
-  { failed: boolean }
-> {
-  state = { failed: false };
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-  render() {
-    return this.state.failed ? (
-      <WebGLFallback locale={this.props.locale} />
-    ) : (
-      this.props.children
-    );
-  }
-}
+export { supportsWebGL2 };
 function Tube({
   radius = 1,
   length = 4,
@@ -427,12 +361,6 @@ export default function Spatial({
   flowParticles?: FlowNode[];
   locale: Locale;
 }) {
-  useThemeRevision();
-  const [webGLAvailable] = useState(supportsWebGL2);
-  const background = resolveColor("var(--surface-subtle)");
-  const foreground = resolveColor("var(--foreground)");
-  const controls = useRef<OrbitType>(null);
-  const mathLayer = useRef<DiagramMathLayerHandle>(null);
   const positions = 2 ** bits,
     divisions =
       encoderMode === "incremental"
@@ -495,83 +423,27 @@ export default function Spatial({
           ),
   };
   return (
-    <div
+    <SpatialViewport
       className="spatial-canvas"
-      tabIndex={0}
-      role="group"
-      aria-label={`${captions[kind] ?? ""} ${text(locale, "Model 3D. Tombol panah memutar kamera; Home mengatur ulang kamera.", "3D model. Arrow keys rotate the camera; Home resets the camera.")}`}
-      onKeyDown={(e) => {
-        const c = controls.current;
-        if (!c) return;
-        if (
-          ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home"].includes(
-            e.key,
-          )
-        ) {
-          e.preventDefault();
-          if (e.key === "Home") {
-            c.reset();
-            return;
-          }
-          c.setAzimuthalAngle(
-            c.getAzimuthalAngle() +
-              (e.key === "ArrowLeft" ? -0.2 : e.key === "ArrowRight" ? 0.2 : 0),
-          );
-          c.setPolarAngle(
-            Math.max(
-              0.2,
-              Math.min(
-                Math.PI - 0.2,
-                c.getPolarAngle() +
-                  (e.key === "ArrowUp"
-                    ? -0.15
-                    : e.key === "ArrowDown"
-                      ? 0.15
-                      : 0),
-              ),
-            ),
-          );
-          c.update();
-        }
-      }}
-    >
-      {webGLAvailable ? (
-        <CanvasBoundary locale={locale}>
-          <Canvas
-            fallback={<WebGLFallback locale={locale} />}
-            camera={{
-              position: kind === "resolver" ? [2.4, 1.7, 7.7] : [3.4, 2.5, 5.8],
-              fov: 39,
-            }}
-            dpr={[1, 1.7]}
-            frameloop="demand"
-          >
-            <color attach="background" args={[background]} />
-            <ambientLight intensity={1.6} />
-            <directionalLight position={[3, 5, 4]} intensity={2.2} />
-            <Suspense fallback={null}>
-              <SpatialScene kind={kind} value={value} beta={beta} jetBeta={jetBeta} marks={marks} flowParticles={flowParticles} />
-              <SpatialLabels labels={labels} layer={mathLayer} foreground={foreground} />
-            </Suspense>
-            <OrbitControls
-              ref={controls}
-              enablePan={false}
-              minDistance={3}
-              maxDistance={10}
-            />
-          </Canvas>
-          <DiagramMathLayer ref={mathLayer} ariaLabel={text(locale, 'Label matematika model 3D', '3D model mathematical labels')} />
-          <span className="sr-only">{labels.map(({ label }) => label).join("; ")}</span>
-          <span
-            className="spatial-caption"
-            style={{ right: 5, background: "color-mix(in srgb, var(--surface-subtle) 90%, transparent)", lineHeight: 1.45 }}
-          >
-            <InlineMathText>{captions[kind]}</InlineMathText>
-          </span>
-        </CanvasBoundary>
-      ) : (
-        <WebGLFallback locale={locale} />
+      labels={labels}
+      ariaLabel={`${captions[kind] ?? ""} ${text(locale, "Model 3D. Tombol panah memutar kamera; Home mengatur ulang kamera.", "3D model. Arrow keys rotate the camera; Home resets the camera.")}`}
+      mathLayerAriaLabel={text(locale, 'Label matematika model 3D', '3D model mathematical labels')}
+      fallbackMessage={text(
+        locale,
+        "3D memerlukan WebGL. Pilih 2D untuk melanjutkan.",
+        "3D requires WebGL. Select 2D to continue.",
       )}
-    </div>
+      cameraPosition={kind === "resolver" ? [2.4, 1.7, 7.7] : [3.4, 2.5, 5.8]}
+      caption={
+        <span
+          className="spatial-caption"
+          style={{ right: 5, background: "color-mix(in srgb, var(--surface-subtle) 90%, transparent)", lineHeight: 1.45 }}
+        >
+          <InlineMathText>{captions[kind]}</InlineMathText>
+        </span>
+      }
+    >
+      <SpatialScene kind={kind} value={value} beta={beta} jetBeta={jetBeta} marks={marks} flowParticles={flowParticles} />
+    </SpatialViewport>
   );
 }

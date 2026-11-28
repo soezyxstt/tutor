@@ -14,6 +14,8 @@
     "@fontsource/jetbrains-mono": "^5.2.5",
     "@fontsource/plus-jakarta-sans": "^5.2.5",
     "@tutor/core": "workspace:*",
+    "@tutor/sim-2d": "workspace:*",
+    "@tutor/sim-3d": "workspace:*",
     "@tutor/ui": "workspace:*",
     "katex": "^0.16.22",
     "react": "^19.1.0",

@@ -1,29 +1,15 @@
 import type { DiagramMathLabel } from '@tutor/core';
+import { createEngineeringPainter, type EngineeringColors } from '@tutor/sim-2d/painter';
 import type { Scene } from './scenes';
 
-export interface Colors { ink:string; muted:string; line:string; surface:string; accent:string; inertia:string }
+export type Colors = EngineeringColors;
 export interface State { q:number; q2:number; v:number; a:number; t:number; input:number; base:number; mode:number; phase:number; amplitude:number; singular:boolean }
 
-function painter(ctx:CanvasRenderingContext2D,x:number,y:number,width:number,height:number,colors:Colors,labels:DiagramMathLabel[]){
-  const sx=Math.min(width/300,height/190),sy=sx,X=(v:number)=>x+(width-300*sx)/2+v*sx,Y=(v:number)=>y+(height-190*sy)/2+v*sy;
-  const line=(x1:number,y1:number,x2:number,y2:number,color=colors.ink,dash=false)=>{ctx.strokeStyle=color;ctx.lineWidth=1.6;ctx.setLineDash(dash?[5,4]:[]);ctx.beginPath();ctx.moveTo(X(x1),Y(y1));ctx.lineTo(X(x2),Y(y2));ctx.stroke();ctx.setLineDash([]);};
-  const text=(label:string,a:number,b:number,color=colors.ink,align:'left'|'center'|'right'='center')=>{if(label)labels.push({id:`gmd-${labels.length}`,tex:label,x:X(a),y:Y(b),color,align,fontSize:13,verticalAlign:'middle'});};
-  const circle=(a:number,b:number,r:number,fill=false,color=colors.ink)=>{ctx.strokeStyle=color;ctx.fillStyle=fill?colors.surface:color;ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(X(a),Y(b),r*sx,r*sy,0,0,Math.PI*2);if(fill)ctx.fill();ctx.stroke();};
-  const block=(a:number,b:number,w:number,h:number,label:string)=>{ctx.fillStyle=colors.surface;ctx.strokeStyle=colors.ink;ctx.lineWidth=1.6;ctx.fillRect(X(a),Y(b),w*sx,h*sy);ctx.strokeRect(X(a),Y(b),w*sx,h*sy);if(label)text(label,a+w/2,b+h/2);};
-  const polygon=(points:[number,number][])=>{ctx.fillStyle=colors.surface;ctx.strokeStyle=colors.ink;ctx.lineWidth=1.6;ctx.beginPath();points.forEach(([a,b],i)=>i?ctx.lineTo(X(a),Y(b)):ctx.moveTo(X(a),Y(b)));ctx.closePath();ctx.fill();ctx.stroke();};
-  const spring=(x1:number,y1:number,x2:number,y2:number,label='',damper=false)=>{const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),nx=-dy/len,ny=dx/len;let px=x1,py=y1;for(let i=1;i<=12;i++){const t=i/12,amp=i<3||i>10?0:damper?(i%4<2?5:-5):(i%2?5:-5);const qx=x1+dx*t+nx*amp,qy=y1+dy*t+ny*amp;line(px,py,qx,qy,colors.muted);px=qx;py=qy;}if(label)text(label,(x1+x2)/2+nx*12,(y1+y2)/2+ny*12,colors.muted);};
-  const arrow=(x1:number,y1:number,x2:number,y2:number,label:string,inertia=false)=>{const color=inertia?colors.inertia:colors.accent;line(x1,y1,x2,y2,color,inertia);const angle=Math.atan2((y2-y1)*sy,(x2-x1)*sx),ex=X(x2),ey=Y(y2);ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(ex-6*Math.cos(angle-.5),ey-6*Math.sin(angle-.5));ctx.lineTo(ex-6*Math.cos(angle+.5),ey-6*Math.sin(angle+.5));ctx.closePath();ctx.fill();if(label)text(label,(x1+x2)/2,(y1+y2)/2-11,color);};
-  const moment=(a:number,b:number,label:string,inertia=false,reverse=false)=>{const color=inertia?colors.inertia:colors.accent,backward=inertia?!reverse:reverse;ctx.strokeStyle=color;ctx.lineWidth=1.5;ctx.setLineDash(inertia?[4,3]:[]);ctx.beginPath();const start=backward?-.4:Math.PI+.4,end=backward?-Math.PI+.4:2*Math.PI-.4;ctx.ellipse(X(a),Y(b),22*sx,22*sy,0,start,end,backward);ctx.stroke();ctx.setLineDash([]);const ex=a+22*Math.cos(end),ey=b+22*Math.sin(end),sign=backward?-1:1;arrow(ex+sign*5*Math.sin(end),ey-sign*5*Math.cos(end),ex,ey,'',inertia);text(label,a,b+35,color);};
-  const support=(a:number,b:number)=>{line(a-15,b,a+15,b,colors.muted);for(let z=-12;z<15;z+=6)line(a+z,b,a+z-4,b+6,colors.muted);};
-  const pivot=(a:number,b:number,label='O')=>{circle(a,b,4,true);line(a-10,b+14,a,b+4,colors.muted);line(a,b+4,a+10,b+14,colors.muted);support(a,b+14);if(label)text(label,a-12,b-12);};
-  return {line,text,circle,block,polygon,spring,arrow,moment,support,pivot};
-}
-
 export function drawMechanism(ctx:CanvasRenderingContext2D,area:[number,number,number,number],s:Scene,u:State,c:Colors,labels:DiagramMathLabel[]){
-  const d=painter(ctx,...area,c,labels),v=s.values;
+  const d=createEngineeringPainter(ctx,...area,c,labels,{labelPrefix:'gmd'}),v=s.values;
   // u contains the same, fixed display gain on both coordinates and the base.
   const q=200*u.q,angle=s.angle?u.q:u.q2,q2=200*u.q2;
-  const disk=(x:number,y:number,r:number,rotation:number,label:string)=>{d.circle(x,y,r,true);d.line(x,y,x+r*Math.sin(rotation),y-r*Math.cos(rotation),c.accent);d.circle(x,y,2);d.text(label,x,y+r+14);};
+  const disk=d.disk;
   switch(s.geometry){
     case 'vertical-mass': {
       const cy=105+q;d.support(150,20);d.spring(150,20,150,cy-19,'k');d.block(127,cy-19,46,38,'m');d.line(95,105,207,105,c.line,true);d.arrow(225,83,225,126,'x');d.text(String.raw`x=0`,76,105);break;
@@ -88,7 +74,7 @@ export function drawMechanism(ctx:CanvasRenderingContext2D,area:[number,number,n
 }
 
 export function drawFbd(ctx:CanvasRenderingContext2D,area:[number,number,number,number],s:Scene,c:Colors,labels:DiagramMathLabel[]){
-  const d=painter(ctx,...area,c,labels),v=s.values;
+  const d=createEngineeringPainter(ctx,...area,c,labels,{labelPrefix:'gmd'}),v=s.values;
   const smallMass=(x:number,y:number,label:string)=>d.block(x-17,y-15,34,30,label);
   const inertial=(x:number,y:number,label=String.raw`m\ddot{x}`)=>d.arrow(x,y,x-47,y,label,true);
   if(s.geometry==='vertical-mass'){
