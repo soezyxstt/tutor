@@ -78,7 +78,7 @@ function QuadraticPlot({ params }: SimulationRendererProps) {
       <line x1={x(angle)} x2={x(angle)} y1={y(0)} y2={y(value)} stroke="var(--foreground)" strokeDasharray="3 3" />
       <circle cx={x(angle)} cy={y(value)} r="5" fill="var(--foreground)" />
       <SvgMathLabel latex={String.raw`Q(\mathbf v)`} x={48} y={14} width={80} />
-      <SvgMathLabel latex={String.raw`\theta`} x={340} y={249} width={20} />
+      <SvgMathLabel latex={String.raw`\theta`} x={338} y={224} width={20} />
     </svg>
     <div className="text-center text-sm" data-alpd-quadratic-result=""><MathExpression latex={`Q(\\mathbf v)=${fmt(value)}`} /></div>
     <p className="mt-2 text-center text-xs text-muted-foreground">{lambda > 0
