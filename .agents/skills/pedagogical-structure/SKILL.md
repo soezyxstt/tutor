@@ -26,7 +26,7 @@ Susun setiap modul belajar dalam urutan terkunci berikut:
 
 ### Fase 3 — Interactive Worked Example (`ProblemItem.steps`)
 - Pecah pembahasan soal menjadi langkah atomik (umumnya **4–6**, lebih banyak bila perlu untuk seluruh subsoal). Satu langkah menyelesaikan satu keputusan atau penurunan yang dapat diikuti siswa.
-- Terapkan format sesuai mata kuliah pada `.agents/skills/author-course-content/SKILL.md`, bagian **Format Analisis Teknik Wajib**. Enam judul **KNOWN → FIND → SCHEMATIC → GIVEN DATA → ENGINEERING MODELS → ANALYSIS** khusus untuk mata kuliah termodinamika, mekanika fluida, dan perpindahan panas. IPE memakai alur pengukuran, termasuk pada soal aliran dan suhu. Tetap sertakan FBD saat analisis memakai gaya atau gerak benda.
+- Terapkan format sesuai mata kuliah pada `.agents/skills/author-course-content/SKILL.md`, bagian **Format Pembahasan Teknik**. Enam judul **KNOWN → FIND → SCHEMATIC → GIVEN DATA → ENGINEERING MODELS → ANALYSIS** khusus untuk mata kuliah termodinamika, mekanika fluida, dan perpindahan panas. IPE memakai alur pengukuran, termasuk pada soal aliran dan suhu. Tetap sertakan FBD saat analisis memakai gaya atau gerak benda.
 - Label rumus pada gambar harus memakai renderer matematika bersama, sama seperti rumus di bacaan. Periksa hasil parse serta tangkapan layar ponsel; notasi yang tampak seperti kode atau bertumpuk menghambat siswa menghubungkan gambar dengan persamaan.
 - Hadirkan model sebelum hitungan: tunjukkan sistem, pilih batas/koordinat, nyatakan asumsi, lalu hubungkan gambar ke persamaan. Simpan notasi sumber dan tampilkan catatan kaki rumus pada langkah yang memakainya. Visual tidak boleh hanya tersedia setelah siswa membuka hasil akhir.
 - Pisahkan lapisan **Apa** dan **Kenapa** pada tiap `SolutionStep`:

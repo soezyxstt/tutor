@@ -23,7 +23,10 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
   const resultAnchor = `${itemKey}:result`;
   const articleRef = React.useRef<HTMLElement>(null);
   const [activeSection, setActiveSection] = React.useState('question');
-  const analysisFormat = problem.analysisFormat ?? courseAnalysisFormat ?? 'general';
+  const itemFormat = problem.analysisFormat;
+  const analysisFormat = itemFormat === 'thermal-fluid' && courseAnalysisFormat !== 'thermal-fluid'
+    ? courseAnalysisFormat ?? 'general' : itemFormat ?? courseAnalysisFormat ?? 'general';
+  const mechanics = analysisFormat === 'mechanics';
   const thermalFluid = analysisFormat === 'thermal-fluid';
   const mathematics = analysisFormat === 'mathematics';
   const needsFbd = analysisFormat === 'mechanics' && !problem.theoryOnly;
@@ -36,7 +39,10 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
   ];
   const references = problem.sourceDetails?.references
     ?? (problem.sourceDetails?.reference ? [problem.sourceDetails.reference] : []);
-  const hasSetup = !!(problem.given?.length || problem.asked || problem.assumptions?.length || simulations.length);
+  const hasNotes = !!(problem.given?.length || problem.asked || problem.assumptions?.length);
+  const hasSetup = hasNotes || simulations.length > 0;
+  const setupLabel = mechanics && simulations.length ? t('Diagram', 'Diagrams')
+    : mechanics ? t('Catatan pembahasan', 'Solution notes') : t('Data dan model', 'Data and model');
   const sectionId = (section: string) => `${itemKey}:${section}`;
   const sections = [
     { id: 'question', label: thermalFluid ? 'KNOWN' : t('Soal', 'Problem') },
@@ -45,7 +51,7 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
       { id: 'schematic', label: 'SCHEMATIC' },
       { id: 'given', label: 'GIVEN DATA' },
       { id: 'models', label: 'ENGINEERING MODELS' },
-    ] : !mathematics && hasSetup ? [{ id: 'setup', label: t('Data dan model', 'Data and model') }] : []),
+    ] : !mathematics && hasSetup ? [{ id: 'setup', label: setupLabel }] : []),
     { id: 'analysis', label: thermalFluid ? 'ANALYSIS' : mathematics ? t('Pembahasan', 'Solution') : t('Analisis', 'Analysis') },
     { id: 'result', label: mathematics ? t('Jawaban', 'Answer') : t('Hasil', 'Result') },
   ];
@@ -83,6 +89,24 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
   </ul>;
   const assumptions = problem.assumptions?.map((assumption, index) =>
     <MathMarkdown key={index} content={assumption} className="text-sm" />);
+  const setupNotes = <>
+    {(!!problem.given?.length || problem.asked) && (
+      <dl className="grid min-w-0 gap-4 sm:grid-cols-2 sm:gap-6">
+        {!!problem.given?.length && <div className="min-w-0">
+          <dt className="mb-2 text-sm font-semibold">{t('Data dari soal', 'Problem data')}</dt>
+          <dd>{givenData}</dd>
+        </div>}
+        {problem.asked && <div className="min-w-0 sm:border-l sm:border-border sm:pl-6">
+          <dt className="mb-2 text-sm font-semibold">{t('Besaran yang dicari', 'Target quantities')}</dt>
+          <dd><MathMarkdown content={problem.asked} className="text-sm" /></dd>
+        </div>}
+      </dl>
+    )}
+    {!!problem.assumptions?.length && <div className="space-y-2 border-l-2 border-primary/50 pl-3.5">
+      <h3 className="text-sm font-semibold">{t('Model, asumsi, dan batas', 'Model, assumptions, and limits')}</h3>
+      {assumptions}
+    </div>}
+  </>;
   const diagrams = simulations.length > 0 && <div className="space-y-2">
     {needsFbd && simulations.length > 1 && <h3 className="text-sm font-semibold">{diagramLabel}</h3>}
     <Accordion key={itemKey} type="multiple" defaultValue={needsFbd ? simulations.map(simulation => simulation.id) : [simulations[0].id]}>
@@ -158,6 +182,9 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
         data-ai-anchor={statementAnchor} className="scroll-mt-28 space-y-3 pt-5">
         <h2 id={sectionId('question-heading')} className="text-base font-semibold">{thermalFluid ? 'KNOWN' : t('Soal', 'Problem')}</h2>
         <MathMarkdown content={thermalFluid ? problem.known ?? problem.statement : problem.statement} />
+        {thermalFluid && <p className="text-xs text-muted-foreground">
+          {t('Judul bagian ini membantu Anda mengikuti pembahasan. Untuk format jawaban ujian, ikuti petunjuk pada naskah soal.', 'These headings guide the worked solution. For your exam answer, follow the instructions on the paper.')}
+        </p>}
 
         {(problem.sourceDetails || !!problem.sourceNotes?.length) && (
           <Accordion key={itemKey} type="multiple" className="border-y border-border/70">
@@ -222,25 +249,19 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
       </> : !mathematics && hasSetup && (
         <section id={sectionId('setup')} data-reading-section="setup" aria-labelledby={sectionId('setup-heading')}
           data-ai-anchor={setupAnchor} className="mt-6 scroll-mt-28 space-y-4 border-t border-border pt-5">
-          <h2 id={sectionId('setup-heading')} className="text-base font-semibold">{t('Data dan model', 'Data and model')}</h2>
-          {(!!problem.given?.length || problem.asked) && (
-            <dl className="grid min-w-0 gap-4 sm:grid-cols-2 sm:gap-6">
-              {!!problem.given?.length && <div className="min-w-0">
-                <dt className="mb-2 text-sm font-semibold">{t('Diketahui', 'Known')}</dt>
-                <dd>{givenData}</dd>
-              </div>}
-              {problem.asked && <div className="min-w-0 sm:border-l sm:border-border sm:pl-6">
-                <dt className="mb-2 text-sm font-semibold">{t('Ditanyakan', 'Find')}</dt>
-                <dd><MathMarkdown content={problem.asked} className="text-sm" /></dd>
-              </div>}
-            </dl>
-          )}
-          {!!problem.assumptions?.length && <div className="space-y-2 border-l-2 border-primary/50 pl-3.5">
-            <h3 className="text-sm font-semibold">{t('Model, asumsi, dan batas', 'Model, assumptions, and limits')}</h3>
-            {assumptions}
-          </div>}
+          <h2 id={sectionId('setup-heading')} className="text-base font-semibold">{setupLabel}</h2>
+          {mechanics ? diagrams : setupNotes}
+          {mechanics && hasNotes && <Accordion key={itemKey} type="single" collapsible className="border-y border-border/70">
+            <AccordionItem value="setup-notes" className="border-0">
+              <AccordionTrigger className="py-2.5 text-sm">{t('Ringkasan data dan asumsi', 'Data and assumptions summary')}</AccordionTrigger>
+              <AccordionContent className="space-y-4">
+                <p className="text-xs text-muted-foreground">{t('Ini catatan bantu pembahasan, bukan format jawaban ujian.', 'These are study notes, not an exam answer format.')}</p>
+                {setupNotes}
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>}
           {setupAi}
-          {diagrams}
+          {!mechanics && diagrams}
         </section>
       )}
 

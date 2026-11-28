@@ -355,6 +355,9 @@ test('mathematics prompts use proof and computation without an engineering workf
       const prompt = buildTutorSystemPrompt({ language, analysisFormat: 'mathematics', theoryOnly, courseTitle: 'Linear Algebra' });
       assert.doesNotMatch(prompt, /KNOWN|FIND|SCHEMATIC|ENGINEERING MODELS|FBD|free-body|benda bebas|D’Alembert|Instrumentasi|Instrumentation|thermal|termal|theory-only exception|pengecualian teori/);
       assert.match(prompt, language === 'en' ? /Problem, Solution, Answer and check/ : /Soal, Pembahasan, Jawaban dan cek/);
+      assert.match(prompt, language === 'en' ? /learning aid, not an exam requirement/ : /membantu belajar, bukan aturan ujian/);
+      assert.match(prompt, language === 'en' ? /explicit instructions on the paper or from the lecturer/ : /arahan yang tertulis pada naskah atau dari dosen/);
+      assert.match(prompt, language === 'en' ? /mandatory unless the supplied source says so/ : /wajib kecuali sumber menyatakannya/);
       assert.match(prompt, language === 'en' ? /every requested subpart/ : /setiap subsoal/);
       assert.match(prompt, language === 'en' ? /proof, algebraic step, or computation/ : /bukti, aljabar, atau hitungan/);
       assert.match(prompt, language === 'en' ? /domain and conditions/ : /domain dan syarat/);

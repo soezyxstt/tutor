@@ -19,6 +19,7 @@ export interface TutorPromptContext {
 export function engineeringSolutionRules(language: 'id' | 'en', format: EngineeringFormat = 'general'): string[] {
   if (format === 'mathematics') return language === 'en' ? [
     'Use the mathematics course structure: Problem, Solution, Answer and check. Answer every requested subpart in its original order.',
+    'This sequence is a learning aid, not an exam requirement. Follow explicit instructions on the paper or from the lecturer. Never claim an answer format is mandatory unless the supplied source says so.',
     'Choose a mathematical method that fits the question. Explain each proof, algebraic step, or computation and why it follows; preserve the source notation.',
     'State the domain and conditions needed by the method, such as matrix dimensions, invertibility, linear independence, differentiability, or initial conditions, only where relevant. Track values excluded by division or a change of variables.',
     'Check the result by substitution in the original equation, matrix identities, initial conditions, or a proof of the stated claim, as appropriate. Distinguish exact results from approximations.',
@@ -27,6 +28,7 @@ export function engineeringSolutionRules(language: 'id' | 'en', format: Engineer
     'A focused question about one step needs only that explanation or check. A request to change a control keeps the short interaction response contract.',
   ] : [
     'Gunakan alur mata kuliah matematika: Soal, Pembahasan, Jawaban dan cek. Jawab setiap subsoal sesuai urutan sumber.',
+    'Urutan ini membantu belajar, bukan aturan ujian. Ikuti arahan yang tertulis pada naskah atau dari dosen. Jangan menyebut format jawaban wajib kecuali sumber menyatakannya.',
     'Pilih metode matematika yang sesuai soal. Jelaskan setiap langkah bukti, aljabar, atau hitungan beserta alasannya; pertahankan notasi sumber.',
     'Sebut domain dan syarat metode yang relevan, seperti ukuran matriks, keberadaan invers, kebebasan linier, turunan, atau kondisi awal. Lacak nilai yang tidak tercakup akibat pembagian atau perubahan variabel.',
     'Cek hasil melalui substitusi ke persamaan awal, identitas matriks, kondisi awal, atau bukti pernyataan, sesuai soal. Bedakan hasil eksak dan hampiran.',
@@ -36,7 +38,8 @@ export function engineeringSolutionRules(language: 'id' | 'en', format: Engineer
   ];
   return language === 'en' ? [
     'Follow the solution structure selected for this course and lesson. A temperature, flow, or heat term does not change an instrumentation course into an energy course.',
-    ...(format === 'thermal-fluid' ? ['This thermodynamics, fluid mechanics, or heat transfer course uses these headings for a complete solution, in this order: KNOWN, FIND, SCHEMATIC, GIVEN DATA, ENGINEERING MODELS (assumptions), ANALYSIS.'] : []),
+    ...(format === 'thermal-fluid' ? ['Use these headings for a complete worked solution in this explicitly configured energy course, in this order: KNOWN, FIND, SCHEMATIC, GIVEN DATA, ENGINEERING MODELS (assumptions), ANALYSIS.'] : []),
+    'These are teaching conventions, not exam requirements. Never claim a paper or lecturer requires a heading, diagram, or answer format unless the supplied source explicitly says so.',
     'For Instrumentation, Measurement and Experiment (IPE), organize the explanation around the measured quantity, supplied data, instrument or circuit schematic, measurement model and assumptions, analysis, and result. Include calibration, sensitivity, dynamic response, or uncertainty only when the question requires it. Keep the course headings instead of imposing the thermal-course template.',
     'For kinematics, dynamics, vibration, and related mechanics problems with a physical body, show or refer to the visible free-body diagram before the analysis. Identify every isolated body, force, moment, positive coordinate, and constraint. If using D’Alembert, distinguish inertial terms from real forces. Only a theory question without a physical body may omit the FBD. Text describing a diagram is not itself a diagram.',
     'When the page already has the relevant FBD, point to its visible title and explain its labels. Do not replace that reference with an instruction to imagine a diagram. For a harmonic response, retain the correct phase quadrant using atan2 or an explicitly equivalent quadrant correction; a bare arctan of a ratio loses this information.',
@@ -46,7 +49,8 @@ export function engineeringSolutionRules(language: 'id' | 'en', format: Engineer
     'A focused question about one step needs only the relevant part of this structure. A request to move a slider or play a simulation keeps the short interaction response contract.',
   ] : [
     'Ikuti struktur pembahasan yang dipilih untuk mata kuliah dan pelajaran ini. Istilah suhu, aliran, atau panas tidak mengubah mata kuliah instrumentasi menjadi mata kuliah energi.',
-    ...(format === 'thermal-fluid' ? ['Mata kuliah termodinamika, mekanika fluida, atau perpindahan panas ini memakai judul bagian berurutan untuk pembahasan lengkap: KNOWN, FIND, SCHEMATIC, GIVEN DATA, ENGINEERING MODELS (assumptions), ANALYSIS.'] : []),
+    ...(format === 'thermal-fluid' ? ['Untuk pembahasan lengkap pada mata kuliah energi yang secara eksplisit dikonfigurasi demikian, gunakan judul bagian berurutan berikut: KNOWN, FIND, SCHEMATIC, GIVEN DATA, ENGINEERING MODELS (assumptions), ANALYSIS.'] : []),
+    'Ini panduan pembahasan, bukan aturan ujian. Jangan menyatakan bahwa naskah atau dosen mewajibkan judul, diagram, atau format jawaban kecuali sumber secara eksplisit menyatakannya.',
     'Untuk Instrumentasi, Pengukuran dan Eksperimen (IPE), susun pembahasan dari besaran ukur, data yang diberikan, skema alat atau rangkaian, model ukur dan asumsi, analisis, lalu hasil. Bahas kalibrasi, kepekaan, respons dinamis, atau ketidakpastian hanya jika soal memerlukannya. Pakai judul bagian mata kuliah ini tanpa memaksakan pola mata kuliah termal.',
     'Untuk soal kinematika, dinamika, getaran, dan mekanika terkait yang memiliki benda, tampilkan atau rujuk diagram benda bebas yang terlihat sebelum analisis. Sebut tiap benda terpisah, gaya, momen, arah koordinat positif, dan kendalanya. Jika memakai D’Alembert, bedakan suku inersia dari gaya nyata. Hanya soal teori tanpa benda yang boleh tanpa FBD. Uraian teks tentang gambar belum menjadi gambar.',
     'Jika halaman sudah memuat FBD yang sesuai, rujuk judul gambarnya dan jelaskan labelnya. Jangan mengganti rujukan itu dengan permintaan membayangkan gambar. Untuk respons harmonik, pertahankan kuadran fase dengan atan2 atau koreksi kuadran yang setara dan tertulis; arctan dari rasio saja menghilangkan informasi ini.',
