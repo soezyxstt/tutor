@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import { SvgMathLabel, useLanguage } from '@tutor/core';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@tutor/ui';
 
 type Point = readonly [number, number];
 type Link = readonly [number, Point[], Point];
@@ -75,8 +76,9 @@ function Layout({ device, isLift, label }: { device: Device; isLift: boolean; la
 function FreeBodies({ device, isLift }: { device: Device; isLift: boolean }) {
   const { t } = useLanguage();
   const mark = useId().replace(/[^a-zA-Z0-9]/g, '');
-  return <details className="mt-2 border-t border-border pt-2">
-    <summary className="cursor-pointer text-sm font-medium">{t('Diagram benda bebas per batang', 'Free-body diagrams by link')}</summary>
+  return <Collapsible className="mt-2 border-t border-border pt-2">
+    <CollapsibleTrigger className="cursor-pointer text-sm font-medium hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">{t('Diagram benda bebas per batang', 'Free-body diagrams by link')}</CollapsibleTrigger>
+    <CollapsibleContent>
     <p className="mt-2 text-sm text-muted-foreground">{t(
       'Reaksi pin dilukis sebagai satu vektor resultan per sambungan. Tanda minus menandai pasangan aksi–reaksi. Berat dan reaksi adalah simbolis.',
       'Each pin reaction is shown as a single resultant vector. A minus sign identifies the opposite reaction on the adjacent link. Weights and reactions are symbolic.',
@@ -104,7 +106,8 @@ function FreeBodies({ device, isLift }: { device: Device; isLift: boolean }) {
         <SvgMathLabel latex={String(id)} x={145} y={110} width={25} height={20} fontSize={12} anchor="middle"/>
       </svg>)}
     </div>
-  </details>;
+    </CollapsibleContent>
+  </Collapsible>;
 }
 
 export default function Legacy1Fbd() {

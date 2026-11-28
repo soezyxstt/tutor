@@ -1,12 +1,13 @@
 import { useLanguage } from '../i18n/language-provider';
 import * as React from 'react';
-import { BotMessageSquare, Maximize2, Minimize2, Pause, Play, RotateCcw } from 'lucide-react';
+import { BotMessageSquare, Pause, Play, RotateCcw } from 'lucide-react';
 import { Button, Skeleton } from '@tutor/ui';
 import { AgentButton, AgentSlider } from '../ai/agent-controls';
 import type { SimulationSpec } from '../types/course';
 import { useTutorStore } from '../store/tutor-store';
 import { clearSimulationContextState, getSimulationComponent, updateSimulationContextState, useSimulationContextState } from './simulation-registry';
 import type { SimulationContextState } from './simulation-registry';
+import { InteractiveVisualFrame } from './interactive-visual-frame';
 
 export function SimulationStage({
   courseSlug,
@@ -30,52 +31,6 @@ export function SimulationStage({
   const [playing, setPlaying] = React.useState(() => spec.playback !== false && (spec.defaultPlaying ?? true));
   const [resetSignal, setResetSignal] = React.useState(0);
 
-  // Promote the existing renderer into the browser top layer. Portaling a second
-  // renderer would recreate WebGL and register a second set of tutor controls.
-  const dialog = React.useRef<HTMLDialogElement>(null);
-  const trigger = React.useRef<HTMLElement | null>(null);
-  const transition = React.useRef<Animation | null>(null);
-  const closing = React.useRef(false);
-  const [inlineHeight, setInlineHeight] = React.useState(0);
-  const titleId = React.useId();
-  const [expanded, setExpanded] = React.useState(false);
-  React.useEffect(() => {
-    if (!expanded) return;
-    const previous = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = 'hidden';
-    return () => { document.documentElement.style.overflow = previous; };
-  }, [expanded]);
-
-  function animateDialog(element: HTMLDialogElement, entering: boolean) {
-    const current = transition.current && getComputedStyle(element);
-    const from = current ? { opacity: current.opacity, transform: current.transform } : undefined;
-    transition.current?.cancel();
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !element.animate) return;
-    const shown = { opacity: 1, transform: 'translateY(0)' };
-    const hidden = { opacity: 0, transform: 'translateY(8px)' };
-    const animation = element.animate(entering ? [hidden, shown] : [from ?? shown, hidden], {
-      duration: entering ? 180 : 140,
-      easing: entering ? 'ease-out' : 'ease-in',
-      fill: 'both',
-    });
-    transition.current = animation;
-    return animation;
-  }
-
-  function closeFullscreen() {
-    const element = dialog.current;
-    if (!element?.open || closing.current) return;
-    closing.current = true;
-    const animation = animateDialog(element, false);
-    if (animation) {
-      void animation.finished.then(() => element.close(), () => {});
-    } else {
-      element.close();
-    }
-  }
-
-  React.useEffect(() => () => transition.current?.cancel(), []);
-
   const defaults = React.useMemo(() => {
     const map: Record<string, number> = {};
     for (const p of spec.params) {
@@ -96,21 +51,8 @@ export function SimulationStage({
     setSimParam(simKey, key, Math.min(definition.max, Math.max(definition.min, value)));
   }, [spec.params, simKey, setSimParam]);
 
-  return (
-    <div style={expanded ? { minHeight: inlineHeight } : undefined}>
-    <dialog ref={dialog} role={expanded ? 'dialog' : 'presentation'} aria-labelledby={expanded ? titleId : undefined}
-      onCancel={(event) => { event.preventDefault(); closeFullscreen(); }}
-      onClose={() => {
-        transition.current?.cancel();
-        transition.current = null;
-        closing.current = false;
-        setExpanded(false);
-        trigger.current?.focus({ preventScroll: true });
-      }}
-      className={expanded
-        ? 'fixed inset-0 m-0 block h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain border-0 bg-background p-4 text-foreground sm:p-8 backdrop:bg-transparent'
-        : 'static m-0 block w-full min-w-0 max-w-none overflow-visible border-0 bg-transparent p-0 text-inherit'}
-      style={expanded ? { '--simulation-viewport-height': 'clamp(240px, 62dvh, 760px)' } as React.CSSProperties : undefined}>
+  return <InteractiveVisualFrame label={spec.title} kind="lesson" enabled={Boolean(SimComponent)}>
+    {({expanded,titleId,fullscreenButton,dismissForAction}) => (
     <figure data-simulation-id={spec.id} data-playback={spec.playback === false ? 'static' : 'animated'} className={expanded ? "mx-auto grid w-full max-w-screen-xl content-center gap-4 sm:min-h-[calc(100dvh-4rem)]" : "space-y-3 border-y border-border py-4"}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <figcaption id={titleId} className="min-w-0 text-sm font-medium text-foreground">
@@ -140,32 +82,13 @@ export function SimulationStage({
           >
             <RotateCcw className="size-3.5" />
           </AgentButton>
-          {SimComponent && <AgentButton variant="icon" size="icon-sm"
-            aria-label={spec.title + ': ' + (expanded ? t('Keluar dari layar penuh', 'Exit fullscreen') : t('Buka layar penuh', 'Open fullscreen'))}
-            title={expanded ? t('Keluar dari layar penuh', 'Exit fullscreen') : t('Buka layar penuh', 'Open fullscreen')}
-            aria-haspopup="dialog" aria-expanded={expanded}
-            onClick={(event) => {
-              const element = dialog.current;
-              if (!element) return;
-              if (element.open) { closeFullscreen(); return; }
-              setInlineHeight(element.offsetHeight);
-              trigger.current = event.currentTarget;
-              element.showModal();
-              animateDialog(element, true);
-              setExpanded(true);
-              trigger.current.focus({ preventScroll: true });
-            }}>
-            {expanded ? <Minimize2 className="size-3.5" /> : <Maximize2 className="size-3.5" />}
-          </AgentButton>}
+          {fullscreenButton}
           {aiAnchorId && (
             <Button
               variant="ghost"
               size="xs"
               onClick={() => {
-                if (dialog.current?.open) {
-                  trigger.current = null;
-                  dialog.current.close();
-                }
+                dismissForAction();
                 openInlineAi(aiAnchorId, {
                   draftPrompt: t(`Bantu saya memahami pengaruh parameter pada simulasi "${spec.title}".`, `Help me understand how the parameters affect "${spec.title}".`),
                 });
@@ -244,7 +167,6 @@ export function SimulationStage({
         </p>
       )}
     </figure>
-    </dialog>
-    </div>
-  );
+    )}
+  </InteractiveVisualFrame>;
 }
