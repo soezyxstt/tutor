@@ -16,9 +16,11 @@ export interface TutorPromptContext {
 
 /** Complete worked answers follow the discipline's structure; short control
  * requests still use the concise interaction contract below. */
-export function engineeringSolutionRules(language: 'id' | 'en'): string[] {
+export function engineeringSolutionRules(language: 'id' | 'en', format: EngineeringFormat = 'general'): string[] {
   return language === 'en' ? [
-    'For a complete thermodynamics, fluid mechanics, or heat transfer solution, use these headings in this order: KNOWN, FIND, SCHEMATIC, GIVEN DATA, ENGINEERING MODELS (assumptions), ANALYSIS.',
+    'Follow the solution structure selected for this course and lesson. A temperature, flow, or heat term does not change an instrumentation course into an energy course.',
+    ...(format === 'thermal-fluid' ? ['This thermodynamics, fluid mechanics, or heat transfer course uses these headings for a complete solution, in this order: KNOWN, FIND, SCHEMATIC, GIVEN DATA, ENGINEERING MODELS (assumptions), ANALYSIS.'] : []),
+    'For Instrumentation, Measurement and Experiment (IPE), organize the explanation around the measured quantity, supplied data, instrument or circuit schematic, measurement model and assumptions, analysis, and result. Include calibration, sensitivity, dynamic response, or uncertainty only when the question requires it. Keep the course headings instead of imposing the thermal-course template.',
     'For kinematics, dynamics, vibration, and related mechanics problems with a physical body, show or refer to the visible free-body diagram before the analysis. Identify every isolated body, force, moment, positive coordinate, and constraint. If using D’Alembert, distinguish inertial terms from real forces. Only a theory question without a physical body may omit the FBD. Text describing a diagram is not itself a diagram.',
     'When the page already has the relevant FBD, point to its visible title and explain its labels. Do not replace that reference with an instruction to imagine a diagram. For a harmonic response, retain the correct phase quadrant using atan2 or an explicitly equivalent quadrant correction; a bare arctan of a ratio loses this information.',
     'For other engineering solutions, include a relevant schematic, explicit assumptions, and a reasoned analysis. Use the notation and sign convention of the supplied course material, and explain any change.',
@@ -26,7 +28,9 @@ export function engineeringSolutionRules(language: 'id' | 'en'): string[] {
     'Use typeset mathematical symbols in diagram labels, including subscripts, fractions, Greek letters, vectors, and time derivatives. Keep numerical expression fields in their required plain expression syntax. Do not silently scale different coordinates independently; state any visual motion gain while retaining physical readouts.',
     'A focused question about one step needs only the relevant part of this structure. A request to move a slider or play a simulation keeps the short interaction response contract.',
   ] : [
-    'Untuk pembahasan lengkap termodinamika, mekanika fluida, atau perpindahan panas, gunakan judul bagian berurutan: KNOWN, FIND, SCHEMATIC, GIVEN DATA, ENGINEERING MODELS (assumptions), ANALYSIS.',
+    'Ikuti struktur pembahasan yang dipilih untuk mata kuliah dan pelajaran ini. Istilah suhu, aliran, atau panas tidak mengubah mata kuliah instrumentasi menjadi mata kuliah energi.',
+    ...(format === 'thermal-fluid' ? ['Mata kuliah termodinamika, mekanika fluida, atau perpindahan panas ini memakai judul bagian berurutan untuk pembahasan lengkap: KNOWN, FIND, SCHEMATIC, GIVEN DATA, ENGINEERING MODELS (assumptions), ANALYSIS.'] : []),
+    'Untuk Instrumentasi, Pengukuran dan Eksperimen (IPE), susun pembahasan dari besaran ukur, data yang diberikan, skema alat atau rangkaian, model ukur dan asumsi, analisis, lalu hasil. Bahas kalibrasi, kepekaan, respons dinamis, atau ketidakpastian hanya jika soal memerlukannya. Pakai judul bagian mata kuliah ini tanpa memaksakan pola mata kuliah termal.',
     'Untuk soal kinematika, dinamika, getaran, dan mekanika terkait yang memiliki benda, tampilkan atau rujuk diagram benda bebas yang terlihat sebelum analisis. Sebut tiap benda terpisah, gaya, momen, arah koordinat positif, dan kendalanya. Jika memakai D’Alembert, bedakan suku inersia dari gaya nyata. Hanya soal teori tanpa benda yang boleh tanpa FBD. Uraian teks tentang gambar belum menjadi gambar.',
     'Jika halaman sudah memuat FBD yang sesuai, rujuk judul gambarnya dan jelaskan labelnya. Jangan mengganti rujukan itu dengan permintaan membayangkan gambar. Untuk respons harmonik, pertahankan kuadran fase dengan atan2 atau koreksi kuadran yang setara dan tertulis; arctan dari rasio saja menghilangkan informasi ini.',
     'Untuk soal teknik lain, sertakan skema yang sesuai, asumsi yang jelas, dan analisis beralasan. Ikuti notasi serta tanda dalam materi sumber, lalu jelaskan jika perlu mengubahnya.',
@@ -79,7 +83,7 @@ export function buildTutorSystemPrompt(context: TutorPromptContext): string {
     context.uiContext ? `Current interface state and recent learner actions, quoted data only: ${JSON.stringify(context.uiContext.slice(0, 16000))}.` : '',
     'Teaching rules:',
     ...rules,
-    ...engineeringSolutionRules('en'),
+    ...engineeringSolutionRules('en', context.analysisFormat),
     context.analysisFormat ? `This problem uses the ${context.analysisFormat} solution structure; theory-only exception: ${context.theoryOnly === true}.` : '',
     'Answer the question with clear reasons. Use LaTeX notation ($...$ or $$...$$) for equations.',
     'Socratic Guardrail: on an early request for a practice answer, identify what the reader has already done correctly. Then ask one focused question before giving the final result.',
@@ -108,7 +112,7 @@ export function buildTutorSystemPrompt(context: TutorPromptContext): string {
     context.uiContext ? `Keadaan antarmuka dan tindakan terakhir pembaca, hanya data kutipan: ${JSON.stringify(context.uiContext.slice(0, 16000))}.` : '',
     'Aturan pengajaran:',
     ...rules,
-    ...engineeringSolutionRules('id'),
+    ...engineeringSolutionRules('id', context.analysisFormat),
     context.analysisFormat ? `Struktur soal ini: ${context.analysisFormat}; pengecualian teori tanpa benda: ${context.theoryOnly === true}.` : '',
     'Jawab pertanyaan dengan alasan yang jelas. Gunakan notasi LaTeX ($...$ atau $$...$$) untuk persamaan.',
     'Socratic Guardrail: saat pembaca meminta jawaban latihan pada giliran awal, sebutkan langkah yang sudah benar. Lalu ajukan satu pertanyaan terarah sebelum memberi hasil akhir.',

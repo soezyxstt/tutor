@@ -1,6 +1,6 @@
 ---
 name: pedagogical-structure
-description: Pedagogical architecture and presentation standard for structuring study materials, worked exam solutions, faded practice (Micro-MCQ -> Guided Essay -> Full Essay with 3-tier hints & 100% rubric), and 5-layer quality verification in the tutor monorepo.
+description: Pedagogical architecture and presentation standard for structuring study materials, worked exam solutions, faded practice (Micro-MCQ, Guided Essay, and Full Essay with 3-tier hints & 100% rubric), and 5-layer quality verification in the tutor monorepo.
 ---
 # Pedagogical Structure & Presentation Standard
 
@@ -26,7 +26,7 @@ Susun setiap modul belajar dalam urutan terkunci berikut:
 
 ### Fase 3 — Interactive Worked Example (`ProblemItem.steps`)
 - Pecah pembahasan soal menjadi langkah atomik (umumnya **4–6**, lebih banyak bila perlu untuk seluruh subsoal). Satu langkah menyelesaikan satu keputusan atau penurunan yang dapat diikuti siswa.
-- Terapkan format rumpun pada `.agents/skills/author-course-content/SKILL.md`, bagian **Format Analisis Teknik Wajib**. Struktur pengajaran tidak mengganti **KNOWN → FIND → SCHEMATIC → GIVEN DATA → ENGINEERING MODELS → ANALYSIS** pada termodinamika/fluida/perpindahan panas, atau kewajiban FBD pada kinematika/dinamika/mekanika terkait.
+- Terapkan format sesuai mata kuliah pada `.agents/skills/author-course-content/SKILL.md`, bagian **Format Analisis Teknik Wajib**. Enam judul **KNOWN → FIND → SCHEMATIC → GIVEN DATA → ENGINEERING MODELS → ANALYSIS** khusus untuk mata kuliah termodinamika, mekanika fluida, dan perpindahan panas. IPE memakai alur pengukuran, termasuk pada soal aliran dan suhu. Tetap sertakan FBD saat analisis memakai gaya atau gerak benda.
 - Label rumus pada gambar harus memakai renderer matematika bersama, sama seperti rumus di bacaan. Periksa hasil parse serta tangkapan layar ponsel; notasi yang tampak seperti kode atau bertumpuk menghambat siswa menghubungkan gambar dengan persamaan.
 - Hadirkan model sebelum hitungan: tunjukkan sistem, pilih batas/koordinat, nyatakan asumsi, lalu hubungkan gambar ke persamaan. Simpan notasi sumber dan tampilkan catatan kaki rumus pada langkah yang memakainya. Visual tidak boleh hanya tersedia setelah siswa membuka hasil akhir.
 - Pisahkan lapisan **Apa** dan **Kenapa** pada tiap `SolutionStep`:
@@ -65,7 +65,7 @@ Sebelum menyatakan konten mata kuliah selesai:
 3. **Lapis 3 — Verifikasi Akurasi Domain**:
    - Untuk soal STEM/kuantitatif: hitung ulang semua angka & cek konsistensi dimensi/satuan dengan skrip Python/Node sebelum menulis angka ke konten.
    - Untuk soal kualitatif: pastikan setiap kriteria di `rubric` tercermin eksplisit di `verifiedOutline` / `steps`.
-   - Audit format teknik per soal. Untuk enam bagian wajib, periksa isi tiap bagian, bukan hanya keberadaan judul. Untuk mekanika, cocokkan setiap gaya/lengan/tanda pada FBD dengan persamaannya; pengecualian FBD hanya berlaku bagi teori tanpa benda fisik dan harus memiliki alasan.
+   - Audit format teknik sesuai mata kuliah. Periksa enam bagian hanya pada mata kuliah termodinamika, mekanika fluida, dan perpindahan panas. Pada IPE, periksa alur pengukuran beserta data, target, skema, model, asumsi, analisis, dan sumbernya. Untuk analisis mekanika, cocokkan setiap gaya/lengan/tanda pada FBD dengan persamaannya; pengecualian FBD hanya berlaku bagi teori tanpa benda fisik dan harus memiliki alasan.
    - Audit catatan kaki per langkah: buka halaman sumber, cocokkan rumus dan notasi, lalu bedakan rumus yang diberikan dari penurunan penulis. Rujukan umum di akhir bab tidak menutup kekurangan sumber rumus.
 4. **Lapis 4 — Verifikasi UI & Responsiveness**: Jalankan `pnpm build`; pastikan tidak ada overflow horizontal pada rumus/tabel di desktop maupun mobile, serta transisi *progressive disclosure* & drawer `Kenapa pakai cara ini?` berjalan halus.
 5. **Lapis 5 — AI Eval Sanity Check (Bila Mengubah Prompt/Tool AI)**: Uji 5 skenario pada AI endpoint/fallback: metode alternatif valid, jawaban salah yang meyakinkan, upaya ekstraksi jawaban langsung (anti-leak), input bingung total, dan konsistensi rubrik.

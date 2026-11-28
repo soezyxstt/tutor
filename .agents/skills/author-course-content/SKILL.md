@@ -1,6 +1,6 @@
 ---
 name: author-course-content
-description: Guidelines and schema for authoring high-quality Materi (MaterialItem), Latihan (PracticeItem), and Pembahasan Soal (ProblemItem) with KaTeX math, ipe.tutor-style progressive steps, and multi-chapter exam metadata in apps/<slug>/src/content/.
+description: Guidelines and schema for authoring high-quality Materi (MaterialItem), Latihan (PracticeItem), and Pembahasan Soal (ProblemItem) with KaTeX math, ipe.tutor-style progressive steps, and multi-chapter exam metadata in apps/{slug}/src/content/.
 ---
 # Authoring Course Content (`Materi`, `Latihan`, `Pembahasan`)
 
@@ -56,11 +56,11 @@ Untuk pembahasan soal UTS, UAS, kuis, atau tutorial lengkap.
 
 ## 3. Format Analisis Teknik Wajib
 
-Tentukan rumpun berdasarkan persoalan yang dikerjakan, bukan hanya nama course. Terapkan format pada pembahasan ujian, contoh kerja materi, dan jawaban latihan uraian. Baca tipe terbaru di `packages/core/src/types/course.ts` sebelum memetakan bagian ke data; gunakan renderer bersama, jangan membuat layout pembahasan terpisah di app.
+Pilih susunan pembahasan sesuai mata kuliah dan arahan pengguna. Gunakan isi soal untuk memilih model, hukum, skema, dan kebutuhan FBD. Enam judul pada bagian A khusus untuk mata kuliah termodinamika, mekanika fluida, dan perpindahan panas. Pada IPE, pakai alur pengukuran pada bagian C, termasuk untuk soal aliran atau suhu. Terapkan panduan ini pada pembahasan ujian, contoh kerja materi, dan jawaban latihan uraian. Baca tipe terbaru di `packages/core/src/types/course.ts` sebelum memetakan bagian ke data; gunakan renderer bersama, jangan membuat layout pembahasan terpisah di app.
 
-### A. Termodinamika, mekanika fluida, dan perpindahan panas
+### A. Mata kuliah termodinamika, mekanika fluida, dan perpindahan panas
 
-Sajikan enam bagian berikut dalam urutan ini. Boleh tambahkan padanan Indonesia pada judul, tetapi pertahankan identitas bagiannya.
+Untuk ketiga mata kuliah tersebut, sajikan enam bagian berikut dalam urutan ini. Boleh tambahkan padanan Indonesia pada judul, tetapi pertahankan identitas bagiannya.
 
 | Bagian | Isi yang harus dapat diperiksa siswa | Kekeliruan yang harus dicegah |
 | --- | --- | --- |
@@ -84,9 +84,11 @@ Contoh penerapan pada penukar kalor: KNOWN menjelaskan dua aliran dan susunannya
 
 Contoh pada batang berengsel: gambar pin, pusat massa, pegas, peredam, arah sudut, dan jarak tiap titik. Turunkan gerak titik $y=a\theta$, gaya pegas $F_k=ka\theta$, lalu momen $F_ka=ka^2\theta$. Dengan urutan ini siswa dapat melihat alasan kuadrat lengan, bukan hanya menerima koefisien akhir.
 
-### C. Bidang teknik lain
+### C. IPE dan bidang teknik lain
 
-Sertakan visual model, asumsi, rumus bersumber, dan analisis. Pilih visual yang membantu keputusan: rangkaian untuk rangkaian listrik, diagram blok untuk kontrol, diagram proses untuk proses industri, geometri serta beban untuk analisis tegangan. Tandai masukan, keluaran, batas, dan variabel yang sama dengan persamaan. Grafik hasil tanpa diagram model belum cukup jika hubungan komponen menentukan analisis.
+Untuk IPE, mulai dari data dan besaran yang ditanya, jelaskan alat atau model ukur, lalu hubungkan masukan dengan keluaran melalui langkah analisis. Sertakan skema/rangkaian, asumsi, sumber rumus, satuan, hasil, dan batas model. Pertahankan alur ini pada pengukuran debit maupun suhu. Gunakan FBD dari bagian B saat analisis memakai gaya, momen, atau gerak benda.
+
+Untuk bidang teknik lain, sertakan visual model, asumsi, rumus bersumber, dan analisis. Pilih visual yang membantu keputusan: rangkaian untuk rangkaian listrik, diagram blok untuk kontrol, diagram proses untuk proses industri, geometri serta beban untuk analisis tegangan. Tandai masukan, keluaran, batas, dan variabel yang sama dengan persamaan. Grafik hasil tanpa diagram model belum cukup jika hubungan komponen menentukan analisis.
 
 ### D. Catatan kaki rumus dan kesetiaan sumber
 
@@ -101,16 +103,16 @@ Sertakan visual model, asumsi, rumus bersumber, dan analisis. Pilih visual yang 
 
 ### E. Pemetaan dan pemeriksaan isi
 
-Tetapkan `CourseConfig.analysisFormat` ke `'thermal-fluid'`, `'mechanics'`, atau `'general'`. Gunakan `ProblemItem.analysisFormat` untuk soal yang rumpunnya berbeda dari course. Misalnya, course instrumentasi dapat memuat soal Bernoulli dengan `'thermal-fluid'` serta sensor seismik dengan `'mechanics'`; jangan memilih satu format dari judul course saja.
+Tetapkan `CourseConfig.analysisFormat` sesuai mata kuliah: `'thermal-fluid'` untuk mata kuliah pada bagian A, `'mechanics'` untuk mata kuliah mekanika, atau `'general'` untuk alur umum. Gunakan `'general'` sebagai format IPE. Soal IPE yang memakai Bernoulli atau neraca panas tetap mengikuti format umum; hukum yang dipakai tidak mengubah mata kuliahnya. `ProblemItem.analysisFormat: 'mechanics'` boleh dipakai pada soal IPE yang menganalisis gaya/gerak dan memiliki FBD, misalnya sensor seismik. Pertahankan data, asumsi, langkah, dan rujukan pada semua format.
 
-| Bagian | Field yang dipakai |
+| Isi pembahasan | Field yang dipakai |
 | --- | --- |
-| KNOWN | `known`: ringkasan keadaan fisik dan kondisi yang diberikan; berbeda dari salinan daftar angka. |
-| FIND | `asked`: semua target, acuan, dan satuan hasil. |
-| SCHEMATIC / skema dan FBD | `simulation`, `simulations`, atau visual dalam konten yang tetap terbaca sebelum animasi berjalan. |
-| GIVEN DATA | `given`: nilai, simbol, satuan, serta asal data; pisahkan dari asumsi dan hasil hitung. |
-| ENGINEERING MODELS (assumptions) | `assumptions`: asumsi beserta alasan dan dampaknya pada persamaan. |
-| ANALYSIS | `steps`: penurunan dan pemeriksaan; `formulaSources` berada pada langkah yang memakai rumus tersebut. |
+| Keadaan awal dan konteks | `known`: ringkasan keadaan fisik dan kondisi yang diberikan; berbeda dari salinan daftar angka. |
+| Target | `asked`: semua target, acuan, dan satuan hasil. |
+| Skema dan FBD | `simulation`, `simulations`, atau visual dalam konten yang tetap terbaca sebelum animasi berjalan. |
+| Data | `given`: nilai, simbol, satuan, serta asal data; pisahkan dari asumsi dan hasil hitung. |
+| Model dan asumsi | `assumptions`: asumsi beserta alasan dan dampaknya pada persamaan. |
+| Analisis | `steps`: penurunan dan pemeriksaan; `formulaSources` berada pada langkah yang memakai rumus tersebut. |
 | Naskah asli | `sourceDetails`: berkas, halaman, teks asli, dan bahasa sumber; bukan pengganti catatan kaki rumus. |
 
 `theoryOnly: true` hanya boleh dipakai setelah memastikan soal tidak menganalisis benda atau sistem fisik. Soal metode ukur yang masih memakai sistem massa–pegas, soal yang hanya memberi grafik respons mesin, dan penyelesaian dengan metode energi tetap memerlukan skema/FBD sesuai modelnya. Data visual contoh harus diberi label contoh dan tidak boleh masuk daftar data ujian.

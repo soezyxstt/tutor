@@ -323,7 +323,7 @@ test('both tutor languages keep teaching style rules and Socratic/rubric behavio
 test('both tutor languages keep engineering structure, visible FBDs, and honest formula references', () => {
   for (const language of ['id', 'en'] as const) {
     const prompt = buildTutorSystemPrompt({ language, analysisFormat: 'mechanics', theoryOnly: false });
-    assert.match(prompt, /KNOWN, FIND, SCHEMATIC, GIVEN DATA, ENGINEERING MODELS \(assumptions\), ANALYSIS/);
+    assert.doesNotMatch(prompt, /KNOWN, FIND, SCHEMATIC, GIVEN DATA/);
     assert.match(prompt, language === 'id' ? /diagram benda bebas yang terlihat sebelum analisis/ : /visible free-body diagram before the analysis/);
     assert.match(prompt, language === 'id' ? /Jangan mengarang rujukan/ : /Never invent a citation/);
     assert.match(prompt, language === 'id' ? /subskrip, pecahan, huruf Yunani/ : /subscripts, fractions, Greek letters/);
@@ -332,6 +332,20 @@ test('both tutor languages keep engineering structure, visible FBDs, and honest 
     assert.match(prompt, /mechanics/);
     assert.match(prompt, /false/);
     assert.match(prompt, language === 'id' ? /kontrak jawaban interaksi yang singkat/ : /short interaction response contract/);
+  }
+});
+
+test('the tutor keeps IPE measurement structure and reserves thermal headings for the selected thermal-course format', () => {
+  for (const language of ['id', 'en'] as const) {
+    const ipe = buildTutorSystemPrompt({
+      language, courseTitle: 'Instrumentasi, Pengukuran & Eksperimen', courseCode: 'MS3105',
+      itemTitle: 'Orifice flow and thermometer response', analysisFormat: 'general',
+    });
+    assert.doesNotMatch(ipe, /KNOWN, FIND, SCHEMATIC, GIVEN DATA/);
+    assert.match(ipe, language === 'id' ? /besaran ukur, data yang diberikan, skema alat atau rangkaian/ : /measured quantity, supplied data, instrument or circuit schematic/);
+    assert.match(ipe, language === 'id' ? /hanya jika soal memerlukannya/ : /only when the question requires it/);
+    const thermal = buildTutorSystemPrompt({ language, courseTitle: 'Thermodynamics', analysisFormat: 'thermal-fluid' });
+    assert.match(thermal, /KNOWN, FIND, SCHEMATIC, GIVEN DATA, ENGINEERING MODELS \(assumptions\), ANALYSIS/);
   }
 });
 

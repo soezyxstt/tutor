@@ -10,7 +10,8 @@ Gunakan skill ini saat sebuah soal atau materi membutuhkan simulasi fisika, graf
 
 Baca **Format Analisis Teknik Wajib** pada `.agents/skills/author-course-content/SKILL.md` sebelum menggambar. Visual melayani model dan analisis berikut:
 
-- Termodinamika/fluida/perpindahan panas: sediakan SCHEMATIC dengan sistem atau volume kendali, batas, dimensi, arah aliran/panas/kerja, dan titik keadaan yang sama dengan ANALYSIS.
+- Mata kuliah termodinamika, mekanika fluida, dan perpindahan panas: sediakan SCHEMATIC dengan sistem atau volume kendali, batas, dimensi, arah aliran/panas/kerja, dan titik keadaan yang sama dengan ANALYSIS.
+- IPE: tampilkan alat/model ukur, masukan, keluaran, dan besaran yang dianalisis. Soal pengukuran aliran atau suhu tetap memakai alur IPE; adanya neraca panas atau Bernoulli tidak mengaktifkan enam judul termal. Sertakan FBD saat gaya atau gerak benda masuk analisis.
 - Kinematika/dinamika/mekanika terkait: sediakan skema susunan **dan FBD** tiap benda yang dianalisis. Kecualikan hanya teori murni tanpa benda fisik dengan alasan jelas. Metode energi tidak menghapus kewajiban FBD.
 - Teknik lain: pilih diagram/rangkaian/geometri yang memperlihatkan model, batas, masukan, dan keluaran. Grafik atau animasi hasil saja belum menggantikan visual model.
 

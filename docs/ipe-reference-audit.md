@@ -203,7 +203,8 @@ The shared formula-reference display now starts collapsed, following
 **Formula references (count)** summary; opening it reveals the source titles,
 page numbers, links, and derivation notes. The renderer test checks the initial
 closed state and preserves the source locators. The IPE deployment completed
-successfully with this shared change.
+successfully with this shared change. A later live review also confirmed the
+initially closed state, opening, and keyboard closing on the IPE site.
 
 The [step reference map](../apps/ipe/src/content/formula-sources.ts) now gives
 all 419 steps a selected reference and an explanation of its use. There are
@@ -214,12 +215,22 @@ of an earlier step. Labels and notes have full English overlays; source URLs
 and PDF page numbers remain invariant. Repeated references to the same page
 within one step share a single note.
 
-The [format map](../apps/ipe/src/content/engineering-formats.ts) applies
-KNOWN, FIND, SCHEMATIC, GIVEN DATA, ENGINEERING MODELS (assumptions), and
-ANALYSIS to six flow problems and the 2024 Midterm 1 heat-balance problem.
-It preserves original data and assumptions, then adds the quantities and model
-choices already stated in the source problem or its worked explanation.
-Both languages contain the added sections.
+### Correction to the IPE structure
+
+An earlier version of the [format map](../apps/ipe/src/content/engineering-formats.ts)
+applied KNOWN, FIND, SCHEMATIC, GIVEN DATA, ENGINEERING MODELS, and ANALYSIS
+to six flow questions and the 2024 Midterm 1 heat-balance question. That was
+an incorrect choice of course structure. The user clarified that these six
+headings belong to thermodynamics, fluid-mechanics, and heat-transfer courses.
+An IPE question remains a measurement question when it uses Bernoulli or a
+heat balance.
+
+IPE now uses `analysisFormat: 'general'` as its course default. The seven
+`'thermal-fluid'` overrides are removed. The measurement-oriented discussion
+keeps the original question, given data, targets, instrument/model schematic,
+assumptions, worked analysis, and sources. The reviewed additions to data,
+targets, and assumptions remain in both languages; changing the structure
+does not discard their content.
 
 Four problems use the mechanics format with a visible FBD: the 2023 final
 seismic instrument, 2025 Midterm 1 force sensor, 2025 Midterm 2 cantilever,
@@ -237,15 +248,17 @@ The regression tests are `formula-sources.test.ts`,
 in `apps/ipe/tests/`. The original migration baseline is unchanged;
 `content.test.ts` still checks the original statements, calculations, answers,
 visual data, and translations, while allowing reviewed data/assumption additions
-only on the seven explicitly listed thermal/fluid problems.
+only on the seven explicitly listed flow and temperature measurement questions.
 
 ## Production review, 28 November 2026
 
 [PR #10](https://github.com/soezyxstt/tutor/pull/10) and
 [PR #11](https://github.com/soezyxstt/tutor/pull/11) passed CI and deployed.
-Browser review confirmed the six thermal headings in order on 2025 Midterm 2
-question 1, a linked page-specific formula note, mathematical diagram labels,
-and a 374 px document inside a 380 px viewport. The force-sensor FBD and
+Browser review at that release recorded the six thermal headings in order on
+2025 Midterm 2 question 1. This records the earlier display, whose structure
+the correction above supersedes; it does not establish that IPE should use
+those headings. The same review confirmed a linked page-specific formula note,
+mathematical diagram labels, and a 374 px document inside a 380 px viewport. The force-sensor FBD and
 frequency axes rendered correctly at that width. Resolver 3D labels displayed
 mathematical sine/cosine notation after the scene loaded.
 
@@ -295,7 +308,14 @@ Play/Pause/Reset, keyboard seeking, parameter edits, and a single Play click
 after restoring the 100% cursor. Scene tests check actual R3F object transforms
 with a test renderer, including fixed supports and zero-flow particles.
 
-A new production browser review remains unverified: the browser connection
-failed before inspection (`Debugger unattached`). This does not replace the
-earlier production checks above, and the automated scene tests do not establish
-the final WebGL appearance on a real device.
+An initial follow-up browser attempt failed before inspection
+(`Debugger unattached`). After the connection recovered, live IPE orifice
+playback moved a tracer's SVG horizontal coordinate from approximately 27.704
+to 73.433 and then 141.589. Pause held physical time at 0.0495289356 seconds
+and the coordinate at approximately 141.5885 across separate checks. Reset
+returned time to zero and the coordinate to approximately 27.704. These checks
+confirm the deployed 2D flow animation and its Play/Pause/Reset controls.
+
+Live review of the revised 3D motion remains pending. The automated scene tests
+check transforms and model consistency, but do not establish the final WebGL
+appearance on a real device.
