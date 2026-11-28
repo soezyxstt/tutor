@@ -1,5 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { act, createElement } from 'react';
+import { createRoot, extend } from '@react-three/fiber';
+import * as THREE from 'three';
 import * as sim3dBarrel from '../src/index';
 import {
   probeWebGPUAdapter,
@@ -7,7 +10,7 @@ import {
   supportsWebGPU,
 } from '../src/capabilities';
 import { buildSurfaceGeometryData } from '../src/surface-plot';
-import { writeVectorFieldMatrices } from '../src/vector-field';
+import { VectorField3D, writeVectorFieldMatrices } from '../src/vector-field';
 import { buildSlicePlaneData } from '../src/slice-plane';
 import { detectComputeBackend, stepDiffusion2DCpu } from '../src/tsl-compute';
 
@@ -129,4 +132,97 @@ test('tsl-compute is excluded from barrel index.ts and falls back cleanly to CPU
   // Center node becomes average of its 4 neighbors (100) when fourier = 0.25.
   assert.equal(next[4], 100);
   assert.equal(next[0], 100);
+});
+
+test('VectorField3D invalidates demand frameloop when same-length samples change', async () => {
+  extend(THREE);
+  const prevAct = Object.getOwnPropertyDescriptor(globalThis, 'IS_REACT_ACT_ENVIRONMENT');
+  const prevRaf = Object.getOwnPropertyDescriptor(globalThis, 'requestAnimationFrame');
+  const prevCaf = Object.getOwnPropertyDescriptor(globalThis, 'cancelAnimationFrame');
+  Object.defineProperty(globalThis, 'IS_REACT_ACT_ENVIRONMENT', { configurable: true, value: true });
+  let rafCallback: FrameRequestCallback | null = null;
+  let rafCalls = 0;
+  Object.defineProperty(globalThis, 'requestAnimationFrame', {
+    configurable: true,
+    value: (cb: FrameRequestCallback) => {
+      rafCalls += 1;
+      rafCallback = cb;
+      return rafCalls;
+    },
+  });
+  Object.defineProperty(globalThis, 'cancelAnimationFrame', {
+    configurable: true,
+    value: () => {
+      rafCallback = null;
+    },
+  });
+  const canvas = {} as HTMLCanvasElement;
+  const scene = new THREE.Scene();
+  let renderCalls = 0;
+  const renderer = {
+    domElement: canvas,
+    render() {
+      renderCalls += 1;
+    },
+    setSize() {},
+    setPixelRatio() {},
+    shadowMap: {},
+  } as unknown as THREE.WebGLRenderer;
+  const root = createRoot(canvas);
+  try {
+    await root.configure({
+      gl: renderer,
+      scene,
+      dpr: 1,
+      frameloop: 'demand',
+      size: { width: 320, height: 240, top: 0, left: 0 },
+    });
+    let store: ReturnType<typeof root.render>;
+    act(() => {
+      store = root.render(
+        createElement(VectorField3D, {
+          samples: [{ origin: [0, 0, 0], vector: [0, 1, 0] }],
+        }),
+      );
+    });
+    // Flush the initial demand frame so the loop goes idle (frames === 0).
+    while (rafCallback) {
+      const cb = rafCallback;
+      rafCallback = null;
+      cb(16);
+    }
+    const rendersBefore = renderCalls;
+    assert.equal(store!.getState().internal.frames, 0);
+
+    act(() => {
+      root.render(
+        createElement(VectorField3D, {
+          samples: [{ origin: [0, 0, 0], vector: [1, 0, 0] }],
+        }),
+      );
+    });
+    assert.ok(
+      store!.getState().internal.frames > 0,
+      'Updating same-length vector samples must call invalidate() in demand mode',
+    );
+    while (rafCallback) {
+      const cb = rafCallback;
+      rafCallback = null;
+      cb(32);
+    }
+    assert.ok(
+      renderCalls > rendersBefore,
+      'Flushing the invalidated demand frame must trigger a new WebGL render',
+    );
+  } finally {
+    act(() => {
+      root.unmount();
+    });
+    if (prevAct) Object.defineProperty(globalThis, 'IS_REACT_ACT_ENVIRONMENT', prevAct);
+    else Reflect.deleteProperty(globalThis, 'IS_REACT_ACT_ENVIRONMENT');
+    if (prevRaf) Object.defineProperty(globalThis, 'requestAnimationFrame', prevRaf);
+    else Reflect.deleteProperty(globalThis, 'requestAnimationFrame');
+    if (prevCaf) Object.defineProperty(globalThis, 'cancelAnimationFrame', prevCaf);
+    else Reflect.deleteProperty(globalThis, 'cancelAnimationFrame');
+  }
 });

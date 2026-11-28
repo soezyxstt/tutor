@@ -67,6 +67,8 @@ export interface Rk45Options {
   rtol?: number;
   initialStep?: number;
   maxSteps?: number;
+  /** Maximum total step attempts (accepted + rejected) before aborting. */
+  maxAttempts?: number;
 }
 
 export interface Rk45Result {
@@ -89,6 +91,7 @@ export function solveRK45({
   rtol = 1e-6,
   initialStep,
   maxSteps = 10_000,
+  maxAttempts = Math.max(maxSteps * 10, maxSteps + 100),
 }: Rk45Options): Rk45Result {
   const n = y0.length;
   const y = Float64Array.from(y0);
@@ -99,6 +102,7 @@ export function solveRK45({
   let h = initialStep
     ? Math.abs(initialStep) * direction
     : (tEnd - t0) / 100;
+  const minStep = 1e-14;
 
   const k1 = new Float64Array(n);
   const k2 = new Float64Array(n);
@@ -111,9 +115,22 @@ export function solveRK45({
   const yNext = new Float64Array(n);
 
   derivative(t, y, k1);
+  for (let i = 0; i < n; i++) {
+    if (!Number.isFinite(y[i]) || !Number.isFinite(k1[i])) {
+      return { t, y, steps: 0, converged: false };
+    }
+  }
 
   let steps = 0;
-  while (steps < maxSteps && (direction > 0 ? t < tEnd : t > tEnd)) {
+  let attempts = 0;
+  while (
+    steps < maxSteps &&
+    attempts < maxAttempts &&
+    (direction > 0 ? t < tEnd : t > tEnd)
+  ) {
+    attempts += 1;
+    if (!Number.isFinite(h) || Math.abs(h) < minStep) break;
+
     if (direction > 0 ? t + h > tEnd : t + h < tEnd) {
       h = tEnd - t;
     }
@@ -156,8 +173,9 @@ export function solveRK45({
     }
     derivative(t + h, tmp, k6);
 
+    let stageFinite = true;
     for (let i = 0; i < n; i++) {
-      yNext[i] =
+      const nextVal =
         y[i] +
         h *
           ((35 / 384) * k1[i] +
@@ -165,11 +183,26 @@ export function solveRK45({
             (125 / 192) * k4[i] -
             (2187 / 6784) * k5[i] +
             (11 / 84) * k6[i]);
+      if (!Number.isFinite(nextVal)) {
+        stageFinite = false;
+        break;
+      }
+      yNext[i] = nextVal;
     }
+
+    if (!stageFinite) {
+      h *= 0.25;
+      continue;
+    }
+
     derivative(t + h, yNext, k7);
 
     let errNorm = 0;
     for (let i = 0; i < n; i++) {
+      if (!Number.isFinite(k7[i])) {
+        stageFinite = false;
+        break;
+      }
       const err =
         h *
         ((71 / 57600) * k1[i] -
@@ -180,15 +213,31 @@ export function solveRK45({
           (1 / 40) * k7[i]);
       const scale = atol + rtol * Math.max(Math.abs(y[i]), Math.abs(yNext[i]));
       const ratio = err / scale;
+      if (!Number.isFinite(ratio)) {
+        stageFinite = false;
+        break;
+      }
       errNorm += ratio * ratio;
     }
-    errNorm = Math.sqrt(errNorm / Math.max(1, n));
 
-    if (errNorm <= 1 || Math.abs(h) <= 1e-14) {
+    if (!stageFinite) {
+      h *= 0.25;
+      continue;
+    }
+
+    errNorm = Math.sqrt(errNorm / Math.max(1, n));
+    if (!Number.isFinite(errNorm)) {
+      h *= 0.25;
+      continue;
+    }
+
+    if (errNorm <= 1) {
       t += h;
       y.set(yNext);
       k1.set(k7);
       steps += 1;
+    } else if (Math.abs(h) <= minStep) {
+      break;
     }
 
     const factor =

@@ -210,6 +210,16 @@ export function EngineeringPlot({
     );
   }, [series, xLabel, yLabel, xMath, xMin, xMax, yMin, yMax, locale, revision]);
 
+  const baseLabelStyle = {
+    position: 'absolute' as const,
+    left: 44,
+    right: 20,
+    pointerEvents: 'none' as const,
+    fontSize: 12,
+    lineHeight: 1.2,
+    color: 'var(--muted-foreground)',
+  };
+
   return (
     <div
       className={className}
@@ -218,10 +228,20 @@ export function EngineeringPlot({
       aria-label={`${yLabel} / ${xLabel}. ${series.map((s) => s.name).join(', ')}`}
     >
       <div ref={ref} style={{ height: '100%', width: '100%' }} />
-      <div className={yLabelClassName}>
+      <div
+        className={yLabelClassName}
+        style={yLabelClassName ? undefined : { ...baseLabelStyle, top: 0 }}
+      >
         {yMath ? <MathExpression latex={yMath} /> : yLabel}
       </div>
-      <div className={xLabelClassName}>
+      <div
+        className={xLabelClassName}
+        style={
+          xLabelClassName
+            ? undefined
+            : { ...baseLabelStyle, bottom: 1, textAlign: 'center' }
+        }
+      >
         {xMath ? <MathExpression latex={xMath} /> : xLabel}
       </div>
     </div>

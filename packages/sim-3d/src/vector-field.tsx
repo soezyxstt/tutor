@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef } from 'react';
+import { useThree } from '@react-three/fiber';
 import type { InstancedMesh } from 'three';
 import { mat4, quat, vec3 } from '@tutor/sim-numeric/math';
 
@@ -96,6 +97,7 @@ export function VectorField3D({
   name = 'vector-field-3d',
 }: VectorField3DProps) {
   const meshRef = useRef<InstancedMesh>(null);
+  const invalidate = useThree((state) => state.invalidate);
   const count = Math.max(1, samples.length);
   const buffer = useMemo(() => new Float32Array(count * 16), [count]);
 
@@ -110,7 +112,8 @@ export function VectorField3D({
     });
     mesh.instanceMatrix.array.set(buffer.subarray(0, mesh.instanceMatrix.array.length));
     mesh.instanceMatrix.needsUpdate = true;
-  }, [samples, buffer, lengthScale, maxLength, minMagnitude, thickness]);
+    invalidate();
+  }, [samples, buffer, lengthScale, maxLength, minMagnitude, thickness, invalidate]);
 
   if (samples.length === 0) return null;
 

@@ -1,8 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import type { DiagramMathLabel } from '@tutor/core';
 import { createEngineeringPainter } from '../src/painter';
 import { buildContourBands, renderContourField, sampleContourColor } from '../src/contour';
+import { EngineeringPlot } from '../src/echarts-plot';
 import type { EngineeringColors } from '../src/theme';
 
 const colors: EngineeringColors = {
@@ -114,4 +117,21 @@ test('renderContourField builds marching-squares bands and records KaTeX labels 
   assert.equal(labels.length, 2);
   assert.equal(labels[0].tex, String.raw`20.0\,^\circ\mathrm{C}`);
   assert.equal(labels[1].tex, String.raw`100.0\,^\circ\mathrm{C}`);
+});
+
+test('EngineeringPlot applies default absolute axis-label positioning when label classes are omitted', () => {
+  const html = renderToStaticMarkup(
+    createElement(EngineeringPlot, {
+      series: [],
+      xLabel: 'Time (s)',
+      yLabel: 'Displacement (m)',
+      locale: 'en',
+    }),
+  );
+  assert.ok(html.includes('Time (s)'));
+  assert.ok(html.includes('Displacement (m)'));
+  assert.ok(
+    html.includes('position:absolute') && html.includes('top:0') && html.includes('bottom:1px'),
+    'Default axis labels must be absolutely positioned inside the plot height box',
+  );
 });

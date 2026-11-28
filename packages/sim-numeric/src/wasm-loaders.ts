@@ -23,21 +23,28 @@ export function createOnDemandLoader<T>(
   let state: LoaderStatus = 'idle';
   let value: T | null = null;
   let pending: Promise<T> | null = null;
+  let generation = 0;
 
   return {
     async load(): Promise<T> {
       if (value !== null) return value;
       if (pending) return pending;
+      const activeGeneration = generation;
       state = 'loading';
       pending = factory()
         .then((resolved) => {
-          value = resolved;
-          state = 'ready';
+          if (activeGeneration === generation) {
+            value = resolved;
+            state = 'ready';
+            pending = null;
+          }
           return resolved;
         })
         .catch((error) => {
-          state = 'error';
-          pending = null;
+          if (activeGeneration === generation) {
+            state = 'error';
+            pending = null;
+          }
           throw error;
         });
       return pending;
@@ -49,6 +56,7 @@ export function createOnDemandLoader<T>(
       return state;
     },
     reset() {
+      generation += 1;
       state = 'idle';
       value = null;
       pending = null;

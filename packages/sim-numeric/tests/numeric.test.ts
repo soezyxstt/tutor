@@ -60,6 +60,35 @@ test('solveRK45 solves exponential decay and harmonic oscillation within toleran
   close(osc.y[1], 0, 1e-6);
 });
 
+test('solveRK45 handles stiff overflowing trial steps without looping forever and converges with enough steps', () => {
+  const stiffDeriv = (_t: number, y: Readonly<Float64Array>, out: Float64Array) => {
+    out[0] = -(y[0] ** 3);
+  };
+
+  const bounded = solveRK45({
+    t0: 0,
+    tEnd: 10,
+    y0: [100],
+    maxSteps: 10,
+    derivative: stiffDeriv,
+  });
+  assert.equal(bounded.converged, false);
+  assert.ok(bounded.steps <= 10);
+  assert.ok(Number.isFinite(bounded.y[0]));
+
+  const solved = solveRK45({
+    t0: 0,
+    tEnd: 1,
+    y0: [100],
+    maxSteps: 5000,
+    atol: 1e-7,
+    rtol: 1e-6,
+    derivative: stiffDeriv,
+  });
+  assert.equal(solved.converged, true);
+  close(solved.y[0], 100 / Math.sqrt(1 + 20_000 * 1), 1e-4);
+});
+
 test('solveTridiagonal matches exact 1D steady conduction profile', () => {
   // -T_{i-1} + 2 T_i - T_{i+1} = 0 with T(0) = 100, T(4) = 20 -> T = [80, 60, 40]
   const lower = [0, -1, -1];
@@ -117,6 +146,43 @@ test('createOnDemandLoader caches resolved instances and retries cleanly after e
   assert.equal(calls, 2);
   assert.equal(loader.status(), 'ready');
   assert.equal(loader.get(), first);
+});
+
+test('createOnDemandLoader ignores stale resolve/reject completions after reset()', async () => {
+  const resolvers: Array<{ resolve: (v: { gen: number }) => void; reject: (e: Error) => void }> = [];
+  const loader = createOnDemandLoader(
+    () =>
+      new Promise<{ gen: number }>((resolve, reject) => {
+        resolvers.push({ resolve, reject });
+      }),
+  );
+
+  const loadA = loader.load();
+  loader.reset();
+  const loadB = loader.load();
+
+  resolvers[1].resolve({ gen: 2 });
+  assert.deepEqual(await loadB, { gen: 2 });
+  assert.deepEqual(loader.get(), { gen: 2 });
+
+  // Stale A resolves late: must not overwrite B.
+  resolvers[0].resolve({ gen: 1 });
+  await loadA;
+  assert.deepEqual(loader.get(), { gen: 2 });
+  assert.equal(loader.status(), 'ready');
+  assert.deepEqual(await loader.load(), { gen: 2 });
+
+  // Stale rejection after reset + new load ready: must not turn status to 'error'.
+  loader.reset();
+  const loadC = loader.load();
+  loader.reset();
+  const loadD = loader.load();
+  resolvers[3].resolve({ gen: 4 });
+  await loadD;
+  resolvers[2].reject(new Error('stale failure'));
+  await assert.rejects(() => loadC, /stale failure/);
+  assert.equal(loader.status(), 'ready');
+  assert.deepEqual(loader.get(), { gen: 4 });
 });
 
 test('createLatexEquivalenceChecker short-circuits identical strings and delegates symbolic checks lazily', async () => {
