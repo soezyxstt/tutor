@@ -1,12 +1,24 @@
 # Heat Transfer (MS3103)
 
-The course lives in `apps/heat-transfer` and uses the shared Tutor app. Its new domain is `heat-transfer.tutor.adihnursyam.com`; the previous Perpan site remains a source for the imported UP3 mock bank.
+The course lives in `apps/heat-transfer` and uses the shared Tutor app. Its primary domain is `perpan.tutor.adihnursyam.com`, with `heat-transfer.tutor.adihnursyam.com` retained as an alias. The previous Perpan Pages deployment remains available at `perpan.pages.dev` as the source archive for imported UP3 mocks.
+
+## Spatial additions
+
+Three lazy-loaded spatial models use `@tutor/sim-3d` with shared controls, motion, and fullscreen. They appear on three material pages and three matching historical worked problems:
+
+- Heat-generating sphere: radial steady temperature, interior cutaway, surface heat flux, and a synchronized profile/probe. The symbolic 2025 problem uses clearly labeled exploration values.
+- Insulated wire: source-matched 2024 geometry and fixed 80 W input. Thickness controls compare the original, doubled, and critical-radius cases. Neutral metal avoids inventing an internal temperature without wire conductivity.
+- Transient brick: source-matched 2025 dimensions and convection on all six faces. A converged three-direction series supplies the field and center-to-face probe. At 1800 seconds, the center is about 956.57 degrees Celsius and the corner about 1177.54 degrees Celsius. Playback uses 60 physical seconds per display second, with explicit start and exam-state presets.
+
+Cutaways change the visible surfaces without changing the full physical body. Fixed color scales allow comparison between states. The profile and numeric values remain usable when WebGL is unavailable. The domain migration preserves the Pages archive; `/mock-up3`, `/mock-up3/`, and `/mock-up3.html` redirect to the shared mock selection page.
+
+The three original download URLs redirect to the same files on `perpan.pages.dev`. A small Heat Transfer entry helper recognizes the 275 exact question IDs from the preserved archive. Root question fragments open the matching current historical item's slug when one exists; older or unmatched questions open the same archive fragment. Old mock fragments `mc01` through `mc40` and `es01` through `es08` stay in the archived mock, including after the static redirect to `/?mock=all`. This does not unlock new mock solutions. Other fragments, paths, and queries, including any current `?item=`, remain unchanged.
 
 ## Sources and coverage
 
 - [Lecture folder](https://drive.google.com/drive/folders/1idHNUWU1Ab8qKmtFLB0dvlQ1Fq_tWt6R): 16 unique slide sets, plus a duplicate of set 16 and a separate problem sheet for set 03. File suffixes identify source files; a slide's printed module number can differ.
 - [Exam folder](https://drive.google.com/drive/folders/1D_ghZ_gMZo8P6lR0bOLjwq7hufkUnEUI): 2024/2025 and 2025/2026 papers. Course grouping uses the academic-year starting year, consistent with the previous bank.
-- [Previous UP3 mocks](https://perpan.tutor.adihnursyam.com/mock-up3): imported from the user's preserved Perpan site archive. The live site returned a network denial during preparation, so the archive supplied the content. The new app does not import the old site's layout or scripts.
+- [Previous UP3 mocks](https://perpan.pages.dev/mock-up3): imported from the user's preserved Perpan site archive. The live site returned a network denial during preparation, so the archive supplied the content. The new app does not import the old site's layout or scripts.
 - Formula references link to the lecture file and PDF page or to the supplied *Fundamentals of Heat and Mass Transfer*, 7th edition. References distinguish PDF pages from printed pages when they differ.
 
 The course has 16 topic chapters, 16 main lessons, a start guide, 16 practice sets, and 136 historical worked questions. Each practice set includes two model-choice questions, a guided correction, and an essay with hints and a rubric. Chapters follow the slide sets: modes/balances, conduction equation, steady conduction, insulation/fins, two-dimensional conduction, transient conduction, multidimensional/semi-infinite conduction, convection foundations, external flow, internal flow, free convection, boiling/condensation, heat exchangers, spectral radiation, radiation exchange, and mass transfer.

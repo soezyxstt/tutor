@@ -1,6 +1,7 @@
 import type { CourseConfig, CourseModule, LessonTranslation, MaterialItem } from '@tutor/core';
 import { materials as baseMaterials, practices, materialTranslations, topicLabels } from './materials';
 import { withThermalLabs, withThermalLabTranslations } from './thermal-labs';
+import { withSpatialMaterials, withSpatialMaterialTranslations, withSpatialProblems, withSpatialProblemTranslations } from './spatial-labs';
 import { historicalProblems, historicalTranslations } from './historical';
 import { up3MockExams, up3Solutions } from './mock-up3';
 import { up3MockTranslations, up3SolutionTranslations } from './mock-up3.en';
@@ -49,7 +50,7 @@ Catatan persiapan berikut memuat ringkasan dan rujukan tambahan. Gunakan sebagai
 
 ${supplementLinks}
 
-[Folder materi](https://drive.google.com/drive/folders/1idHNUWU1Ab8qKmtFLB0dvlQ1Fq_tWt6R) · [Folder soal](https://drive.google.com/drive/folders/1D_ghZ_gMZo8P6lR0bOLjwq7hufkUnEUI) · [Sumber mock-up UP-3](https://perpan.tutor.adihnursyam.com/mock-up3)`,
+[Folder materi](https://drive.google.com/drive/folders/1idHNUWU1Ab8qKmtFLB0dvlQ1Fq_tWt6R) · [Folder soal](https://drive.google.com/drive/folders/1D_ghZ_gMZo8P6lR0bOLjwq7hufkUnEUI) · [Sumber mock-up UP-3](https://perpan.pages.dev/mock-up3)`,
   checkpoints: ['Saya memahami beda belajar, latihan, dan mock-up.', 'Saya akan memeriksa syarat rumus sebelum menghitung.'],
 };
 const guideTranslation: LessonTranslation = {
@@ -85,7 +86,7 @@ The preparation notes below contain summaries and additional references. Use the
 
 ${supplementLinks}
 
-[Lecture folder](https://drive.google.com/drive/folders/1idHNUWU1Ab8qKmtFLB0dvlQ1Fq_tWt6R) · [Exam folder](https://drive.google.com/drive/folders/1D_ghZ_gMZo8P6lR0bOLjwq7hufkUnEUI) · [UP-3 mock source](https://perpan.tutor.adihnursyam.com/mock-up3)`,
+[Lecture folder](https://drive.google.com/drive/folders/1idHNUWU1Ab8qKmtFLB0dvlQ1Fq_tWt6R) · [Exam folder](https://drive.google.com/drive/folders/1D_ghZ_gMZo8P6lR0bOLjwq7hufkUnEUI) · [UP-3 mock source](https://perpan.pages.dev/mock-up3)`,
   checkpoints: ['I understand the difference between studying, practice, and mock exams.', 'I will check formula conditions before calculating.'],
 };
 
@@ -97,16 +98,17 @@ const mockSolutionModule: Record<string, number> = {
   ...Object.fromEntries(up4ChoiceSeeds.map((seed, index) => [up4ChoiceSolutions[index].id, seed.module])),
 };
 const mockSolutions = [...up3Solutions, ...up4Solutions, ...up4ChoiceSolutions];
-const materials = withThermalLabs(baseMaterials);
+const materials = withSpatialMaterials(withThermalLabs(baseMaterials));
+const sourceProblems = withSpatialProblems(historicalProblems);
 const lessonsById: Record<string, LessonTranslation> = {
-  ...withThermalLabTranslations(materialTranslations), ...historicalTranslations, ...up3SolutionTranslations, ...up4SolutionTranslations, ...up4ChoiceSolutionTranslations,
+  ...withSpatialMaterialTranslations(withThermalLabTranslations(materialTranslations)), ...withSpatialProblemTranslations(historicalTranslations), ...up3SolutionTranslations, ...up4SolutionTranslations, ...up4ChoiceSolutionTranslations,
   [guide.id]: guideTranslation,
 };
 const modules: CourseModule[] = topicLabels.map((topic, index) => ({
   id: topic.id, code: topic.code, title: topic.title,
   items: [
     ...(index === 0 ? [guide] : []), materials[index],
-    ...historicalProblems.filter((problem) => problem.tags?.includes(`m${String(index + 1).padStart(2, '0')}`))
+    ...sourceProblems.filter((problem) => problem.tags?.includes(`m${String(index + 1).padStart(2, '0')}`))
       .sort((a, b) => (a.exam?.year ?? 0) - (b.exam?.year ?? 0) || (a.exam?.term ?? '').localeCompare(b.exam?.term ?? '') || (a.exam?.number ?? 0) - (b.exam?.number ?? 0)),
     practices[index], ...mockSolutions.filter((problem) => mockSolutionModule[problem.id] === index + 1),
   ],
@@ -115,7 +117,7 @@ const modules: CourseModule[] = topicLabels.map((topic, index) => ({
 export const course: CourseConfig = {
   slug: 'heat-transfer', code: 'MS3103', title: 'Perpindahan Panas dan Massa',
   subtitle: '16 bab, pembahasan ujian 2024 dan 2025, serta mock-up UP-3 dan UP-4/UAS.',
-  domain: 'heat-transfer.tutor.adihnursyam.com', semester: 'Semester 1',
+  domain: 'perpan.tutor.adihnursyam.com', semester: 'Semester 1',
   sourceLanguage: 'id', analysisFormat: 'thermal-fluid', catalog: { status: 'published' },
   modules, mockExams: [...up3MockExams, up4ChoiceExam, ...up4MockExams],
   translations: { en: {
