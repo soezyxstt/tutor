@@ -293,7 +293,7 @@ export const module: CourseModule = {
         {
           "id": "2025-uts1-q5-step-4",
           "title": "4. Bandingkan kedua jenis dengan kondisi yang jelas",
-          "content": "Perbandingan berikut berlaku untuk contoh RC sederhana dan RC yang diikuti op-amp. Filter pasif lain dapat memakai induktor, dan filter aktif lain dapat memakai susunan orde lebih tinggi.\n\n| Aspek | RC pasif | RC + op-amp aktif |\n| --- | --- | --- |\n| Komponen / Components | R, C | R, C, op-amp |\n| Catu aktif / Active supply | Tidak / No | Ya / Yes |\n| Gain frekuensi rendah / Low-frequency gain | ≤ 1 untuk RC ini / for this RC | Dapat ≥ 1 / Can be ≥ 1 |\n| Pengaruh beban / Loading | Sumber dan beban mengubah respons / Source and load affect response | Op-amp mengurangi beban pada RC / Op-amp reduces RC loading |\n| Batas utama / Main limits | Nilai R, C serta sumber/beban / R, C and source/load | R, C serta catu dan batas op-amp / R, C and op-amp limits |"
+          "content": "Perbandingan berikut berlaku untuk contoh RC sederhana dan RC yang diikuti op-amp. Filter pasif lain dapat memakai induktor, dan filter aktif lain dapat memakai susunan orde lebih tinggi.\n\n| Aspek | RC pasif | RC + op-amp aktif |\n| --- | --- | --- |\n| Komponen | R, C | R, C, op-amp |\n| Catu aktif | Tidak | Ya |\n| Penguatan frekuensi rendah | ≤ 1 untuk RC ini | Dapat ≥ 1 |\n| Pengaruh beban | Sumber dan beban mengubah respons | Op-amp mengurangi beban pada RC |\n| Batas utama | Nilai R, C serta sumber/beban | R, C serta catu dan batas op-amp |"
         },
         {
           "id": "2025-uts1-q5-step-5",
@@ -865,7 +865,7 @@ export const english: NonNullable<CourseTranslation['modules']>[string] = {
         {
           "id": "2025-uts1-q5-step-4",
           "title": "4. Compare the two types under stated conditions",
-          "content": "The comparison below concerns a simple RC section and an RC section followed by an op-amp. Other passive filters can use inductors, and other active filters can have higher-order topologies.\n\n| Aspect | Passive RC | Active RC + op-amp |\n| --- | --- | --- |\n| Komponen / Components | R, C | R, C, op-amp |\n| Catu aktif / Active supply | Tidak / No | Ya / Yes |\n| Gain frekuensi rendah / Low-frequency gain | ≤ 1 untuk RC ini / for this RC | Dapat ≥ 1 / Can be ≥ 1 |\n| Pengaruh beban / Loading | Sumber dan beban mengubah respons / Source and load affect response | Op-amp mengurangi beban pada RC / Op-amp reduces RC loading |\n| Batas utama / Main limits | Nilai R, C serta sumber/beban / R, C and source/load | R, C serta catu dan batas op-amp / R, C and op-amp limits |"
+          "content": "The comparison below concerns a simple RC section and an RC section followed by an op-amp. Other passive filters can use inductors, and other active filters can have higher-order topologies.\n\n| Aspect | Passive RC | Active RC + op-amp |\n| --- | --- | --- |\n| Components | R, C | R, C, op-amp |\n| Active supply | No | Yes |\n| Low-frequency gain | ≤ 1 for this RC | Can be ≥ 1 |\n| Loading | Source and load affect response | Op-amp reduces RC loading |\n| Main limits | R, C and source/load | R, C, supply and op-amp limits |"
         },
         {
           "id": "2025-uts1-q5-step-5",

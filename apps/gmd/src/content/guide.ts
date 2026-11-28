@@ -35,6 +35,6 @@ Setiap pembahasan menyediakan naskah asal dan tautan sumber. Jika data belum mem
 - [Folder soal ujian](https://drive.google.com/drive/u/0/folders/1InMTwxy3bBhfg7JZLz-k34y1T-9DoHA-)
 - [Folder materi kuliah](https://drive.google.com/drive/folders/1ErM3YgnK_VHI9v0bpUXZOgPiz3PnuOJa)
 
-Isi belajar saat ini memakai bahasa Indonesia. Pilihan bahasa antarmuka tetap tersedia; teks sumber ujian mempertahankan bahasa aslinya.`,
+Pilih bahasa Indonesia atau Inggris melalui pengaturan bahasa. Teks sumber ujian mempertahankan bahasa aslinya.`,
   checkpoints: ['Saya dapat menemukan soal menurut tahun dan jenis ujian.', 'Saya membedakan angka sumber dari nilai contoh simulasi.', 'Saya memeriksa asumsi sebelum memakai rumus.'],
 };

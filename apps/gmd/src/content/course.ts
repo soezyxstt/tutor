@@ -5,6 +5,7 @@ import { problems2023_2024 } from './exams-2023-2024';
 import { problems2025 } from './exams-2025';
 import { studyGuide } from './guide';
 import { withFormulaSources } from './formula-sources';
+import { english } from './course.en';
 
 const topics = [
   ['basics', 'Dasar dan getaran bebas'],
@@ -55,10 +56,5 @@ export const course: CourseConfig = {
   domain: 'gmd.tutor.adihnursyam.com',
   semester: 'Semester 1',
   modules,
-  translations: {
-    en: {
-      title: 'Mechanical Vibrations',
-      subtitle: 'Lessons, concept practice, and 25 worked problems from 8 exam sets, 2023 to 2025. Learning content is in Indonesian.',
-    },
-  },
+  translations: { en: english },
 };

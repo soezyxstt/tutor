@@ -123,7 +123,87 @@ test('both IPE languages preserve every original explanation, assumption, table,
         assert.deepEqual(assumptions, text.assumptions, `${label}: assumptions`);
       }
       assert.equal(textDigest(problem.finalAnswer), text.finalAnswer, `${label}: final answer`);
-      const steps = problem.steps.map((step) => ({ title: textDigest(step.title), content: textDigest(step.content) }));
+      const steps = problem.steps.map((step) => {
+        let content = step.content;
+        if (step.id === '2025-uts1-q5-step-4') {
+          // One reviewed localization change: the old table mixed both languages.
+          // Reconstruct only its old cell labels for comparison to the immutable
+          // migration baseline, while enforcing the chosen locale in every cell.
+          const cells = [
+          [
+                    "Komponen / Components",
+                    "Komponen",
+                    "Components"
+          ],
+          [
+                    "Catu aktif / Active supply",
+                    "Catu aktif",
+                    "Active supply"
+          ],
+          [
+                    "Tidak / No",
+                    "Tidak",
+                    "No"
+          ],
+          [
+                    "Ya / Yes",
+                    "Ya",
+                    "Yes"
+          ],
+          [
+                    "Gain frekuensi rendah / Low-frequency gain",
+                    "Penguatan frekuensi rendah",
+                    "Low-frequency gain"
+          ],
+          [
+                    "≤ 1 untuk RC ini / for this RC",
+                    "≤ 1 untuk RC ini",
+                    "≤ 1 for this RC"
+          ],
+          [
+                    "Dapat ≥ 1 / Can be ≥ 1",
+                    "Dapat ≥ 1",
+                    "Can be ≥ 1"
+          ],
+          [
+                    "Pengaruh beban / Loading",
+                    "Pengaruh beban",
+                    "Loading"
+          ],
+          [
+                    "Sumber dan beban mengubah respons / Source and load affect response",
+                    "Sumber dan beban mengubah respons",
+                    "Source and load affect response"
+          ],
+          [
+                    "Op-amp mengurangi beban pada RC / Op-amp reduces RC loading",
+                    "Op-amp mengurangi beban pada RC",
+                    "Op-amp reduces RC loading"
+          ],
+          [
+                    "Batas utama / Main limits",
+                    "Batas utama",
+                    "Main limits"
+          ],
+          [
+                    "Nilai R, C serta sumber/beban / R, C and source/load",
+                    "Nilai R, C serta sumber/beban",
+                    "R, C and source/load"
+          ],
+          [
+                    "R, C serta catu dan batas op-amp / R, C and op-amp limits",
+                    "R, C serta catu dan batas op-amp",
+                    "R, C, supply and op-amp limits"
+          ]
+] as const;
+          for (const [original, id, en] of cells) {
+            const selected = locale === 'id' ? id : en;
+            assert.ok(content.includes(selected), `Missing localized filter table cell: ${selected}`);
+            content = content.replace(selected, original);
+          }
+        }
+        return { title: textDigest(step.title), content: textDigest(content) };
+      });
       assert.equal(digest(JSON.stringify(steps)), text.stepsSha256, `${label}: one or more detailed steps, equations, tables, or notes changed`);
     }
   }
