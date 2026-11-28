@@ -2,7 +2,7 @@ import * as React from 'react';
 import { useLanguage } from '../i18n/language-provider';
 import { Bookmark, BotMessageSquare, CheckCircle2, Circle } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, Button, cn } from '@tutor/ui';
-import type { ProblemItem } from '../types/course';
+import type { EngineeringFormat, ProblemItem } from '../types/course';
 import { useTutorStore } from '../store/tutor-store';
 import { MathMarkdown } from './math-markdown';
 import { Callout } from './callout';
@@ -10,9 +10,10 @@ import { StepDisclosure } from './step-disclosure';
 import { SimulationStage } from '../simulation/simulation-stage';
 import { InlineAiThread } from '../ai/inline-ai-thread';
 
-export function ProblemView({ courseSlug, courseTitle, problem }: {
+export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, problem }: {
   courseSlug: string;
   courseTitle?: string;
+  courseAnalysisFormat?: EngineeringFormat;
   problem: ProblemItem;
 }) {
   const itemKey = `${courseSlug}:${problem.id}`;
@@ -22,6 +23,12 @@ export function ProblemView({ courseSlug, courseTitle, problem }: {
   const resultAnchor = `${itemKey}:result`;
   const articleRef = React.useRef<HTMLElement>(null);
   const [activeSection, setActiveSection] = React.useState('question');
+  const analysisFormat = problem.analysisFormat ?? courseAnalysisFormat ?? 'general';
+  const thermalFluid = analysisFormat === 'thermal-fluid';
+  const needsFbd = analysisFormat === 'mechanics' && !problem.theoryOnly;
+  const diagramLabel = needsFbd
+    ? t('Skema dan diagram benda bebas', 'Schematic and free-body diagram')
+    : t('Skema dan simulasi', 'Diagram and simulation');
   const simulations = [
     ...(problem.simulation ? [problem.simulation] : []),
     ...(problem.simulations ?? []),
@@ -31,9 +38,14 @@ export function ProblemView({ courseSlug, courseTitle, problem }: {
   const hasSetup = !!(problem.given?.length || problem.asked || problem.assumptions?.length || simulations.length);
   const sectionId = (section: string) => `${itemKey}:${section}`;
   const sections = [
-    { id: 'question', label: t('Soal', 'Problem') },
-    ...(hasSetup ? [{ id: 'setup', label: t('Data dan model', 'Data and model') }] : []),
-    { id: 'analysis', label: t('Pembahasan', 'Solution') },
+    { id: 'question', label: thermalFluid ? 'KNOWN' : t('Soal', 'Problem') },
+    ...(thermalFluid ? [
+      { id: 'find', label: 'FIND' },
+      { id: 'schematic', label: 'SCHEMATIC' },
+      { id: 'given', label: 'GIVEN DATA' },
+      { id: 'models', label: 'ENGINEERING MODELS' },
+    ] : hasSetup ? [{ id: 'setup', label: t('Data dan model', 'Data and model') }] : []),
+    { id: 'analysis', label: thermalFluid ? 'ANALYSIS' : t('Analisis', 'Analysis') },
     { id: 'result', label: t('Hasil', 'Result') },
   ];
 
@@ -49,7 +61,7 @@ export function ProblemView({ courseSlug, courseTitle, problem }: {
     }, { rootMargin: '-100px 0px -55% 0px', threshold: 0 });
     article.querySelectorAll('[data-reading-section]').forEach((node) => observer.observe(node));
     return () => observer.disconnect();
-  }, [itemKey]);
+  }, [itemKey, analysisFormat]);
 
   const isCompleted = useTutorStore((s) => !!s.completedIds[itemKey]);
   const isBookmarked = useTutorStore((s) => !!s.bookmarkedIds[itemKey]);
@@ -57,10 +69,41 @@ export function ProblemView({ courseSlug, courseTitle, problem }: {
   const toggleBookmark = useTutorStore((s) => s.toggleBookmark);
   const openInlineAi = useTutorStore((s) => s.openInlineAi);
   const problemContext = [
-    problem.statement, ...(problem.given ?? []), problem.asked,
+    problem.statement, problem.known, ...(problem.given ?? []), problem.asked,
     ...(problem.assumptions ?? []), ...(problem.sourceNotes ?? []),
     ...references.map((reference) => `${reference.title}; ${t('halaman PDF', 'PDF pages')} ${reference.pages?.join(', ') ?? ''}; ${reference.url}`),
   ].filter(Boolean).join('\n\n');
+
+  const givenData = <ul className="space-y-1.5">
+    {problem.given?.map((given, index) => <li key={index} className="flex min-w-0 items-start gap-2">
+      <span aria-hidden="true" className="mt-2.5 size-1 shrink-0 rounded-full bg-muted-foreground" />
+      <MathMarkdown content={given} className="min-w-0 text-sm" />
+    </li>)}
+  </ul>;
+  const assumptions = problem.assumptions?.map((assumption, index) =>
+    <MathMarkdown key={index} content={assumption} className="text-sm" />);
+  const diagrams = simulations.length > 0 && <div className="space-y-2">
+    {needsFbd && simulations.length > 1 && <h3 className="text-sm font-semibold">{diagramLabel}</h3>}
+    <Accordion key={itemKey} type="multiple" defaultValue={needsFbd ? simulations.map(simulation => simulation.id) : [simulations[0].id]}>
+    {simulations.map((simulation) => {
+      const simAnchor = `${itemKey}:simulation:${simulation.id}`;
+      return <AccordionItem key={simulation.id} value={simulation.id} className="last:border-0">
+        <AccordionTrigger className="py-2.5 text-sm">{simulations.length > 1 ? simulation.title : diagramLabel}</AccordionTrigger>
+        <AccordionContent>
+          <div data-ai-anchor={simAnchor}>
+            <SimulationStage courseSlug={courseSlug} spec={simulation} aiAnchorId={simAnchor} />
+            <InlineAiThread anchorId={simAnchor} anchorLabel={simulation.title}
+              courseSlug={courseSlug} courseTitle={courseTitle} itemKey={itemKey} itemTitle={problem.title}
+              contextText={problemContext} simulation={simulation} stepCount={problem.steps.length} analysisFormat={analysisFormat} theoryOnly={problem.theoryOnly} />
+          </div>
+        </AccordionContent>
+      </AccordionItem>;
+    })}
+    </Accordion>
+  </div>;
+  const setupAi = <InlineAiThread anchorId={setupAnchor} anchorLabel={t('Data dan model', 'Data and model')}
+    courseSlug={courseSlug} courseTitle={courseTitle} itemKey={itemKey} itemTitle={problem.title}
+    contextText={problemContext} simulation={simulations[0]} stepCount={problem.steps.length} analysisFormat={analysisFormat} theoryOnly={problem.theoryOnly} />;
 
   return (
     <article ref={articleRef} className="min-w-0 pb-6">
@@ -98,12 +141,12 @@ export function ProblemView({ courseSlug, courseTitle, problem }: {
       </header>
 
       <nav aria-label={t('Bagian pembahasan', 'Solution sections')}
-        className="sticky top-11 z-20 -mx-1 flex gap-1 border-y border-border bg-background/95 px-1 backdrop-blur-sm sm:top-12 sm:gap-4">
+        className="sticky top-11 z-20 -mx-1 flex max-w-full gap-1 overflow-x-auto border-y border-border bg-background/95 px-1 backdrop-blur-sm sm:top-12 sm:gap-4">
         {sections.map((section) => (
           <a key={section.id} href={`#${sectionId(section.id)}`}
             aria-current={activeSection === section.id ? 'location' : undefined}
             onClick={() => setActiveSection(section.id)}
-            className={cn('min-w-0 border-b-2 border-transparent px-2 py-2.5 text-[13px] font-medium transition-colors outline-none hover:text-primary focus-visible:ring-2 focus-visible:ring-ring',
+            className={cn('shrink-0 whitespace-nowrap border-b-2 border-transparent px-2 py-2.5 text-[13px] font-medium transition-colors outline-none hover:text-primary focus-visible:ring-2 focus-visible:ring-ring',
               activeSection === section.id ? 'border-primary text-primary' : 'text-muted-foreground')}>
             {section.label}
           </a>
@@ -112,8 +155,8 @@ export function ProblemView({ courseSlug, courseTitle, problem }: {
 
       <section id={sectionId('question')} data-reading-section="question" aria-labelledby={sectionId('question-heading')}
         data-ai-anchor={statementAnchor} className="scroll-mt-28 space-y-3 pt-5">
-        <h2 id={sectionId('question-heading')} className="text-base font-semibold">{t('Soal', 'Problem')}</h2>
-        <MathMarkdown content={problem.statement} />
+        <h2 id={sectionId('question-heading')} className="text-base font-semibold">{thermalFluid ? 'KNOWN' : t('Soal', 'Problem')}</h2>
+        <MathMarkdown content={thermalFluid ? problem.known ?? problem.statement : problem.statement} />
 
         {(problem.sourceDetails || !!problem.sourceNotes?.length) && (
           <Accordion key={itemKey} type="multiple" className="border-y border-border/70">
@@ -150,10 +193,32 @@ export function ProblemView({ courseSlug, courseTitle, problem }: {
         )}
         <InlineAiThread anchorId={statementAnchor} anchorLabel={t('Soal', 'Problem')}
           courseSlug={courseSlug} courseTitle={courseTitle} itemKey={itemKey} itemTitle={problem.title}
-          contextText={problemContext} simulation={simulations[0]} stepCount={problem.steps.length} />
+          contextText={problemContext} simulation={simulations[0]} stepCount={problem.steps.length} analysisFormat={analysisFormat} theoryOnly={problem.theoryOnly} />
       </section>
 
-      {hasSetup && (
+      {thermalFluid ? <>
+        <section id={sectionId('find')} data-reading-section="find" aria-labelledby={sectionId('find-heading')}
+          className="mt-6 scroll-mt-28 space-y-3 border-t border-border pt-5">
+          <h2 id={sectionId('find-heading')} className="text-base font-semibold">FIND</h2>
+          {problem.asked && <MathMarkdown content={problem.asked} />}
+        </section>
+        <section id={sectionId('schematic')} data-reading-section="schematic" aria-labelledby={sectionId('schematic-heading')}
+          className="mt-6 scroll-mt-28 space-y-3 border-t border-border pt-5">
+          <h2 id={sectionId('schematic-heading')} className="text-base font-semibold">SCHEMATIC</h2>
+          {diagrams}
+        </section>
+        <section id={sectionId('given')} data-reading-section="given" aria-labelledby={sectionId('given-heading')}
+          className="mt-6 scroll-mt-28 space-y-3 border-t border-border pt-5">
+          <h2 id={sectionId('given-heading')} className="text-base font-semibold">GIVEN DATA</h2>
+          {givenData}
+        </section>
+        <section id={sectionId('models')} data-reading-section="models" aria-labelledby={sectionId('models-heading')}
+          data-ai-anchor={setupAnchor} className="mt-6 scroll-mt-28 space-y-3 border-t border-border pt-5">
+          <h2 id={sectionId('models-heading')} className="text-base font-semibold">ENGINEERING MODELS (assumptions)</h2>
+          {assumptions}
+          {setupAi}
+        </section>
+      </> : hasSetup && (
         <section id={sectionId('setup')} data-reading-section="setup" aria-labelledby={sectionId('setup-heading')}
           data-ai-anchor={setupAnchor} className="mt-6 scroll-mt-28 space-y-4 border-t border-border pt-5">
           <h2 id={sectionId('setup-heading')} className="text-base font-semibold">{t('Data dan model', 'Data and model')}</h2>
@@ -161,12 +226,7 @@ export function ProblemView({ courseSlug, courseTitle, problem }: {
             <dl className="grid min-w-0 gap-4 sm:grid-cols-2 sm:gap-6">
               {!!problem.given?.length && <div className="min-w-0">
                 <dt className="mb-2 text-sm font-semibold">{t('Diketahui', 'Known')}</dt>
-                <dd><ul className="space-y-1.5">
-                  {problem.given.map((given, index) => <li key={index} className="flex min-w-0 items-start gap-2">
-                    <span aria-hidden="true" className="mt-2.5 size-1 shrink-0 rounded-full bg-muted-foreground" />
-                    <MathMarkdown content={given} className="min-w-0 text-sm" />
-                  </li>)}
-                </ul></dd>
+                <dd>{givenData}</dd>
               </div>}
               {problem.asked && <div className="min-w-0 sm:border-l sm:border-border sm:pl-6">
                 <dt className="mb-2 text-sm font-semibold">{t('Ditanyakan', 'Find')}</dt>
@@ -176,33 +236,17 @@ export function ProblemView({ courseSlug, courseTitle, problem }: {
           )}
           {!!problem.assumptions?.length && <div className="space-y-2 border-l-2 border-primary/50 pl-3.5">
             <h3 className="text-sm font-semibold">{t('Model, asumsi, dan batas', 'Model, assumptions, and limits')}</h3>
-            {problem.assumptions.map((assumption, index) => <MathMarkdown key={index} content={assumption} className="text-sm" />)}
+            {assumptions}
           </div>}
-          <InlineAiThread anchorId={setupAnchor} anchorLabel={t('Data dan model', 'Data and model')}
-            courseSlug={courseSlug} courseTitle={courseTitle} itemKey={itemKey} itemTitle={problem.title}
-            contextText={problemContext} simulation={simulations[0]} stepCount={problem.steps.length} />
-          {simulations.length > 0 && <Accordion key={itemKey} type="multiple" defaultValue={[simulations[0].id]}>
-            {simulations.map((simulation) => {
-              const simAnchor = `${itemKey}:simulation:${simulation.id}`;
-              return <AccordionItem key={simulation.id} value={simulation.id} className="last:border-0">
-                <AccordionTrigger className="py-2.5 text-sm">{t('Skema dan simulasi', 'Diagram and simulation')}{simulations.length > 1 ? `: ${simulation.title}` : ''}</AccordionTrigger>
-                <AccordionContent>
-                  <div data-ai-anchor={simAnchor}>
-                    <SimulationStage courseSlug={courseSlug} spec={simulation} aiAnchorId={simAnchor} />
-                    <InlineAiThread anchorId={simAnchor} anchorLabel={simulation.title}
-                      courseSlug={courseSlug} courseTitle={courseTitle} itemKey={itemKey} itemTitle={problem.title}
-                      contextText={problemContext} simulation={simulation} stepCount={problem.steps.length} />
-                  </div>
-                </AccordionContent>
-              </AccordionItem>;
-            })}
-          </Accordion>}
+          {setupAi}
+          {diagrams}
         </section>
       )}
 
       <div id={sectionId('analysis')} data-reading-section="analysis" className="scroll-mt-28">
         <StepDisclosure courseSlug={courseSlug} courseTitle={courseTitle} itemKey={itemKey} steps={problem.steps}
-          problemTitle={problem.title} problemContext={problemContext} simulation={simulations[0]} />
+          problemTitle={problem.title} problemContext={problemContext} simulation={simulations[0]}
+          heading={thermalFluid ? 'ANALYSIS' : t('Analisis', 'Analysis')} analysisFormat={analysisFormat} theoryOnly={problem.theoryOnly} />
       </div>
 
       <section id={sectionId('result')} data-reading-section="result" aria-labelledby={sectionId('result-heading')}
@@ -215,7 +259,7 @@ export function ProblemView({ courseSlug, courseTitle, problem }: {
         <InlineAiThread anchorId={resultAnchor} anchorLabel={t('Hasil dan pemeriksaan', 'Result and review')}
           courseSlug={courseSlug} courseTitle={courseTitle} itemKey={itemKey} itemTitle={problem.title}
           contextText={[problemContext, problem.finalAnswer, problem.takeaway].filter(Boolean).join('\n\n')}
-          simulation={simulations[0]} stepCount={problem.steps.length} />
+          simulation={simulations[0]} stepCount={problem.steps.length} analysisFormat={analysisFormat} theoryOnly={problem.theoryOnly} />
         <div className="flex items-center justify-end border-t border-border pt-3">
           <Button size="sm" variant={isCompleted ? 'secondary' : 'default'} className="min-h-9" onClick={() => toggleComplete(itemKey)}>
             <CheckCircle2 className="size-3.5" /><span>{isCompleted ? t('Sudah dipahami', 'Understood') : t('Tandai selesai', 'Mark complete')}</span>

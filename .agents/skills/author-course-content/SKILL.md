@@ -47,19 +47,95 @@ Untuk pembahasan soal UTS, UAS, kuis, atau tutorial lengkap.
 - `statement`: Pernyataan soal yang jelas dan akurat sesuai soal asli.
 - `given`: Daftar poin data yang diketahui (ringkas, lengkap dengan satuan SI).
 - `asked`: Pertanyaan spesifik yang dicari.
-- `steps`: Pecah menjadi 3–7 langkah logis (dirender dengan stepper bernomor `1 2 3 ...` gaya `ipe.tutor`):
+- `steps`: Pecah menjadi langkah logis (biasanya 4–6; tambah bila subsoal memerlukan). Jangan menggabungkan dua keputusan penting hanya untuk mengejar jumlah langkah:
   - `title`: Kata kerja aktif & singkat (misal `"Susun neraca energi konduksi"`).
   - `hint`: Petunjuk singkat sebelum siswa membaca penurunan penuh (opsional tapi sangat dianjurkan).
   - `content`: Penurunan matematis bertahap dengan KaTeX, penjelasan fisis singkat, dan cek satuan.
 - `finalAnswer`: Ringkasan jawaban akhir yang tegas beserta satuan.
 - `takeaway`: Catatan penting, intuisi fisis, atau jebakan ujian yang sering terjadi.
 
-## 3. Aturan Penulisan KaTeX & Bahasa
+## 3. Format Analisis Teknik Wajib
+
+Tentukan rumpun berdasarkan persoalan yang dikerjakan, bukan hanya nama course. Terapkan format pada pembahasan ujian, contoh kerja materi, dan jawaban latihan uraian. Baca tipe terbaru di `packages/core/src/types/course.ts` sebelum memetakan bagian ke data; gunakan renderer bersama, jangan membuat layout pembahasan terpisah di app.
+
+### A. Termodinamika, mekanika fluida, dan perpindahan panas
+
+Sajikan enam bagian berikut dalam urutan ini. Boleh tambahkan padanan Indonesia pada judul, tetapi pertahankan identitas bagiannya.
+
+| Bagian | Isi yang harus dapat diperiksa siswa | Kekeliruan yang harus dicegah |
+| --- | --- | --- |
+| **KNOWN** | Sistem, proses, kondisi awal, dan informasi kualitatif yang diberikan soal. | Menyalin tabel angka tanpa menjelaskan keadaan fisik. |
+| **FIND** | Semua besaran yang ditanya, lokasi atau keadaan acuannya, serta satuan hasil. | Melewatkan subsoal atau menjawab besaran yang berbeda. |
+| **SCHEMATIC** | Gambar sistem/volume kendali, batas, dimensi, arah aliran, tanda panas/kerja, titik keadaan, dan posisi ukur yang relevan. | Gambar hias atau diagram tanpa label yang cocok dengan persamaan. |
+| **GIVEN DATA** | Tabel simbol, nilai, satuan, dan sumber. Pisahkan nilai soal, sifat dari tabel, konstanta pilihan, serta nilai hasil hitung. | Memasukkan asumsi atau angka contoh sebagai data soal. |
+| **ENGINEERING MODELS** | Asumsi bernomor, alasan pemilihan, dan pengaruhnya pada persamaan: keadaan tunak, satu dimensi, gas ideal, sifat konstan, rugi diabaikan, dan sebagainya hanya jika berlaku. | Daftar asumsi baku yang tidak terhubung ke kasus atau suku persamaan. |
+| **ANALYSIS** | Neraca/hukum umum → penyederhanaan dengan asumsi → hubungan sifat/konstitutif → substitusi bersatuan → jawaban tiap subsoal → cek dimensi dan kewajaran. | Langsung menaruh angka pada rumus hasil tanpa menunjukkan asal dan syaratnya. |
+
+Contoh penerapan pada penukar kalor: KNOWN menjelaskan dua aliran dan susunannya; SCHEMATIC menandai empat titik masuk/keluar; GIVEN DATA memuat laju massa dan suhu; ENGINEERING MODELS menjelaskan keadaan tunak serta rugi panas yang diabaikan; ANALYSIS menurunkan neraca energi sebelum memakai hubungan perpindahan panas. Jika konfigurasi atau data belum cukup, tampilkan hasil simbolik dan batas penentuannya.
+
+### B. Kinematika, dinamika, getaran, dan mekanika terkait
+
+1. Tulis data, target, koordinat, serta kondisi acuan. Gunakan simbol dan arah positif dari sumber. Bila perlu koordinat bantu, jelaskan hubungan dan satuannya sebelum dipakai.
+2. Tampilkan skema susunan dan **FBD (diagram benda bebas)** untuk setiap benda yang masuk analisis. Cantumkan gaya nyata, kopel, reaksi, titik kerja, dan lengan. Hubungan perpindahan, kecepatan, dan percepatan harus mengikuti geometri yang sama.
+3. Untuk D'Alembert, bedakan gaya/kopel inersia secara visual dan jelaskan arah acuannya. Pilih salah satu bentuk yang setara: gaya inersia di pusat massa beserta kopel terhadap pusat massa, atau inersia ekuivalen terhadap titik putar yang sah. Jangan memakai keduanya sekaligus.
+4. Jika memakai gaya dinamik setelah keseimbangan statik dikurangkan, nyatakan itu; tunjukkan neraca statik atau jelaskan gaya yang hilang. Jangan menghapus suku gravitasi yang berubah terhadap sudut hanya karena sistem bergetar di sekitar setimbang.
+5. Nyatakan asumsi dan analisis: syarat gerak, neraca gaya/momen atau energi, persamaan gerak, penyelesaian, lalu pemeriksaan. Metode energi tetap memerlukan FBD jika soal mekanika memiliki benda fisik yang dianalisis.
+6. Pengecualian FBD hanya untuk teori murni tanpa benda/sistem fisik, misalnya bukti perubahan basis koordinat secara umum. Tuliskan alasan singkat. Soal yang meminta FBD, melibatkan benda, atau menurunkan gaya tidak boleh memakai pengecualian tersebut.
+
+Contoh pada batang berengsel: gambar pin, pusat massa, pegas, peredam, arah sudut, dan jarak tiap titik. Turunkan gerak titik $y=a\theta$, gaya pegas $F_k=ka\theta$, lalu momen $F_ka=ka^2\theta$. Dengan urutan ini siswa dapat melihat alasan kuadrat lengan, bukan hanya menerima koefisien akhir.
+
+### C. Bidang teknik lain
+
+Sertakan visual model, asumsi, rumus bersumber, dan analisis. Pilih visual yang membantu keputusan: rangkaian untuk rangkaian listrik, diagram blok untuk kontrol, diagram proses untuk proses industri, geometri serta beban untuk analisis tegangan. Tandai masukan, keluaran, batas, dan variabel yang sama dengan persamaan. Grafik hasil tanpa diagram model belum cukup jika hubungan komponen menentukan analisis.
+
+### D. Catatan kaki rumus dan kesetiaan sumber
+
+- Audit setiap langkah: catat rumus yang dipakai, dari mana asalnya, dan halaman yang benar-benar memuat dasar rumus itu. Prioritaskan **lembar soal** untuk data/geometri/rumus yang diberikan dan **materi kuliah** untuk hukum atau model. Pakai sumber primer tambahan hanya jika keduanya belum mendukung bagian yang diperlukan.
+- Gunakan `SolutionStep.formulaSources` untuk catatan kaki yang tampil pada langkah terkait. Setiap entri harus memiliki judul/label, URL, penunjuk halaman bila ada, dan catatan hubungan rumus dengan sumber. Jangan menaruh seluruh modul pada semua langkah atau menganggap link folder sebagai sumber rumus.
+- Nyatakan status dengan jelas: **tertulis pada sumber**, **diturunkan dari rumus/model sumber**, atau **data/geometri soal**. Hasil aljabar dan angka hitungan sendiri tidak boleh disebut jawaban resmi atau rumus yang disalin dari dosen.
+- Bila satu langkah menurunkan beberapa baris dari satu hukum, satu catatan kaki yang menyebut hukum dan lingkup penurunan cukup. Tambahkan rujukan saat memakai hukum baru, hubungan sifat baru, atau data dari sumber lain.
+- Pertahankan notasi sumber: simbol, indeks, besar/arah, satuan, nama titik, dan urutan koordinat. Beri definisi alias bila benturan simbol terjadi. Koreksi salah cetak secara terbuka dengan cek dimensi atau penurunan; tetap simpan transkripsi sumber aslinya.
+- Nomor halaman PDF berarti urutan fisik halaman. Jika nomor cetak berbeda, sebutkan keduanya. Untuk foto lepas, sebutkan halaman naskah yang terlihat dan identitas foto; untuk web tanpa halaman, gunakan judul bagian. Jangan mengarang nomor persamaan atau halaman.
+- Langkah tanpa rumus tidak perlu catatan kaki formula yang dipaksakan. Klaim konsep tetap perlu rujukan yang sesuai. Pada materi dan jawaban latihan, tampilkan sumber di dekat rumus melalui field yang tersedia atau catatan Markdown yang jelas.
+- Notasi matematika di gambar mengikuti mutu rumus pada teks. Gunakan `DiagramMathLayer` untuk overlay Canvas/3D, `SvgMathLabel` untuk SVG, atau `MathExpression` untuk HTML. Indeks, pecahan, huruf Yunani, turunan, dan vektor tidak boleh diganti ASCII atau pseudo-subscript dengan `fillText`. Pastikan parser menerima label dan periksa tangkapan layar ponsel untuk ukuran, tumpang tindih, serta label yang terpotong.
+
+### E. Pemetaan dan pemeriksaan isi
+
+Tetapkan `CourseConfig.analysisFormat` ke `'thermal-fluid'`, `'mechanics'`, atau `'general'`. Gunakan `ProblemItem.analysisFormat` untuk soal yang rumpunnya berbeda dari course. Misalnya, course instrumentasi dapat memuat soal Bernoulli dengan `'thermal-fluid'` serta sensor seismik dengan `'mechanics'`; jangan memilih satu format dari judul course saja.
+
+| Bagian | Field yang dipakai |
+| --- | --- |
+| KNOWN | `known`: ringkasan keadaan fisik dan kondisi yang diberikan; berbeda dari salinan daftar angka. |
+| FIND | `asked`: semua target, acuan, dan satuan hasil. |
+| SCHEMATIC / skema dan FBD | `simulation`, `simulations`, atau visual dalam konten yang tetap terbaca sebelum animasi berjalan. |
+| GIVEN DATA | `given`: nilai, simbol, satuan, serta asal data; pisahkan dari asumsi dan hasil hitung. |
+| ENGINEERING MODELS (assumptions) | `assumptions`: asumsi beserta alasan dan dampaknya pada persamaan. |
+| ANALYSIS | `steps`: penurunan dan pemeriksaan; `formulaSources` berada pada langkah yang memakai rumus tersebut. |
+| Naskah asli | `sourceDetails`: berkas, halaman, teks asli, dan bahasa sumber; bukan pengganti catatan kaki rumus. |
+
+`theoryOnly: true` hanya boleh dipakai setelah memastikan soal tidak menganalisis benda atau sistem fisik. Soal metode ukur yang masih memakai sistem massa–pegas, soal yang hanya memberi grafik respons mesin, dan penyelesaian dengan metode energi tetap memerlukan skema/FBD sesuai modelnya. Data visual contoh harus diberi label contoh dan tidak boleh masuk daftar data ujian.
+
+Contoh kontrak catatan kaki; isi judul, URL, halaman, dan catatan harus mengikuti sumber yang sudah dibaca:
+
+```ts
+formulaSources: [{
+  label: 'Judul materi atau lembar soal',
+  url: 'https://alamat-berkas-sumber',
+  pages: [7],
+  note: 'Diturunkan dari hubungan amplitudo pada halaman ini; data dan geometri mengikuti lembar soal.',
+}]
+```
+
+Jangan menyalin contoh URL atau halaman di atas sebagai rujukan nyata. Untuk web tanpa nomor halaman, hilangkan `pages` dan sebutkan judul bagian pada `note`. Jika bagian wajib belum punya padanan data, perluas renderer bersama atau nyatakan bagian itu secara jelas dalam konten; jangan membuangnya agar cocok dengan skema lama.
+
+Sebelum memberi status selesai, buat daftar audit per soal: bagian wajib hadir, tiap subsoal terjawab, visual terbaca, simbol konsisten, asumsi benar-benar dipakai, dan tiap rumus memiliki dasar yang dapat dibuka. Hitung ulang besaran yang menentukan model atau jawaban, lalu cocokkan FBD dengan tanda setiap suku. Pemeriksaan jumlah link saja tidak membuktikan provenance.
+
+## 4. Aturan Penulisan KaTeX & Bahasa
 - Di dalam string TypeScript biasa (`'...'` atau `"..."`), escape backslash LaTeX menjadi double backslash (`\\frac`, `\\sqrt`, `\\text{m/s}`). Di dalam template literal multi-baris juga tetap gunakan `\\`.
 - Gunakan spasi tipis `\\,` antara angka dan satuan: `$12.0\\,\\text{N/m}$`.
 - Gunakan `\\text{...}` untuk satuan dan subskrip kata (`$c_{\\text{kritis}}$`, `$v_{\\text{cm}}$`).
 - Jangan biarkan angka tanpa satuan pada hasil fisika/teknik.
 - Pastikan tidak ada duplikasi `id` atau `slug` di seluruh modul dalam satu `CourseConfig`.
 
-## 4. Verifikasi Sebelum Selesai
-Jalankan `pnpm typecheck` dan `pnpm --filter @tutor/app-<slug> build`, lalu pastikan semua soal ujian tampil rapi di tab `Per Bab` maupun `Per Ujian`.
+## 5. Verifikasi Sebelum Selesai
+Jalankan `pnpm typecheck` dan `pnpm --filter @tutor/app-<slug> build`, lalu pastikan semua soal ujian tampil rapi di tab `Per Bab` maupun `Per Ujian`. Buka satu contoh tiap format teknik yang dipakai pada desktop dan ponsel: urutan bagian, gambar/FBD, analisis, dan catatan kaki harus terbaca serta tautannya menuju berkas/halaman yang benar.

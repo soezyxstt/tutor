@@ -1,0 +1,80 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { JSDOM } from 'jsdom';
+import { LanguageProvider } from '../src/i18n/language-provider';
+import { localizeLesson } from '../src/i18n/course-localization';
+import { ProblemView } from '../src/content/problem-view';
+import type { ProblemItem } from '../src/types/course';
+
+const problem: ProblemItem = {
+  id: 'pipe', slug: 'pipe', kind: 'problem', title: 'Flow through a horizontal pipe',
+  difficulty: 'dasar', statement: 'Find the downstream pressure from the given flow.',
+  known: 'Steady water flow passes through a horizontal pipe.',
+  given: [String.raw`$\rho=1000\,\mathrm{kg/m^3}$`], asked: String.raw`Find $p_2$.`,
+  assumptions: ['Treat the liquid as incompressible; neglect friction between the two stations.'],
+  simulation: { id: 'pipe-schematic', title: 'Pipe and pressure stations', type: 'test-pipe', params: [] },
+  steps: [{ id: 'energy', title: 'Apply energy conservation',
+    content: String.raw`$$p_1+\frac12\rho v_1^2=p_2+\frac12\rho v_2^2$$`,
+    formulaSources: [{ label: 'Course notes', url: 'https://example.com/course.pdf', pages: [6, 7], note: 'Apply the stated assumptions before reducing the energy equation.' }],
+  }],
+  finalAnswer: String.raw`$$p_2=p_1+\frac12\rho(v_1^2-v_2^2)$$`,
+};
+
+function render(value: ProblemItem, format: 'thermal-fluid' | 'mechanics' | 'general') {
+  const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  try {
+    Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { languages: ['en'], language: 'en' } });
+    return new JSDOM(renderToStaticMarkup(createElement(LanguageProvider, null,
+      createElement(ProblemView, { courseSlug: 'test', problem: value, courseAnalysisFormat: format }))));
+  } finally {
+    if (descriptor) Object.defineProperty(globalThis, 'navigator', descriptor);
+    else Reflect.deleteProperty(globalThis, 'navigator');
+  }
+}
+
+test('thermal and fluid solutions show the six engineering sections in the required order', () => {
+  const dom = render(problem, 'thermal-fluid');
+  try {
+    const doc = dom.window.document;
+    assert.deepEqual([...doc.querySelectorAll('h2')].map(node => node.textContent), [
+      'KNOWN', 'FIND', 'SCHEMATIC', 'GIVEN DATA', 'ENGINEERING MODELS (assumptions)', 'ANALYSIS', 'Result and review',
+    ]);
+    assert.equal(doc.querySelector('[data-reading-section="question"] .tutor-prose')?.textContent, problem.known);
+    assert.ok(doc.querySelector('[data-reading-section="schematic"] button')?.textContent?.includes('Diagram and simulation'));
+    assert.ok(doc.querySelector('[data-reading-section="given"] math'));
+    assert.ok(doc.querySelector('[data-reading-section="models"]')?.textContent?.includes(problem.assumptions![0]));
+    const refs = doc.querySelector('[aria-label="Formula references"]')!;
+    assert.equal(refs.querySelector('a')?.getAttribute('href'), problem.steps[0].formulaSources![0].url);
+    assert.ok(refs.textContent?.includes('[1]Course notes · pp. 6, 7'));
+    assert.ok(refs.textContent?.includes(problem.steps[0].formulaSources![0].note!));
+    assert.ok(doc.querySelector('[data-reading-section="analysis"]')?.contains(refs), 'References belong to the analysis step that uses the formula.');
+    assert.equal(doc.querySelector('.katex-error, [data-math-error]'), null);
+  } finally { dom.window.close(); }
+});
+
+test('mechanics names its free-body diagram, with explicit theory-only and per-problem format overrides', () => {
+  const mechanics = render(problem, 'mechanics');
+  const theory = render({ ...problem, theoryOnly: true }, 'mechanics');
+  const mixed = render({ ...problem, analysisFormat: 'thermal-fluid' }, 'general');
+  try {
+    assert.ok(mechanics.window.document.body.textContent?.includes('Schematic and free-body diagram'));
+    assert.ok(!theory.window.document.body.textContent?.includes('Schematic and free-body diagram'));
+    assert.equal(mixed.window.document.querySelector('h2')?.textContent, 'KNOWN');
+  } finally { mechanics.window.close(); theory.window.close(); mixed.window.close(); }
+});
+
+test('translation cannot replace the engineering format or formula source URL and page numbers', () => {
+  const original = { ...problem, analysisFormat: 'mechanics' as const, theoryOnly: false };
+  const translated = localizeLesson(original, {
+    analysisFormat: 'general', theoryOnly: true,
+    steps: [{ id: 'energy', formulaSources: [{ label: 'Materi kuliah', url: 'https://example.org/wrong.pdf', pages: [99], note: 'Gunakan asumsi pada model.' }] }],
+  } as never).item as ProblemItem;
+  assert.equal(translated.analysisFormat, 'mechanics');
+  assert.equal(translated.theoryOnly, false);
+  assert.equal(translated.steps[0].formulaSources![0].url, original.steps[0].formulaSources![0].url);
+  assert.deepEqual(translated.steps[0].formulaSources![0].pages, [6, 7]);
+  assert.equal(translated.steps[0].formulaSources![0].label, 'Materi kuliah');
+  assert.equal(translated.steps[0].formulaSources![0].note, 'Gunakan asumsi pada model.');
+});

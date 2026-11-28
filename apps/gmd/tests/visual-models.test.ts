@@ -3,8 +3,28 @@ import assert from 'node:assert/strict';
 import katex from 'katex';
 import { absorberResponse, dryFrictionResponse, forcedResponse, freeResponse, symmetricModes, transmissibility } from '../src/lib/models';
 import { getScene } from '../src/simulations/scenes';
+import { motionDisplay } from '../src/simulations/motion-display';
+import { evaluateScene, modelWithControls } from '../src/simulations/state';
+import { mechanicsSpec } from '../src/simulations/spec';
+import { drawFbd, drawMechanism, type Colors } from '../src/simulations/drawing';
+import type { DiagramMathLabel } from '@tutor/core';
 
 const close=(actual:number,expected:number,tolerance=1e-8)=>assert.ok(Math.abs(actual-expected)<=tolerance*Math.max(1,Math.abs(expected)),`${actual} != ${expected}`);
+const sceneNames=['vertical-free','free','damped','coulomb','forced','base','measurement','unbalance','two-dof','absorber','equivalent','2023-uts1-q2','2023-uts1-q3','2023-uts2-q1','2023-uts2-q2','2024-uts1-q1','2024-uts1-q2','2024-uts2-q1','2024-uts2-q2','2024-uas-q1','2024-uas-q2','2024-uas-q3','2025-uts1-q1','2025-uts1-q2','2025-uts2-q1','2025-uts2-q2','2025-uts2-q3','2025-uts2-q4','2025-uas-q1','2025-uas-q2','2025-uas-q3'];
+
+function drawingRecorder(){
+  const points:number[][]=[],segments:number[][]=[],ellipses:number[][]=[];let start=[0,0];
+  const ctx={
+    beginPath(){},closePath(){},stroke(){},fill(){},setLineDash(){},
+    moveTo(x:number,y:number){start=[x,y];points.push([x,y]);},
+    lineTo(x:number,y:number){segments.push([...start,x,y]);points.push([x,y]);start=[x,y];},
+    ellipse(x:number,y:number,rx:number,ry:number){ellipses.push([x,y,rx,ry]);points.push([x-rx,y-ry],[x+rx,y+ry]);},
+    fillRect(x:number,y:number,w:number,h:number){points.push([x,y],[x+w,y+h]);},
+    strokeRect(){},fillText(){assert.fail('Mathematical diagram labels must use the shared KaTeX layer.');},
+  } as unknown as CanvasRenderingContext2D;
+  return {ctx,points,segments,ellipses};
+}
+const colors:Colors={ink:'#111',muted:'#555',line:'#ccc',surface:'#fff',accent:'#064',inertia:'#777'};
 
 test('free response preserves release conditions and solves under-, critical-, over- and unstable models',()=>{
   for(const [m,c,k] of [[2,1,8],[2,8,8],[2,15,8],[2,1,-8],[2,0,0]]){
@@ -77,6 +97,82 @@ test('absorber tuning suppresses the primary steady amplitude and isolation thre
 });
 
 test('every displayed balance and force definition renders as KaTeX',()=>{
-  const names=['free','damped','coulomb','forced','base','measurement','unbalance','two-dof','absorber','equivalent','2023-uts1-q2','2023-uts1-q3','2023-uts2-q1','2023-uts2-q2','2024-uts1-q1','2024-uts1-q2','2024-uts2-q1','2024-uts2-q2','2024-uas-q1','2024-uas-q2','2024-uas-q3','2025-uts1-q1','2025-uts1-q2','2025-uts2-q1','2025-uts2-q2','2025-uts2-q3','2025-uts2-q4','2025-uas-q1','2025-uas-q2','2025-uas-q3'];
-  for(const name of names){const s=getScene(name);for(const formula of [...s.equation,...s.legend])assert.doesNotThrow(()=>katex.renderToString(formula,{throwOnError:true,strict:false}),name);}
+  for(const name of sceneNames){const s=getScene(name);for(const formula of [...s.equation,...s.legend])assert.doesNotThrow(()=>katex.renderToString(formula,{throwOnError:true,strict:false}),name);}
+});
+
+test('small source motion becomes visible without changing the physical solution or a free-amplitude comparison',()=>{
+  const beam=getScene('2025-uts2-q1'),view=motionDisplay(beam),physical=forcedResponse(beam.model,0);
+  assert.ok(physical.amplitude<.00002);
+  assert.ok(view.gain>1000);
+  const tipTravel=231*Math.sin(physical.amplitude*view.gain);
+  assert.ok(tipTravel>23&&tipTravel<25);
+  const before=JSON.stringify(beam.model);
+  for(const time of [0,.1,.2])evaluateScene(beam,{},time);
+  assert.equal(JSON.stringify(beam.model),before);
+  const free=getScene('2025-uts1-q2'),limit=2*free.amplitude;
+  const full=motionDisplay(free,1,limit),half=motionDisplay({...free,amplitude:free.amplitude/2},1,limit);
+  close(full.gain,half.gain);
+  close(free.amplitude*full.gain,2*(free.amplitude/2)*half.gain);
+});
+
+test('all diagram labels use valid TeX and every displayed mechanism stays within its frame across controls',()=>{
+  const formulas=new Set<string>();
+  for(const name of sceneNames){
+    const original=getScene(name),spec=mechanicsSpec('test',name),defaults=Object.fromEntries(spec.params.map(p=>[p.key,p.defaultValue]));
+    const variants=[defaults,...spec.params.flatMap(p=>[p.min,p.max].map(value=>({...defaults,[p.key]:value})))];
+    if(spec.params.some(p=>p.key==='ratio'))variants.push({...defaults,ratio:1});
+    for(const params of variants){
+      const scene=modelWithControls(original,params),view=motionDisplay(scene,params.mode??1,spec.params.find(p=>p.key==='amplitude')?.max??scene.amplitude);
+      const omega=scene.motion==='modal'?symmetricModes(scene.mass2!,scene.stiffness2!)[(params.mode??1)-1].omega:scene.model.omega||Math.sqrt(scene.model.stiffness/scene.model.mass);
+      for(let sample=0;sample<16;sample++){
+        const u=evaluateScene(original,params,omega>0?sample/16*2*Math.PI/omega:sample/4);
+        if(u.singular)continue;
+        const drawn={...u,q:u.q*view.gain,q2:u.q2*view.gain,base:u.base*view.gain},record=drawingRecorder(),labels:DiagramMathLabel[]=[];
+        drawMechanism(record.ctx,[0,0,300,190],scene,drawn,colors,labels);
+        drawFbd(record.ctx,[0,0,300,190],scene,colors,labels);
+        for(const [x,y] of record.points)assert.ok(Number.isFinite(x)&&Number.isFinite(y)&&x>=-5&&x<=305&&y>=-5&&y<=195,`${name}: ${x}, ${y}`);
+        for(const label of labels){assert.ok(Number.isFinite(label.x)&&Number.isFinite(label.y));formulas.add(label.tex);}
+      }
+    }
+  }
+  assert.ok(formulas.size>60);
+  for(const tex of formulas)assert.doesNotThrow(()=>katex.renderToString(tex,{throwOnError:true,strict:false}),tex);
+});
+
+test('one display gain retains the rolling modal node and stepped-pulley displacement ratio',()=>{
+  const rod=getScene('2025-uas-q3'),gain=motionDisplay(rod,2).gain;
+  for(const time of [0,.1,.25,.4]){
+    const u=evaluateScene(rod,{mode:2},time),record=drawingRecorder(),labels:DiagramMathLabel[]=[];
+    drawMechanism(record.ctx,[0,0,300,190],rod,{...u,q:u.q*gain,q2:u.q2*gain},colors,labels);
+    const node=record.ellipses.find(([x,y,r])=>r===4&&Math.abs(x-148)<1e-8&&Math.abs(y-71.5)<1e-8);
+    assert.ok(node,'The bar node remains at its reference position after magnification.');
+  }
+  const pulley=getScene('2025-uas-q2'),view=motionDisplay(pulley),u=evaluateScene(pulley,{},.15),record=drawingRecorder();
+  const dx=35/(2*pulley.values.r)*u.q*view.gain;
+  drawMechanism(record.ctx,[0,0,300,190],pulley,{...u,q:u.q*view.gain},colors,[]);
+  assert.ok(record.segments.some(([x1,y1,x2,y2])=>Math.abs(x1-(174+dx/2))<1e-8&&y1===47.5&&x2===174&&y2===47.5));
+  assert.ok(record.points.some(([x,y])=>x===189&&Math.abs(y-(116+dx))<1e-8));
+});
+
+test('FBD force points preserve source lever arms, gravity moments, and body notation',()=>{
+  for(const [name,expectedRatios] of [
+    ['2023-uts1-q3',[.5]], ['2023-uts2-q1',[.25,.25,.5]],
+  ] as const){
+    const record=drawingRecorder();drawFbd(record.ctx,[0,0,300,190],getScene(name),colors,[]);
+    const [x0,y0,x1,y1]=record.segments[0];
+    const forces=record.segments.filter(([ax,ay,bx,by])=>Math.abs(ay-by)<1e-9&&Math.abs(ax-bx)>45&&ax>=Math.min(x0,x1)&&ax<=Math.max(x0,x1));
+    const ratios=forces.map(([,y])=>(y-y0)/(y1-y0)).sort();
+    assert.deepEqual(ratios,expectedRatios,name);
+  }
+  const upright=drawingRecorder();drawFbd(upright.ctx,[0,0,300,190],getScene('2024-uts1-q2'),colors,[]);
+  const pivot=upright.ellipses.find(([, ,r])=>r===4)!,centre=upright.ellipses.find(([, ,r])=>r===2)!;
+  assert.ok(centre[0]>pivot[0]&&centre[1]<pivot[1],'Weight must have the destabilizing moment arm shown in the upright-bar equation.');
+  const hanging=drawingRecorder();drawFbd(hanging.ctx,[0,0,300,190],getScene('2025-uas-q3'),colors,[]);
+  const [pin,barCentre]=hanging.ellipses.filter(([x,,r])=>x>200&&r===3);
+  assert.ok(barCentre[0]<pin[0],'The hanging-bar centre must lie left of its pin for the source positive angle.');
+  const rackLabels:DiagramMathLabel[]=[];drawFbd(drawingRecorder().ctx,[0,0,300,190],getScene('2025-uts1-q1'),colors,rackLabels);
+  assert.equal(rackLabels.filter(label=>label.tex==='J_{ro}').length,2);
+  assert.ok(rackLabels.some(label=>label.tex===String.raw`J_O\ddot{\phi}`));
+  const beamLabels:DiagramMathLabel[]=[];drawMechanism(drawingRecorder().ctx,[0,0,300,190],getScene('2025-uts2-q1'),evaluateScene(getScene('2025-uts2-q1'),{},0),colors,beamLabels);
+  assert.ok(beamLabels.some(label=>label.tex===String.raw`m_1,\ L`),'Beam mass must not reuse the rotor unbalance symbol m.');
 });

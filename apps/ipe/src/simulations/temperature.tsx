@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { RotateCcw } from "lucide-react";
 import type { Locale, VisualSpec } from "./types";
 import { IconButton, TextSelect } from "./controls";
-import { Formula } from "./math";
+import { Formula, SvgMath, texUnit } from "./math";
 import {
   bridgeVoltage,
   endpointFit,
@@ -39,6 +39,7 @@ export function ThermocoupleVisual({ spec, locale }: Props) {
   const series: Series[] = [
     {
       name: text(locale, "Tabel acuan 0°C", "0°C reference curve"),
+      nameMath: String.raw`\text{${text(locale, "Tabel acuan", "Reference curve")}}\;0\,{}^{\circ}\mathrm{C}`,
       data: line(0, maximum, (x) => thermocoupleEMF(x, type)),
       color: GREEN,
     },
@@ -113,9 +114,7 @@ export function ThermocoupleVisual({ spec, locale }: Props) {
           stroke="var(--muted-foreground)"
           strokeWidth="1.5"
         />
-        <text x="428" y="60" textAnchor="middle">
-          V
-        </text>
+        <SvgMath x="428" y="60" textAnchor="middle">{String.raw`\mathrm{V}`}</SvgMath>
         <text x="70" y="115" textAnchor="middle">
           {text(locale, "Ukur", "Measure")}
         </text>
@@ -128,15 +127,13 @@ export function ThermocoupleVisual({ spec, locale }: Props) {
         <text x="178" y="105" textAnchor="middle">
           {text(locale, "Logam B", "Metal B")}
         </text>
-        <text x="385" y="106" textAnchor="middle">
-          A
-        </text>
+        <SvgMath x="385" y="106" textAnchor="middle">{String.raw`\mathrm{A}`}</SvgMath>
       </Svg>
       <Plot
         locale={locale}
         height={180}
-        xLabel="T (°C)"
-        yLabel="E(T, 0) (mV)"
+        xLabel="T (°C)" xMath={String.raw`T\;({}^{\circ}\mathrm{C})`}
+        yLabel="E(T, 0) (mV)" yMath={String.raw`E(T,0)\;(\mathrm{mV})`}
         xMin={0}
         xMax={maximum}
         series={series}
@@ -180,8 +177,8 @@ function ResistanceComparison({ locale }: { locale: Locale }) {
       <Plot
         locale={locale}
         height={210}
-        xLabel="T (°C)"
-        yLabel="R(T) / R(25°C)"
+        xLabel="T (°C)" xMath={String.raw`T\;({}^{\circ}\mathrm{C})`}
+        yLabel="R(T) / R(25°C)" yMath={String.raw`\frac{R(T)}{R(25\,{}^{\circ}\mathrm{C})}`}
         xMin={0}
         xMax={100}
         series={[
@@ -202,8 +199,8 @@ function ResistanceComparison({ locale }: { locale: Locale }) {
         ]}
       />
       <div className="metrics">
-        <Metric label="RTD · R / R₂₅" value={num(rtd(T), locale, 3)} />
-        <Metric label="NTC · R / R₂₅" value={num(ntc(T), locale, 3)} />
+        <Metric label={String.raw`RTD: $\frac{R}{R_{25}}$`} value={num(rtd(T), locale, 3)} />
+        <Metric label={String.raw`NTC: $\frac{R}{R_{25}}$`} value={num(ntc(T), locale, 3)} />
       </div>
 
       <p className="visual-note">
@@ -244,6 +241,7 @@ function DynamicRtd({ spec, locale }: Props) {
   const series: Series[] = [
     {
       name: text(locale, "Respons R(t)", "Response R(t)"),
+      nameMath: String.raw`\text{${text(locale, "Respons", "Response")}}\;R(t)`,
       data: line(0, endTime, response),
       color: GREEN,
     },
@@ -270,8 +268,8 @@ function DynamicRtd({ spec, locale }: Props) {
       <Plot
         locale={locale}
         height={210}
-        xLabel="t (s)"
-        yLabel="R (Ω)"
+        xLabel="t (s)" xMath={String.raw`t\;(\mathrm{s})`}
+        yLabel="R (Ω)" yMath={String.raw`R\;(\Omega)`}
         xMin={0}
         xMax={endTime}
         yMin={Math.min(initialR, finalR) - rangePadding}
@@ -316,8 +314,8 @@ function StaticRtd({ spec, locale }: Props) {
       <Plot
         locale={locale}
         height={210}
-        xLabel="T (°C)"
-        yLabel="R (Ω)"
+        xLabel="T (°C)" xMath={String.raw`T\;({}^{\circ}\mathrm{C})`}
+        yLabel="R (Ω)" yMath={String.raw`R\;(\Omega)`}
         series={[
           { name: "RTD", data: line(0, maximum, resistance), color: GREEN },
           {
@@ -397,14 +395,13 @@ function Resistor({
           rx="1"
         />
       )}
-      <text
+      <SvgMath
         x={horizontal ? 0 : 21}
+        originX={x}
         y={horizontal ? -16 : 5}
         textAnchor={horizontal ? "middle" : "start"}
         fill={colour}
-      >
-        {name}
-      </text>
+      >{name}</SvgMath>
     </g>
   );
 }
@@ -433,10 +430,10 @@ function BridgeDiagram({
         stroke="var(--muted-foreground)"
         strokeWidth="2"
       />
-      <Resistor x={145} y={55} horizontal name="R₂" />
-      <Resistor x={355} y={55} horizontal name="R₃" />
-      <Resistor x={145} y={155} horizontal name="R₁" />
-      <Resistor x={355} y={155} horizontal name="R₄ · RTD" colour={ORANGE} />
+      <Resistor x={145} y={55} horizontal name="R_2" />
+      <Resistor x={355} y={55} horizontal name="R_3" />
+      <Resistor x={145} y={155} horizontal name="R_1" />
+      <Resistor x={355} y={155} horizontal name={String.raw`R_4\;(\mathrm{RTD})`} colour={ORANGE} />
       <circle
         cx="250"
         cy="105"
@@ -444,23 +441,13 @@ function BridgeDiagram({
         fill="var(--background)"
         stroke="var(--muted-foreground)"
       />
-      <text x="250" y="111" textAnchor="middle">
-        V
-      </text>
+      <SvgMath x="250" y="111" textAnchor="middle">{String.raw`\mathrm{V}`}</SvgMath>
       <circle cx="250" cy="55" r="4" fill={GREEN} />
       <circle cx="250" cy="155" r="4" fill={ORANGE} />
-      <text x="267" y="49">
-        A −
-      </text>
-      <text x="267" y="178">
-        B +
-      </text>
-      <text x="50" y="192" textAnchor="middle">
-        +Vₛ
-      </text>
-      <text x="450" y="192" textAnchor="middle">
-        0 V
-      </text>
+      <SvgMath x="267" y="49">{String.raw`A\;-`}</SvgMath>
+      <SvgMath x="267" y="178">{String.raw`B\;+`}</SvgMath>
+      <SvgMath x="50" y="192" textAnchor="middle">{String.raw`+V_s`}</SvgMath>
+      <SvgMath x="450" y="192" textAnchor="middle">{String.raw`0\,\mathrm{V}`}</SvgMath>
     </Svg>
   ) : (
     <Svg
@@ -480,21 +467,21 @@ function BridgeDiagram({
       <Resistor
         x={130}
         y={66}
-        name={capacitive ? "Cₛ" : "R₁"}
+        name={capacitive ? "C_s" : "R_1"}
         capacitor={capacitive}
         colour={capacitive ? ORANGE : GREEN}
       />
       <Resistor
         x={130}
         y={153}
-        name={capacitive ? "Cᵣ" : "R₂"}
+        name={capacitive ? "C_r" : "R_2"}
         capacitor={capacitive}
       />
-      <Resistor x={350} y={66} name={capacitive ? "R" : "R₃"} />
+      <Resistor x={350} y={66} name={capacitive ? "R" : "R_3"} />
       <Resistor
         x={350}
         y={153}
-        name={capacitive ? "R" : "R₄"}
+        name={capacitive ? "R" : "R_4"}
         colour={capacitive ? GREEN : ORANGE}
       />
       <circle
@@ -504,23 +491,13 @@ function BridgeDiagram({
         fill="var(--background)"
         stroke="var(--muted-foreground)"
       />
-      <text x="240" y="116" textAnchor="middle">
-        V
-      </text>
+      <SvgMath x="240" y="116" textAnchor="middle">{String.raw`\mathrm{V}`}</SvgMath>
       <circle cx="130" cy="110" r="4" fill={GREEN} />
       <circle cx="350" cy="110" r="4" fill={ORANGE} />
-      <text x="83" y="115">
-        A +
-      </text>
-      <text x="363" y="115">
-        B −
-      </text>
-      <text x="240" y="16" textAnchor="middle">
-        {capacitive ? "~ Vₛ" : "+Vₛ"}
-      </text>
-      <text x="240" y="211" textAnchor="middle">
-        0 V
-      </text>
+      <SvgMath x="83" y="115">{String.raw`A\;+`}</SvgMath>
+      <SvgMath x="363" y="115">{String.raw`B\;-`}</SvgMath>
+      <SvgMath x="240" y="16" textAnchor="middle">{capacitive ? String.raw`\sim V_s` : "+V_s"}</SvgMath>
+      <SvgMath x="240" y="211" textAnchor="middle">{String.raw`0\,\mathrm{V}`}</SvgMath>
     </Svg>
   );
 }
@@ -541,7 +518,7 @@ function CapacitiveBridge({ spec, locale }: Props) {
           unit="mV"
         />
         <Metric
-          label={text(locale, "Kapasitor acuan Cᵣ", "Reference capacitor Cᵣ")}
+          label={text(locale, "Kapasitor acuan $C_r$", "Reference capacitor $C_r$")}
           value={num(reference, locale, 2)}
           unit="pF"
         />
@@ -601,14 +578,14 @@ function ResistiveBridge({ spec, locale }: Props) {
         />
         {thermal && (
           <Metric
-            label={text(locale, "Hambatan RTD R₄", "RTD resistance R₄")}
+            label={text(locale, "Hambatan RTD $R_4$", "RTD resistance $R_4$")}
             value={num(R4, locale, 4)}
             unit="Ω"
           />
         )}
         {sensorR1 && (
           <Metric
-            label={text(locale, "Arus sensor R₁", "Sensor R₁ current")}
+            label={text(locale, "Arus sensor $R_1$", "Sensor $R_1$ current")}
             value={num(sensorCurrent * 1000, locale, 4)}
             unit="mA"
           />
@@ -700,7 +677,7 @@ function CalibrationExample({ locale }: { locale: Locale }) {
           <Plot
             locale={locale}
             height={210}
-            xLabel="t (s)"
+            xLabel="t (s)" xMath={String.raw`t\;(\mathrm{s})`}
             yLabel={text(locale, "Keluaran (unit)", "Output (unit)")}
             xMin={0}
             xMax={6}
@@ -844,7 +821,9 @@ function CalibrationData({ spec, locale }: Props) {
         locale={locale}
         height={220}
         xLabel={`${text(locale, "Masukan", "Input")}${xUnit ? ` (${xUnit})` : ""}`}
+        xMath={String.raw`\text{${text(locale, "Masukan", "Input")}}${xUnit ? String.raw`\;(${texUnit(xUnit)})` : ""}`}
         yLabel={`${text(locale, "Keluaran", "Output")}${yUnit ? ` (${yUnit})` : ""}`}
+        yMath={String.raw`\text{${text(locale, "Keluaran", "Output")}}${yUnit ? String.raw`\;(${texUnit(yUnit)})` : ""}`}
         series={series}
       />
       <div className="metrics">
@@ -941,6 +920,7 @@ export function StatisticsVisual({ spec, locale }: Props) {
         locale={locale}
         height={215}
         xLabel={`${text(locale, "Nilai", "Value")}${unit ? ` (${unit})` : ""}`}
+        xMath={String.raw`\text{${text(locale, "Nilai", "Value")}}${unit ? String.raw`\;(${texUnit(unit)})` : ""}`}
         yLabel={text(locale, "Jumlah titik", "Point count")}
         xMin={Math.min(...values, result.mean - result.sd) - 0.1 * span}
         xMax={Math.max(...values, result.mean + result.sd) + 0.1 * span}
@@ -962,7 +942,7 @@ export function StatisticsVisual({ spec, locale }: Props) {
             color: GREY,
           },
           {
-            name: "−s",
+            name: "−s", nameMath: "-s",
             data: [
               [result.mean - result.sd, 0],
               [result.mean - result.sd, tallest],
@@ -971,7 +951,7 @@ export function StatisticsVisual({ spec, locale }: Props) {
             dashed: true,
           },
           {
-            name: "+s",
+            name: "+s", nameMath: "+s",
             data: [
               [result.mean + result.sd, 0],
               [result.mean + result.sd, tallest],

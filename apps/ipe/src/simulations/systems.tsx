@@ -2,7 +2,7 @@ import { useParamState } from "./context";
 import { useState } from "react";
 import type { Locale, VisualSpec } from "./types";
 import { Button } from "@tutor/ui";
-import { Formula } from "./math";
+import { Formula, SvgMath } from "./math";
 import { text, num } from "../lib/i18n";
 import { pstr, pnum, parr, Svg, Metric } from "./common";
 import { Plot } from "./plot";
@@ -154,12 +154,8 @@ export function SystemVisual({
                 fill="var(--surface-subtle)"
                 stroke="var(--primary)"
               />
-              <text x={63 + i * 124} y="69" textAnchor="middle">
-                {i + 1}
-              </text>
-              <text x={63 + i * 124} y="88" textAnchor="middle">
-                × {g}
-              </text>
+              <SvgMath x={63 + i * 124} y="69" textAnchor="middle">{String.raw`${i + 1}`}</SvgMath>
+              <SvgMath x={63 + i * 124} y="88" textAnchor="middle">{String.raw`\times ${g}`}</SvgMath>
               {i < 3 && (
                 <path
                   d={`M${114 + i * 124} 74h23`}
@@ -262,14 +258,12 @@ export function SystemVisual({
               fill={active === i ? "var(--primary)" : "var(--surface-subtle)"}
               stroke="var(--primary)"
             />
-            <text
+            <SvgMath
               x={60 + i * 125}
               y="78"
               textAnchor="middle"
               style={{ fill: active === i ? "var(--surface-subtle)" : "var(--primary)" }}
-            >
-              {i + 1}
-            </text>
+            >{String.raw`${i + 1}`}</SvgMath>
             <text
               x={60 + i * 125}
               y="119"
@@ -302,8 +296,8 @@ export function SignalVisual({
       <Plot
         locale={locale}
         series={[{ name: text(locale, "Sinyal", "Signal"), data: points }]}
-        xLabel="t (s)"
-        yLabel="V"
+        xLabel="t (s)" xMath={String.raw`t\;(\mathrm{s})`}
+        yLabel="V" yMath={String.raw`V`}
         xMin={0}
         xMax={2}
         yMin={-1.2}

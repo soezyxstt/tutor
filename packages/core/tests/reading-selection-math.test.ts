@@ -59,6 +59,18 @@ test('full display formulas retain display math and partial math never adds unse
   } finally { dom.window.close(); }
 });
 
+test('a selected one-line dollar display remains display math when quoted to the tutor', () => {
+  const formula = String.raw`\boxed{\omega_n=\sqrt{k/m}}`;
+  const dom = new JSDOM(`<main>${render(`$$${formula}$$`)}</main>`);
+  try {
+    const range = dom.window.document.createRange();
+    range.selectNodeContents(dom.window.document.querySelector('main')!);
+    const selected = readingRangeText(range);
+    assert.equal(selected, `$$\n${formula}\n$$`);
+    assert.match(render(selected), /class="katex-display"/);
+  } finally { dom.window.close(); }
+});
+
 test('selected inline and multiline code keeps literal math markers and internal blank lines', () => {
   const inline = String.raw`\(x_1\)`;
   const code = String.raw`\[x=1\]` + '\n\n    value = 2';

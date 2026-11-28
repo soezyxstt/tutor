@@ -1,8 +1,9 @@
-import { useParamState } from "./context";
+import { useParamState, useSimulation } from "./context";
 import { useState } from "react";
 import type { Locale, VisualSpec } from "./types";
 import { TextSelect } from "./controls";
-import { Formula } from "./math";
+import { Formula, InlineMathText, SvgMath, texNum, texUnit } from "./math";
+import { MathExpression } from '@tutor/core';
 import { text, num } from "../lib/i18n";
 import {
   coefficientUncertainty,
@@ -15,6 +16,7 @@ import {
 } from "../lib/measurement";
 import { Metric, Playback, Svg, parr, pnum, pstr, useClock } from "./common";
 import { Plot, type Series } from "./plot";
+import { ForceSensorFbd } from './mechanics-fbd';
 
 type Props = { spec: VisualSpec; locale: Locale };
 const green = "var(--primary)",
@@ -27,6 +29,7 @@ const samples = (max: number, fn: (x: number) => number, count = 161) =>
   });
 
 export function FrequencyVisual({ spec, locale }: Props) {
+  const { spec: stageSpec } = useSimulation();
   const order = pnum(spec, "order", 2),
     tau = pnum(spec, "tau", 7),
     fn = pnum(spec, "fn", 1000);
@@ -72,8 +75,8 @@ export function FrequencyVisual({ spec, locale }: Props) {
     >
       <Plot
         series={curves}
-        xLabel="f (Hz)"
-        yLabel="M = |G(f)| / |G(0)|"
+        xLabel="f (Hz)" xMath={String.raw`f\;(\mathrm{Hz})`}
+        yLabel="M = |G(f)| / |G(0)|" yMath={String.raw`M=\frac{|G(f)|}{|G(0)|}`}
         height={185}
         xMin={0}
         xMax={maximum}
@@ -96,8 +99,8 @@ export function FrequencyVisual({ spec, locale }: Props) {
             color: orange,
           },
         ]}
-        xLabel="f (Hz)"
-        yLabel="φ (°)"
+        xLabel="f (Hz)" xMath={String.raw`f\;(\mathrm{Hz})`}
+        yLabel="φ (°)" yMath={String.raw`\phi\;({}^{\circ})`}
         height={165}
         xMin={0}
         xMax={maximum}
@@ -139,6 +142,7 @@ export function FrequencyVisual({ spec, locale }: Props) {
           ? String.raw`M=\frac{1}{\sqrt{1+(2\pi f\tau)^2}},\quad \phi=-\tan^{-1}(2\pi f\tau)`
           : String.raw`M=\frac{1}{\sqrt{(1-r^2)^2+(2\zeta r)^2}},\quad r=f/f_n`}
       </Formula>
+      {stageSpec?.id === '2025-uts1-q3-visual' && <ForceSensorFbd locale={locale} />}
     </div>
   );
 }
@@ -181,8 +185,8 @@ export function ThermistorVisual({ spec, locale }: Props) {
             color: orange,
           },
         ]}
-        xLabel="T (°C)"
-        yLabel="R (kΩ)"
+        xLabel="T (°C)" xMath={String.raw`T\;({}^{\circ}\mathrm{C})`}
+        yLabel="R (kΩ)" yMath={String.raw`R\;(\mathrm{k}\Omega)`}
         xMin={0}
         xMax={100}
         yMin={0}
@@ -259,8 +263,8 @@ export function ThermalCycleVisual({ spec, locale }: Props) {
             color: orange,
           },
         ]}
-        xLabel="t (s)"
-        yLabel="T (°C)"
+        xLabel="t (s)" xMath={String.raw`t\;(\mathrm{s})`}
+        yLabel="T (°C)" yMath={String.raw`T\;({}^{\circ}\mathrm{C})`}
         xMin={0}
         xMax={end}
         yMin={cold - 5}
@@ -320,7 +324,7 @@ function VarianceShares({
       {values.map((value, i) => (
         <div key={i} className="variance-share">
           <div>
-            <span>{labels[i]}</span>
+            <span><InlineMathText>{labels[i]}</InlineMathText></span>
             <strong>
               {num(total ? (100 * value) / total : 0, locale, 2)}%
             </strong>
@@ -370,8 +374,8 @@ export function UncertaintyVisual({ spec, locale }: Props) {
         text(locale, "Perekam", "Recorder"),
       ]
     : mode === "polynomial"
-      ? ["a₀", "a₁T", "a₂T²"]
-      : ["a", "KT"];
+      ? ["$a_0$", "$a_1T$", "$a_2T^2$"]
+      : ["$a$", "$KT$"];
   return (
     <div
       data-model="uncertainty"
@@ -385,8 +389,8 @@ export function UncertaintyVisual({ spec, locale }: Props) {
           {actualGains.map((gain, i) => (
             <li key={i}>
               <span>{labels[i]}</span>
-              <strong>× {num(gain, locale, 4)}</strong>
-              <small>{["Ω/Pa", "mV/Ω", "mV/mV", "Pa/mV"][i]}</small>
+              <strong><MathExpression latex={String.raw`\times ${texNum(gain, locale, 4)}`} /></strong>
+              <small><MathExpression latex={texUnit(["Ω/Pa", "mV/Ω", "mV/mV", "Pa/mV"][i])} /></small>
             </li>
           ))}
         </ol>
@@ -502,8 +506,8 @@ export function HysteresisVisual({ spec, locale }: Props) {
             color: ink,
           },
         ]}
-        xLabel="h (cm)"
-        yLabel="V (V)"
+        xLabel="h (cm)" xMath={String.raw`h\;(\mathrm{cm})`}
+        yLabel="V (V)" yMath={String.raw`V\;(\mathrm{V})`}
         xMin={levels[0]}
         xMax={levels[levels.length - 1]}
         yMin={0}
@@ -555,17 +559,11 @@ export function FeedbackVisual({ spec, locale }: Props) {
           "Negative feedback in a force sensor",
         )}
       >
-        <text x="30" y="42" textAnchor="middle">
-          F
-        </text>
+        <SvgMath x="30" y="42" textAnchor="middle">{String.raw`F`}</SvgMath>
         <path d="M10 68H61" stroke={ink} markerEnd="url(#arrow-ink)" />
         <circle cx="77" cy="68" r="15" fill="none" stroke={ink} />
-        <text x="76" y="74" textAnchor="middle">
-          +
-        </text>
-        <text x="95" y="106">
-          −
-        </text>
+        <SvgMath x="76" y="74" textAnchor="middle">{String.raw`+`}</SvgMath>
+        <SvgMath x="95" y="106">{String.raw`-`}</SvgMath>
         <path
           d="M93 68H135M256 68H340"
           stroke={ink}
@@ -580,12 +578,8 @@ export function FeedbackVisual({ spec, locale }: Props) {
           fill="var(--surface-subtle)"
           stroke={green}
         />
-        <text x="195" y="74" textAnchor="middle">
-          A = {num(forward * supply, locale, 2)}
-        </text>
-        <text x="326" y="39" textAnchor="middle">
-          Vₒ
-        </text>
+        <SvgMath x="195" y="74" textAnchor="middle">{String.raw`A=${texNum(forward * supply, locale, 2)}`}</SvgMath>
+        <SvgMath x="326" y="39" textAnchor="middle">{String.raw`V_o`}</SvgMath>
         <path
           d="M304 68V170H255M136 170H77V84"
           fill="none"
@@ -601,9 +595,7 @@ export function FeedbackVisual({ spec, locale }: Props) {
           fill="none"
           stroke={ink}
         />
-        <text x="195" y="176" textAnchor="middle">
-          B = {num(feedback, locale, 2)}
-        </text>
+        <SvgMath x="195" y="176" textAnchor="middle">{String.raw`B=${texNum(feedback, locale, 2)}`}</SvgMath>
         <text x="195" y="120" textAnchor="middle">
           {text(locale, "A berubah oleh catu", "A varies with supply")}
         </text>
@@ -683,32 +675,16 @@ export function LowPassVisual({ spec, locale }: Props) {
             <path d="M165 100H345" />
           )}
         </g>
-        <text x="24" y="80">
-          Vᵢ
-        </text>
-        <text x="89" y="78" textAnchor="middle">
-          R
-        </text>
-        <text x="139" y="163" textAnchor="end">
-          C
-        </text>
-        <text x="326" y={active === "active" ? 100 : 80}>
-          Vₒ
-        </text>
+        <SvgMath x="24" y="80">{String.raw`V_i`}</SvgMath>
+        <SvgMath x="89" y="78" textAnchor="middle">{String.raw`R`}</SvgMath>
+        <SvgMath x="139" y="163" textAnchor="end">{String.raw`C`}</SvgMath>
+        <SvgMath x="326" y={active === "active" ? 100 : 80}>{String.raw`V_o`}</SvgMath>
         {active === "active" && (
           <>
-            <text x="236" y="108">
-              +
-            </text>
-            <text x="236" y="146">
-              −
-            </text>
-            <text x="266" y="214" textAnchor="middle">
-              R𝒇
-            </text>
-            <text x="168" y="254" textAnchor="middle">
-              R𝒈
-            </text>
+            <SvgMath x="236" y="108">{String.raw`+`}</SvgMath>
+            <SvgMath x="236" y="146">{String.raw`-`}</SvgMath>
+            <SvgMath x="266" y="214" textAnchor="middle">{String.raw`R_f`}</SvgMath>
+            <SvgMath x="168" y="254" textAnchor="middle">{String.raw`R_g`}</SvgMath>
             <text x="248" y="27" textAnchor="middle">
               {text(locale, "Catu", "Supply")}
             </text>
@@ -728,8 +704,8 @@ export function LowPassVisual({ spec, locale }: Props) {
             color: orange,
           },
         ]}
-        xLabel="f (Hz)"
-        yLabel="|Vₒ / Vᵢ|"
+        xLabel="f (Hz)" xMath={String.raw`f\;(\mathrm{Hz})`}
+        yLabel="|Vₒ / Vᵢ|" yMath={String.raw`\left|\frac{V_o}{V_i}\right|`}
         xMin={0}
         xMax={5 * fc}
         yMin={0}

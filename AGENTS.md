@@ -58,6 +58,7 @@ Pada checkout baru, jalankan `pnpm install` sebelum memakai generator atau valid
 2. **Analisis Sumber Referensi**: Ekstrak konsep inti (untuk `kind: 'material'`), soal cek pemahaman (untuk `kind: 'practice'`), dan soal ujian/tutorial lengkap (untuk `kind: 'problem'`).
 3. **Susun Konten**:
    - Ikuti struktur 4 fase & anti-wall-of-text pada skill `pedagogical-structure`, serta gaya bahasa dari `bahasa-ajar` & `instructional-language`.
+   - Terapkan **format analisis teknik wajib** pada bagian 3A di bawah. Pilih format berdasarkan isi soal, lalu tampilkan model, gambar, analisis, dan sumber rumus sebagai bagian pembahasan yang dapat dibaca siswa.
    - Kelompokkan berdasarkan **Bab / Modul** di `course.modules`.
    - Untuk soal ujian (UTS/UAS/Kuis), **wajib** isi field `exam: { term, year, number }` agar otomatis muncul di tab **`Per Ujian`** pada sidebar meski soal ujian mencakup lintas bab.
    - Pecah pembahasan menjadi langkah-langkah atomik (`steps[]`) dengan KaTeX, `checkpoint` 1-klik, `rationale` (*"Kenapa pakai cara ini?"*), petunjuk (`hint`), `finalAnswer`, dan `takeaway`.
@@ -78,6 +79,27 @@ Pada checkout baru, jalankan `pnpm install` sebelum memakai generator atau valid
      - `CF_ACCOUNT_ID`
      - `CF_DEPLOY_PAGES_TOKEN`
    - Push ke branch `main` (atau jalankan `workflow_dispatch`) akan otomatis mem-build dan men-deploy Worker + Static Assets + endpoint `/api/ai`.
+
+---
+
+## 3A. Standar Pembahasan Teknik untuk Semua Course
+
+Standar ini berlaku untuk course baru dan pembahasan yang diperbarui. Struktur langkah interaktif tetap dipakai; jumlah langkah mengikuti kebutuhan subsoal, bukan batas tetap. Rincian, contoh, dan pemetaan field ada pada `.agents/skills/author-course-content/SKILL.md`, bagian **Format Analisis Teknik Wajib**.
+
+| Rumpun soal | Bagian wajib |
+| --- | --- |
+| Termodinamika, mekanika fluida, perpindahan panas | **KNOWN → FIND → SCHEMATIC → GIVEN DATA → ENGINEERING MODELS → ANALYSIS**. Pisahkan cerita/kondisi awal, target, gambar sistem atau volume kendali, data beserta satuan dan sumber, asumsi model, lalu penurunan dan hasil. |
+| Kinematika, dinamika, getaran, dan mekanika terkait | Data dan target, **FBD/diagram benda bebas** untuk benda yang dianalisis, hubungan gerak, asumsi, analisis bertahap, dan rujukan rumus. Teori murni tanpa benda atau sistem fisik boleh tanpa FBD; jelaskan pengecualian tersebut. |
+| Bidang teknik lain | Visual yang menjelaskan model, asumsi, rumus dengan sumber, dan analisis bertahap. Pilih visual sesuai isi: rangkaian, diagram proses, geometri, diagram blok, atau grafik data. |
+
+- **Ikuti notasi sumber.** Pertahankan simbol, arah positif, nama titik, dan satuan dari materi/soal. Nyatakan hubungan jika koordinat baru diperlukan. Bila sumber salah atau ambigu, tampilkan catatan koreksi dan alasan; jangan mengubahnya diam-diam.
+- **Tautkan setiap rumus ke sumber yang tepat.** Tampilkan catatan kaki pada langkah yang memakainya, dengan judul berkas, halaman/nomor persamaan bila tersedia, dan tautan. Utamakan lembar soal serta materi kuliah yang diberikan. Bedakan rumus yang tertulis di sumber, rumus yang diturunkan dari model, dan data/geometri yang hanya berasal dari soal. Daftar pustaka umum di akhir tidak menggantikan rujukan per langkah.
+- **FBD harus mendukung persamaan.** Gambar tiap benda yang diisolasi, gaya, momen, reaksi, titik kerja, lengan, serta arah koordinat yang dipakai. Bedakan gaya nyata dari gaya/kopel inersia bila memakai D'Alembert. Jangan menjumlahkan inersia dua kali. Gambar susunan sistem saja belum memenuhi FBD.
+- **Visual harus tersedia saat analisis dibaca.** Simulasi boleh melengkapi gambar sumber atau skema berlabel. Jangan mengandalkan animasi yang belum dimuat, teks “bayangkan gambar”, atau gambar hias untuk memenuhi kewajiban visual.
+- **Label matematika gambar wajib memakai renderer matematika.** Gunakan `DiagramMathLayer` untuk overlay Canvas/3D, `SvgMathLabel` untuk SVG, dan `MathExpression` untuk label HTML. Jangan mengganti indeks, pecahan, huruf Yunani, turunan, atau vektor dengan teks ASCII maupun pseudo-subscript dari `fillText`. Render KaTeX sekali saat teks berubah; selama animasi, perbarui posisi label tanpa merender ulang matematika atau memakai React state tiap frame. Uji semua label lewat parser dan tangkapan layar ponsel.
+- **Buktikan hubungan model ke hasil.** Tulis neraca umum, sebutkan asumsi yang menghapus suku, turunkan secara simbolik, substitusi data bersatuan, lalu periksa dimensi, tanda, batas model, dan semua subbagian soal.
+
+Sebelum menyatakan pembahasan teknik selesai, audit urutan bagian, kecocokan gambar dengan persamaan, cakupan subsoal, notasi, dan catatan kaki rumus. Validasi tipe saja tidak membuktikan isi rujukan atau ketepatan FBD.
 
 ---
 

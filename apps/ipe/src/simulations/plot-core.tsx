@@ -9,6 +9,8 @@ import {
 } from "echarts/components";
 import { SVGRenderer } from "echarts/renderers";
 import type { Locale } from "./types";
+import { MathExpression } from '@tutor/core';
+import katex from 'katex';
 echarts.use([
   LineChart,
   ScatterChart,
@@ -20,6 +22,7 @@ echarts.use([
 ]);
 export type Series = {
   name: string;
+  nameMath?: string;
   data: number[][];
   color?: string;
   dashed?: boolean;
@@ -29,6 +32,8 @@ export function Plot({
   series,
   xLabel,
   yLabel,
+  xMath,
+  yMath,
   height = 200,
   xMin,
   xMax,
@@ -39,6 +44,8 @@ export function Plot({
   series: Series[];
   xLabel: string;
   yLabel: string;
+  xMath?: string;
+  yMath?: string;
   height?: number;
   xMin?: number;
   xMax?: number;
@@ -65,21 +72,32 @@ export function Plot({
       {
         animation: false,
         textStyle: { fontFamily: getComputedStyle(document.documentElement).getPropertyValue("--font-sans"), fontSize: 12, color: resolveColor("var(--foreground)") },
-        grid: { left: 44, right: 20, top: 26, bottom: 36 },
+        grid: { left: 44, right: 20, top: 34, bottom: 39 },
         tooltip: {
           trigger: "axis",
           confine: true,
           backgroundColor: resolveColor("var(--popover)"),
           borderColor: resolveColor("var(--input)"),
           textStyle: { color: resolveColor("var(--popover-foreground)") },
-          valueFormatter: (v: number) =>
-            new Intl.NumberFormat(locale === "id" ? "id-ID" : "en-US", {
-              maximumFractionDigits: 4,
-            }).format(v),
+          formatter: (entries: unknown) => {
+            const rows = (Array.isArray(entries) ? entries : [entries]) as Array<{ seriesIndex: number; value: number[]; axisValue?: number }>;
+            const escape = (value: string) => value.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]!);
+            const format = (value: number) => new Intl.NumberFormat(locale === 'id' ? 'id-ID' : 'en-US', { maximumFractionDigits: 4 }).format(value);
+            const axis = rows[0]?.axisValue ?? rows[0]?.value[0];
+            const axisName = xMath ? katex.renderToString(xMath, { throwOnError: false, trust: false, strict: false }) : escape(xLabel);
+            const heading = Number.isFinite(axis) ? `<div>${axisName}: ${escape(format(axis))}</div>` : '';
+            return heading + rows.map(row => {
+              const item = series[row.seriesIndex];
+              if (!item) return '';
+              const name = item.nameMath ? katex.renderToString(item.nameMath, { throwOnError: false, trust: false, strict: false }) : escape(item.name);
+              const value = format(row.value[1]);
+              return `<div>${name}: ${escape(value)}</div>`;
+            }).join('');
+          },
         },
         xAxis: {
           type: "value",
-          name: xLabel,
+          name: '',
           nameLocation: "middle",
           nameGap: 24,
           min: xMin,
@@ -91,7 +109,7 @@ export function Plot({
         },
         yAxis: {
           type: "value",
-          name: yLabel,
+          name: '',
           nameGap: 12,
           min: yMin,
           max: yMax,
@@ -119,13 +137,16 @@ export function Plot({
       },
       { notMerge: true },
     );
-  }, [series, xLabel, yLabel, xMin, xMax, yMin, yMax, locale, revision]);
+  }, [series, xLabel, yLabel, xMath, xMin, xMax, yMin, yMax, locale, revision]);
   return (
-    <div
-      ref={ref}
-      style={{ height, width: "100%" }}
+    <div className="ipe-plot"
+      style={{ height, width: "100%", position: 'relative' }}
       role="img"
       aria-label={`${yLabel} / ${xLabel}. ${series.map((s) => s.name).join(", ")}`}
-    />
+    >
+      <div ref={ref} style={{ height: '100%', width: '100%' }} />
+      <div className="ipe-plot-y-label">{yMath ? <MathExpression latex={yMath} /> : yLabel}</div>
+      <div className="ipe-plot-x-label">{xMath ? <MathExpression latex={xMath} /> : xLabel}</div>
+    </div>
   );
 }

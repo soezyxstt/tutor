@@ -4,6 +4,7 @@ import { practices } from './practice';
 import { problems2023_2024 } from './exams-2023-2024';
 import { problems2025 } from './exams-2025';
 import { studyGuide } from './guide';
+import { withFormulaSources } from './formula-sources';
 
 const topics = [
   ['basics', 'Dasar dan getaran bebas'],
@@ -24,7 +25,7 @@ for (const bank of [problems2023_2024, problems2025]) {
   for (const [moduleId, problems] of Object.entries(bank)) {
     const key = moduleId.replace(/^gmd-/, '');
     const topic = aliases[key] ?? key;
-    problemsByTopic[topic] = [...(problemsByTopic[topic] ?? []), ...problems];
+    problemsByTopic[topic] = [...(problemsByTopic[topic] ?? []), ...problems.map(withFormulaSources)];
   }
 }
 const examOrder: Record<string, number> = { 'UTS 1': 1, 'UTS 2': 2, UAS: 3 };
@@ -45,6 +46,7 @@ const modules: CourseModule[] = topics.map(([key, title], index) => ({
 
 export const course: CourseConfig = {
   slug: 'gmd',
+  analysisFormat: 'mechanics',
   sourceLanguage: 'id',
   catalog: { status: 'published' },
   code: 'MS3104',

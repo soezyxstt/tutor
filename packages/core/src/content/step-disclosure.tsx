@@ -10,12 +10,13 @@ import {
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Button, CollapsibleMotion, TUTOR_EASE, cn } from '@tutor/ui';
-import type { SimulationSpec, SolutionStep } from '../types/course';
+import type { EngineeringFormat, SimulationSpec, SolutionStep } from '../types/course';
 import { useTutorStore } from '../store/tutor-store';
 import { MathMarkdown } from './math-markdown';
 import { InlineAiThread } from '../ai/inline-ai-thread';
 import { SimulationStage } from '../simulation/simulation-stage';
 import { AgentButton } from '../ai/agent-controls';
+import { FormulaReferences } from './formula-references';
 
 function displayStepTitle(title: string, index: number) {
   return title.replace(new RegExp(`^\\s*${index + 1}[.)]\\s+`), '');
@@ -29,6 +30,9 @@ export function StepDisclosure({
   problemTitle,
   problemContext,
   simulation,
+  heading,
+  analysisFormat,
+  theoryOnly,
 }: {
   courseSlug: string;
   courseTitle?: string;
@@ -37,6 +41,9 @@ export function StepDisclosure({
   problemTitle: string;
   problemContext?: string;
   simulation?: SimulationSpec;
+  heading?: string;
+  analysisFormat?: EngineeringFormat;
+  theoryOnly?: boolean;
 }) {
   const autoShowHints = useTutorStore((s) => s.autoShowHints);
   const { t } = useLanguage();
@@ -184,6 +191,7 @@ export function StepDisclosure({
         )}
 
         <MathMarkdown content={step.content} />
+        <FormulaReferences sources={step.formulaSources} />
 
         {step.simulation && (
           <SimulationStage courseSlug={courseSlug} spec={step.simulation} aiAnchorId={stepAnchor} />
@@ -251,13 +259,13 @@ export function StepDisclosure({
   };
 
   return (
-    <section aria-label={t("Pembahasan", "Solution")} className="mt-6 min-w-0 space-y-4 border-t border-border pt-5">
+    <section aria-label={heading ?? t("Pembahasan", "Solution")} className="mt-6 min-w-0 space-y-4 border-t border-border pt-5">
       {/* Header row: Pembahasan · Langkah 1 / N  |  Lihat semua langkah */}
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-baseline gap-2.5">
             <h2 className="text-base font-semibold tracking-tight text-foreground">
-              {t("Pembahasan", "Solution")}
+              {heading ?? t("Pembahasan", "Solution")}
             </h2>
             <span className="text-xs text-muted-foreground">
               {showAll
@@ -350,8 +358,10 @@ export function StepDisclosure({
               anchorId={stepAnchor}
               anchorLabel={`${t('Langkah', 'Step')} ${index + 1} · ${displayStepTitle(step.title, index)}`}
               courseSlug={courseSlug} courseTitle={courseTitle} itemKey={itemKey} itemTitle={problemTitle}
-              contextText={[problemContext, step.title, step.content, step.rationale?.whyThisMethod, step.rationale?.commonPitfall].filter(Boolean).join('\n\n')}
-              simulation={step.simulation ?? simulation} stepCount={steps.length}
+              contextText={[problemContext, step.title, step.content, step.rationale?.whyThisMethod, step.rationale?.commonPitfall,
+                ...(step.formulaSources ?? []).map(source => `${source.label}; ${t('halaman', 'pages')} ${(source.pages ?? []).join(', ')}; ${source.url}; ${source.note ?? ''}`),
+              ].filter(Boolean).join('\n\n')}
+              simulation={step.simulation ?? simulation} stepCount={steps.length} analysisFormat={analysisFormat} theoryOnly={theoryOnly}
             />
           </div>;
         })}

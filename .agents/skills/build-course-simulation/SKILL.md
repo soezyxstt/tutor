@@ -6,6 +6,30 @@ description: Build and lazy-register course simulations in the shared Tutor app,
 
 Gunakan skill ini saat sebuah soal atau materi membutuhkan simulasi fisika, grafik teknik, atau visualisasi 3D khusus yang belum tersedia di registry bawaan (`damped-oscillator`).
 
+## 0. Kontrak Visual Teknik dan Sumber
+
+Baca **Format Analisis Teknik Wajib** pada `.agents/skills/author-course-content/SKILL.md` sebelum menggambar. Visual melayani model dan analisis berikut:
+
+- Termodinamika/fluida/perpindahan panas: sediakan SCHEMATIC dengan sistem atau volume kendali, batas, dimensi, arah aliran/panas/kerja, dan titik keadaan yang sama dengan ANALYSIS.
+- Kinematika/dinamika/mekanika terkait: sediakan skema susunan **dan FBD** tiap benda yang dianalisis. Kecualikan hanya teori murni tanpa benda fisik dengan alasan jelas. Metode energi tidak menghapus kewajiban FBD.
+- Teknik lain: pilih diagram/rangkaian/geometri yang memperlihatkan model, batas, masukan, dan keluaran. Grafik atau animasi hasil saja belum menggantikan visual model.
+
+Pertahankan notasi, letak sambungan, lengan, jari-jari, arah koordinat, dan fase dari materi atau lembar soal. Baca gambar sumber pada resolusi yang cukup; teks hasil ekstraksi tidak cukup untuk menebak hubungan gerak. Tuliskan asumsi visual dan labeli nilai contoh yang tidak berasal dari soal.
+
+Untuk FBD, isolasi benda dan tampilkan gaya/kopel nyata, reaksi, serta titik kerja. Bila memakai D'Alembert, bedakan inersia dari gaya nyata; cocokkan arah acuan dengan persamaan bertanda. Jelaskan bila gambar hanya memuat perubahan dinamik setelah keseimbangan statik dikurangkan. Jangan menghapus gaya yang mengubah kekakuan linear atau memasukkan dua bentuk inersia sekaligus.
+
+Pastikan hubungan gerak tetap berlaku sepanjang animasi. Contoh: kabel tanpa selip di puncak benda menggelinding bergerak dua kali gerak pusat; dua jari-jari katrol memberi rasio gerak sesuai radius; gaya pegas mengikuti perpindahan relatif. Gunakan satu skala yang konsisten untuk komponen yang terikat. Pembatasan gambar tidak boleh membuat kabel putus, massa menembus tumpuan, atau membalik rasio gerak.
+
+Sediakan gambar/skema yang terbaca sebelum siswa menjalankan animasi. Cantumkan sumber rumus pada langkah analisis melalui `formulaSources`, serta sumber gambar/parameter di konteks visual. Simulasi harus membantu siswa melacak gambar → hubungan gerak → neraca → hasil, bukan hanya menampilkan gerakan.
+
+### Label matematika pada diagram
+
+- Pakai komponen bersama dari `@tutor/core`: `DiagramMathLayer` untuk label overlay Canvas/3D, `SvgMathLabel` untuk SVG, dan `MathExpression` untuk label HTML. Baca kontrak helper terbaru sebelum menghubungkannya ke bidang gambar.
+- Gunakan LaTeX untuk simbol berindeks, pecahan, huruf Yunani, vektor, dan turunan. Jangan menggantinya dengan teks ASCII (`x_ddot`, `F_k`, `theta`) atau susunan pseudo-subscript melalui `CanvasRenderingContext2D.fillText`. Teks penjelas biasa boleh tetap berupa teks biasa.
+- Render KaTeX hanya saat isi label berubah. Pada animasi, perbarui posisi/transform label melalui ref atau mekanisme posisi helper; jangan merender matematika berulang atau memanggil React state tiap frame.
+- Koordinat label harus mengikuti skala gambar yang sama dengan benda/titik acuannya, termasuk saat layar berubah ukuran. Jaga label tetap jelas pada tema terang dan gelap.
+- Uji parser pada seluruh label. Ambil tangkapan layar ponsel dan desktop, termasuk keadaan awal, simpangan ekstrem, serta label panjang. Periksa ukuran simbol, indeks, pecahan, label terpotong, dan tumpang tindih; parser yang lulus belum menjamin gambar terbaca.
+
 ## 1. Pilih Library yang Tepat (Ringan & Sesuai Kebutuhan)
 - **Persamaan diferensial / kinematika / osilasi / kontrol 2D**: Solver numerik RK4/Euler dalam TypeScript + HTML5 Canvas (paling ringan, ~2–4 kB gzip, 60fps).
 - **Grafik matematika & vektor interaktif**: `mafs`.
@@ -62,3 +86,7 @@ Otomatis:
 Untuk kontrol eksplorasi tambahan, impor `AgentButton` dan `AgentSlider` dari `@tutor/core`. Gunakan `setParam` pada `SimulationRendererProps` untuk menjaga parameter visual dan slider bersama tetap sama. Beri setiap kontrol nama jelas yang mencakup judul simulasi. Pertahankan pilihan jawaban, penanda selesai, dan formulir chat sebagai tindakan siswa. Baca skill UI SDK resmi sesuai petunjuk `AGENTS.md` saat menambah jenis kontrol baru.
 
 Pertahankan `<TutorApp course={course} />` dan worker factory dari starter. Daftarkan hanya visual khusus course di app; gunakan prompt, validator ekspresi, renderer hasil AI, dan gateway dari core tanpa menyalinnya. Jalankan `pnpm validate`, `pnpm typecheck`, `pnpm test`, dan build course setelah perubahan.
+
+## 5. Pemeriksaan Visual yang Menentukan Kebenaran
+
+Bandingkan keadaan acuan, simpangan positif/negatif, titik balik, dan gerak tiap mode dengan sumber serta persamaan. Periksa hubungan terikat, satuan/arah, fase, jalur gaya yang diminta, dan batas model. Uji label dan FBD pada lebar ponsel serta desktop; tidak boleh ada gaya penting tersembunyi atau garis penghubung terputus. Untuk node/simpul dan sudut kecil, bedakan hasil linear dari gerak hingga. Perhitungan yang benar belum cukup jika gambar mengajarkan model yang berbeda.

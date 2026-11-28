@@ -145,7 +145,7 @@ b. [15%] Based on JIS B 2704-1:2018, the stiffness of coil spring can be determi
 (iii) Is the na always an integer number? Please elaborate on your answer.`, [reference('basics', [3, 4])]),
   sourceNotes: [
     'Pada rumus heliks, d mengacu pada diameter penampang kawat, sedangkan D mengacu pada diameter rata-rata heliks. Keduanya berbeda. [MW Components](https://www.mwcomponents.com/spring-faqs) menjelaskan hubungan diameter kawat, diameter dalam, diameter luar, dan diameter rata-rata.',
-    'Jumlah lilitan aktif bergantung pada bentuk ujung pegas. [Institute of Spring Technology, Data Sheet 9](https://ist.org.uk/wp-content/uploads/_pda/2024/02/Data-Sheet-No-9.pdf) memuat aturan menurut bentuk ujung dan contoh jumlah lilitan aktif pecahan. Rujukan ini mendukung geometri pegas; pembahasan tidak mengutip rincian prosedur JIS yang tidak tersedia dalam sumber kuliah.',
+    'Jumlah lilitan aktif bergantung pada bagian kawat yang bebas berubah bentuk. Kesimpulan bahwa nilainya dapat berupa pecahan mengikuti panjang lintasan aktif pada heliks. Pembahasan tidak mengutip rincian prosedur JIS yang tidak tersedia dalam sumber kuliah.',
   ],
   steps: [
     step('2025-uts1-q3-s1', 'Hubungkan periode dengan massa yang bergerak', R`Untuk pegas yang kekakuannya tetap, massa lebih besar memerlukan waktu lebih lama untuk satu siklus. Persamaan getaran bebas memberi:

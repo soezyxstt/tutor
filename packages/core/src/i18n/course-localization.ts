@@ -4,6 +4,7 @@ import type { Locale } from './language';
 const invariantKeys = new Set([
   'id', 'key', 'slug', 'kind', 'type', 'mode', 'code', 'domain', 'difficulty',
   'correctOptionId', 'misconceptionTag', 'latex', 'unit', 'data', 'sourceDetails', 'relatedProblemId',
+  'analysisFormat', 'theoryOnly', 'url',
 ]);
 
 type MergeState = { missing: boolean; translated: boolean };

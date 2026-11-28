@@ -36,6 +36,13 @@ const practicesOf = (config: CourseConfig) => itemsOf(config).flatMap((item) => 
 const sourceProblems = new Map(problemsOf(course).map((problem) => [problem.id, problem]));
 const sourcePractice = new Map(practicesOf(course).map((question) => [question.id, question]));
 const locales = ['id', 'en'] as const;
+// Only these seven source problems received reviewed engineering sections.
+// Their old text remains a prefix; engineering-formats.test.ts checks the new
+// data against explicit source facts. Every other baseline remains exact.
+const engineeringSectionAdditions = new Set([
+  '2025-uts2-q1', '2025-uas-q5', '2024-uts2-q3', '2024-uas-q4',
+  '2023-uts2-q1', '2023-uas-q1', '2024-uts1-q4',
+]);
 
 function checkVisual(actual: SimulationSpec | undefined, expected: typeof baseline.questions[number]['visuals']['primary'], path: string, locale: typeof locales[number]) {
   assert.ok(actual, `${path}: missing source visual`);
@@ -101,8 +108,16 @@ test('both IPE languages preserve every original explanation, assumption, table,
       const label = `${expected.id}.${locale}`;
       assert.equal(textDigest(problem.title), text.title, `${label}: title`);
       assert.equal(textDigest(problem.statement), text.statement, `${label}: statement`);
-      assert.deepEqual((problem.given ?? []).map(textDigest), text.given, `${label}: givens`);
-      assert.deepEqual((problem.assumptions ?? []).map(textDigest), text.assumptions, `${label}: assumptions`);
+      const given = (problem.given ?? []).map(textDigest);
+      const assumptions = (problem.assumptions ?? []).map(textDigest);
+      if (engineeringSectionAdditions.has(expected.id)) {
+        assert.deepEqual(given.slice(0, text.given.length), text.given, `${label}: original given prefix`);
+        assert.deepEqual(assumptions.slice(0, text.assumptions.length), text.assumptions, `${label}: original assumption prefix`);
+        assert.ok(problem.known && problem.asked && given.length > text.given.length, `${label}: reviewed engineering sections missing`);
+      } else {
+        assert.deepEqual(given, text.given, `${label}: givens`);
+        assert.deepEqual(assumptions, text.assumptions, `${label}: assumptions`);
+      }
       assert.equal(textDigest(problem.finalAnswer), text.finalAnswer, `${label}: final answer`);
       const steps = problem.steps.map((step) => ({ title: textDigest(step.title), content: textDigest(step.content) }));
       assert.equal(digest(JSON.stringify(steps)), text.stepsSha256, `${label}: one or more detailed steps, equations, tables, or notes changed`);

@@ -4,7 +4,7 @@ import type { Locale, VisualSpec } from "./types";
 import { flowModel } from "../lib/models";
 import { text, num } from "../lib/i18n";
 import { Svg, Metric, pnum, pstr } from "./common";
-import { Formula } from "./math";
+import { Formula, SvgMath } from "./math";
 
 const Spatial = lazy(() => import("./spatial"));
 const labelStyle = { fontSize: 16, fill: "var(--primary)" };
@@ -124,12 +124,8 @@ function ManometerGraphic({
           markerEnd="url(#arrow-orange)"
         />
       )}
-      <text x={mid + 13} y={meanY + 6} style={labelStyle}>
-        h
-      </text>
-      <text x={mid} y={bottom - 12} textAnchor="middle" style={labelStyle}>
-        Hg
-      </text>
+      <SvgMath x={mid + 13} y={meanY + 6} style={labelStyle}>{String.raw`h`}</SvgMath>
+      <SvgMath x={mid} y={bottom - 12} textAnchor="middle" style={labelStyle}>{String.raw`\mathrm{Hg}`}</SvgMath>
     </g>
   );
 }
@@ -299,9 +295,7 @@ function FlowSection({
         markerStart="url(#arrow-ink)"
         markerEnd="url(#arrow-ink)"
       />
-      <text x="18" y="96" style={labelStyle}>
-        D
-      </text>
+      <SvgMath x="18" y="96" style={labelStyle}>{String.raw`D`}</SvgMath>
       {vena && !venturi && (
         <>
           <path
@@ -313,9 +307,7 @@ function FlowSection({
             markerStart="url(#arrow-ink)"
             markerEnd="url(#arrow-ink)"
           />
-          <text x="127" y="96" style={labelStyle}>
-            d₀
-          </text>
+          <SvgMath x="127" y="96" style={labelStyle}>{String.raw`d_0`}</SvgMath>
         </>
       )}
       <path
@@ -332,14 +324,7 @@ function FlowSection({
         markerStart="url(#arrow-ink)"
         markerEnd="url(#arrow-ink)"
       />
-      <text x="230" y="96" style={labelStyle}>
-        d
-        {vena && !venturi && (
-          <tspan baselineShift="sub" style={{ fontSize: 11 }}>
-            c
-          </tspan>
-        )}
-      </text>
+      <SvgMath x="230" y="96" style={labelStyle}>{vena && !venturi ? "d_c" : "d"}</SvgMath>
       <text x="51" y="24" textAnchor="middle" style={labelStyle}>
         {text(locale, "Hulu", "Upstream")}
       </text>
@@ -385,12 +370,8 @@ function FlowSection({
               {text(locale, "Pelat", "Plate")}
             </text>
           )}
-          <text x="55" y="177" textAnchor="middle" style={labelStyle}>
-            p₁
-          </text>
-          <text x="288" y="177" textAnchor="middle" style={labelStyle}>
-            p₂
-          </text>
+          <SvgMath x="55" y="177" textAnchor="middle" style={labelStyle}>{String.raw`p_1`}</SvgMath>
+          <SvgMath x="288" y="177" textAnchor="middle" style={labelStyle}>{String.raw`p_2`}</SvgMath>
           <ManometerGraphic
             left={80}
             right={260}
@@ -477,10 +458,10 @@ export function FlowVisual({
         <Metric
           label={
             Cd === 1
-              ? text(locale, "Debit ideal Q", "Ideal flow Q")
+              ? text(locale, "Debit ideal $Q$", "Ideal flow $Q$")
               : assumed
                 ? text(locale, "Debit asumsi Q", "Assumed flow Q")
-                : text(locale, "Debit aktual Q", "Actual flow Q")
+                : text(locale, "Debit aktual $Q$", "Actual flow $Q$")
           }
           value={num(model.Q, locale, 5)}
           unit="m³/s"
@@ -497,7 +478,7 @@ export function FlowVisual({
             unit="kPa"
           />
         )}
-        {Re !== null && <Metric label="Re" value={num(Re, locale, 0)} />}
+        {Re !== null && <Metric label={String.raw`$\mathrm{Re}$`} value={num(Re, locale, 0)} />}
       </div>
       
       <Formula>
@@ -568,18 +549,12 @@ export function PitotVisual({
           strokeWidth="2"
           markerEnd="url(#arrow-green)"
         />
-        <text x="54" y="59" textAnchor="middle" style={labelStyle}>
-          v
-        </text>
+        <SvgMath x="54" y="59" textAnchor="middle" style={labelStyle}>{String.raw`v`}</SvgMath>
         <GlassTube d="M105 70 H140 V145" />
         <GlassTube d="M260 106 V145" />
         <path d="M105 65 V75" stroke="var(--muted-foreground)" strokeWidth="1.5" />
-        <text x="121" y="54" textAnchor="middle" style={labelStyle}>
-          p₀
-        </text>
-        <text x="278" y="98" style={labelStyle}>
-          p
-        </text>
+        <SvgMath x="121" y="54" textAnchor="middle" style={labelStyle}>{String.raw`p_0`}</SvgMath>
+        <SvgMath x="278" y="98" style={labelStyle}>{String.raw`p`}</SvgMath>
         <ManometerGraphic
           left={140}
           right={260}
@@ -593,9 +568,7 @@ export function PitotVisual({
           {text(locale, "Stagnasi", "Stagnation")}
         </text>
         <path d="M102 156 H127" stroke="var(--muted-foreground)" />
-        <text x="38" y="187" style={smallStyle}>
-          {h > 0 ? "p₀ > p" : "p₀ = p"}
-        </text>
+        <SvgMath x="38" y="187" style={smallStyle}>{h > 0 ? "p_0>p" : "p_0=p"}</SvgMath>
       </Svg>
       <div className="metrics">
         <Metric
@@ -608,8 +581,8 @@ export function PitotVisual({
           value={num(v, locale, 3)}
           unit="m/s"
         />
-        <Metric label="Q" value={num(Q, locale, 6)} unit="m³/s" />
-        {Re !== null && <Metric label="Re" value={num(Re, locale, 0)} />}
+        <Metric label="$Q$" value={num(Q, locale, 6)} unit="m³/s" />
+        {Re !== null && <Metric label={String.raw`$\mathrm{Re}$`} value={num(Re, locale, 0)} />}
       </div>
 
       <Formula>{"v=\\sqrt{\\frac{2(\\rho_{Hg}-\\rho)gh}{\\rho}}"}</Formula>

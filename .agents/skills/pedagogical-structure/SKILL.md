@@ -25,7 +25,10 @@ Susun setiap modul belajar dalam urutan terkunci berikut:
   4. **1 Analytical Micro-MCQ** (`decisionCheck`) — **dilarang** soal hafalan definisi; uji keputusan (misal dampak perubahan kondisi batas atau pemilihan model). Setiap distraktor salah wajib punya `misconceptionTag` + `feedback` spesifik.
 
 ### Fase 3 — Interactive Worked Example (`ProblemItem.steps`)
-- Pecah pembahasan soal menjadi **4–6 langkah atomik** (Identifikasi → Asumsi/Model → Strategi → Eksekusi → Cek Kewajaran/Satuan).
+- Pecah pembahasan soal menjadi langkah atomik (umumnya **4–6**, lebih banyak bila perlu untuk seluruh subsoal). Satu langkah menyelesaikan satu keputusan atau penurunan yang dapat diikuti siswa.
+- Terapkan format rumpun pada `.agents/skills/author-course-content/SKILL.md`, bagian **Format Analisis Teknik Wajib**. Struktur pengajaran tidak mengganti **KNOWN → FIND → SCHEMATIC → GIVEN DATA → ENGINEERING MODELS → ANALYSIS** pada termodinamika/fluida/perpindahan panas, atau kewajiban FBD pada kinematika/dinamika/mekanika terkait.
+- Label rumus pada gambar harus memakai renderer matematika bersama, sama seperti rumus di bacaan. Periksa hasil parse serta tangkapan layar ponsel; notasi yang tampak seperti kode atau bertumpuk menghambat siswa menghubungkan gambar dengan persamaan.
+- Hadirkan model sebelum hitungan: tunjukkan sistem, pilih batas/koordinat, nyatakan asumsi, lalu hubungkan gambar ke persamaan. Simpan notasi sumber dan tampilkan catatan kaki rumus pada langkah yang memakainya. Visual tidak boleh hanya tersedia setelah siswa membuka hasil akhir.
 - Pisahkan lapisan **Apa** dan **Kenapa** pada tiap `SolutionStep`:
   - `checkpoint` *(opsional tapi dianjurkan pada langkah kunci)*: pertanyaan keputusan 1 klik (*Self-Explanation Effect*).
   - `content`: inti penurunan yang runtut, tidak melompat seperti "sulap", tidak menumpuk 3 langkah sekaligus.
@@ -62,6 +65,8 @@ Sebelum menyatakan konten mata kuliah selesai:
 3. **Lapis 3 — Verifikasi Akurasi Domain**:
    - Untuk soal STEM/kuantitatif: hitung ulang semua angka & cek konsistensi dimensi/satuan dengan skrip Python/Node sebelum menulis angka ke konten.
    - Untuk soal kualitatif: pastikan setiap kriteria di `rubric` tercermin eksplisit di `verifiedOutline` / `steps`.
+   - Audit format teknik per soal. Untuk enam bagian wajib, periksa isi tiap bagian, bukan hanya keberadaan judul. Untuk mekanika, cocokkan setiap gaya/lengan/tanda pada FBD dengan persamaannya; pengecualian FBD hanya berlaku bagi teori tanpa benda fisik dan harus memiliki alasan.
+   - Audit catatan kaki per langkah: buka halaman sumber, cocokkan rumus dan notasi, lalu bedakan rumus yang diberikan dari penurunan penulis. Rujukan umum di akhir bab tidak menutup kekurangan sumber rumus.
 4. **Lapis 4 — Verifikasi UI & Responsiveness**: Jalankan `pnpm build`; pastikan tidak ada overflow horizontal pada rumus/tabel di desktop maupun mobile, serta transisi *progressive disclosure* & drawer `Kenapa pakai cara ini?` berjalan halus.
 5. **Lapis 5 — AI Eval Sanity Check (Bila Mengubah Prompt/Tool AI)**: Uji 5 skenario pada AI endpoint/fallback: metode alternatif valid, jawaban salah yang meyakinkan, upaya ekstraksi jawaban langsung (anti-leak), input bingung total, dan konsistensi rubrik.
 
@@ -72,3 +77,5 @@ Sebelum menyatakan konten mata kuliah selesai:
 - Dilarang membuat pilihan ganda hafalan definisi.
 - Dilarang menaruh kotak chat AI bebas tanpa konteks blok/langkah.
 - Dilarang merilis pembahasan kuantitatif tanpa verifikasi ulang perhitungan & satuan.
+- Dilarang mengganti FBD dengan gambar susunan benda saja, atau menyebut visual yang tidak tersedia bagi siswa.
+- Dilarang menampilkan sumber formula yang tidak mendukung langkahnya, mengubah notasi sumber diam-diam, atau menghilangkan bagian/subsoal agar jumlah langkah tetap pendek.

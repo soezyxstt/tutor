@@ -5,7 +5,9 @@ import { OrbitControls, Line } from "@react-three/drei";
 import type { OrbitControls as OrbitType } from "three-stdlib";
 import type { Locale } from "./types";
 import { text, num } from "../lib/i18n";
-import { SpatialLabel, type SpatialLabelData } from "./spatial-label";
+import { SpatialLabels, type SpatialLabelData } from "./spatial-label";
+import { DiagramMathLayer, type DiagramMathLayerHandle } from '@tutor/core';
+import { InlineMathText, texNum } from './math';
 
 export function supportsWebGL2() {
   if (typeof document === "undefined") return false;
@@ -368,6 +370,7 @@ export default function Spatial({
   const background = resolveColor("var(--surface-subtle)");
   const foreground = resolveColor("var(--foreground)");
   const controls = useRef<OrbitType>(null);
+  const mathLayer = useRef<DiagramMathLayerHandle>(null);
   const positions = 2 ** bits,
     divisions =
       encoderMode === "incremental"
@@ -377,15 +380,15 @@ export default function Spatial({
   const contracted = kind === "orifice" && Math.abs(jetBeta - beta) > 1e-8;
   const labels: SpatialLabelData[] = kind === "orifice" || kind === "venturi"
     ? [
-        { label: "D", position: [-1.5, 1.3, 0] },
-        { label: contracted ? "d₀" : "d", position: [0, -0.15, beta + 0.2] },
-        ...(contracted ? [{ label: "d₂", position: [0.65, -0.15, jetBeta + 0.2] as [number, number, number] }] : []),
+        { id: 'pipe-diameter', label: "D", tex: 'D', position: [-1.5, 1.3, 0] },
+        { id: 'opening-diameter', label: contracted ? "d₀" : "d", tex: contracted ? 'd_0' : 'd', position: [0, -0.15, beta + 0.2] },
+        ...(contracted ? [{ id: 'jet-diameter', label: "d₂", tex: 'd_2', position: [0.65, -0.15, jetBeta + 0.2] as [number, number, number] }] : []),
       ]
     : kind === "resolver"
       ? [
-          { label: "S · cos θ", position: [1.88, 0, 0.15] },
-          { label: "S · sin θ", position: [0, 1.94, 0.15] },
-          { label: `${text(locale, "Rotor", "Rotor")} · θ = ${num(value, locale, 0)}°`, position: [0, -1.97, 0.15] },
+          { id: 'cosine-output', label: "S · cos θ", tex: String.raw`S\cos\theta`, position: [1.88, 0, 0.15] },
+          { id: 'sine-output', label: "S · sin θ", tex: String.raw`S\sin\theta`, position: [0, 1.94, 0.15] },
+          { id: 'rotor-angle', label: `Rotor · θ = ${num(value, locale, 0)}°`, tex: String.raw`\theta=${texNum(value, locale, 0)}^{\circ}`, position: [0, -1.97, 0.15] },
         ]
       : [];
   const captions: Record<string, string> = {
@@ -393,8 +396,8 @@ export default function Spatial({
       Math.abs(jetBeta - beta) > 1e-8
         ? text(
             locale,
-            "Potongan orifice: lubang d₀ dan jet yang menyempit ke d₂.",
-            "Orifice cutaway: aperture d₀ and the jet contracting to d₂.",
+            "Potongan orifice: lubang $d_0$ dan jet yang menyempit ke $d_2$.",
+            "Orifice cutaway: aperture $d_0$ and the jet contracting to $d_2$.",
           )
         : text(
             locale,
@@ -498,9 +501,7 @@ export default function Spatial({
               ) : kind === "encoder" ? (
                 <Encoder angle={value} marks={marks} />
               ) : null}
-              {labels.map((label, index) => (
-                <SpatialLabel key={index} {...label} foreground={foreground} background={background} />
-              ))}
+              <SpatialLabels labels={labels} layer={mathLayer} foreground={foreground} />
             </Suspense>
             <OrbitControls
               ref={controls}
@@ -509,12 +510,13 @@ export default function Spatial({
               maxDistance={10}
             />
           </Canvas>
+          <DiagramMathLayer ref={mathLayer} ariaLabel={text(locale, 'Label matematika model 3D', '3D model mathematical labels')} />
           <span className="sr-only">{labels.map(({ label }) => label).join("; ")}</span>
           <span
             className="spatial-caption"
             style={{ right: 5, background: "color-mix(in srgb, var(--surface-subtle) 90%, transparent)", lineHeight: 1.45 }}
           >
-            {captions[kind]}
+            <InlineMathText>{captions[kind]}</InlineMathText>
           </span>
         </CanvasBoundary>
       ) : (

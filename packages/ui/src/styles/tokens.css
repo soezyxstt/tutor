@@ -409,13 +409,18 @@
 /* KaTeX's vendor stylesheet is unlayered. Keep these scoped overrides at the
    same cascade level so its font shorthand and display margins cannot win. */
 /* Reserve real line-box height for fractions, roots, and scripts in prose.
+   Inline flex preserves the formula's baseline even with scroll overflow;
+   an overflowed inline-block would use its bottom edge as the baseline.
    KaTeX can still wrap at its own expression boundaries inside this box. */
 :is(.tutor-prose, .tutor-math) .katex:not(.katex-display > .katex) {
-  display: inline-block;
+  display: inline-flex;
   max-width: 100%;
   padding-block: 0.2em;
   vertical-align: baseline;
   white-space: normal;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
 }
 
 .tutor-math-display {
