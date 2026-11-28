@@ -7,6 +7,7 @@ import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkCourseRuntime } from './check-course-runtime.mjs';
+import { validateMockExamCourses } from './validate-mock-exams.mjs';
 
 const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const appsDir = join(rootDir, 'apps');
@@ -77,7 +78,7 @@ function checkFile(filePath, relPath) {
   }
 }
 
-function main() {
+async function main() {
   if (!existsSync(appsDir)) {
     console.log('No apps directory found.');
     return;
@@ -103,6 +104,8 @@ function main() {
     }
   }
 
+  for (const issue of await validateMockExamCourses(rootDir)) error(issue.file, issue.message);
+
   console.log(
     `Validated ${checkedCount} course content file(s): ${errors} error(s), ${warnings} warning(s).`
   );
@@ -111,4 +114,4 @@ function main() {
   }
 }
 
-main();
+await main();

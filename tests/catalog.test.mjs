@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, writeFile, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { courseUrl, generateCatalog } from '../scripts/generate-catalog.mjs';
+import { courseUrl, generateCatalog, summarizeCourse } from '../scripts/generate-catalog.mjs';
+import { resolveCourseLocale } from '../packages/core/src/i18n/course-localization.ts';
 
 test('course URLs only allow HTTPS hostnames without credentials or executable paths', () => {
   assert.equal(courseUrl('perpan.tutor.adihnursyam.com'), 'https://perpan.tutor.adihnursyam.com');
@@ -11,6 +12,20 @@ test('course URLs only allow HTTPS hostnames without credentials or executable p
   for (const value of ['http://example.com', 'https://user:password@example.com', 'javascript:alert(1)', 'https://example.com/a', 'https://example.com/?x=1', 'https://example.com:123']) {
     assert.throws(() => courseUrl(value), undefined, value);
   }
+});
+
+test('catalogue completeness includes mock packs and counts them separately', () => {
+  const exam = { id: 'mock', title: 'Mock', term: 'UP-4', description: 'Description', instructions: ['Instruction'], durationMinutes: 60, questions: [{ id: 'q', kind: 'choice', points: 1, prompt: 'Question', options: [{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }], correctOptionId: 'a', explanation: 'Reason' }] };
+  const course = { slug: 'thermal', code: 'MS3103', title: 'Course', subtitle: 'Study', domain: 'thermal.example.com', modules: [{ id: 'm', title: 'Module', items: [{ id: 'lesson', kind: 'material', slug: 'lesson', title: 'Lesson', body: 'Content' }] }], mockExams: [exam], translations: { en: { modules: { m: { title: 'Module', items: { lesson: { title: 'Lesson', body: 'Content' } } } }, mockExams: { mock: { title: 'Mock' } } } } };
+  const incomplete = summarizeCourse(course, resolveCourseLocale);
+  assert.equal(incomplete.counts.mockExams, 1);
+  assert.equal(incomplete.locales.en.status, 'partial');
+  assert.equal(incomplete.locales.en.translatedItems, 1);
+  assert.equal(incomplete.locales.en.translatedMockExams, 0);
+  course.translations.en.mockExams.mock = exam;
+  const complete = summarizeCourse(course, resolveCourseLocale);
+  assert.equal(complete.locales.en.status, 'complete');
+  assert.equal(complete.locales.en.translatedMockExams, 1);
 });
 
 test('catalog discovers real courses, excludes demo even when published, and reports partial translation honestly', async () => {

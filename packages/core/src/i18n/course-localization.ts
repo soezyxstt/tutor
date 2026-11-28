@@ -4,7 +4,7 @@ import type { Locale } from './language';
 const invariantKeys = new Set([
   'id', 'key', 'slug', 'kind', 'type', 'mode', 'code', 'domain', 'difficulty',
   'correctOptionId', 'misconceptionTag', 'latex', 'unit', 'data', 'sourceDetails', 'relatedProblemId',
-  'analysisFormat', 'theoryOnly', 'url', 'playback', 'defaultPlaying',
+  'solutionId', 'analysisFormat', 'theoryOnly', 'url', 'playback', 'defaultPlaying',
 ]);
 
 type MergeState = { missing: boolean; translated: boolean };
@@ -50,8 +50,11 @@ export function resolveCourseLocale(source: CourseConfig, locale: Locale) {
   const translatedItemIds: string[] = [];
   const missingItemIds: string[] = [];
   const partiallyTranslatedItemIds: string[] = [];
+  const translatedMockExamIds: string[] = [];
+  const missingMockExamIds: string[] = [];
+  const partiallyTranslatedMockExamIds: string[] = [];
   if (sourceLanguage === locale) {
-    return { course: source, sourceLanguage, translatedItemIds: source.modules.flatMap((module) => module.items.map((item) => item.id)), missingItemIds, partiallyTranslatedItemIds };
+    return { course: source, sourceLanguage, translatedItemIds: source.modules.flatMap((module) => module.items.map((item) => item.id)), missingItemIds, partiallyTranslatedItemIds, translatedMockExamIds: (source.mockExams ?? []).map((exam) => exam.id), missingMockExamIds, partiallyTranslatedMockExamIds };
   }
   const translation = source.translations?.[locale];
   const course: CourseConfig = {
@@ -59,6 +62,14 @@ export function resolveCourseLocale(source: CourseConfig, locale: Locale) {
     title: translation?.title ?? source.title,
     subtitle: translation?.subtitle ?? source.subtitle,
     semester: translation?.semester ?? source.semester,
+    mockExams: source.mockExams?.map((exam) => {
+      const state: MergeState = { missing: false, translated: false };
+      const localized = mergeText(exam, translation?.mockExams?.[exam.id], state) as typeof exam;
+      if (state.missing) missingMockExamIds.push(exam.id);
+      else translatedMockExamIds.push(exam.id);
+      if (state.missing && state.translated) partiallyTranslatedMockExamIds.push(exam.id);
+      return localized;
+    }),
     modules: source.modules.map((module) => ({
       ...module,
       title: translation?.modules?.[module.id]?.title ?? module.title,
@@ -71,5 +82,5 @@ export function resolveCourseLocale(source: CourseConfig, locale: Locale) {
       }),
     })),
   };
-  return { course, sourceLanguage, translatedItemIds, missingItemIds, partiallyTranslatedItemIds };
+  return { course, sourceLanguage, translatedItemIds, missingItemIds, partiallyTranslatedItemIds, translatedMockExamIds, missingMockExamIds, partiallyTranslatedMockExamIds };
 }

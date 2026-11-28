@@ -77,3 +77,26 @@ test('complete translations preserve step order, stable navigation IDs, and answ
   assert.equal(item.steps[1].title,'Second');
   assert.equal(source.modules[0].items[0].title,'Soal');
 });
+
+test('mock exam translations retain answer keys, solution links, timers and scores', () => {
+  const config = { ...source, mockExams: [{ id: 'mock', title: 'Ujian', term: 'UP-4', aliases: ['UAS'], durationMinutes: 60, description: 'Deskripsi', instructions: ['Petunjuk'], formulaSheet: 'Rumus', questions: [
+    { id: 'mc', kind: 'choice', prompt: 'Pilih', points: 5, options: [{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }], correctOptionId: 'a', explanation: 'Alasan' },
+    { id: 'es', kind: 'essay', title: 'Esai', prompt: 'Jelaskan', points: 95, solutionId: 'p1', rubric: [{ id: 'r', label: 'Alur', weight: 100, fullCredit: 'Tunjukkan' }] },
+  ] }], translations: { en: { mockExams: { mock: { title: 'Exam', term: 'UP-4', aliases: ['UAS'], durationMinutes: 1, description: 'Description', instructions: ['Instructions'], formulaSheet: 'Formulas', questions: [
+    { id: 'es', title: 'Essay', prompt: 'Explain', points: 999, solutionId: 'changed', rubric: [{ id: 'r', label: 'Reasoning', weight: 1, fullCredit: 'Show' }] },
+    { id: 'mc', prompt: 'Choose', options: [{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }], correctOptionId: 'b', explanation: 'Reason' },
+  ] } } } } };
+  const result = resolveCourseLocale(config, 'en');
+  assert.deepEqual(result.missingMockExamIds, []);
+  assert.deepEqual(result.translatedMockExamIds, ['mock']);
+  const exam = result.course.mockExams[0];
+  assert.equal(exam.durationMinutes, 60);
+  assert.equal(exam.formulaSheet, 'Formulas');
+  assert.deepEqual(exam.questions.map((question) => question.id), ['mc', 'es']);
+  assert.equal(exam.questions[0].correctOptionId, 'a');
+  assert.equal(exam.questions[1].solutionId, 'p1');
+  assert.equal(exam.questions[1].points, 95);
+  assert.equal(exam.questions[1].rubric[0].weight, 100);
+  delete config.translations.en.mockExams.mock.questions[0].prompt;
+  assert.deepEqual(resolveCourseLocale(config, 'en').missingMockExamIds, ['mock']);
+});

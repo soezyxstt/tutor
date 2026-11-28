@@ -29,7 +29,7 @@ export function TutorTopbar({
   courseTitle: string;
   sectionLabel: string;
   onOpenMobileMenu: () => void;
-  onOpenSearch: () => void;
+  onOpenSearch?: () => void;
 }) {
   const sidebarCollapsed = useTutorStore((s) => s.sidebarCollapsed);
   const { t } = useLanguage();
@@ -86,7 +86,7 @@ export function TutorTopbar({
       </div>
 
       <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
-        <Button
+        {onOpenSearch && <Button
           variant="icon"
           size="icon"
           aria-label={t("Cari materi atau soal", "Search lessons or problems")}
@@ -94,7 +94,7 @@ export function TutorTopbar({
           onClick={onOpenSearch}
         >
           <Search className="size-4" />
-        </Button>
+        </Button>}
 
         <Popover>
           <PopoverTrigger asChild>
