@@ -14,3 +14,5 @@ registerSimulation('kindin-window-linkage', () => import('./window-linkage'));
 registerSimulation('kindin-uts1-fbd', () => import('../content/uts1-fbd'));
 registerSimulation('kindin-uts2-fbd', () => import('../content/uts2-fbd'));
 registerSimulation('kindin-uas-fbd', () => import('../content/uas-diagram'));
+registerSimulation('kindin-legacy1-fbd', () => import('../content/legacy1-fbd'));
+registerSimulation('kindin-legacy2-fbd', () => import('../content/legacy2-fbd'));

@@ -55,7 +55,7 @@ export default function WindowLinkage({params,contextState,setContextState,spec}
   const view=contextState?.view==='2d'||!gpu?'2d':'3d';
   const p=windowPose(params.angle??55), title=spec?.title??t('Engsel jendela','Window linkage');
   const ink=resolveColor('var(--foreground)');
-  const tagOffset=[[0,.14],[-.16,0],[-.12,.08],[.16,0],[.15,0]];
+  const tagOffset=[[0,.14],[-.16,0],[-.10,-.09],[.30,.03],[.26,0]];
   return <div className="space-y-2">
     {gpu&&<div role="group" aria-label={t('Tampilan mekanisme','Mechanism view')} className="flex gap-1">
       {(['3d','2d'] as const).map(mode=><AgentButton key={mode} size="xs" variant={view===mode?'secondary':'ghost'} aria-label={title+': '+mode.toUpperCase()} aria-pressed={view===mode} onClick={()=>setContextState?.({view:mode})}>{mode.toUpperCase()}</AgentButton>)}

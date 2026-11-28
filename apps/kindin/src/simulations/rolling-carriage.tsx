@@ -23,7 +23,7 @@ function AxialWheel({r, depth, color, hub}: {r: number; depth: number; color: st
   </>;
 }
 
-function Mechanism({clock,wake,ink,accent,metal}: {clock:Clock; wake:Wake; ink:string; accent:string; metal:string}) {
+function Mechanism({clock,wake,ink,accent,metal,floor,mark}: {clock:Clock; wake:Wake; ink:string; accent:string; metal:string; floor:string; mark:string}) {
   const cylinder=useRef<Group>(null), cart=useRef<Group>(null), rim=useRef<Group>(null);
   const wheels=useRef<(Group|null)[]>([]);
   const invalidate=useThree(s=>s.invalidate);
@@ -36,7 +36,7 @@ function Mechanism({clock,wake,ink,accent,metal}: {clock:Clock; wake:Wake; ink:s
     wheels.current.forEach(w=>{if(w)w.rotation.z=-s.xB/wheelRadius;});
   });
   return <>
-    <mesh position={[0,-.013,0]}><boxGeometry args={[2.45,.025,.67]}/><meshStandardMaterial color={metal} roughness={1}/></mesh>
+    <mesh position={[0,-.013,0]}><boxGeometry args={[2.45,.025,.67]}/><meshStandardMaterial color={floor} roughness={1}/></mesh>
     {Array.from({length:23},(_,i)=><mesh key={i} position={[(i-11)*.1,.002,.3]}><boxGeometry args={[.003,.004,i%5===1?.05:.024]}/><meshBasicMaterial color={ink}/></mesh>)}
     <group ref={cart} position={[originB,0,0]}>
       <mesh position={[0,deck-.025,0]}><boxGeometry args={[1.04,.05,.55]}/><meshStandardMaterial color={metal} roughness={.6}/></mesh>
@@ -45,7 +45,7 @@ function Mechanism({clock,wake,ink,accent,metal}: {clock:Clock; wake:Wake; ink:s
       </group>))}
     </group>
     <group ref={cylinder} position={[originA,deck+radius,0]}>
-      <group ref={rim}><AxialWheel r={radius} depth={.35} color={accent} hub={ink}/></group>
+      <group ref={rim}><AxialWheel r={radius} depth={.35} color={accent} hub={mark}/></group>
       <group position={[0,0,.19]}>
         <mesh position={[.16,0,0]} rotation={[0,0,-Math.PI/2]}><cylinderGeometry args={[.007,.007,.32,12]}/><meshStandardMaterial color={ink}/></mesh>
         <mesh position={[.34,0,0]} rotation={[0,0,-Math.PI/2]}><coneGeometry args={[.025,.06,14]}/><meshStandardMaterial color={ink}/></mesh>
@@ -124,13 +124,13 @@ export default function RollingCarriage({playing,resetSignal,setPlaying,contextS
     };raf=requestAnimationFrame(tick);
     return ()=>cancelAnimationFrame(raf);
   },[playing,resetSignal]);
-  const ink=resolveColor('var(--foreground)'),metal=resolveColor('var(--border)'),accent=resolveColor('var(--primary)');
+  const ink=resolveColor('var(--foreground)'),metal=resolveColor('var(--muted-foreground)'),floor=resolveColor('var(--border)'),mark=resolveColor('var(--primary-foreground)'),accent=resolveColor('var(--primary)');
   return <div className="space-y-3">
     {gpu&&<div role="group" aria-label={t('Tampilan mekanisme','Mechanism view')} className="flex gap-1">
       {(['3d','2d'] as const).map(mode=><AgentButton key={mode} size="xs" variant={view===mode?'secondary':'ghost'} aria-pressed={view===mode} aria-label={label+': '+mode.toUpperCase()} onClick={()=>setContextState?.({view:mode})}>{mode.toUpperCase()}</AgentButton>)}
     </div>}
     {view==='3d'?<SpatialViewport ariaLabel={t('Silinder dan gerobak. Putar kamera dengan tombol panah.','Cylinder and carriage. Orbit with arrow keys.')} className="relative h-52 w-full overflow-hidden rounded-md" fallbackMessage={t('Pilih 2D bila perender 3D tidak tersedia.','Choose 2D if the 3D renderer is unavailable.')} cameraPosition={[1.12,.95,2.15]} fov={40} minDistance={1.3} maxDistance={5.5}>
-      <Mechanism clock={clock} wake={wake} ink={ink} metal={metal} accent={accent}/>
+      <Mechanism clock={clock} wake={wake} ink={ink} metal={metal} accent={accent} floor={floor} mark={mark}/>
     </SpatialViewport>:<svg viewBox="0 0 440 145" className="w-full rounded-md bg-muted/40" role="img" aria-label={t('Tampak samping: titik pada muka silinder menandai sudut putar.','Side view: a spoke on the cylinder marks its rotation.')}>
       <path d="M8 127H432" stroke="var(--foreground)"/>
       {Array.from({length:21},(_,i)=><path key={i} d={`M${12+i*20} 129v${i%5===0?8:4}`} stroke="var(--muted-foreground)"/>)}

@@ -3,9 +3,11 @@ import { introReference, lesson, practice, topics } from './lessons';
 import { uts1Id, uts1En } from './uts1';
 import { uts2Id, uts2En } from './uts2';
 import { uasId, uasEn } from './uas';
+import { legacy1Id, legacy1En } from './legacy1';
+import { legacy2Id, legacy2En } from './legacy2';
 
-const examsID = [...uts1Id, ...uts2Id, ...uasId];
-const examsEN = [...uts1En, ...uts2En, ...uasEn];
+const examsID = [...uts1Id, ...uts2Id, ...uasId, ...legacy1Id, ...legacy2Id];
+const examsEN = [...uts1En, ...uts2En, ...uasEn, ...legacy1En, ...legacy2En];
 const examEN = new Map(examsEN.map((item) => [item.id, item]));
 
 const crank = (l: 0 | 1): SimulationSpec => ({
@@ -30,6 +32,8 @@ const guide = (l: 0 | 1): MaterialItem => ({
 | 2024/25 | 4 problems | 4 problems | A1–A10 and B1–B2 |
 | 2025/26 | 4 problems | 4 problems | Not supplied |
 
+The optional 2023 MS2111 exercises are grouped separately. Midterm 1 question 1 has figures and mirrors the MS2105 window-linkage task. Midterm 2 question 2 is a clearly marked adaptation: its figure is missing, so the geometry and angle convention are stated rather than reconstructed as if they were known. The other questions were not included.
+
 The diagrams are redrawn, not scans. Model assumptions and inconsistencies in question data are stated where they affect the answer. The notes linked below show the original syllabus.`
  : `Mulai dari **Per Bab** untuk belajar satu metode. Pilih **Per Ujian** untuk membuka pembahasan naskah terdahulu. Setiap pembahasan memisahkan model fisik dari hitungannya, dan tautan naskah tetap tersedia.
 
@@ -46,6 +50,8 @@ The diagrams are redrawn, not scans. Model assumptions and inconsistencies in qu
 | 2024/25 | 4 soal | 4 soal | A1–A10 dan B1–B2 |
 | 2025/26 | 4 soal | 4 soal | Tidak tersedia di sumber |
 
+Latihan tambahan MS2111 tahun 2023 ditampilkan terpisah. UTS 1 no. 1 masih memiliki gambar dan sejalan dengan soal engsel jendela MS2105. UTS 2 no. 2 ditandai sebagai adaptasi: karena gambarnya tidak tersedia, geometri dan konvensi sudut dinyatakan sebagai model latihan, bukan dugaan jawaban resmi. Soal lain tidak dimasukkan.
+
 Diagram digambar ulang, bukan salinan pindai. Asumsi model dan ketidakkonsistenan data soal dicatat jika memengaruhi jawaban. Catatan di bawah menautkan silabus asli.`)
     + (l ? '\n\nCourse introduction: ' : '\n\nPengantar mata kuliah: ') + introReference + '.',
 });
@@ -54,6 +60,8 @@ const keysByPaper: Record<string, string[]> = {
   '2025:UTS 1': ['rigid-motion','particle','rigid-motion','mechanism'],
   '2024:UTS 2': ['force','energy','impulse','lagrange'],
   '2025:UTS 2': ['impulse','force','energy','lagrange'],
+  '2023:UTS 1 · MS2111': ['mechanism'],
+  '2023:Adaptasi UTS 2 · MS2111': ['force'],
   '2024:UAS': ['rigid-motion','rigid-motion','rigid-motion','rigid-motion','force','force','energy','impulse','energy','lagrange','force','energy'],
 };
 function assign(bank: ProblemItem[]) {
