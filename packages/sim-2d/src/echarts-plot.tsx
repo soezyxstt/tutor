@@ -105,7 +105,7 @@ export function EngineeringPlot({
           formatter: (entries: unknown) => {
             const rows = (Array.isArray(entries) ? entries : [entries]) as Array<{
               seriesIndex: number;
-              value: number[];
+              value: Array<number | null>;
               axisValue?: number;
             }>;
             const escape = (value: string) =>
@@ -120,10 +120,13 @@ export function EngineeringPlot({
                     "'": '&#39;',
                   })[char]!,
               );
-            const format = (value: number) =>
-              new Intl.NumberFormat(locale === 'id' ? 'id-ID' : 'en-US', {
-                maximumFractionDigits: 4,
-              }).format(value);
+            const numbers = new Intl.NumberFormat(locale === 'id' ? 'id-ID' : 'en-US', {
+              maximumSignificantDigits: 5,
+            });
+            const format = (value: number | null | undefined) =>
+              typeof value === 'number' && Number.isFinite(value)
+                ? numbers.format(value)
+                : locale === 'id' ? 'Tak terdefinisi' : 'Undefined';
             const axis = rows[0]?.axisValue ?? rows[0]?.value[0];
             const axisName = xMath
               ? katex.renderToString(xMath, {

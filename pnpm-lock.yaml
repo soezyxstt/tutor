@@ -336,6 +336,9 @@ importers:
       '@tutor/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      echarts:
+        specifier: ^6.1.0
+        version: 6.1.0
       katex:
         specifier: ^0.16.22
         version: 0.16.47

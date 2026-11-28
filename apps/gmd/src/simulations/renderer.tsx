@@ -7,6 +7,7 @@ import { getScene } from './scenes';
 import { motionDisplay } from './motion-display';
 import { evaluateScene, modelWithControls } from './state';
 
+const FrequencyPanel = React.lazy(() => import('./frequency-panel'));
 
 function format(value:number,places=4){
   if(!Number.isFinite(value))return '∞';
@@ -65,6 +66,7 @@ function MechanicalScene(props:SimulationRendererProps){
   const timeRef=React.useRef(0);
   const chart=contextState?.chart==='frequency'?'frequency':'time';
   const forced=['forced','base','absorber'].includes(scene.motion);
+  const showFrequency=chart==='frequency'&&forced;
   const active=modelWithControls(scene,params);
   const maxAmplitude=spec?.params.find(parameter=>parameter.key==='amplitude')?.max??scene.amplitude;
   const display=motionDisplay(active,params.mode??1,maxAmplitude);
@@ -102,7 +104,7 @@ function MechanicalScene(props:SimulationRendererProps){
         if(running&&timeRef.current<duration){timeRef.current=Math.min(duration,timeRef.current+elapsed*speed);dirty=true;if(timeRef.current>=duration)propsRef.current.setPlaying?.(false);}
         const width=canvas.getBoundingClientRect().width,dpr=Math.min(devicePixelRatio||1,2),wide=width>=640;
         const tall=['incline','pendulum','vertical-beam','rolling-pendulum'].includes(scene.geometry);
-        const panelHeight=tall?205:175,totalHeight=wide?panelHeight+181:panelHeight*2+198;
+        const panelHeight=tall?205:175,totalHeight=showFrequency?(wide?panelHeight+28:panelHeight*2+48):wide?panelHeight+181:panelHeight*2+198;
         if(canvas.width!==Math.round(width*dpr)||canvas.height!==Math.round(totalHeight*dpr)){
           canvas.width=Math.round(width*dpr);canvas.height=Math.round(totalHeight*dpr);canvas.style.height=`${totalHeight}px`;dirty=true;
         }
@@ -115,27 +117,12 @@ function MechanicalScene(props:SimulationRendererProps){
           if(!u.singular){
             const shown={...u,q:u.q*display.gain,q2:u.q2*display.gain,base:u.base*display.gain};
             drawMechanism(ctx,[5,20,wide?width/2-10:width-10,panelHeight],s,shown,colors,labels);
-            drawFbd(ctx,[wide?width/2+5:5,wide?20:panelHeight+40,wide?width/2-10:width-10,panelHeight],s,colors,labels);
           }
-          const plotY=wide?panelHeight+45:panelHeight*2+63,plotH=95,left=52,right=width-14,top=plotY+10,bottom=plotY+plotH;
-          ctx.strokeStyle=colors.line;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(left,top);ctx.lineTo(left,bottom);ctx.lineTo(right,bottom);ctx.stroke();
-          const axisText=(tex:string,x:number,y:number,align:'left'|'center'|'right'='left',verticalAlign:'top'|'middle'|'bottom'='top')=>{labels.push({id:`gmd-${labels.length}`,tex,x,y,align,verticalAlign,fontSize:12,color:colors.muted});};
-          if(chart==='frequency'&&forced){
-            const maxRatio=Math.max(4,propsRef.current.spec?.params.find(parameter=>parameter.key==='ratio')?.max??4),ymax=scene.geometry==='rotors'?5:4;
-            const magnitude=(r:number)=>{
-              const pp={...p,ratio:r},rr=evaluateScene(scene,pp,0);
-              if(scene.values.measurement){const mm=modelWithControls(scene,pp).model;return mm.mass*(mm.omega||0)**2/Math.hypot(mm.stiffness-mm.mass*(mm.omega||0)**2,mm.damping*(mm.omega||0));}
-              if(scene.motion==='base')return rr.amplitude/Math.max(scene.model.base||0,1e-12);
-              if(scene.motion==='absorber')return rr.amplitude/(Math.abs(scene.model.force||1)/scene.model.stiffness);
-              if(scene.values.unbalance)return rr.amplitude/(scene.values.unbalance*(scene.geometry==='beam'?(scene.values.L||1):1)/scene.model.mass);
-              return rr.amplitude/(Math.abs(scene.model.force||1)/scene.model.stiffness);
-            };
-            ctx.strokeStyle=colors.accent;ctx.lineWidth=2;ctx.beginPath();let pen=false;
-            for(let i=1;i<=240;i++){const r=i/240*maxRatio,value=magnitude(r);if(!Number.isFinite(value)||value>ymax){pen=false;continue;}const x=left+r/maxRatio*(right-left),y=bottom-value/ymax*(bottom-top);if(!pen)ctx.moveTo(x,y);else ctx.lineTo(x,y);pen=true;}ctx.stroke();
-            const ratio=p.ratio??1,value=magnitude(ratio);if(Number.isFinite(value)&&value<=ymax){ctx.fillStyle=colors.accent;ctx.beginPath();ctx.arc(left+ratio/maxRatio*(right-left),bottom-value/ymax*(bottom-top),4,0,2*Math.PI);ctx.fill();}
-            const gainLabel=scene.values.measurement?String.raw`\frac{Z}{Y}`:scene.motion==='base'?String.raw`\frac{X}{Y}`:scene.geometry==='rotors'?(scene.values.twoRotors?String.raw`\frac{MX}{2m_ue}`:String.raw`\frac{MX}{m_ue}`):scene.values.unbalance&&scene.angle?String.raw`\frac{I_O\Theta}{mr_1L}`:scene.angle?String.raw`\frac{K_\theta\Theta}{T_0}`:scene.geometry==='pulley'?String.raw`\frac{k_{eq}X}{F_0}`:String.raw`\frac{kX}{F_0}`;
-            axisText(String.raw`r=\frac{\omega}{\omega_n}`,(left+right)/2,bottom+7,'center');axisText(String(maxRatio),right,bottom+7,'right');axisText(String(ymax),left-7,top,'right','middle');axisText('0',left-7,bottom,'right','middle');axisText(gainLabel,left,top-8,'left','bottom');
-          }else{
+          drawFbd(ctx,[wide?width/2+5:5,wide?20:panelHeight+40,wide?width/2-10:width-10,panelHeight],s,colors,labels);
+          if(!showFrequency){
+            const plotY=wide?panelHeight+45:panelHeight*2+63,plotH=95,left=52,right=width-14,top=plotY+10,bottom=plotY+plotH;
+            ctx.strokeStyle=colors.line;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(left,top);ctx.lineTo(left,bottom);ctx.lineTo(right,bottom);ctx.stroke();
+            const axisText=(tex:string,x:number,y:number,align:'left'|'center'|'right'='left',verticalAlign:'top'|'middle'|'bottom'='top')=>{labels.push({id:`gmd-${labels.length}`,tex,x,y,align,verticalAlign,fontSize:12,color:colors.muted});};
             const modal=scene.motion==='modal',envelope=display.envelope,baseline=forced?Math.max(Math.abs(envelope.q),Math.abs(envelope.q2),Math.abs(envelope.base)):Math.max(scene.amplitude,propsRef.current.spec?.params.find(p=>p.key==='amplitude')?.max??scene.amplitude),modalVector=modal&&scene.mass2&&scene.stiffness2?symmetricModes(scene.mass2,scene.stiffness2)[Math.round(p.mode??1)-1].vector:null;
             const ymax=modal||phaseComparison?1.15:Number.isFinite(baseline)&&baseline>0?baseline*1.15:1,center=(top+bottom)/2,scale=(bottom-top)/(2*ymax);
             ctx.strokeStyle=colors.line;ctx.beginPath();ctx.moveTo(left,center);ctx.lineTo(right,center);ctx.stroke();
@@ -163,7 +150,7 @@ function MechanicalScene(props:SimulationRendererProps){
       frame=requestAnimationFrame(tick);
     };frame=requestAnimationFrame(tick);
     return()=>{cancelAnimationFrame(frame);observer.disconnect();intersection.disconnect();mutation.disconnect();mathLayerRef.current?.clear();};
-  },[scene,chart,duration,speed,t,qName,qUnit,forced,angular,mixed,phaseComparison]);
+  },[scene,showFrequency,duration,speed,t,qName,qUnit,forced,angular,mixed,phaseComparison]);
 
   return <div className="space-y-2">
     <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
@@ -179,7 +166,7 @@ function MechanicalScene(props:SimulationRendererProps){
       <AgentButton size="xs" variant={chart==='frequency'?'secondary':'ghost'} aria-label={`${spec?.title}: ${t('Tampilkan kurva frekuensi','Show frequency curve')}`} aria-pressed={chart==='frequency'} onClick={()=>setContextState?.({chart:'frequency'})}>{t('Kurva frekuensi','Frequency curve')}</AgentButton>
     </div>}
     <div className="relative">
-      <canvas ref={canvasRef} className="block w-full" style={{height:548}} aria-label={t('Gerak sistem, diagram benda bebas D’Alembert, dan grafik respons tersinkron.','System motion, D’Alembert free-body diagrams, and synchronized response graph.')} />
+      <canvas ref={canvasRef} className="block w-full" style={{height:showFrequency?398:548}} aria-label={showFrequency?t('Gerak sistem dan diagram benda bebas D’Alembert.','System motion and D’Alembert free-body diagrams.'):t('Gerak sistem, diagram benda bebas D’Alembert, dan grafik respons tersinkron.','System motion, D’Alembert free-body diagrams, and synchronized response graph.')} />
       <DiagramMathLayer ref={mathLayerRef} ariaLabel={t('Notasi pada diagram dan grafik','Diagram and graph notation')}/>
     </div>
     <div ref={readoutRef} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-xs leading-relaxed tabular-nums text-foreground" aria-live="off">
@@ -187,11 +174,15 @@ function MechanicalScene(props:SimulationRendererProps){
       <span className="inline-flex items-baseline gap-1"><MathExpression latex={`${qName}=`}/><span data-value="q">0</span><MathExpression latex={String.raw`\mathrm{${qUnit}}`}/></span>
       {!!scene.values.measurement&&<span className="inline-flex items-baseline gap-1"><MathExpression latex="z="/><span data-value="relative">0</span><MathExpression latex={String.raw`\mathrm{m}`}/></span>}
       {(scene.motion==='modal'||scene.motion==='absorber')&&<span className="inline-flex items-baseline gap-1"><MathExpression latex={`${scene.geometry==='torsion'?String.raw`\theta_2`:mixed?String.raw`\theta`:'x_2'}=`}/><span data-value="q2">0</span><MathExpression latex={String.raw`\mathrm{${scene.geometry==='torsion'||mixed?'rad':'m'}}`}/></span>}
-      {forced&&<><span className="inline-flex items-baseline gap-1">{t('Amplitudo','Amplitude')} <span data-value="amplitude">0</span><MathExpression latex={String.raw`\mathrm{${qUnit}}`}/></span><span className="inline-flex items-baseline gap-1"><MathExpression latex={String.raw`\varphi=`}/><span data-value="phase">0</span><MathExpression latex={String.raw`{}^\circ`}/></span></>}
+      {forced&&!showFrequency&&<><span className="inline-flex items-baseline gap-1">{t('Amplitudo','Amplitude')} <span data-value="amplitude">0</span><MathExpression latex={String.raw`\mathrm{${qUnit}}`}/></span><span className="inline-flex items-baseline gap-1"><MathExpression latex={String.raw`\varphi=`}/><span data-value="phase">0</span><MathExpression latex={String.raw`{}^\circ`}/></span></>}
     </div>
     <p ref={noticeRef} className="min-h-0 text-xs leading-relaxed text-destructive" />
+    {showFrequency&&<React.Suspense fallback={<p className="text-xs text-muted-foreground">{t('Memuat kurva frekuensi…','Loading frequency curves…')}</p>}>
+      <FrequencyPanel scene={scene} params={params} minRatio={spec?.params.find(parameter=>parameter.key==='ratio')?.min??.1}
+        maxRatio={Math.max(4,spec?.params.find(parameter=>parameter.key==='ratio')?.max??4)} title={spec?.title??t(...scene.title)} setParam={props.setParam}/>
+    </React.Suspense>}
     <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs">{scene.legend.map((latex)=><MathExpression key={latex} latex={latex}/>)}</div>
     <div className="space-y-1 text-sm">{scene.equation.map((latex)=><MathExpression key={latex} latex={latex} display />)}</div>
-    <p className="text-xs leading-relaxed text-muted-foreground">{t(...scene.note)} {t('Geometri gerak memakai pendekatan simpangan kecil. Panah benda bebas menunjukkan arah acuan.','Motion geometry uses the small-displacement approximation. Free-body arrows show reference directions.')}{incrementalFbd?` ${t('FBD menampilkan gaya dinamik dalam bidang getar. Gaya tetap yang saling menyeimbangkan sudah dikurangkan melalui neraca statik.','The FBD shows dynamic forces in the vibration plane. Constant forces that balance each other have been removed through static equilibrium.')}`:''}{forced?` ${t('Skala gerak dan sumbu respons waktu tetap selama pemutaran, lalu menyesuaikan saat parameter berubah.','Motion scale and time-response axes stay fixed during playback and adjust when parameters change.')}`:''}{chart==='frequency'?` ${t('Puncak kurva frekuensi di atas sumbu tidak ditampilkan; angka amplitudo tetap utuh.','Frequency-curve peaks above the axis are omitted; the amplitude readout remains exact.')}`:''}{mode&&!positiveFrequency?` ${t('Mode nol tidak berosilasi.','The zero mode does not oscillate.')}`:''}</p>
+    <p className="text-xs leading-relaxed text-muted-foreground">{t(...scene.note)} {t('Geometri gerak memakai pendekatan simpangan kecil. Panah benda bebas menunjukkan arah acuan.','Motion geometry uses the small-displacement approximation. Free-body arrows show reference directions.')}{incrementalFbd?` ${t('FBD menampilkan gaya dinamik dalam bidang getar. Gaya tetap yang saling menyeimbangkan sudah dikurangkan melalui neraca statik.','The FBD shows dynamic forces in the vibration plane. Constant forces that balance each other have been removed through static equilibrium.')}`:''}{forced?` ${t('Skala gerak dan sumbu respons waktu tetap selama pemutaran, lalu menyesuaikan saat parameter berubah.','Motion scale and time-response axes stay fixed during playback and adjust when parameters change.')}`:''}{mode&&!positiveFrequency?` ${t('Mode nol tidak berosilasi.','The zero mode does not oscillate.')}`:''}</p>
   </div>;
 }
