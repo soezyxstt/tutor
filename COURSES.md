@@ -21,6 +21,8 @@ Semua mata kuliah memakai UI dan Tutor AI bersama dari `@tutor/core` dan `@tutor
 | `gmd` | `MS3104` | Getaran Mekanik Dasar | `https://gmd.tutor.adihnursyam.com` | `tutor-gmd` | `.github/workflows/deploy-gmd.yml` | Aktif | 10 bab, 10 materi dan panduan belajar, 38 unit konsep, 10 set latihan (30 soal konsep, 10 tugas terpandu, 10 esai), 25 soal ujian dengan 127 langkah dan 36 visual, 8 set UTS 1/UTS 2/UAS 2023 sampai 2025; UAS 2023 tidak tersedia di sumber. Seluruh 46 bagian tersedia dalam bahasa Indonesia dan Inggris; naskah ujian mempertahankan bahasa aslinya. |
 | `heat-transfer` | `MS3103` | Perpindahan Panas dan Massa | `https://heat-transfer.tutor.adihnursyam.com` | `tutor-heat-transfer` | `.github/workflows/deploy-heat-transfer.yml` | Aktif | 16 bab dan panduan, 16 set latihan, 136 pembahasan ujian (120 pilihan ganda dan 16 esai) UP-1 sampai UP-4 2024/2025; 5 paket mock-up UP-3 dan 2 paket UP-4/UAS, 12 pembahasan esai mock, 3 lab interaktif. Bahasa Indonesia dan Inggris. |
 
+| `alpd` | `WF2102` | Aljabar Linear dan Persamaan Diferensial | `https://alpd.tutor.adihnursyam.com` | `tutor-alpd` | `.github/workflows/deploy-alpd.yml` | Siap review | 8 bab dan panduan, 14 unit konsep, 8 set latihan (16 soal konsep, 8 tugas terbimbing, 8 esai), 15 soal ujian terpilih dengan 43 langkah (2023 sampai 2025), 3 lab interaktif dan 1 grafik sumber pada 6 bagian. Indonesia dan Inggris lengkap; soal ekuivalen mencantumkan mata kuliah asal dan Kurikulum 2019. |
+
 ## Infrastruktur & Secret Bersama
 
 - **Hosting**: Cloudflare Workers dengan Static Assets (`./dist`) + API route `/api/ai` (`@tutor/core/worker`).
