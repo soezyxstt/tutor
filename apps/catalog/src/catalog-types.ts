@@ -1,5 +1,5 @@
 export type CatalogLocale = 'id' | 'en';
-export type CatalogFilter = 'all' | 'materials' | 'practices' | 'problems';
+export type CatalogFilter = 'all' | 'materials' | 'practices' | 'problems' | 'mockExams';
 
 export interface CatalogCourse {
   slug: string;
@@ -8,7 +8,7 @@ export interface CatalogCourse {
   sourceLanguage: CatalogLocale;
   status: 'published' | 'showcase';
   order: number;
-  counts: { modules: number; materials: number; practices: number; problems: number };
+  counts: { modules: number; materials: number; practices: number; problems: number; mockExams?: number };
   locales: Record<CatalogLocale, {
     title: string;
     subtitle: string;
@@ -16,6 +16,8 @@ export interface CatalogCourse {
     status: 'source' | 'complete' | 'partial' | 'unavailable';
     translatedItems: number;
     totalItems: number;
+    translatedMockExams?: number;
+    totalMockExams?: number;
   }>;
   exams: { term: string; year: number; problems: number }[];
 }

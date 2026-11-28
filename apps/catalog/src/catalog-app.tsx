@@ -1,5 +1,5 @@
 import { useDeferredValue, useEffect, useMemo, useState } from 'react';
-import { ArrowUpRight, BookOpen, CheckCheck, FileText, Search, SearchX, X } from 'lucide-react';
+import { ArrowUpRight, BookOpen, CheckCheck, ClipboardList, FileText, Search, SearchX, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { CatalogShell, languageHref, useLanguage } from '@tutor/core/catalog';
 import { Button, Input, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@tutor/ui';
@@ -19,7 +19,8 @@ function CourseRow({ course }: { course: CatalogCourse }) {
     { key: 'materials' as const, icon: BookOpen, label: t('materi', course.counts.materials === 1 ? 'material' : 'materials') },
     { key: 'practices' as const, icon: CheckCheck, label: t('latihan', course.counts.practices === 1 ? 'practice set' : 'practice sets') },
     { key: 'problems' as const, icon: FileText, label: t('pembahasan', course.counts.problems === 1 ? 'worked solution' : 'worked solutions') },
-  ].filter(({ key }) => course.counts[key] > 0);
+    { key: 'mockExams' as const, icon: ClipboardList, label: t('paket mock-up', course.counts.mockExams === 1 ? 'mock exam' : 'mock exams') },
+  ].filter(({ key }) => (course.counts[key] ?? 0) > 0);
 
   return (
     <motion.li layout="position" initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
@@ -80,12 +81,13 @@ export function CatalogApp() {
     { value: 'materials', label: t('Materi', 'Materials') },
     { value: 'practices', label: t('Latihan', 'Practice') },
     { value: 'problems', label: t('Pembahasan soal', 'Worked solutions') },
-  ].filter(({ value }) => value === 'all' || courses.some((course) => course.counts[value as Exclude<CatalogFilter, 'all'>] > 0)) as { value: CatalogFilter; label: string }[];
+    { value: 'mockExams', label: t('Mock-up ujian', 'Mock exams') },
+  ].filter(({ value }) => value === 'all' || courses.some((course) => (course.counts[value as Exclude<CatalogFilter, 'all'>] ?? 0) > 0)) as { value: CatalogFilter; label: string }[];
 
   const results = useMemo(() => {
     const query = deferredSearch.trim().toLocaleLowerCase(locale);
     return courses.filter((course) => {
-      if (filter !== 'all' && course.counts[filter] === 0) return false;
+      if (filter !== 'all' && (course.counts[filter] ?? 0) === 0) return false;
       if (!query) return true;
       const text = [course.code, course.slug,
         ...Object.values(course.locales).flatMap((data) => [data.title, data.subtitle, ...data.modules.map((module) => module.title)]),

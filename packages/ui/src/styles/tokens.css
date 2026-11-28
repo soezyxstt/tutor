@@ -477,6 +477,20 @@
   letter-spacing: normal;
 }
 
+/* A diagram's viewBox controls label scale. Reading-size utilities must not
+   replace the font size supplied by SvgMathLabel or add prose scrollbars. */
+[data-diagram-math="svg"] .tutor-math {
+  font-size: inherit;
+}
+
+[data-diagram-math="svg"] .tutor-math .katex:not(.katex-display > .katex) {
+  display: inline-block;
+  max-width: none;
+  padding-block: 0;
+  white-space: nowrap;
+  overflow: visible;
+}
+
 /* Subtle custom scrollbars */
 ::-webkit-scrollbar {
   width: 6px;

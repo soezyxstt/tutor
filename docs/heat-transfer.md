@@ -1,0 +1,67 @@
+# Heat Transfer (MS3103)
+
+The course lives in `apps/heat-transfer` and uses the shared Tutor app. Its new domain is `heat-transfer.tutor.adihnursyam.com`; the previous Perpan site remains a source for the imported UP3 mock bank.
+
+## Sources and coverage
+
+- [Lecture folder](https://drive.google.com/drive/folders/1idHNUWU1Ab8qKmtFLB0dvlQ1Fq_tWt6R): 16 unique slide sets, plus a duplicate of set 16 and a separate problem sheet for set 03. File suffixes identify source files; a slide's printed module number can differ.
+- [Exam folder](https://drive.google.com/drive/folders/1D_ghZ_gMZo8P6lR0bOLjwq7hufkUnEUI): 2024/2025 and 2025/2026 papers. Course grouping uses the academic-year starting year, consistent with the previous bank.
+- [Previous UP3 mocks](https://perpan.tutor.adihnursyam.com/mock-up3): imported from the user's preserved Perpan site archive. The live site returned a network denial during preparation, so the archive supplied the content. The new app does not import the old site's layout or scripts.
+- Formula references link to the lecture file and PDF page or to the supplied *Fundamentals of Heat and Mass Transfer*, 7th edition. References distinguish PDF pages from printed pages when they differ.
+
+The course has 16 topic chapters, 16 main lessons, a start guide, 16 practice sets, and 136 historical worked questions. Each practice set includes two model-choice questions, a guided correction, and an essay with hints and a rubric. Chapters follow the slide sets: modes/balances, conduction equation, steady conduction, insulation/fins, two-dimensional conduction, transient conduction, multidimensional/semi-infinite conduction, convection foundations, external flow, internal flow, free convection, boiling/condensation, heat exchangers, spectral radiation, radiation exchange, and mass transfer.
+
+| Paper group | Multiple choice | Essays |
+| --- | ---: | ---: |
+| 2024 UP-1 | 38 | 2 |
+| 2024 UP-2 | 42 | 2 |
+| 2024 UP-3 | 0 | 2 |
+| 2024 UP-4 / UAS | 0 | 2 |
+| 2025 UP-1 | 0 | 2 |
+| 2025 UP-2 | 40 | 2 |
+| 2025 UP-3 | 0 | 2 |
+| 2025 UP-4 / UAS | 0 | 2 |
+| **Total** | **120** | **16** |
+
+Historical statements are clear summaries with original paper links and page locators; they are not labelled verbatim transcriptions. Original numbering is retained, including MC sheets beginning at question 5. Questions allowing several true options remain worked analyses of all options rather than being converted to single-answer quizzes. Handwritten student responses are not official keys. Preparation PDFs are linked as supplements; their nested links do not imply additional papers were fully imported.
+
+## Mock blueprint
+
+UP-4 and UAS are aliases for the same stage. The shared mock contract and authoring instructions are in [mock-exams.md](mock-exams.md).
+
+| Pack | Questions | Time | Basis |
+| --- | --- | ---: | --- |
+| UP-3 multiple choice | 40 | 60 min | Existing Perpan questions, answer keys and explanations |
+| UP-3 essays A | Natural convection; exchanger design | 60 min | Existing essays 01 and 07 |
+| UP-3 essays B | Boiling; film condensation | 60 min | Existing essays 03 and 05 |
+| UP-3 essays C | Plate orientation; effectiveness–NTU | 60 min | Existing essays 02 and 08 |
+| UP-3 essays D | Heater limit; condenser tube arrangement | 60 min | Existing essays 04 and 06 |
+| UP-4 / UAS A | Concentric-cylinder radiation; transient carburizing | 60 min | 2024 pattern: two 30-minute essays, 50 points each |
+| UP-4 / UAS B | Spectral/enclosure radiation; diffusion with reaction | 70 min | 2025 pattern: 40 + 30 minutes, 60 + 40 points |
+
+Both new UAS packs use new numerical data and explicit model conditions. Pack A tests the radiation network, area basis, erf/erfc inversion, mass-fraction basis and depth/time scaling. Pack B tests band emission, reciprocity, radiosity, conservation, wall boundary conditions, and finite reaction resistance. The prompts supply the required properties, view factors and lookup values. Each essay has a complete worked solution and a 100%-weight reasoning rubric. These are practice papers, not official papers or forecasts.
+
+The formula sheet stays available throughout each attempt. The UI saves local answers and flags, uses an absolute deadline, and opens feedback after submit or expiry. Choice scoring is automatic; essay review uses the rubric without inventing a numeric grade. Mock essay solutions do not appear in ordinary study navigation and their direct URLs stay guarded until an associated attempt is complete.
+
+## Source issues retained in the teaching
+
+- The 2024 coated-wire question omits metal conductivity. The interface temperature can be calculated, but the maximum temperature retains the unknown conductivity.
+- The 2024 ammonia sheet lacks enough reliable property data for an unconditional boiling answer. The solution keeps the dependence on missing properties explicit.
+- The 2025 brick's smaller Fourier number is about 0.126. The full series is used to check the center temperature; the common one-term shortcut is outside its usual range for that direction.
+- The 2025 free-convection question asks for a laminar estimate although its Rayleigh number is about \(1.8\times10^{12}\). The formal requested estimate is distinguished from a valid prediction, and the boiling condition is discussed.
+- The 2025 UAS spectrum prints millimetres while its table uses micrometre-kelvin. The solution names the micrometre interpretation. Reflectivity alone also does not determine the wall's thermal state; cold-wall and reradiating cases need distinct conditions.
+- The 2025 diffusion sheet prints a dimensionally invalid diffusivity unit. The solution states the correction to square metres per second and the condition required by the linear diffusion model.
+
+The new mocks remove these missing inputs while retaining the source questions' reasoning and workload.
+
+## Visuals and numerical checks
+
+Source schematics use the shared math-label renderer, theme colors and static playback mode. The concentric-cylinder and wire problems include their resistance networks. Three material labs use the shared simulation controls:
+
+- Steady wall conduction: conductivity, thickness, temperature difference, signed heat flux and linear temperature profile.
+- Lumped transient response: exact exponential solution, Biot validity check, Play/Pause/Reset and a time slider. One playback second represents 60 physical seconds; the interval ends at 1800 seconds.
+- Two diffuse gray plates: temperature and emissivity controls, signed net flux, equilibrium and blackbody limits.
+
+Independent calculations checked the eight imported UP3 essays and four new UAS essays. Representative UAS results are 44.7045 W/m for the initial cylinder case, 3.14869 h for the carburizing target, 948.31294 W for source band emission, 1185.99698 W for the reradiating opening, and 0.001152 mol/(m²·s) for the original film/reaction flux. Doubling the reaction coefficient raises that last flux by 25%.
+
+The course test checks historical coverage after chapter grouping, pack structure, all ID/EN math strings, and physical limits of the lab models. Shared tests check timer persistence, scoring, language invariants, guarded solution routes, cross-tab retakes and review when browser storage fails. Run the repository gates before release: `pnpm validate`, `pnpm typecheck`, `pnpm test`, and `pnpm build`.

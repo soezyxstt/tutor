@@ -1,0 +1,8 @@
+@layer ui-sdk;
+@import 'tailwindcss';
+@import 'katex/dist/katex.min.css';
+@import '@tutor/ui/styles.css';
+
+@source '../../../packages/ui/src';
+@source '../../../packages/core/src';
+@source './';
