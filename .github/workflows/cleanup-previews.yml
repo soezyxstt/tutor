@@ -1,0 +1,87 @@
+name: Clean merged PR previews
+
+on:
+  pull_request_target:
+    types: [closed]
+    branches: [main, staging]
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/cleanup-previews.yml'
+      - 'scripts/cleanup-course-previews.mjs'
+  schedule:
+    - cron: '17 19 * * *'
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: 'Merged PR number (leave blank to clean all obsolete previews)'
+        type: string
+        required: false
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  plan:
+    if: >-
+      github.repository == 'soezyxstt/tutor' &&
+      ((github.event_name == 'pull_request_target' &&
+        github.event.pull_request.merged == true &&
+        github.event.pull_request.head.repo.full_name == github.repository) ||
+       (github.event_name != 'pull_request_target' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      count: ${{ steps.plan.outputs.count }}
+      sha: ${{ steps.plan.outputs.sha }}
+    steps:
+      # Never check out or execute the PR head in this privileged event.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request_target' && github.event.pull_request.base.ref == 'staging' && 'refs/heads/staging' || 'refs/heads/main' }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Discover only merged PR previews
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_DEPLOY_PAGES_TOKEN }}
+          PR_NUMBER: ${{ github.event_name == 'pull_request_target' && github.event.pull_request.number || inputs.pr_number || '' }}
+        run: |
+          node scripts/cleanup-course-previews.mjs plan
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  cleanup:
+    needs: plan
+    if: needs.plan.outputs.count != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    # Match the per-course deployment lock. Do not delete during a deploy.
+    concurrency:
+      group: deploy-tutor-${{ matrix.slug }}-${{ matrix.pr }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.plan.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Remove isolated preview Worker
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_DEPLOY_PAGES_TOKEN }}
+          COURSE_SLUG: ${{ matrix.slug }}
+          PR_NUMBER: ${{ matrix.pr }}
+        run: node scripts/cleanup-course-previews.mjs clean "$COURSE_SLUG" "$PR_NUMBER"
