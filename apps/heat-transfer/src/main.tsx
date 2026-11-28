@@ -8,13 +8,17 @@ import '@fontsource/jetbrains-mono/500.css';
 import './styles.css';
 import { TutorApp, registerSimulation } from '@tutor/core';
 import { course } from './content/course';
+import { applyLegacyHeatLink } from './legacy-links';
 
 registerSimulation('heat-transfer-diagram', () => import('./simulations/heat-transfer-diagram'));
 registerSimulation('heat-transfer-lab', () => import('./simulations/thermal-lab'));
 registerSimulation('heat-transfer-uas-diagram', () => import('./simulations/uas-diagram'));
+registerSimulation('heat-transfer-spatial', () => import('./simulations/thermal-spatial'));
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <TutorApp course={course} />
-  </StrictMode>
-);
+if (!applyLegacyHeatLink(course)) {
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <TutorApp course={course} />
+    </StrictMode>
+  );
+}

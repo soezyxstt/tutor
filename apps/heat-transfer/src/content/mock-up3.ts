@@ -12,7 +12,7 @@ export const up3Solutions: ProblemItem[] = [
     "title": "Pelat vertikal dan batas laminar",
     "source": "Mock-up UP3 · Esai 1",
     "sourceDetails": {
-      "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+      "url": "https://perpan.pages.dev/mock-up3",
       "file": "Mock UP3 Perpan · es01",
       "pages": [],
       "original": "Satu muka pelat vertikal setinggi $0{,}40\\,\\mathrm m$ dan selebar $0{,}30\\,\\mathrm m$ berada pada suhu seragam $60\\,^{\\circ}\\mathrm C$. Udara sekitar diam pada $20\\,^{\\circ}\\mathrm C$. Muka belakang dan semua tepi terinsulasi. Abaikan radiasi. Gunakan sifat udara tetap yang disediakan. Untuk pelat awal, gunakan korelasi laminar Churchill dan Chu. Saat tinggi menjadi $0{,}80\\,\\mathrm m$, periksa kembali rezim dan gunakan korelasi seluruh rentang bila perlu. Semua angka merupakan data latihan sintetis.\n\n### Data soal\n\n- $L$ = 0,40 m. Tinggi awal pelat.\n- $W$ = 0,30 m. Lebar pelat.\n- $T_s$ = 60 °C. Suhu muka yang terkena udara.\n- $T_\\infty$ = 20 °C. Suhu udara jauh dari pelat.\n- $k$ = 0,0273 W/(m K). Konduktivitas udara pada suhu film.\n- $\\nu$ = 1,70 × 10⁻⁵ m²/s. Viskositas kinematik.\n- $\\alpha$ = 2,40 × 10⁻⁵ m²/s. Difusivitas termal.\n- $\\beta$ = 1/313,15 K⁻¹. Koefisien muai volume, gas ideal.\n- $g$ = 9,81 m/s². Percepatan gravitasi.\n\n### Yang perlu dikerjakan\n\n**a.** Hitung suhu film, $Pr$, dan $Ra_L$. Tentukan apakah korelasi laminar sesuai. (20 poin)\n\n**b.** Hitung $\\overline{Nu}_L$, $\\overline h$, dan kalor dari pelat awal. (35 poin)\n\n**c.** Tinggi pelat menjadi $0{,}80\\,\\mathrm m$, sedangkan lebar dan suhu tetap. Hitung kembali Rayleigh dan kalor dengan korelasi yang sesuai. (30 poin)\n\n**d.** Tentukan tinggi yang memberi $Ra_L=10^9$. Jelaskan mengapa memakai $\\overline h$ awal untuk semua tinggi dapat menyesatkan. (15 poin)",
@@ -73,7 +73,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES01",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Tentukan panjang dan suhu acuan"
           },
           {
@@ -90,7 +90,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES01",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Periksa rezim sebelum memilih korelasi"
           },
           {
@@ -112,7 +112,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES01",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Hitung koefisien dan kalor pelat awal"
           },
           {
@@ -129,7 +129,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES01",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Tinggi baru memerlukan pemeriksaan baru"
           },
           {
@@ -146,7 +146,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES01",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Cari tinggi batas dan tafsirkan hasil"
           },
           {
@@ -167,7 +167,7 @@ export const up3Solutions: ProblemItem[] = [
     "title": "Dua muka pelat horizontal",
     "source": "Mock-up UP3 · Esai 2",
     "sourceDetails": {
-      "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+      "url": "https://perpan.pages.dev/mock-up3",
       "file": "Mock UP3 Perpan · es02",
       "pages": [],
       "original": "Pelat tipis horizontal berukuran $0{,}40\\times0{,}40\\,\\mathrm m$ memiliki suhu seragam $70\\,^{\\circ}\\mathrm C$. Kedua muka terbuka ke udara diam pada $30\\,^{\\circ}\\mathrm C$. Abaikan tepi, radiasi, dan interaksi aliran antara kedua muka. Gunakan $L_c=A_s/P$ untuk masing-masing muka. Korelasi muka atas pelat panas adalah $\\overline{Nu}=0{,}54Ra^{1/4}$, dan muka bawah adalah $\\overline{Nu}=0{,}52Ra^{1/5}$. Semua angka merupakan data latihan sintetis.\n\n### Data soal\n\n- $a$ = 0,40 m. Panjang sisi persegi.\n- $T_s$ = 70 °C. Suhu pelat.\n- $T_\\infty$ = 30 °C. Suhu udara.\n- $k$ = 0,0280 W/(m K). Konduktivitas pada suhu film 50 °C.\n- $\\nu$ = 1,81 × 10⁻⁵ m²/s. Viskositas kinematik.\n- $\\alpha$ = 2,56 × 10⁻⁵ m²/s. Difusivitas termal.\n- $\\beta$ = 1/323,15 K⁻¹. Koefisien muai volume.\n- $g$ = 9,81 m/s². Percepatan gravitasi.\n\n### Yang perlu dikerjakan\n\n**a.** Hitung luas satu muka, keliling, $L_c$, $Pr$, dan $Ra_{L_c}$. (25 poin)\n\n**b.** Hitung koefisien konveksi serta kalor dari setiap muka. (40 poin)\n\n**c.** Hitung daya pemanas minimum yang menjaga suhu pelat menurut model ini. Berapa persen kalor keluar dari muka atas? (20 poin)\n\n**d.** Jelaskan beda hasil kedua muka dan periksa rentang korelasi. (15 poin)",
@@ -226,7 +226,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES02",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Pisahkan luas perpindahan kalor dari panjang karakteristik"
           },
           {
@@ -243,7 +243,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES02",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Hitung Rayleigh yang sama untuk kedua muka"
           },
           {
@@ -265,7 +265,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES02",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Hitung muka atas"
           },
           {
@@ -282,7 +282,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES02",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Hitung muka bawah"
           },
           {
@@ -299,7 +299,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES02",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Tutup neraca daya dan jelaskan batasnya"
           },
           {
@@ -320,7 +320,7 @@ export const up3Solutions: ProblemItem[] = [
     "title": "Pendidihan nukleat dan fluks kritis",
     "source": "Mock-up UP3 · Esai 3",
     "sourceDetails": {
-      "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+      "url": "https://perpan.pages.dev/mock-up3",
       "file": "Mock UP3 Perpan · es03",
       "pages": [],
       "original": "Muka atas pelat tembaga bersih dan dipoles, berukuran $0{,}15\\times0{,}15\\,\\mathrm m$, memanaskan air jenuh pada 1 atm. Permukaan berada pada $110\\,^{\\circ}\\mathrm C$, dan pendidihan nukleat telah terbentuk. Bagian lain terinsulasi. Gunakan Rohsenow untuk fluks kalor serta korelasi fluks kritis permukaan horizontal besar dengan $C_{CHF}=0{,}149$. Sifat berikut merupakan nilai pembulatan untuk latihan. Abaikan kehilangan kalor ke luar air.\n\n### Data soal\n\n- $A$ = 0,0225 m². Luas muka atas pemanas.\n- $T_s$ = 110 °C. Suhu permukaan.\n- $T_{sat}$ = 100 °C. Air jenuh pada sekitar 1 atm.\n- $\\rho_l$ = 957,9 kg/m³. Massa jenis cairan jenuh.\n- $\\rho_v$ = 0,5956 kg/m³. Massa jenis uap jenuh.\n- $\\mu_l$ = 2,79 × 10⁻⁴ Pa s. Viskositas dinamik cairan.\n- $c_{p,l}$ = 4217 J/(kg K). Kalor jenis cairan.\n- $Pr_l$ = 1,76 . Prandtl cairan.\n- $h_{fg}$ = 2,257 × 10⁶ J/kg. Kalor laten penguapan.\n- $\\sigma$ = 0,0589 N/m. Tegangan permukaan.\n- $C_{s,f}$ = 0,0128 . Pasangan air dan tembaga dipoles, Tabel 10.1.\n- $n$ = 1 . Eksponen Prandtl untuk pasangan tersebut.\n- $C_{CHF}$ = 0,149 . Koefisien permukaan horizontal besar.\n- $g$ = 9,81 m/s². Percepatan gravitasi.\n\n### Yang perlu dikerjakan\n\n**a.** Hitung $\\Delta T_e$, fluks kalor, koefisien pendidihan, dan daya yang masuk ke air. (45 poin)\n\n**b.** Hitung laju penguapan air. (15 poin)\n\n**c.** Hitung fluks kalor kritis dan rasio fluks kerja terhadap fluks kritis. (25 poin)\n\n**d.** Jelaskan mengapa korelasi nukleat tidak boleh diperpanjang tanpa batas saat suhu permukaan meningkat. (15 poin)",
@@ -385,7 +385,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES03",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Tentukan kondisi jenuh dan suhu lebih"
           },
           {
@@ -402,7 +402,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES03",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Pakai korelasi Rohsenow dengan satuan SI"
           },
           {
@@ -424,7 +424,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES03",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Ubah fluks menjadi koefisien dan daya"
           },
           {
@@ -441,7 +441,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES03",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Gunakan kalor laten untuk laju uap"
           },
           {
@@ -458,7 +458,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES03",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Bandingkan dengan fluks kritis"
           },
           {
@@ -479,7 +479,7 @@ export const up3Solutions: ProblemItem[] = [
     "title": "Menentukan suhu pemanas dari daya",
     "source": "Mock-up UP3 · Esai 4",
     "sourceDetails": {
-      "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+      "url": "https://perpan.pages.dev/mock-up3",
       "file": "Mock UP3 Perpan · es04",
       "pages": [],
       "original": "Sebuah pelat tembaga bersih dan dipoles memiliki muka atas aktif $0{,}10\\times0{,}10\\,\\mathrm m$. Pelat memasok daya bersih $800\\,\\mathrm W$ ke air jenuh pada 1 atm dalam pendidihan nukleat. Gunakan sifat dan korelasi yang sama pada data berikut. Untuk latihan desain ini, tetapkan batas operasi sebesar 40% dari perkiraan fluks kritis pelat horizontal besar. Batas 40% adalah kriteria soal, bukan aturan keselamatan umum. Abaikan perubahan sifat dan semua kehilangan kalor.\n\n### Data soal\n\n- $A$ = 0,0100 m². Luas muka atas aktif.\n- $q$ = 800 W. Daya bersih awal.\n- $f_{batas}$ = 0,40 . Fraksi fluks kritis yang ditetapkan dalam soal.\n- $T_{sat}$ = 100 °C. Air jenuh pada sekitar 1 atm.\n- $\\rho_l$ = 957,9 kg/m³. Massa jenis cairan jenuh.\n- $\\rho_v$ = 0,5956 kg/m³. Massa jenis uap jenuh.\n- $\\mu_l$ = 2,79 × 10⁻⁴ Pa s. Viskositas dinamik cairan.\n- $c_{p,l}$ = 4217 J/(kg K). Kalor jenis cairan.\n- $Pr_l$ = 1,76 . Prandtl cairan.\n- $h_{fg}$ = 2,257 × 10⁶ J/kg. Kalor laten penguapan.\n- $\\sigma$ = 0,0589 N/m. Tegangan permukaan.\n- $C_{s,f}$ = 0,0128 . Pasangan air dan tembaga dipoles, Tabel 10.1.\n- $n$ = 1 . Eksponen Prandtl untuk pasangan tersebut.\n- $C_{CHF}$ = 0,149 . Koefisien permukaan horizontal besar.\n- $g$ = 9,81 m/s². Percepatan gravitasi.\n\n### Yang perlu dikerjakan\n\n**a.** Hitung fluks kalor, suhu lebih, suhu permukaan, dan koefisien pendidihan awal. (40 poin)\n\n**b.** Jika daya menjadi 1600 W, hitung suhu permukaan baru dan jelaskan mengapa suhu lebih tidak menjadi dua kali. (25 poin)\n\n**c.** Tentukan daya maksimum menurut kriteria 40% fluks kritis dan suhu permukaan yang diperkirakan Rohsenow pada daya tersebut. (25 poin)\n\n**d.** Sebutkan dua hal yang harus diperiksa sebelum memakai hasil ini untuk pemanas nyata. (10 poin)",
@@ -545,7 +545,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES04",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Hitung fluks dari daya bersih"
           },
           {
@@ -562,7 +562,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES04",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Balik hubungan Rohsenow"
           },
           {
@@ -584,7 +584,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES04",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Bandingkan saat daya menjadi dua kali"
           },
           {
@@ -601,7 +601,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES04",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Terapkan kriteria fluks yang ditentukan soal"
           },
           {
@@ -618,7 +618,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES04",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Periksa makna hasil desain"
           },
           {
@@ -639,7 +639,7 @@ export const up3Solutions: ProblemItem[] = [
     "title": "Pelat kondensor dan batas film tanpa gelombang",
     "source": "Mock-up UP3 · Esai 5",
     "sourceDetails": {
-      "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+      "url": "https://perpan.pages.dev/mock-up3",
       "file": "Mock UP3 Perpan · es05",
       "pages": [],
       "original": "Uap air jenuh murni pada $100^\\circ\\mathrm C$ mengembun pada satu sisi pelat vertikal setinggi $L=0{,}080\\,\\mathrm m$ dan selebar $b=0{,}30\\,\\mathrm m$. Dinding tetap pada $97^\\circ\\mathrm C$. Abaikan geser uap, gas lain, dan tahanan dinding. Nilai sifat cairan di bawah merupakan pendekatan untuk soal ini pada suhu film $98{,}5^\\circ\\mathrm C$; sifat uap dan kalor laten pada $100^\\circ\\mathrm C$. Gunakan model Nusselt dengan kalor laten terkoreksi. Untuk film tanpa gelombang, gunakan batas $Re_\\delta\\le30$.\n\n### Data soal\n\n- $L$ = 0,08 m. Tinggi dari tepi atas.\n- $b$ = 0,3 m. Lebar; hanya satu sisi aktif.\n- $T_{sat}$ = 100 °C. Data latihan yang diberikan.\n- $T_s$ = 97 °C. Data latihan yang diberikan.\n- $\\rho_l$ = 962 kg/m³. Data latihan yang diberikan.\n- $\\rho_v$ = 0,598 kg/m³. Data latihan yang diberikan.\n- $\\mu_l$ = 0,000286 Pa s. Data latihan yang diberikan.\n- $k_l$ = 0,68 W/(m K). Data latihan yang diberikan.\n- $c_{p,l}$ = 4.215 J/(kg K). Data latihan yang diberikan.\n- $h_{fg}$ = 2.257.000 J/kg. Data latihan yang diberikan.\n- $g$ = 9,81 m/s². Data latihan yang diberikan.\n\n### Yang perlu dikerjakan\n\n**a.** Tentukan $h_{fg}^{\\prime}$, koefisien rata-rata, dan laju kalor seluruh sisi aktif. (30 poin)\n\n**b.** Hitung laju kondensat dan $Re_\\delta$. Periksa apakah model tanpa gelombang sesuai. (25 poin)\n\n**c.** Cari koefisien lokal di tepi bawah dan ketebalan film di sana. Gunakan $h_L=3\\bar h_L/4$ dan $\\delta_L=k_l/h_L$. (20 poin)\n\n**d.** Dengan suhu, lebar, dan sifat tetap, tentukan tinggi maksimum agar $Re_\\delta\\le30$. Nilai pula usulan tinggi $0{,}12\\,\\mathrm m$. (25 poin)",
@@ -702,7 +702,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES05",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Tetapkan model dan beda suhu"
           },
           {
@@ -719,7 +719,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES05",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Hitung koefisien rata-rata dan laju kalor"
           },
           {
@@ -741,7 +741,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES05",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Periksa laju kondensat dan jenis film"
           },
           {
@@ -758,7 +758,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES05",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Bedakan nilai lokal dan rata-rata"
           },
           {
@@ -775,7 +775,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES05",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Tentukan batas tinggi dan nilai usulan desain"
           },
           {
@@ -796,7 +796,7 @@ export const up3Solutions: ProblemItem[] = [
     "title": "Menyusun ulang pipa kondensor",
     "source": "Mock-up UP3 · Esai 6",
     "sourceDetails": {
-      "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+      "url": "https://perpan.pages.dev/mock-up3",
       "file": "Mock UP3 Perpan · es06",
       "pages": [],
       "original": "Enam pipa horizontal halus tersusun menjadi satu kolom vertikal. Setiap pipa berdiameter luar $D=0{,}025\\,\\mathrm m$, panjang $\\ell=1{,}20\\,\\mathrm m$, dan bersuhu $80^\\circ\\mathrm C$. Uap air jenuh murni pada $100^\\circ\\mathrm C$ mengembun di luar pipa. Gunakan $C=0{,}729$ untuk pipa tunggal dan korelasi empiris $\\bar h_N=\\bar h_1N^{-1/6}$ untuk rata-rata satu kolom. Abaikan geser uap dan tahanan dinding. Nilai sifat cairan diberikan sebagai pendekatan pada suhu film $90^\\circ\\mathrm C$. Pasokan uap serta pendinginan dinding cukup untuk mempertahankan suhu yang ditetapkan.\n\n### Data soal\n\n- $N$ = 6 pipa. Jumlah dalam satu kolom vertikal.\n- $D$ = 0,025 m. Data latihan yang diberikan.\n- $\\ell$ = 1,2 m. Data latihan yang diberikan.\n- $T_{sat}$ = 100 °C. Data latihan yang diberikan.\n- $T_s$ = 80 °C. Data latihan yang diberikan.\n- $\\rho_l$ = 965,3 kg/m³. Data latihan yang diberikan.\n- $\\rho_v$ = 0,598 kg/m³. Data latihan yang diberikan.\n- $\\mu_l$ = 0,000315 Pa s. Data latihan yang diberikan.\n- $k_l$ = 0,677 W/(m K). Data latihan yang diberikan.\n- $c_{p,l}$ = 4.205 J/(kg K). Data latihan yang diberikan.\n- $h_{fg}$ = 2.257.000 J/kg. Data latihan yang diberikan.\n- $g$ = 9,81 m/s². Data latihan yang diberikan.\n\n### Yang perlu dikerjakan\n\n**a.** Hitung kalor laten terkoreksi serta koefisien pipa teratas dan rata-rata kolom. (30 poin)\n\n**b.** Hitung laju kalor dan laju kondensat seluruh enam pipa. (25 poin)\n\n**c.** Enam pipa disusun menjadi dua kolom terpisah, masing-masing berisi tiga pipa. Tidak ada limpahan kondensat antar-kolom. Hitung laju kalor baru dan persentase peningkatannya. (25 poin)\n\n**d.** Berapa besar kelebihan perkiraan jika semua pipa pada susunan awal dianggap memiliki koefisien pipa tunggal? Jelaskan batas model dan pengaruh udara yang ikut masuk. (20 poin)",
@@ -861,7 +861,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES06",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Pilih korelasi sesuai permukaan yang mengembun"
           },
           {
@@ -878,7 +878,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES06",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Hitung pengaruh kondensat dari pipa atas"
           },
           {
@@ -900,7 +900,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES06",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Hitung kalor dan kondensat total"
           },
           {
@@ -917,7 +917,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES06",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Bandingkan dua kolom yang lebih pendek"
           },
           {
@@ -934,7 +934,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES06",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Nilai kesalahan pendekatan pipa tunggal"
           },
           {
@@ -955,7 +955,7 @@ export const up3Solutions: ProblemItem[] = [
     "title": "Luas penukar kalor dengan tahanan kerak",
     "source": "Mock-up UP3 · Esai 7",
     "sourceDetails": {
-      "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+      "url": "https://perpan.pages.dev/mock-up3",
       "file": "Mock UP3 Perpan · es07",
       "pages": [],
       "original": "Sebuah penukar kalor pelat berlawanan arah mendinginkan minyak dari $120$ ke $70^\\circ\\mathrm C$. Minyak mengalir $0{,}80\\,\\mathrm{kg/s}$ dengan $c_{p,h}=2200\\,\\mathrm{J/(kg\\,K)}$. Air pendingin masuk pada $25^\\circ\\mathrm C$, dengan laju $0{,}60\\,\\mathrm{kg/s}$ dan $c_{p,c}=4180\\,\\mathrm{J/(kg\\,K)}$. Luas acuan kedua sisi sama. Pelat setebal $1{,}0\\,\\mathrm{mm}$ memiliki konduktivitas $16\\,\\mathrm{W/(m\\,K)}$. Semua data koefisien dan tahanan kerak tersedia di bawah. Anggap tunak, kalor jenis tetap, rugi kalor ke lingkungan nol, dan tidak ada perubahan fase. Faktor koreksi untuk susunan ideal ini adalah satu.\n\n### Data soal\n\n- $\\dot m_h$ = 0,8 kg/s. Data latihan yang diberikan.\n- $c_{p,h}$ = 2.200 J/(kg K). Data latihan yang diberikan.\n- $T_{h,i}$ = 120 °C. Data latihan yang diberikan.\n- $T_{h,o}$ = 70 °C. Data latihan yang diberikan.\n- $\\dot m_c$ = 0,6 kg/s. Data latihan yang diberikan.\n- $c_{p,c}$ = 4.180 J/(kg K). Data latihan yang diberikan.\n- $T_{c,i}$ = 25 °C. Data latihan yang diberikan.\n- $h_h$ = 500 W/(m² K). Data latihan yang diberikan.\n- $h_c$ = 1.600 W/(m² K). Data latihan yang diberikan.\n- $\\delta_w$ = 0,001 m. Data latihan yang diberikan.\n- $k_w$ = 16 W/(m K). Data latihan yang diberikan.\n- $R_{f,h}^{\\prime\\prime}$ = 0,0002 m² K/W. Data latihan yang diberikan.\n- $R_{f,c}^{\\prime\\prime}$ = 0,0001 m² K/W. Data latihan yang diberikan.\n\n### Yang perlu dikerjakan\n\n**a.** Tentukan laju kalor, kapasitas panas kedua aliran, dan suhu keluar air. (25 poin)\n\n**b.** Tentukan $U$ dengan dan tanpa kerak. Tunjukkan setiap tahanan pada basis luas yang sama. (25 poin)\n\n**c.** Tentukan LMTD berlawanan arah dan luas yang diperlukan setelah kerak terbentuk. Berapa tambahan luas dibanding kondisi bersih? (30 poin)\n\n**d.** Jika susunan diubah menjadi searah dengan target suhu keluar yang sama, hitung luas yang diperlukan dan nilai apakah target itu masih mungkin. (20 poin)",
@@ -1020,7 +1020,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES07",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Mulai dari neraca energi, bukan dari luas"
           },
           {
@@ -1037,7 +1037,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES07",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Jumlahkan tahanan pada basis luas yang sama"
           },
           {
@@ -1059,7 +1059,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES07",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Pasangkan suhu pada ujung yang benar"
           },
           {
@@ -1076,7 +1076,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES07",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Hitung luas dan tambahan akibat kerak"
           },
           {
@@ -1093,7 +1093,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES07",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Bandingkan susunan searah"
           },
           {
@@ -1114,7 +1114,7 @@ export const up3Solutions: ProblemItem[] = [
     "title": "Menilai alat yang sudah ada dengan NTU",
     "source": "Mock-up UP3 · Esai 8",
     "sourceDetails": {
-      "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+      "url": "https://perpan.pages.dev/mock-up3",
       "file": "Mock UP3 Perpan · es08",
       "pages": [],
       "original": "Sebuah penukar kalor berlawanan arah memiliki luas $A=3{,}00\\,\\mathrm{m^2}$ dan koefisien menyeluruh $U=480\\,\\mathrm{W/(m^2K)}$. Air panas masuk pada $90^\\circ\\mathrm C$ dengan laju $0{,}70\\,\\mathrm{kg/s}$ dan $c_{p,h}=4180\\,\\mathrm{J/(kg\\,K)}$. Minyak dingin masuk pada $25^\\circ\\mathrm C$ dengan laju $1{,}10\\,\\mathrm{kg/s}$ dan $c_{p,c}=2100\\,\\mathrm{J/(kg\\,K)}$. Kedua suhu keluar belum diketahui. Anggap tunak, tidak ada perubahan fase, rugi kalor nol, dan sifat tetap. Untuk evaluasi pembesaran alat, anggap $U$ tidak berubah.\n\n### Data soal\n\n- $A$ = 3 m². Data latihan yang diberikan.\n- $U$ = 480 W/(m² K). Data latihan yang diberikan.\n- $\\dot m_h$ = 0,7 kg/s. Data latihan yang diberikan.\n- $c_{p,h}$ = 4.180 J/(kg K). Data latihan yang diberikan.\n- $T_{h,i}$ = 90 °C. Data latihan yang diberikan.\n- $\\dot m_c$ = 1,1 kg/s. Data latihan yang diberikan.\n- $c_{p,c}$ = 2.100 J/(kg K). Data latihan yang diberikan.\n- $T_{c,i}$ = 25 °C. Data latihan yang diberikan.\n- $T_{c,o,target}$ = 60 °C. Target pada bagian d.\n\n### Yang perlu dikerjakan\n\n**a.** Tentukan $C_{min}$, $C_{max}$, $C_r$, dan NTU. Jelaskan mengapa metode ini sesuai dengan data yang tersedia. (20 poin)\n\n**b.** Hitung efektivitas, laju kalor, dan kedua suhu keluar untuk susunan berlawanan arah. (35 poin)\n\n**c.** Dengan luas dan $U$ sama, hitung laju kalor jika alirannya searah. Bandingkan dengan hasil sebelumnya. (20 poin)\n\n**d.** Minyak diminta keluar pada $60^\\circ\\mathrm C$ dalam susunan berlawanan arah. Tentukan luas baru, lalu periksa suhu keluar air panas dan kemungkinan target secara termal. (25 poin)",
@@ -1175,7 +1175,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES08",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Ubah data aliran menjadi kapasitas panas"
           },
           {
@@ -1192,7 +1192,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES08",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Cari efektivitas yang sesuai susunan"
           },
           {
@@ -1214,7 +1214,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES08",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Kembalikan laju kalor menjadi suhu keluar"
           },
           {
@@ -1231,7 +1231,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES08",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Bandingkan susunan searah pada alat yang sama"
           },
           {
@@ -1248,7 +1248,7 @@ export const up3Solutions: ProblemItem[] = [
         "formulaSources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES08",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; langkah: Cari luas untuk target minyak dan uji batas fisik"
           },
           {
@@ -1350,7 +1350,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC01",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -1399,7 +1399,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC02",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -1448,7 +1448,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC03",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -1497,7 +1497,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC04",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -1546,7 +1546,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC05",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -1595,7 +1595,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC06",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -1644,7 +1644,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC07",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -1693,7 +1693,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC08",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -1742,7 +1742,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC09",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -1791,7 +1791,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC10",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -1840,7 +1840,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC11",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -1889,7 +1889,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC12",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -1938,7 +1938,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC13",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -1987,7 +1987,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC14",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -2036,7 +2036,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC15",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -2085,7 +2085,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC16",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -2134,7 +2134,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC17",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -2183,7 +2183,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC18",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -2232,7 +2232,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC19",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -2281,7 +2281,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC20",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -2330,7 +2330,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC21",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -2379,7 +2379,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC22",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -2428,7 +2428,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC23",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -2477,7 +2477,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC24",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -2526,7 +2526,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC25",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -2575,7 +2575,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC26",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -2624,7 +2624,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC27",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -2673,7 +2673,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC28",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -2722,7 +2722,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC29",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -2771,7 +2771,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC30",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -2820,7 +2820,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC31",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -2869,7 +2869,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC32",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -2918,7 +2918,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC33",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -2967,7 +2967,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC34",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -3016,7 +3016,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC35",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -3065,7 +3065,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC36",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -3114,7 +3114,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC37",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -3163,7 +3163,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC38",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -3212,7 +3212,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC39",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -3261,7 +3261,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC40",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -3361,7 +3361,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES01",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -3413,7 +3413,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES07",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -3513,7 +3513,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES03",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -3565,7 +3565,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES05",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -3665,7 +3665,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES02",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -3717,7 +3717,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES08",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -3817,7 +3817,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES04",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {
@@ -3869,7 +3869,7 @@ export const up3MockExams: MockExam[] = [
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · ES06",
-            "url": "https://perpan.tutor.adihnursyam.com/mock-up3",
+            "url": "https://perpan.pages.dev/mock-up3",
             "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
           },
           {

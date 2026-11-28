@@ -53,7 +53,7 @@ jobs:
       - name: Build course
         run: pnpm --filter @tutor/app-heat-transfer build
 
-      - name: Deploy to Cloudflare Workers (heat-transfer.tutor.adihnursyam.com)
+      - name: Deploy to Cloudflare Workers (perpan.tutor.adihnursyam.com)
         working-directory: apps/heat-transfer
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
