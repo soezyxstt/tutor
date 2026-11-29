@@ -90,8 +90,7 @@ The sign of $\zeta^2 - 1$ determines whether the roots contain an imaginary part
         },
         'prob-pegas-teredam': {
           title: 'Analyze a Damped Spring-Mass System',
-          source: 'Midterm 2024 · No. 1',
-          exam: { term: 'UTS' },
+          source: 'Sample midterm · Not an original exam question',
           tags: ['oscillations', 'rk4', 'damping'],
           statement: math`A block of mass $m = 1.0\,\text{kg}$ hangs from an ideal spring with stiffness $k = 12.0\,\text{N/m}$. A viscous damper has coefficient $c = 0.40\,\text{N}\cdot\text{s/m}$. At $t = 0$, we pull the block $x_0 = 1.0\,\text{m}$ from equilibrium and release it from rest ($v_0 = 0$).`,
           given: [
@@ -178,8 +177,7 @@ $$x(t) = e^{-0.20t}\big(\cos(3.458t) + 0.0578\sin(3.458t)\big)\,\text{m}.$$`,
         },
         'prob-energi-amplitudo': {
           title:'Find the Time for Energy to Halve',
-          source:'Midterm 2023 · No. 1',
-          exam:{term:'UTS'},
+          source: 'Sample midterm · Not an original exam question',
           statement:math`A lightly damped oscillator has mass $m = 0.5\,\text{kg}$ and damping coefficient $c = 0.10\,\text{N}\cdot\text{s/m}$. Estimate the time for its mechanical energy to fall to half its initial value.`,
           given:[math`$m = 0.5\,\text{kg}$`,math`$c = 0.10\,\text{N}\cdot\text{s/m}$`,math`Target energy $E(t) = \frac{1}{2} E_0$`],
           asked:math`The half-energy time $t_{1/2}$, in seconds.`,
@@ -209,8 +207,7 @@ The **moment of inertia**, $I_{\text{cm}}$, measures how mass distribution affec
         },
         'prob-silinder-miring':{
           title:'A Solid Cylinder Rolls Down an Incline',
-          source:'Midterm 2024 · No. 2',
-          exam:{term:'UTS'},
+          source: 'Sample midterm · Not an original exam question',
           statement:math`A uniform solid cylinder has mass $M$, radius $R$, and moment of inertia $I_{\text{cm}} = \frac{1}{2}MR^2$. We release the cylinder from rest on an incline with angle $\theta = 30^\circ$. The cylinder rolls down without slipping.`,
           given:[math`Moment of inertia $I_{\text{cm}} = \frac{1}{2}MR^2$`,math`Incline angle $\theta = 30^\circ$`,math`Gravitational acceleration $g = 9.8\,\text{m/s}^2$`],
           asked:math`Find the center-of-mass acceleration $a_{\text{cm}}$ and minimum static friction coefficient $\mu_{s,\min}$ needed to avoid slipping.`,

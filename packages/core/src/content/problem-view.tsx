@@ -5,6 +5,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, Button, c
 import type { EngineeringFormat, ProblemItem } from '../types/course';
 import { useTutorStore } from '../store/tutor-store';
 import { MathMarkdown } from './math-markdown';
+import { ExamQuestion, verifiedExamText } from './exam-question';
 import { Callout } from './callout';
 import { StepDisclosure } from './step-disclosure';
 import { SimulationStage } from '../simulation/simulation-stage';
@@ -29,6 +30,7 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
   const mechanics = analysisFormat === 'mechanics';
   const thermalFluid = analysisFormat === 'thermal-fluid';
   const mathematics = analysisFormat === 'mathematics';
+  const separateExamQuestion = thermalFluid && !!(problem.exam || problem.sourceDetails || problem.examFacsimiles?.length || problem.examFigures?.length);
   const needsFbd = analysisFormat === 'mechanics' && !problem.theoryOnly;
   const diagramLabel = needsFbd
     ? t('Skema dan diagram benda bebas', 'Schematic and free-body diagram')
@@ -45,7 +47,8 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
     : mechanics ? t('Catatan pembahasan', 'Solution notes') : t('Data dan model', 'Data and model');
   const sectionId = (section: string) => `${itemKey}:${section}`;
   const sections = [
-    { id: 'question', label: thermalFluid ? 'KNOWN' : t('Soal', 'Problem') },
+    { id: 'question', label: thermalFluid && !separateExamQuestion ? 'KNOWN' : t('Soal', 'Problem') },
+    ...(separateExamQuestion ? [{ id: 'known', label: 'KNOWN' }] : []),
     ...(thermalFluid ? [
       { id: 'find', label: 'FIND' },
       { id: 'schematic', label: 'SCHEMATIC' },
@@ -68,7 +71,7 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
     }, { rootMargin: '-100px 0px -55% 0px', threshold: 0 });
     article.querySelectorAll('[data-reading-section]').forEach((node) => observer.observe(node));
     return () => observer.disconnect();
-  }, [itemKey, analysisFormat]);
+  }, [itemKey, analysisFormat, separateExamQuestion]);
 
   const isCompleted = useTutorStore((s) => !!s.completedIds[itemKey]);
   const isBookmarked = useTutorStore((s) => !!s.bookmarkedIds[itemKey]);
@@ -76,7 +79,7 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
   const toggleBookmark = useTutorStore((s) => s.toggleBookmark);
   const openInlineAi = useTutorStore((s) => s.openInlineAi);
   const problemContext = [
-    problem.statement, problem.known, ...(problem.given ?? []), problem.asked,
+    verifiedExamText(problem) ?? problem.statement, problem.known, ...(problem.given ?? []), problem.asked,
     ...(problem.assumptions ?? []), ...(problem.sourceNotes ?? []),
     ...references.map((reference) => `${reference.title}; ${t('halaman PDF', 'PDF pages')} ${reference.pages?.join(', ') ?? ''}; ${reference.url}`),
   ].filter(Boolean).join('\n\n');
@@ -131,7 +134,7 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
     contextText={problemContext} simulation={simulations[0]} stepCount={problem.steps.length} analysisFormat={analysisFormat} theoryOnly={problem.theoryOnly} />;
 
   return (
-    <article ref={articleRef} className="min-w-0 pb-6">
+    <article ref={articleRef} className="tutor-reading-flow min-w-0 pb-6">
       <header className="space-y-2 pb-4">
         <h1 className="text-xl leading-snug font-semibold tracking-tight text-foreground sm:text-[1.6rem]">
           {problem.title}
@@ -166,46 +169,38 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
       </header>
 
       <nav aria-label={t('Bagian pembahasan', 'Solution sections')}
-        className="sticky top-11 z-20 -mx-1 flex max-w-full gap-1 overflow-x-auto border-y border-border bg-background/95 px-1 backdrop-blur-sm sm:top-12 sm:gap-4">
-        {sections.map((section) => (
+        className="tutor-reading-nav sticky top-11 z-20 -mx-1 flex max-w-full gap-1 overflow-x-auto border-y border-border bg-background px-1 sm:top-12 sm:gap-4">
+        {sections.map((section, index) => (
           <a key={section.id} href={`#${sectionId(section.id)}`}
             aria-current={activeSection === section.id ? 'location' : undefined}
             onClick={() => setActiveSection(section.id)}
             className={cn('shrink-0 whitespace-nowrap border-b-2 border-transparent px-2 py-2.5 text-[13px] font-medium transition-colors outline-none hover:text-primary focus-visible:ring-2 focus-visible:ring-ring',
               activeSection === section.id ? 'border-primary text-primary' : 'text-muted-foreground')}>
-            {section.label}
+            <span aria-hidden="true" className="mr-1.5 font-mono text-[10px] tabular-nums opacity-70">{String(index + 1).padStart(2, '0')}</span>{section.label}
           </a>
         ))}
       </nav>
 
       <section id={sectionId('question')} data-reading-section="question" aria-labelledby={sectionId('question-heading')}
         data-ai-anchor={statementAnchor} className="scroll-mt-28 space-y-3 pt-5">
-        <h2 id={sectionId('question-heading')} className="text-base font-semibold">{thermalFluid ? 'KNOWN' : t('Soal', 'Problem')}</h2>
-        <MathMarkdown content={thermalFluid ? problem.known ?? problem.statement : problem.statement} />
-        {thermalFluid && <p className="text-xs text-muted-foreground">
+        <h2 id={sectionId('question-heading')} className="text-base font-semibold">{thermalFluid && !separateExamQuestion ? 'KNOWN' : t('Soal', 'Problem')}</h2>
+        {thermalFluid && !separateExamQuestion ? <MathMarkdown content={problem.known ?? problem.statement} /> : <ExamQuestion problem={problem} />}
+        {thermalFluid && !separateExamQuestion && <p className="text-xs text-muted-foreground">
           {t('Judul bagian ini membantu Anda mengikuti pembahasan. Untuk format jawaban ujian, ikuti petunjuk pada naskah soal.', 'These headings guide the worked solution. For your exam answer, follow the instructions on the paper.')}
         </p>}
 
-        {(problem.sourceDetails || !!problem.sourceNotes?.length) && (
+        {(references.length > 0 || !!problem.sourceNotes?.length) && (
           <Accordion key={itemKey} type="multiple" className="border-y border-border/70">
-            {problem.sourceDetails && (
-              <AccordionItem value="original-source" className="last:border-0">
-                <AccordionTrigger className="py-2.5 text-sm">{t('Naskah dan sumber soal', 'Original problem and sources')}</AccordionTrigger>
-                <AccordionContent className="space-y-3">
-                  <p className="break-words text-xs text-muted-foreground">
-                    <a href={problem.sourceDetails.url} target="_blank" rel="noreferrer" className="text-primary underline underline-offset-4">{problem.sourceDetails.file}</a>
-                    {!!problem.sourceDetails.pages.length && ` · ${t('halaman', 'pages')} ${problem.sourceDetails.pages.join(', ')}`}
-                    {` · ${problem.sourceDetails.originalLanguage === 'id' ? t('Bahasa Indonesia', 'Indonesian') : 'English'}`}
-                  </p>
-                  <div lang={problem.sourceDetails.originalLanguage} className="whitespace-pre-wrap break-words text-sm leading-relaxed">{problem.sourceDetails.original}</div>
-                  {references.length > 0 && (
-                    <ul className="space-y-2 text-xs text-muted-foreground">
-                      {references.map((reference) => <li key={reference.url}>
-                        <a href={reference.url} target="_blank" rel="noreferrer" className="text-primary underline underline-offset-4">{reference.title}</a>
-                        {!!reference.pages?.length && ` · ${t('halaman PDF', 'PDF pages')} ${reference.pages.join(', ')}`}
-                      </li>)}
-                    </ul>
-                  )}
+            {references.length > 0 && (
+              <AccordionItem value="course-references" className="last:border-0">
+                <AccordionTrigger className="py-2.5 text-sm">{t('Rujukan materi', 'Course references')}</AccordionTrigger>
+                <AccordionContent>
+                  <ul className="space-y-2 text-xs text-muted-foreground">
+                    {references.map((reference) => <li key={reference.url}>
+                      <a href={reference.url} target="_blank" rel="noreferrer" className="text-primary underline underline-offset-4">{reference.title}</a>
+                      {!!reference.pages?.length && ` · ${t('halaman PDF', 'PDF pages')} ${reference.pages.join(', ')}`}
+                    </li>)}
+                  </ul>
                 </AccordionContent>
               </AccordionItem>
             )}
@@ -225,6 +220,14 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
       </section>
 
       {thermalFluid ? <>
+        {separateExamQuestion && <section id={sectionId('known')} data-reading-section="known" aria-labelledby={sectionId('known-heading')}
+          className="mt-6 scroll-mt-28 space-y-3 border-t border-border pt-5">
+          <h2 id={sectionId('known-heading')} className="text-base font-semibold">KNOWN</h2>
+          {problem.known && <MathMarkdown content={problem.known} />}
+          <p className="text-xs text-muted-foreground">
+            {t('Judul bagian ini membantu Anda mengikuti pembahasan. Untuk format jawaban ujian, ikuti petunjuk pada naskah soal.', 'These headings guide the worked solution. For your exam answer, follow the instructions on the paper.')}
+          </p>
+        </section>}
         <section id={sectionId('find')} data-reading-section="find" aria-labelledby={sectionId('find-heading')}
           className="mt-6 scroll-mt-28 space-y-3 border-t border-border pt-5">
           <h2 id={sectionId('find-heading')} className="text-base font-semibold">FIND</h2>

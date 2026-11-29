@@ -3,6 +3,7 @@ import { materials as baseMaterials, practices, materialTranslations, topicLabel
 import { withThermalLabs, withThermalLabTranslations } from './thermal-labs';
 import { withSpatialMaterials, withSpatialMaterialTranslations, withSpatialProblems, withSpatialProblemTranslations } from './spatial-labs';
 import { historicalProblems, historicalTranslations } from './historical';
+import { addHistoricalExamEvidence } from './historical-exam-sources';
 import { up3MockExams, up3Solutions } from './mock-up3';
 import { up3MockTranslations, up3SolutionTranslations } from './mock-up3.en';
 import { up4MockExams, up4Solutions } from './mock-up4';
@@ -99,7 +100,7 @@ const mockSolutionModule: Record<string, number> = {
 };
 const mockSolutions = [...up3Solutions, ...up4Solutions, ...up4ChoiceSolutions];
 const materials = withSpatialMaterials(withThermalLabs(baseMaterials));
-const sourceProblems = withSpatialProblems(historicalProblems);
+const sourceProblems = withSpatialProblems(addHistoricalExamEvidence(historicalProblems));
 const lessonsById: Record<string, LessonTranslation> = {
   ...withSpatialMaterialTranslations(withThermalLabTranslations(materialTranslations)), ...withSpatialProblemTranslations(historicalTranslations), ...up3SolutionTranslations, ...up4SolutionTranslations, ...up4ChoiceSolutionTranslations,
   [guide.id]: guideTranslation,

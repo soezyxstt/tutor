@@ -22,6 +22,9 @@ export const course: CourseConfig = {
           kind: 'problem',
           slug: 'contoh-soal-1',
           title: 'Contoh Pembahasan Soal',
+          // Template content, not historical exam evidence. Add exam and sourceDetails
+          // only for a real exam with a traceable paper.
+          source: 'Contoh templat · Bukan soal ujian asli',
           difficulty: 'dasar',
           estimatedMinutes: 5,
           statement:

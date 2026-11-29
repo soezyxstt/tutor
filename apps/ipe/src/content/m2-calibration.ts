@@ -352,7 +352,9 @@ export const module: CourseModule = {
         "pages": [
           2
         ],
-        "original": "4. [15%] Systematic Characteristics of Measurement Systems: Hysteresis\nA liquid level sensor has an input range of 0 to 24 cm. By using the calibration results given in the following table, estimate the maximum hysteresis as a percentage of f.s.d.\nLevel h (cm): 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24.\nOutput voltage (V), h increasing: 0.0, 2.4, 5.3, 8.1, 10.8, 13.7, 17.2, 20.3, 23.5, 26.7, 29.9, 33.2, 36.8.\nOutput voltage (V), h decreasing: 0.3, 2.9, 6.0, 9.0, 11.6, 14.4, 18.2, 21.5, 24.7, 27.5, 30.7, 34.2, 36.8.",
+        "original": "4. [15%] Systematic Characteristics of Measurement Systems: Hysteresis\n\nA liquid level sensor has an input range of 0 to 24 cm. By using the calibration results given in the following table, estimate the maximum hysteresis as a percentage of f.s.d.\n\n| Level $h$ (cm) | 0 | 2 | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 18 | 20 | 22 | 24 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| Output voltage (V), $h$ increasing | 0.0 | 2.4 | 5.3 | 8.1 | 10.8 | 13.7 | 17.2 | 20.3 | 23.5 | 26.7 | 29.9 | 33.2 | 36.8 |\n| Output voltage (V), $h$ decreasing | 0.3 | 2.9 | 6.0 | 9.0 | 11.6 | 14.4 | 18.2 | 21.5 | 24.7 | 27.5 | 30.7 | 34.2 | 36.8 |",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {
@@ -532,6 +534,7 @@ export const module: CourseModule = {
           3
         ],
         "original": "6. Practicum Questions: Static and Dynamic Calibration\na. [5%] When should dynamic calibration be performed instead of static calibration?\nb. [5%] Why is sensor calibration important?",
+        "originalStatus": "verified",
         "originalLanguage": "en",
         "references": [
           {
@@ -695,7 +698,9 @@ export const module: CourseModule = {
           1,
           3
         ],
-        "original": "2. [20%] Systematic Characteristics of Measurement System\nA displacement sensor has an input range of 0.0 to 0.3 cm and a standard supply voltage Vs = 1.0 volts. Using the calibration results given in the table, estimate:\na. [5%] The slope K of the ideal straight line.\nb. [10%] The constant KI, KM associated with supply voltage variations.\nc. [5%] The maximum nonlinearity as a percentage of f.s.d.\nDisplacement x in cm: 0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0.\nOutput voltage in millivolts when Vs = 1.0 V: 0, 33, 64, 88, 103, 111, 116.\nOutput voltage in millivolts when Vs = 1.2 V: 0, 42, 83, 112, 130, 141, 148.\nUseful formula: \\(O=KI+K_M I_M I+a+K_I I_I+N(I)\\).",
+        "original": "2. [20%] Systematic Characteristics of Measurement System\n\nA displacement sensor has an input range of 0.0 to 0.3 cm and a standard supply voltage $V_s$ = 1.0 volts. Using the calibration results given in the table, estimate:\n\na. [5%] The slope $K$ of the ideal straight line.\n\nb. [10%] The constant $K_I$, $K_M$ associated with supply voltage variations.\n\nc. [5%] The maximum nonlinearity as a percentage of f.s.d.\n\n| Displacement $x$ in cm | 0.0 | 0.5 | 1.0 | 1.5 | 2.0 | 2.5 | 3.0 |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Output voltage in millivolts when $V_s$ = 1.0 V | 0 | 33 | 64 | 88 | 103 | 111 | 116 |\n| Output voltage in millivolts when $V_s$ = 1.2 V | 0 | 42 | 83 | 112 | 130 | 141 | 148 |",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {

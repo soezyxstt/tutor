@@ -173,6 +173,7 @@ export const module: CourseModule = {
           2
         ],
         "original": "5. [10%] Practicum Questions: Active and Passive Low Pass Filter\na. [5%] Based on the practicum, what are the differences between passive and active low pass filters?\nb. [5%] Draw the schematic diagram of an active low pass filter you did in the practicum?",
+        "originalStatus": "verified",
         "originalLanguage": "en",
         "references": [
           {

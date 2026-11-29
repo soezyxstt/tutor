@@ -199,13 +199,33 @@ try {
         const link = panel.getByRole('link').first();
         assert.match(await link.getAttribute('href'), /^https:\/\/drive\.google\.com\//);
       });
-      const next = analysis.getByRole('button', { name: 'Next' });
+      const dock = analysis.getByRole('navigation', { name: 'Step navigation' });
+      const next = dock.getByRole('button', { name: 'Next' });
+      await analysis.locator('.tutor-step-start').evaluate(el => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
+      const nextBefore = await next.boundingBox();
+      const beforeHeight = await analysis.locator('[data-tutor-transition]').first().evaluate(el => el.clientHeight);
+      assert(nextBefore && nextBefore.height >= 44);
       await next.press('Enter');
       await analysis.locator('[data-tutor-transition] h3').filter({ hasText: /^2\./ }).waitFor();
       await analysis.locator('[data-tutor-transition] h3').filter({ hasText: /^1\./ }).waitFor({ state: 'detached' });
       assert.equal(await analysis.locator('[data-tutor-transition]').count(), 1);
+      const nextAfter = await next.boundingBox();
+      assert(nextAfter && Math.abs(nextBefore.y - nextAfter.y) <= 2 && Math.abs(nextBefore.x - nextAfter.x) <= 2,
+        'Next must stay in place when switching between differently sized steps');
+      const secondHeight = await analysis.locator('[data-tutor-transition]').first().evaluate(el => el.clientHeight);
+      assert.notEqual(beforeHeight, secondHeight);
+      assert.equal(await next.evaluate(el => el === document.activeElement), true);
+      const jump = dock.getByRole('combobox');
+      await jump.press('Enter');
+      await page.getByRole('option').first().press('Enter');
+      await analysis.locator('[data-tutor-transition] h3').filter({ hasText: /^1\./ }).waitFor();
+      assert.equal(await dock.getByRole('button', { name: 'Previous' }).getAttribute('aria-disabled'), 'true');
 
       await page.goto(kindin + '/?item=computational-materi&lang=en');
+      const lessonIndex = page.getByRole('navigation', { name: 'Lesson sections' });
+      assert(await lessonIndex.getByRole('link').count() >= 3);
+      await lessonIndex.getByRole('link', { name: /Explore the model/ }).press('Enter');
+      assert(page.url().includes(':read:simulation'));
       const stage = page.locator('[data-visual-frame="lesson"]').filter({
         has: page.locator('[data-simulation-id="kd-slider-crank"]'),
       });

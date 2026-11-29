@@ -263,7 +263,9 @@ export const module: CourseModule = {
         "pages": [
           2
         ],
-        "original": "3. [25%] Dynamic Characteristics of Measurement Systems\nA force sensor is a typical second-order system with natural frequency of ωn = 1000 Hz and damping ratio coefficient of ζ = 0.7. The sensor is used to measure a sinusoidal force of 600 Hz.\na. [10%] Calculate the ratio between output and input amplitudes.\nb. [5%] Calculate the phase difference between output and input.\nc. [5%] Calculate the system dynamic amplitude error in percent.\nd. [5%] Determine the bandwidth of the force sensor.\nUseful formulas supplied on the same page:\n\\[G(s)=\\frac{\\omega_n^2}{s^2+2\\zeta\\omega_ns+\\omega_n^2},\\qquad \\omega_b=\\omega_n\\sqrt{(1-2\\zeta^2)+\\sqrt{4\\zeta^4-4\\zeta^2+2}}.\\]",
+        "original": "3. [25%] Dynamic Characteristics of Measurement Systems\n\nA force sensor is a typical second-order system with natural frequency of $\\omega_n$ = 1000 Hz and damping ratio coefficient of $\\zeta$ = 0.7. The sensor is used to measure a sinusoidal force of 600 Hz.\n\na. [10%] Calculate the ratio between output and input amplitudes.\n\nb. [5%] Calculate the phase difference between output and input.\n\nc. [5%] Calculate the system dynamic amplitude error in percent.\n\nd. [5%] Determine the bandwidth of the force sensor.",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {

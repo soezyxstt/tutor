@@ -326,13 +326,22 @@ export const module: CourseModule = {
       "slug": "2025-uts2-q5",
       "title": "RTD pada jembatan Wheatstone",
       "source": "UTS 2 2025 · Soal 5",
+      "examFigures": [
+        {
+          "src": "/exam-figures/2025-uts2-q5-bridge.svg",
+          "alt": "Wheatstone bridge from the exam: the upper arms R₂ and R₃ are both 100 Ω; the lower left arm is adjustable R₁, set to 25 Ω at 0 °C under balanced bridge conditions; the lower right arm is the RTD. The input eᵢ is across the left and right nodes, and galvanometer G is across the top and bottom nodes.",
+          "page": 3
+        }
+      ],
       "sourceDetails": {
         "url": "https://drive.google.com/file/d/1tRISSpQUyRHUlKDTYSP6EtmURv4h8GT0/view",
         "file": "2025-uts2.pdf",
         "pages": [
           3
         ],
-        "original": "5. RTD Sensor and Signal Conditioning\nAn RTD (Resistance Temperature Detector) is used as one arm (R4) of a Wheatstone bridge, as shown in the figure below. The RTD is used to measure a constant temperature, with the bridge operating in deflection mode. The RTD has a resistance of 25 Ω at a temperature of 0°C, and a thermal coefficient of resistance, β = 0.004 °C⁻¹. The resistance of the RTD as a function of temperature is given by: R(T) = R0(1 + βT).\na. [5%] If the RTD is subjected to a temperature of 100°C, calculate the resistance of RTD.\nb. [5%] Then, if the input voltage to the bridge is 5 V, calculate the output voltage of the bridge.\nFigure data: R2 = R3 = 100 Ω; R1 = 25 Ω at 0°C and balanced bridge conditions. Excitation connects the left and right diamond nodes; the galvanometer connects the upper and lower nodes.",
+        "original": "5. RTD Sensor and Signal Conditioning\nAn RTD (Resistance Temperature Detector) is used as one arm ($R_4$) of a Wheatstone bridge, as shown in the figure below. The RTD is used to measure a constant temperature, with the bridge operating in deflection mode. The RTD has a resistance of 25 Ω at a temperature of 0°C, and a thermal coefficient of resistance, $\\beta = 0.004\\,^\\circ\\mathrm{C}^{-1}$. The resistance of the RTD as a function of temperature is given by:\n\n$$R(T) = R_0(1 + \\beta T).$$\n\na. [5%] If the RTD is subjected to a temperature of 100°C, calculate the resistance of RTD.\nb. [5%] Then, if the input voltage to the bridge is 5 V, calculate the output voltage of the bridge.",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {

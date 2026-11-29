@@ -143,6 +143,7 @@ function make(s:Sheet,en:boolean):ProblemItem {
  }));
  const rolling=s.year===2024&&s.n===3;
  return {id,kind:'problem',slug:id,title:s.title[i],source:'MS2105 · UTS 2 · '+s.year+' · '+(en?'Q':'No. ')+s.n,exam:{term:'UTS 2',year:s.year,number:s.n},sourceDetails:{url:paper.url,file:'MS2105 · UTS 2 · '+s.year,pages:s.pages,original:excerpts[s.year][s.n-1],originalLanguage:'id',references:[{url:lecture.url,title:lecture.label,pages:[...pp]}]},analysisFormat:'mechanics',difficulty:'lanjut',estimatedMinutes:20,statement:s.statement[i],given:s.given,asked:s.asked[i],assumptions:[s.premise[i]],steps,finalAnswer:s.answer[i],takeaway:s.takeaway[i],
+   examFigures:rolling?[{src:'/exam-figures/uts2-2024-q3.svg',page:2,alt:en?'Cylinder A rests on carriage B; force P acts horizontally to the right at the centre of the cylinder.':'Silinder A berada di atas gerobak B; gaya P bekerja mendatar ke kanan pada pusat silinder.'}]:undefined,
    simulation:rolling?{id:'uts224-q3-roll',type:'kindin-rolling-carriage',title:en?'Rolling on a moving carriage':'Gelinding di atas gerobak',params:[],playback:true,defaultPlaying:false}:{id:id+'-fbd',type:'kindin-uts2-fbd',title:en?'Free-body diagram':'Diagram benda bebas',params:[],playback:false,data:{scene:s.year+'-'+s.n}},
  };
 }

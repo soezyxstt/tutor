@@ -110,3 +110,43 @@ test('static diagrams omit playback controls while animated diagrams can start p
     assert.ok(names(legacyDiagram).some(name => name.includes('Pause simulation')));
   } finally { staticDiagram.window.close(); pausedDiagram.window.close(); legacyDiagram.window.close(); }
 });
+
+test('a verified exam appears once before the separate thermal solution', () => {
+  const original = 'Printed statement, including every subpart.\n(b) State your answer.';
+  const value: ProblemItem = { ...problem, exam: { term: 'UTS', year: 2025, number: 1 },
+    sourceDetails: { original, originalStatus: 'verified', originalLanguage: 'id',
+      url: 'https://example.com/paper.pdf', file: 'Paper.pdf', pages: [2, 3] },
+    examFigures: [{ src: '/exam-figures/pipe.svg', alt: 'Pipe with two stations labeled in the original.', page: 2 }],
+  };
+  const dom = render(value, 'thermal-fluid');
+  try {
+    const doc = dom.window.document;
+    const copy = doc.querySelector('[data-question-copy="verbatim"]')!;
+    assert.equal(doc.querySelector('h2')?.textContent, 'Problem');
+    assert.equal(copy.querySelector('[lang="id"]')?.textContent, original);
+    assert.equal(doc.body.textContent?.split(original).length, 2);
+    assert.ok(!doc.body.textContent?.includes(problem.statement));
+    assert.equal(copy.querySelector('a')?.href, value.sourceDetails!.url);
+    assert.equal(copy.querySelector('img')?.getAttribute('src'), '/exam-figures/pipe.svg');
+    assert.match(copy.querySelector('figcaption')!.textContent!, /redrawn/);
+    assert.equal(doc.querySelector('[data-reading-section="known"] .tutor-prose')?.textContent, problem.known);
+    const localized = localizeLesson(value, { examFigures: [{ src: '/not-the-source.svg' }] } as never).item as ProblemItem;
+    assert.equal(localized.examFigures, value.examFigures);
+  } finally { dom.window.close(); }
+});
+
+test('legacy excerpts are not treated as exact wording and known papers remain linked', () => {
+  const original = 'An unchecked legacy excerpt';
+  const value: ProblemItem = { ...problem, exam: { term: 'UTS', year: 2025, number: 1 },
+    sourceDetails: { original, url: 'https://example.com/paper.pdf', file: 'Paper.pdf', pages: [2] },
+  };
+  const dom = render(value, 'general');
+  try {
+    const copy = dom.window.document.querySelector('[data-question-copy="summary"]')!;
+    assert.match(copy.textContent!, /full wording has not been verified/i);
+    assert.ok(copy.textContent!.includes(value.statement));
+    assert.ok(!copy.textContent!.includes(original));
+    assert.match(copy.textContent!, /pages 2/);
+    assert.equal(copy.querySelector('a')?.href, value.sourceDetails!.url);
+  } finally { dom.window.close(); }
+});

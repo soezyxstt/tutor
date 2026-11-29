@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 328">
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7z" fill="#27303a"/></marker>
+  </defs>
+  <rect width="490" height="328" rx="7" fill="#fff"/>
+  <g fill="none" stroke-linecap="butt">
+    <g stroke="#606870">
+      <path stroke-width="36" d="M20 111H472M20 159H472"/>
+      <path stroke-width="25" d="M44 19C86 72 140 107 212 111M37 21 154 245C190 319 301 305 336 226 358 177 410 155 466 159M213 159C276 160 307 200 277 237 243 277 183 267 155 245"/>
+    </g>
+    <g stroke="#e3e6e8">
+      <path stroke-width="32" d="M20 111H472M20 159H472"/>
+      <path stroke-width="21" d="M44 19C86 72 140 107 212 111M37 21 154 245C190 319 301 305 336 226 358 177 410 155 466 159M213 159C276 160 307 200 277 237 243 277 183 267 155 245"/>
+    </g>
+    <path d="M45 19 170 252" stroke="#929ba3" stroke-width="2"/>
+    <path d="M328 239 393 276M328 239h50" stroke="#7a8693" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <path d="M360 239a32 32 0 0 0-17-28" stroke="#525c66" stroke-width="1.4"/>
+    <path d="M326 239 358 184M344 151h54" stroke="#27303a" stroke-width="2" marker-end="url(#arrow)"/>
+  </g>
+  <g fill="#4a555f" stroke="#27303a" stroke-width="1.2">
+    <rect x="335" y="156" width="24" height="10" rx="3"/>
+    <rect x="318" y="231" width="25" height="10" rx="3" transform="rotate(-60 328 236)"/>
+  </g>
+  <g fill="#25292d" font-family="Arial,sans-serif" font-size="17">
+    <text x="342" y="183">A</text><text x="307" y="224">B</text>
+    <text x="365" y="228">60°</text><text x="395" y="279">250 m</text>
+  </g>
+</svg>

@@ -54,15 +54,44 @@ answer:p('Serat atas dan bawah dekat C mengendalikan: $σ_{VM}=216.97$ MPa < 250
 const textbook='https://drive.google.com/file/d/1Wt3NQtMRkQ2PREJc-R2LctZNmirIH4Vo/view';
 const token=(v:Case)=>v.year+'-uas-'+v.n;
 export const finalTopics=Object.fromEntries(cases.map(v=>[token(v),v.topic])) as Record<string,'combined'|'deflection'>;
+const originals2025: Record<number,string> = {
+ 1: String.raw`[40%] – Sebuah sistem tuas–poros baja dengan tegangan luluh $\sigma_y = 300\ \mathrm{MPa}$ terdiri dari satu poros silinder pejal yang memiliki dua segmen, BC dan CD. Diameter poros pada segmen BC adalah 18 mm, sedangkan pada segmen CD adalah 25 mm. Sebuah gaya vertikal sebesar **500 N** bekerja pada titik **A** dan diteruskan ke poros pada titik **B** melalui tuas kaku **AB**. Selain itu, sebuah gaya vertikal sebesar **1250 N** juga bekerja pada poros di titik **C** (seperti ditunjukkan pada gambar). Abaikan pengaruh fillet dan konsentrasi tegangan.
+
+(a) Gambarkan diagram momen lentur dan diagram torsi sepanjang segmen poros BCD.
+
+(b) Pada penampang melintang di titik D, tentukan titik tempat terjadinya tegangan normal tarik maksimum.
+
+(c) Pada titik yang telah ditentukan pada bagian (b), tentukan besar tegangan geser maksimum.
+
+(d) Dengan menggunakan kriteria kegagalan Tresca, tentukan *factor of safety* pada titik tersebut.`,
+ 2: String.raw`**[60%]** Balok (*beam*) tersebut ditumpu oleh sebuah sendi (*pin*) di titik A, rol (*roller*) di titik B, dan sebuah tiang silinder dengan diameter 50 mm di titik C. Tiang dan balok dibuat dari baja yang sama, memiliki modulus elastisitas $E=200\ \mathrm{GPa}$ dan tegangan luluh $\sigma_y=250\ \mathrm{MPa}$.
+
+(a) Tentukan reaksi tumpuan pada titik A, B, dan C.
+
+(b) Gambarkan diagram gaya geser $V(x)$ dan diagram momen lentur $M(x)$.
+
+(c) Tentukan **lokasi(-lokasi)** kritis berdasarkan diagram gaya dalam dan momen lentur.
+
+(d) Dengan menggunakan Lingkaran Mohr untuk kondisi tegangan bidang (*plane stress*), tentukan *principal stresses* $\sigma_1,\sigma_2$.
+
+(e) Hitung tegangan von Mises. Nyatakan apakah balok **aman (*Safe*)** atau **mengalami luluh (*Yield*)**.
+
+Persamaan kriteria kegagalan von Mises untuk kondisi tegangan bidang:
+
+$$\sigma_1^2-\sigma_1\sigma_2+\sigma_2^2=\sigma_Y^2$$
+
+**Tabel Lendutan Balok: [Halaman berikutnya]**`,
+};
 function build(v:Case,l:0|1):ProblemItem {
  const id=token(v),url='https://drive.google.com/file/d/'+v.file+'/view',chap='Hibbeler · Mechanics of Materials, 9e · '+(l?'Ch. ':'Bab ')+v.chap;
  const src='WF2101 · UAS '+v.year+'/'+String(v.year+1).slice(2)+' · '+v.n;
  return {id,slug:id,kind:'problem',analysisFormat:'mechanics',title:v.title[l],source:src,
- sourceDetails:{url,file:src,pages:v.year===2024?[1]:[1,2],original:'',originalLanguage:'id',references:[{url:textbook,title:chap,pages:[]}]},
+ sourceDetails:{url,file:src,pages:v.year===2025&&v.n===2?[1,2]:[1],original:v.year===2025?(originals2025[v.n]??''):'',originalLanguage:'id',originalStatus:v.year===2025?'verified':undefined,originalFormat:v.year===2025?'markdown':undefined,references:[{url:textbook,title:chap,pages:[]}]},
+ examFigures:v.year===2024&&v.n===2?[{src:'/exam-figures/2024-uas-2.svg',page:1,alt:l===1?'Beam ABC, pinned at A and on a roller at C. Uniform load w on AB, span AB = 6L, span BC = 7L; steel post (1) of length 5L beneath B.':'Balok ABC bersendi di A dan berrol di C. Beban merata w pada AB, bentang AB = 6L dan BC = 7L; tiang baja (1) sepanjang 5L di bawah B.'}]:undefined,
  exam:{year:v.year,term:'UAS',number:v.n},difficulty:'lanjut',estimatedMinutes:v.n===1?28:35,
  statement:v.question[l],asked:v.question[l],assumptions:[v.model[l]],
  simulation:{id:id+'-visual',type:'mekmat-final-diagram',data:{year:v.year,n:v.n},title:l?'Free-body diagram and section response':'Diagram benda bebas dan respons penampang',caption:v.model[l],params:[{key:'station',label:l?'Section position':'Posisi penampang',unit:'%',min:0,max:100,step:1,defaultValue:v.year===2024?(v.n===1?25:46):v.n===1?100:50}],playback:false},
- steps:v.steps.map((z,i)=>({id:id+'-s'+(i+1),title:z.heading[l],content:z.body[l],formulaSources:[{label:chap,url:textbook},{label:src,url,pages:v.year===2025?[1,2]:[1]}]})),finalAnswer:v.answer[l],takeaway:v.insight[l]};
+ steps:v.steps.map((z,i)=>({id:id+'-s'+(i+1),title:z.heading[l],content:z.body[l],formulaSources:[{label:chap,url:textbook},{label:src,url,pages:v.year===2025&&v.n===2?[1,2]:[1]}]})),finalAnswer:v.answer[l],takeaway:v.insight[l]};
 }
 export const finalsId:ProblemItem[]=cases.map(v=>build(v,0));
 export const finalsEn:ProblemItem[]=cases.map(v=>build(v,1));

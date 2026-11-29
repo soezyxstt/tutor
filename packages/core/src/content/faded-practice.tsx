@@ -82,8 +82,8 @@ export function FadedPractice({ courseSlug, courseTitle, courseAnalysisFormat, p
   return (
     <div className="space-y-8">
       {!!practice.guidedTasks?.length && (
-        <section className="mt-8 space-y-2" aria-label={t('Latihan dengan bantuan', 'Guided practice')}>
-          <h2 className="text-base font-semibold">{t('Tinjau langkah penyelesaian', 'Review the solution steps')}</h2>
+        <section className="tutor-reading-part" aria-label={t('Latihan dengan bantuan', 'Guided practice')}>
+          <h2 className="tutor-reading-title">{t('Tinjau langkah penyelesaian', 'Review the solution steps')}</h2>
           <p className="text-sm text-muted-foreground">{t('Cari letak salah atau lengkapi alasan yang hilang.', 'Find the error or complete the missing reasoning.')}</p>
           <Accordion type="multiple">
             {practice.guidedTasks.map((task) => (
@@ -100,8 +100,8 @@ export function FadedPractice({ courseSlug, courseTitle, courseAnalysisFormat, p
         </section>
       )}
       {!!practice.essayTasks?.length && (
-        <section className="space-y-2" aria-label={t('Latihan mandiri', 'Independent practice')}>
-          <h2 className="text-base font-semibold">{t('Susun jawaban Anda', 'Build your own response')}</h2>
+        <section className="tutor-reading-part" aria-label={t('Latihan mandiri', 'Independent practice')}>
+          <h2 className="tutor-reading-title">{t('Susun jawaban Anda', 'Build your own response')}</h2>
           <p className="text-sm text-muted-foreground">{courseAnalysisFormat === 'mathematics'
             ? t('Jelaskan metode dan langkah hitung atau bukti. Buka petunjuk saat perlu.', 'Explain your method and calculation or proof steps. Open a hint when you need one.')
             : t('Jelaskan pilihan model dan urutan langkah. Buka petunjuk saat perlu.', 'Explain your model choice and sequence of steps. Open a hint when you need one.')}</p>

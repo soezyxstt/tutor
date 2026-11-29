@@ -64,6 +64,7 @@ Pada checkout baru, jalankan `pnpm install` sebelum memakai generator atau valid
    - Ikuti struktur 4 fase & anti-wall-of-text pada skill `pedagogical-structure`, serta gaya bahasa dari `bahasa-ajar` & `instructional-language`.
    - Terapkan **format analisis teknik wajib** pada bagian 3A di bawah sesuai mata kuliah dan arahan pengguna. Pilih model serta gambar dari isi soal, lalu tampilkan analisis dan sumber rumus sebagai bagian pembahasan yang dapat dibaca siswa.
    - Kelompokkan berdasarkan **Bab / Modul** di `course.modules`.
+   - Tampilkan naskah historis yang telah dicocokkan sebagai soal utama, bukan parafrasa dengan salinan rangkap. Isi status verifikasi dan sumber; letakkan gambar soal di dekat naskah dan visual analisis di pembahasan. Jangan menandai kutipan atau ringkasan sebagai naskah utuh, atau menyalin pindaian tanpa hak publikasi. Ikuti rincian pada skill `author-course-content`.
    - Untuk soal ujian (UTS/UAS/Kuis), **wajib** isi field `exam: { term, year, number }` agar otomatis muncul di tab **`Per Ujian`** pada sidebar meski soal ujian mencakup lintas bab.
    - Pecah pembahasan menjadi langkah-langkah atomik (`steps[]`) dengan KaTeX, `checkpoint` 1-klik, `rationale` (*"Kenapa pakai cara ini?"*), petunjuk (`hint`), `finalAnswer`, dan `takeaway`.
 4. **Tambah Simulasi Interaktif (Bila Relevan)**:

@@ -210,6 +210,7 @@ export const module: CourseModule = {
           1
         ],
         "original": "1. [10%] Elements of Measurement Systems\nPlease categorize the following elements into sensing elements, signal conditioning elements, signal processing elements, or data presentation elements.\na. Incremental encoder.\nb. LVDT\nc. Wheatstone bridge\nd. Inverting amplifier\ne. Low pass filter\nf. Analog to Digital Converter\ng. Strain gauge\nh. Resistance Temperature Dependence\ni. Current to voltage converter\nj. Capacitive proximity probe",
+        "originalStatus": "verified",
         "originalLanguage": "en",
         "references": [
           {
@@ -984,6 +985,7 @@ export const module: CourseModule = {
           1
         ],
         "original": "1. [10%] Elements of Measurement System\nClassify the following elements as sensing elements, signal conditioning elements, signal processing elements, or data presentation elements.\na. Strain gauge\nb. Thermocouple\nc. Wheatstone bridge\nd. Low Pass Filter\ne. Operational amplifier\nf. Current to voltage converter\ng. Frequency to voltage converter\nh. Accelerometer\ni. Microcontroller\nj. LCD",
+        "originalStatus": "verified",
         "originalLanguage": "en",
         "references": [
           {

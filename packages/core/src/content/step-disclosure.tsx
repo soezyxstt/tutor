@@ -8,8 +8,7 @@ import {
   CheckCircle2,
   XCircle,
 } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
-import { Button, CollapsibleMotion, TUTOR_EASE, cn } from '@tutor/ui';
+import { Button, CollapsibleMotion, Select, SelectContent, SelectItem, SelectTrigger, cn } from '@tutor/ui';
 import type { EngineeringFormat, SimulationSpec, SolutionStep } from '../types/course';
 import { useTutorStore } from '../store/tutor-store';
 import { MathMarkdown } from './math-markdown';
@@ -47,6 +46,8 @@ export function StepDisclosure({
   analysisFormat?: EngineeringFormat;
   theoryOnly?: boolean;
 }) {
+  const toolbarStart = React.useRef<HTMLDivElement>(null);
+  const toolbar = React.useRef<HTMLElement>(null);
   const autoShowHints = useTutorStore((s) => s.autoShowHints);
   const { t } = useLanguage();
   const openInlineAi = useTutorStore((s) => s.openInlineAi);
@@ -82,6 +83,14 @@ export function StepDisclosure({
   if (!activeStep) return null;
 
   const selectStep = (index: number) => {
+    if (index < 0 || index >= steps.length || index === safeIndex) return;
+    // When a long step has been scrolled, begin its successor at its heading,
+    // not halfway down the page. For a visible heading, keep the viewport still.
+    const start = toolbarStart.current;
+    const dock = toolbar.current;
+    if (start && dock && start.getBoundingClientRect().top < dock.getBoundingClientRect().top - 4) {
+      start.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    }
     setActiveIndex(index);
     revealStep(itemKey, index);
   };
@@ -261,88 +270,45 @@ export function StepDisclosure({
 
   return (
     <section aria-label={heading ?? t("Pembahasan", "Solution")} className="mt-6 min-w-0 space-y-4 border-t border-border pt-5">
-      {/* Header row: Pembahasan · Langkah 1 / N  |  Lihat semua langkah */}
-      <div className="space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-baseline gap-2.5">
-            <h2 className="text-base font-semibold tracking-tight text-foreground">
-              {heading ?? t("Pembahasan", "Solution")}
-            </h2>
-            <span className="text-xs text-muted-foreground">
-              {showAll
-                ? `${steps.length} ${t('langkah', 'steps')}`
-                : `${t('Langkah', 'Step')} ${safeIndex + 1} / ${steps.length}`}
-            </span>
-          </div>
-
-          <AgentButton
-            size="sm"
-            variant="ghost"
-            aria-pressed={showAll}
-            className="min-h-9"
-            onClick={() => setShowAll((prev) => !prev)}
-          >
-            {showAll ? t('Mode bertahap', 'One step at a time') : t('Lihat semua langkah', 'Show all steps')}
-          </AgentButton>
-        </div>
-
-        {/* Numbered step selector row — smoothly collapses when Lihat semua langkah is active */}
-        <CollapsibleMotion open={!showAll}>
-          <div className="flex flex-wrap items-center gap-2 border-b border-border pb-3.5">
-            <div
-              className="flex flex-wrap items-center gap-1.5"
-              role="group"
-              aria-label={t("Pilih langkah", "Choose a step")}
-            >
-              {steps.map((step, idx) => {
-                const isActive = idx === safeIndex;
-                return (
-                  <AgentButton
-                    key={step.id}
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    aria-pressed={isActive}
-                    aria-controls={`${itemKey}:active-step`}
-                    aria-label={`${t('Langkah', 'Step')} ${idx + 1}: ${displayStepTitle(step.title, idx)}`}
-                    title={displayStepTitle(step.title, idx)}
-                    onClick={() => selectStep(idx)}
-                    className={cn(
-                      'relative size-9 rounded-full p-0 font-mono text-xs font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                      isActive
-                        ? 'text-primary-foreground'
-                        : 'bg-surface-subtle text-muted-foreground hover:bg-muted hover:text-foreground'
-                    )}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId={`active-step-circle-${itemKey}`}
-                        transition={{ duration: 0.22, ease: TUTOR_EASE }}
-                        className="absolute inset-0 rounded-full bg-primary"
-                      />
-                    )}
-                    <span className="relative z-10">{idx + 1}</span>
-                  </AgentButton>
-                );
-              })}
-            </div>
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.span
-                key={activeStep.id}
-                initial={{ opacity: 0, x: 4 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -4 }}
-                transition={{ duration: 0.16, ease: TUTOR_EASE }}
-                className="sr-only"
-              >
-                {displayStepTitle(activeStep.title, safeIndex)}
-              </motion.span>
-            </AnimatePresence>
-          </div>
-        </CollapsibleMotion>
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+        <h2 className="tutor-reading-title">
+          {heading ?? t('Pembahasan', 'Solution')}
+        </h2>
+        <AgentButton size="sm" variant="ghost" aria-pressed={showAll} className="min-h-10"
+          onClick={() => setShowAll((prev) => !prev)}>
+          {showAll ? t('Mode bertahap', 'One step at a time') : t('Lihat semua langkah', 'Show all steps')}
+        </AgentButton>
       </div>
 
       {introduction}
+      {!showAll && <>
+        <div ref={toolbarStart} aria-hidden="true" className="tutor-step-start" />
+        <nav ref={toolbar} aria-label={t('Navigasi langkah', 'Step navigation')} className="tutor-step-dock">
+          <AgentButton size="sm" variant="ghost" className="min-h-11 justify-self-start px-2"
+            aria-controls={`${itemKey}:active-step`} aria-disabled={safeIndex === 0}
+            onClick={() => selectStep(safeIndex - 1)}>
+            <ChevronLeft aria-hidden="true" className="size-4" />{t('Sebelumnya', 'Previous')}
+          </AgentButton>
+          <Select value={String(safeIndex)} onValueChange={(value) => selectStep(Number(value))}>
+            <SelectTrigger className="h-11 justify-self-center px-1 text-xs tabular-nums"
+              aria-label={t(`Pilih langkah, ${safeIndex + 1} dari ${steps.length}`, `Choose a step, ${safeIndex + 1} of ${steps.length}`)}>
+              <span>{t('Langkah', 'Step')} {safeIndex + 1}/{steps.length}</span>
+            </SelectTrigger>
+            <SelectContent className="max-w-[min(88vw,28rem)]">
+              {steps.map((step, index) => <SelectItem key={step.id} value={String(index)}>{index + 1}. {displayStepTitle(step.title, index)}</SelectItem>)}
+            </SelectContent>
+          </Select>
+          <AgentButton size="sm" variant="ghost" className="min-h-11 justify-self-end px-2 text-primary"
+            aria-controls={`${itemKey}:active-step`} aria-disabled={safeIndex === steps.length - 1}
+            onClick={() => selectStep(safeIndex + 1)}>
+            {t('Lanjut', 'Next')}<ChevronRight aria-hidden="true" className="size-4" />
+          </AgentButton>
+          <span aria-hidden="true" className="tutor-step-meter"><span style={{ width: `${100 * (safeIndex + 1) / steps.length}%` }} /></span>
+        </nav>
+      </>}
+      <span className="sr-only" role="status" aria-atomic="true">
+        {showAll ? t('Semua langkah ditampilkan', 'Showing all steps') : `${t('Langkah', 'Step')} ${safeIndex + 1} / ${steps.length}: ${displayStepTitle(activeStep.title, safeIndex)}`}
+      </span>
 
       {/* Keep threads mounted when the tutor or the learner changes the visible step. */}
       <div id={`${itemKey}:active-step`} className="min-w-0">
@@ -368,37 +334,6 @@ export function StepDisclosure({
         })}
       </div>
 
-      {!showAll && (
-            <div className="flex items-center justify-between gap-3 border-t border-border pt-4">
-              <AgentButton
-                size="sm"
-                variant="ghost"
-                className="min-h-9"
-                disabled={safeIndex === 0}
-                onClick={() => selectStep(Math.max(0, safeIndex - 1))}
-              >
-                <ChevronLeft className="size-3.5" />
-                <span>{t("Sebelumnya", "Previous")}</span>
-              </AgentButton>
-
-              <span className="font-mono text-xs text-muted-foreground">
-                {safeIndex + 1} / {steps.length}
-              </span>
-
-              <AgentButton
-                size="sm"
-                variant={safeIndex >= steps.length - 1 ? 'secondary' : 'default'}
-                className="min-h-9"
-                disabled={safeIndex >= steps.length - 1}
-                onClick={() =>
-                  selectStep(Math.min(steps.length - 1, safeIndex + 1))
-                }
-              >
-                <span>{t("Lanjut", "Next")}</span>
-                <ChevronRight className="size-3.5" />
-              </AgentButton>
-            </div>
-      )}
     </section>
   );
 }

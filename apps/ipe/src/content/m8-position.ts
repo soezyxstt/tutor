@@ -741,7 +741,8 @@ export const module: CourseModule = {
         "pages": [
           3
         ],
-        "original": "6. [10%] Position Sensor\n(a) [5%] Explain briefly how a DC LVDT (Direct Current Linear Variable Differential Transformer) works. You may include a sketch of the DC LVDT.\n(b) [5%] What are the differences between an absolute and an incremental encoder? You may include sketches of both encoders.",
+        "original": "6. [10%] Position Sensor\na. [5%] Explain briefly how a DC LVDT (Direct Current Linear Variable Differential Transformer) works. You may include a sketch of the DC LVDT.\nb. [5%] What are the differences between an absolute and an incremental encoder? You may include sketches of both encoders.",
+        "originalStatus": "verified",
         "originalLanguage": "en",
         "references": [
           {

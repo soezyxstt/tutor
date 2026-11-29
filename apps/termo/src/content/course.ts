@@ -5,6 +5,7 @@ import { advancedProblems, advancedTranslations } from './historical-advanced';
 import { mockExams, mockSolutions, mockSolutionTranslations, mockTranslations } from './mock-exams';
 import { withPistonLab, withPistonTranslations } from './piston-lab';
 import { files } from './references';
+import { withExamSource } from './exam-source-text';
 
 function guideBody(en = false) {
   const links = Object.entries(files).filter(([key]) => !key.includes('2025'))
@@ -72,7 +73,7 @@ const guideTranslation: LessonTranslation = {
   checkpoints: ['I know how to open materials, worked solutions, practice, and mocks.', 'I will check the model and property source before calculating.'],
 };
 const materials = withPistonLab(baseMaterials);
-const allSolutions = [...foundationProblems, ...advancedProblems, ...mockSolutions];
+const allSolutions = [...[...foundationProblems, ...advancedProblems].map(withExamSource), ...mockSolutions];
 const lessons: Record<string, LessonTranslation> = {
   ...withPistonTranslations(learningTranslations), ...foundationTranslations, ...advancedTranslations,
   ...mockSolutionTranslations, [guide.id]: guideTranslation,

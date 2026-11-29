@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 230" role="img" aria-labelledby="title desc">
+<title id="title">A, B, P · MS2105 · 2024</title><desc id="desc">Cylinder A rests on wheeled carriage B. A horizontal force P is applied toward the right at the centre of A.</desc>
+<defs><pattern id="floor" width="9" height="9" patternUnits="userSpaceOnUse"><path d="m0 9 9-9" stroke="#aaa9a1" stroke-width="1.4"/></pattern><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="m0 0 10 5-10 5z" fill="#a34230"/></marker></defs>
+<rect width="520" height="230" rx="10" fill="#fffcf6"/>
+<g stroke="#394544" stroke-width="2.8"><path d="M41 190h438v11H41z" fill="url(#floor)"/><circle cx="112" cy="178" r="12" fill="#adbbb8"/><circle cx="393" cy="178" r="12" fill="#adbbb8"/><circle cx="112" cy="178" r="3" fill="#394544"/><circle cx="393" cy="178" r="3" fill="#394544"/><rect x="75" y="152" width="354" height="14" rx="2" fill="#c9af80"/><circle cx="150" cy="90" r="62" fill="#c2d5d2"/><circle cx="150" cy="90" r="5" fill="#394544"/></g>
+<path d="M156 90h251" fill="none" stroke="#a34230" stroke-width="3.5" marker-end="url(#tip)"/>
+<g font-family="Georgia,serif" font-style="italic" font-size="24" fill="#273332"><text x="128" y="77">A</text><text x="387" y="145">B</text><text x="383" y="76" fill="#873627">P</text></g></svg>

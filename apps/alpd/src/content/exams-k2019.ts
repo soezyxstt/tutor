@@ -40,7 +40,19 @@ Hitung $T_1$, $T_2$, dan $T_3$ menggunakan metode **Eliminasi Gauss**.`,
         MS2102_UTS23_ID,
         'MS2102 Analisis Teknik Dasar (Kurikulum 2019) — UTS_Soal.pdf (19 Okt 2023)',
         [1],
-        '1. Linear Algebra (20% - 20 minutes): In a structure, there are three stresses T1, T2, and T3 that can be represented by a linear equation system as 5T1 + 6T2 + 5T3 = 7.0; T1 + 2T2 + 4T3 = 2.4; 4T1 + 2T2 = 4.0. Calculate T1, T2, and T3 using Gauss Elimination method.',
+        tex`1\. **Linear Algebra (20% - 20 minutes)**
+
+In a structure, there are three stresses $T_1$, $T_2$, and $T_3$ that can be represented by a linear equation system as
+
+$$
+\begin{cases}
+5T_1+6T_2+5T_3=7.0\\
+T_1+2T_2+4T_3=2.4\\
+4T_1+2T_2=4.0
+\end{cases}
+$$
+
+Calculate $T_1$, $T_2$, and $T_3$ using Gauss Elimination method.`,
         'en',
         [refs.ms2102Bab3([12, 13, 14, 15, 16, 17])],
       ),
@@ -113,7 +125,9 @@ $$\ddot{x} + 6\dot{x} + 9x = 4e^{-3t},\qquad x(0) = \dot{x}(0) = 0.$$`,
         MS2102_UAS23_ID,
         'MS2102 Analisis Teknik Dasar (Kurikulum 2019) — UAS_Soal.pdf (6 Des 2023)',
         [1],
-        '1. Ordinary Differential Equation (20%; 22 minutes): Solve this initial value problem (without Laplace transform): x\'\' + 6x\' + 9x = 4e^(-3t), x(0) = x\'(0) = 0.',
+        tex`1\. **Ordinary Differential Equation (20%; 22 minutes)**
+
+Solve this initial value problem (without Laplace transform): $\ddot{x}+6\dot{x}+9x=4e^{-3t}$, $x(0)=\dot{x}(0)=0$.`,
         'en',
         [refs.ms2102Bab6([22, 23, 24, 28, 29])],
       ),
@@ -193,11 +207,23 @@ $$\dot{x} + 6x = 5,\qquad x(0) = 0.$$`,
         MS2102_UAS23_ID,
         'MS2102 Analisis Teknik Dasar (Kurikulum 2019) — UAS_Soal.pdf (6 Des 2023)',
         [1],
-        '2. Laplace Transform (25%): a. Find Laplace transform for given x(t) [graph: linear from (0,5) to (5,10), 0 for t>5]. b. Using Laplace transform, find the solution for x\' + 6x = 5, and x(0) = 0.',
+        tex`2\. **Laplace Transform (25%; 22 minutes)**
+
+a. Find Laplace transform for given $x(t)$.
+
+b. Using Laplace transform, find the solution for the following differential equation.
+
+$$\dot{x}+6x=5,\text{ and }x(0)=0.$$`,
         'en',
         [refs.ms2102Bab7([3, 8, 9, 11, 12, 13]), refs.wf2102Uas2025([2])],
       ),
+      examFigures: [{
+        src: '/exam-figures/ms2102-2023-uas-2a.svg',
+        alt: 'The signal x(t) is zero before t = 0, rises from 5 to 10 between t = 0 and t = 5, then drops to zero.',
+        page: 1,
+      }],
       sourceNotes: [
+        'Pada naskah, alokasi waktu yang tercetak dicoret dan diberi angka 22. Suku kondisi awal di antara dua tanda sama dengan pada bagian b juga dicoret; naskah masih memperlihatkan kondisi awal $x(0) = 0$.',
         'Berasal dari mata kuliah ekuivalen Kurikulum 2019: MS2102 Analisis Teknik Dasar (Basic Engineering Analysis), UAS 2023.',
       ],
       steps: [
@@ -253,7 +279,11 @@ $$\ddot{x} + 4\dot{x} + 4x = 2\sin(3t).$$`,
         DINSIS_UTS1_24_ID,
         'MS2202 Dinamika Sistem (Kurikulum 2019) — UTS1 Dinamika Sistem 2024.pdf (3 Apr 2024)',
         [1],
-        '2. Ordinary Differential Equation [10%]: Without using Laplace transform, determine the general solution x(t) for the following differential equation: x\'\' + 4x\' + 4x = 2 sin(3t).',
+        tex`2\. **Ordinary Differential Equation**
+
+**[10%]** Without using Laplace transform, determine the general solution $x(t)$ for the following differential equation.
+
+$$\ddot{x}+4\dot{x}+4x=2\sin(3t)$$`,
         'en',
         [refs.ms2102Bab6([22, 23, 28, 29, 30])],
       ),
@@ -326,7 +356,17 @@ $$\frac{d^2 x(t)}{dt^2} + 4\frac{dx(t)}{dt} + 3x(t) = f(t)$$
         DINSIS_UTS1_24_ID,
         'MS2202 Dinamika Sistem (Kurikulum 2019) — UTS1 Dinamika Sistem 2024.pdf (3 Apr 2024)',
         [1],
-        '3. Transfer Function: d^2x/dt^2 + 4 dx/dt + 3x = f(t). a. [5%] Find the transfer function of the system. b. [10%] Use Laplace transform to obtain x(t) with initial conditions x(0)=1, dx/dt(0)=0, and input f(t) is unit step.',
+        tex`3\. **Transfer Function**
+
+A system dynamic has the characteristics equation:
+
+$$\frac{d^2x(t)}{dt^2}+4\frac{dx(t)}{dt}+3x(t)=f(t)$$
+
+where $x(t)$ is the system’s output, representing displacement, and $f(t)$ is the system’s input, representing force.
+
+a. **[5%]** Find the transfer function of the system.
+
+b. **[10%]** Use Laplace transform to obtain $x(t)$ with the initial conditions of $x(0)=1$ and $\left.\dfrac{dx(t)}{dt}\right|_{t=0}=0$, and the input $f(t)$ is unit step.`,
         'en',
         [refs.ms2102Bab7([8, 9, 12, 13, 14]), refs.wf2102Uas2025([2])],
       ),
@@ -397,7 +437,17 @@ dengan $x(t)$ keluaran dan $f(t)$ masukan sistem.
         DINSIS_UTS2_24_ID,
         'MS2202 Dinamika Sistem (Kurikulum 2019) — UTS2 Dinamika Sistem 2024.pdf (22 Apr 2024)',
         [2],
-        '5. State Space: 2 d^2x/dt^2 + 3 dx/dt + 25x = 3 df/dt. a. [5%] Find the transfer function. b. [10%] Find the state-space representation of the system, i.e., the matrices A, B, C, and D.',
+        tex`5\. **State Space**
+
+Given an equation of motion of a mechanical system
+
+$$2\frac{d^2x(t)}{dt^2}+3\frac{dx(t)}{dt}+25x(t)=3\frac{df(t)}{dt}$$
+
+where $x(t)$ is the output and $f(t)$ is the input of the system.
+
+a. **[5%]** Find the transfer function of the system.
+
+b. **[10%]** Find the state-space representation of the system, i.e., the matrices $A$, $B$, $C$, and $D$.`,
         'en',
         [refs.ms2102Bab7([8, 9])],
       ),
@@ -466,7 +516,19 @@ dengan $x(t)$ keluaran dan $y(t)$ masukan.
         DINSIS_UAS_24_ID,
         'MS2202 Dinamika Sistem (Kurikulum 2019) — UAS DINSIS 2024 SOAL.pdf (10 Jun 2024)',
         [1],
-        '2. Laplace Transform and State Space: d^2x/dt^2 + 5 dx/dt + 6x = dy/dt + y. a. [4%] Transfer function b. [8%] State-space matrices A,B,C,D c. [8%] With x(0)=0, x\'(0)=1, y(0)=0, use Laplace transform to obtain x(t) if y(t) is a unit step.',
+        tex`2\. **Laplace Transform and State Space**
+
+Given an equation of motion of a mechanical system
+
+$$\frac{d^2x(t)}{dt^2}+5\frac{dx(t)}{dt}+6x(t)=\frac{dy(t)}{dt}+y(t)$$
+
+where $x(t)$ is the output displacement and $y(t)$ is the input displacement.
+
+a. **[4%]** Find the transfer function of the system.
+
+b. **[8%]** Find the state-space representation of the system, i.e., the matrices $A$, $B$, $C$, and $D$.
+
+c. **[8%]** Given the initial conditions $x(0)=0$, $\left.\dfrac{dx(t)}{dt}\right|_{t=0}=1$, and $y(0)=0$. Use the Laplace transform to obtain $x(t)$ if the input $y(t)$ is a unit step.`,
         'en',
         [refs.ms2102Bab7([8, 9, 12, 13, 14]), refs.wf2102Uas2025([2])],
       ),

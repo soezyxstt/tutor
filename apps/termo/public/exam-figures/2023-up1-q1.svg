@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 242" role="img" aria-label="Vertical and inclined U-tube manometers">
+  <rect width="590" height="242" fill="#fff"/>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="m0 0 10 5-10 5z" fill="#252525"/></marker></defs>
+  <g stroke="#252525" stroke-width="2" stroke-linejoin="round" fill="none">
+
+    <path fill="#cad5d8" d="M44 101h15v37c0 65 112 65 112 0V61h15v77c0 84-142 84-142 0z"/>
+    <path d="M44 44v94c0 84 142 84 142 0V44M59 44v94c0 65 112 65 112 0V44"/>
+    <path d="M59 101h100"  stroke-dasharray="6 5"/><path d="M146 63h25"  />
+    <path d="M153 66v31" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <text x="145" y="84" font-size="17" text-anchor="end" fill="#252525" stroke="none" font-family="sans-serif">h</text><text x="116" y="226" font-size="15" text-anchor="middle" fill="#252525" stroke="none" font-family="sans-serif">(a)</text>
+    <path fill="#cad5d8" d="M245 101h15v49q0 50 41 24L522 47l8 12-221 129q-64 37-64-38z"/>
+    <path d="M245 43v107q0 75 64 38L560 42M260 43v107q0 50 41 24L552 30"/>
+    <path d="M260 101h170"  stroke-dasharray="6 5"/><path d="M305 192h134"  stroke-dasharray="6 5"/>
+    <path d="m441 111 102-59" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <text x="500" y="105" font-size="17" text-anchor="start" fill="#252525" stroke="none" font-family="sans-serif">L</text><path d="M416 191q0-20-10-36" marker-end="url(#arrow)" />
+    <text x="423" y="178" font-size="15" text-anchor="start" fill="#252525" stroke="none" font-family="sans-serif">30°</text><text x="338" y="226" font-size="15" text-anchor="middle" fill="#252525" stroke="none" font-family="sans-serif">(b)</text>
+
+  </g>
+</svg>

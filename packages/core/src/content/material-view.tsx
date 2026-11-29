@@ -8,7 +8,6 @@ import {
   Badge,
   Button,
   Checkbox,
-  Separator,
   cn,
 } from '@tutor/ui';
 import type { EngineeringFormat, MaterialItem } from '../types/course';
@@ -47,8 +46,29 @@ export function MaterialView({
     material.keyFormula?.latex,
   ].filter(Boolean).join('\n\n');
 
+  // Reuse a short, plain opening heading rather than stacking a generic
+  // section title above the exact same content. Leave rich Markdown intact.
+  const opening = /^\s*#{1,3}[ \t]+([\p{L}\p{N}][\p{L}\p{N} ,.:;!?()/-]{0,63})[ \t]*\r?\n/u.exec(material.body);
+  const lessonBody = opening ? material.body.slice(opening[0].length) : material.body;
+  const heading = {
+    case: t('Mulai dari kasus', 'Start with a case'),
+    concept: opening?.[1].trim() || t('Penjelasan konsep', 'Concept overview'),
+    units: t('Pelajari per konsep', 'Explore each concept'),
+    simulation: t('Eksplorasi model', 'Explore the model'),
+    derivations: t('Penurunan dan pendalaman', 'Derivations and details'),
+    checkpoints: t('Cek penguasaan konsep', 'Check your understanding'),
+  };
+  const parts = [
+    ...(material.examHook ? ['case' as const] : []),
+    ...(material.body.trim() ? ['concept' as const] : []),
+    ...(material.microUnits?.length ? ['units' as const] : []),
+    ...(material.simulation ? ['simulation' as const] : []),
+    ...(material.derivations?.length ? ['derivations' as const] : []),
+    ...(material.checkpoints?.length ? ['checkpoints' as const] : []),
+  ];
+  const targetId = (part: keyof typeof heading) => `${itemKey}:read:${part}`;
   return (
-    <article className="pb-16">
+    <article className="tutor-reading-flow min-w-0 pb-16">
       <header className="space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
@@ -109,20 +129,33 @@ export function MaterialView({
         </h1>
       </header>
 
-      <Separator className="my-5" />
 
+
+      {parts.length > 1 && (
+        <nav aria-label={t('Bagian materi', 'Lesson sections')} className="tutor-lesson-index">
+          <ol>{parts.map((part, i) => <li key={part}>
+            <a href={`#${targetId(part)}`}><span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{heading[part]}</a>
+          </li>)}</ol>
+        </nav>
+      )}
       <div data-ai-anchor={materialAnchor}>
         {material.examHook && (
-          <section aria-label={t('Mulai dari kasus', 'Start with a case')} className="mb-6 space-y-3 border-l-2 border-primary/40 pl-4">
+          <section id={targetId('case')} className="tutor-reading-part">
+            <h2 className="tutor-reading-title">{heading.case}</h2>
             <MathMarkdown content={material.examHook.prompt} />
             <MathMarkdown content={material.examHook.targetOutcome} className="text-sm text-muted-foreground" />
           </section>
         )}
 
-        <MathMarkdown content={material.body} />
+        {material.body.trim() && <section id={targetId('concept')} className="tutor-reading-part">
+          <h2 className="tutor-reading-title">{heading.concept}</h2>
+          <MathMarkdown content={lessonBody} />
+        </section>}
 
         {!!material.microUnits?.length && (
-          <Accordion type="multiple" defaultValue={[material.microUnits[0].id]} className="my-6 border-t border-border">
+          <section id={targetId('units')} className="tutor-reading-part">
+          <h2 className="tutor-reading-title">{heading.units}</h2>
+          <Accordion type="multiple" defaultValue={[material.microUnits[0].id]}>
             {material.microUnits.map((unit) => (
               <AccordionItem key={unit.id} value={unit.id}>
                 <AccordionTrigger>{unit.title}</AccordionTrigger>
@@ -135,13 +168,14 @@ export function MaterialView({
               </AccordionItem>
             ))}
           </Accordion>
+          </section>
         )}
 
         {material.keyFormula && (
           <Callout
             tone="formula"
             label={material.keyFormula.label}
-            className="mb-6"
+            className="my-6"
           >
             <MathMarkdown content={`$$\n${material.keyFormula.latex}\n$$`} />
             {material.keyFormula.note && (
@@ -165,10 +199,11 @@ export function MaterialView({
 
       {material.simulation && (
         <section
-          aria-label={t("Simulasi Interaktif", "Interactive simulation")}
+          id={targetId('simulation')} aria-label={heading.simulation}
           data-ai-anchor={simAnchor}
-          className="mt-8"
+          className="tutor-reading-part"
         >
+          <h2 className="tutor-reading-title">{heading.simulation}</h2>
           <SimulationStage
             courseSlug={courseSlug}
             spec={material.simulation}
@@ -190,12 +225,12 @@ export function MaterialView({
 
       {material.derivations && material.derivations.length > 0 && (
         <section
-          aria-label={t("Penurunan Rumus", "Formula derivation")}
+          id={targetId('derivations')} aria-label={heading.derivations}
           data-ai-anchor={materialAnchor}
-          className="mt-8"
+          className="tutor-reading-part"
         >
-          <h2 className="mb-1 text-sm font-semibold tracking-tight text-foreground">
-            {t("Penurunan dan Pendalaman", "Derivations and details")}
+          <h2 className="tutor-reading-title">
+            {heading.derivations}
           </h2>
           <Accordion type="multiple" className="border-t border-border">
             {material.derivations.map((d) => (
@@ -211,9 +246,9 @@ export function MaterialView({
       )}
 
       {material.checkpoints && material.checkpoints.length > 0 && (
-        <section aria-label={t("Cek Penguasaan Konsep", "Check your understanding")} className="mt-8 space-y-2.5">
-          <h2 className="text-sm font-semibold tracking-tight text-foreground">
-            {t("Cek Penguasaan Konsep", "Check your understanding")}
+        <section id={targetId('checkpoints')} aria-label={heading.checkpoints} className="tutor-reading-part">
+          <h2 className="tutor-reading-title">
+            {heading.checkpoints}
           </h2>
           <ul className="space-y-2">
             {material.checkpoints.map((cp, idx) => {

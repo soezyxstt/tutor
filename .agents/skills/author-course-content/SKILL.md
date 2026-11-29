@@ -115,7 +115,14 @@ Tetapkan `CourseConfig.analysisFormat` sesuai mata kuliah: `'thermal-fluid'` unt
 | Data | `given`: nilai, simbol, satuan, serta asal data; pisahkan dari asumsi dan hasil hitung. |
 | Model dan asumsi | `assumptions`: asumsi beserta alasan dan dampaknya pada persamaan. |
 | Analisis | `steps`: penurunan dan pemeriksaan; `formulaSources` berada pada langkah yang memakai rumus tersebut. |
-| Naskah asli | `sourceDetails`: berkas, halaman, teks asli, dan bahasa sumber; bukan pengganti catatan kaki rumus. |
+| Naskah asli | `sourceDetails`: berkas, halaman, teks asli, bahasa sumber, dan status verifikasi; bukan pengganti catatan kaki rumus. `examFigures` untuk gambar soal yang direplikasi setia; `examFacsimiles` untuk cuplikan yang diizinkan untuk publikasi. |
+
+
+#### Pisahkan naskah ujian dari penjelasan
+
+- Tampilkan naskah utuh sebagai isi utama Soal, bukan parafrasa yang diikuti salinan dalam panel terlipat. Bandingkan redaksi, semua subsoal, opsi, data, satuan, notasi, dan urutan terhadap lembar yang benar. Setel `sourceDetails.originalStatus: 'verified'` hanya setelah perbandingan tersebut dan isi `originalLanguage`. Kutipan pendek, hasil OCR yang belum diperiksa, atau kesamaan angka bukan bukti redaksi persis. Simpan teks sumber tanpa penerjemahan. Pakai `originalFormat: 'markdown'` hanya untuk memulihkan struktur, tabel, dan notasi matematika (KaTeX) tanpa menulis ulang redaksinya.
+- Gambar naskah juga bagian dari soal. Cocokkan geometri, dimensi, arah panah, simbol, urutan, dan semua label; sertakan deskripsi alternatif. Gambar ulang sebagai `examFigures` tanpa menambahkan jawaban. Buat FBD, sorotan, dan simulasi analisis terpisah. Gunakan `examFacsimiles` hanya jika publikasi cuplikan asli diizinkan dan sertakan transkripsi yang telah diperiksa untuk aksesibilitas. Akses ke folder sumber bukan izin otomatis untuk menyebarluaskan pindaian.
+- Jika sumber tidak ada atau belum bisa diperiksa, pertahankan soal sementara sebagai ringkasan, tautkan berkas yang diketahui, dan catat kekurangannya. Jangan menerbitkan ulang scan tak berizin atau mengisi naskah dari dugaan. Mock-up dan soal karangan bukan naskah historis. Ringkasan analisis boleh dipakai dalam bagian KNOWN untuk mata kuliah yang memilih pola energi, terpisah dari redaksi soal.
 
 `theoryOnly: true` hanya boleh dipakai setelah memastikan soal tidak menganalisis benda atau sistem fisik. Soal metode ukur yang masih memakai sistem massa–pegas, soal yang hanya memberi grafik respons mesin, dan penyelesaian dengan metode energi tetap memerlukan skema/FBD sesuai modelnya. Data visual contoh harus diberi label contoh dan tidak boleh masuk daftar data ujian.
 

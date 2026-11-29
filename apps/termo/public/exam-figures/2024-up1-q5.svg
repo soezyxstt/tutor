@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" role="img" aria-label="Residential air-conditioning system shown on the exam paper">
+  <rect width="720" height="440" fill="#fff"/>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="m0 0 10 5-10 5z" fill="#252525"/></marker></defs>
+  <g stroke="#252525" stroke-width="2" stroke-linejoin="round" fill="none">
+
+    <rect x="272" y="35" width="176" height="129"/>
+    <path d="M272 93h176"/>
+    <rect x="272" y="295" width="176" height="130"/>
+    <path d="M272 371h176"/>
+    <path d="M130 65h179" marker-end="url(#arrow)" /><path d="M409 65h150" marker-end="url(#arrow)" />
+    <text x="49" y="56" font-size="15" text-anchor="start" fill="#252525" stroke="none" font-family="sans-serif">Outside air</text><text x="49" y="76" font-size="15" text-anchor="start" fill="#252525" stroke="none" font-family="sans-serif">at 90°F</text>
+    <text x="569" y="56" font-size="15" text-anchor="start" fill="#252525" stroke="none" font-family="sans-serif">Air exiting at</text><text x="569" y="76" font-size="15" text-anchor="start" fill="#252525" stroke="none" font-family="sans-serif">T &gt; 90°F</text>
+    <text x="360" y="184" font-size="15" text-anchor="middle" fill="#252525" stroke="none" font-family="sans-serif">Condenser</text>
+    <text x="360" y="287" font-size="15" text-anchor="middle" fill="#252525" stroke="none" font-family="sans-serif">Evaporator</text>
+    <path d="M531 185v-61h-76" marker-end="url(#arrow)" /><path d="M448 124h-8q-9 0-9 13v10q0 9-8 9t-8-9v-15q0-9-8-9t-8 9v15q0 9-8 9t-8-9v-15q0-9-8-9t-8 9v15q0 9-8 9t-8-9v-15q0-9-8-9t-8 9v15q0 9-8 9t-8-9v-15q0-9-8-9t-8 9v15q0 9-8 9t-8-9v-15q0-9-8-9h-9l-93 0v71" marker-end="url(#arrow)" />
+    <path d="M162 200h34l-34 45h34z"/>
+    <text x="67" y="215" font-size="15" text-anchor="start" fill="#252525" stroke="none" font-family="sans-serif">Expansion</text><text x="67" y="234" font-size="15" text-anchor="start" fill="#252525" stroke="none" font-family="sans-serif">valve</text>
+    <path d="M179 246v95h84" marker-end="url(#arrow)" /><path d="M272 341h8q9 0 9-13v-10q0-9 8-9t8 9v15q0 9 8 9t8-9v-15q0-9 8-9t8 9v15q0 9 8 9t8-9v-15q0-9 8-9t8 9v15q0 9 8 9t8-9v-15q0-9 8-9t8 9v15q0 9 8 9t8-9v-15q0-9 8-9t8 9h6l83 0v-82" marker-end="url(#arrow)" />
+    <circle cx="531" cy="220" r="35"/>
+    <text x="489" y="225" font-size="14" text-anchor="end" fill="#252525" stroke="none" font-family="sans-serif">Compressor</text>
+    <path d="M685 220H574" marker-end="url(#arrow)" /><text x="678" y="208" font-size="14" text-anchor="end" fill="#252525" stroke="none" font-family="sans-serif">Power input = 200 Btu/min</text>
+    <text x="540" y="149" font-size="14" text-anchor="start" fill="#252525" stroke="none" font-family="sans-serif">2: p₂ = 225 lbf/in²</text><text x="540" y="167" font-size="14" text-anchor="start" fill="#252525" stroke="none" font-family="sans-serif">h₂ = 130 Btu/lb</text>
+    <text x="171" y="149" font-size="14" text-anchor="end" fill="#252525" stroke="none" font-family="sans-serif">3: p₃ = 225 lbf/in²</text><path d="M170 145h18"  />
+    <text x="171" y="294" font-size="14" text-anchor="end" fill="#252525" stroke="none" font-family="sans-serif">4: T₄ = 62°F</text><path d="M170 291h18"  />
+    <text x="540" y="294" font-size="14" text-anchor="start" fill="#252525" stroke="none" font-family="sans-serif">1: p₁ = 120 lbf/in²</text><text x="540" y="314" font-size="14" text-anchor="start" fill="#252525" stroke="none" font-family="sans-serif">Saturated vapor</text>
+    <path d="M541 398H414" marker-end="url(#arrow)" /><path d="M310 398H147" marker-end="url(#arrow)" />
+    <text x="550" y="398" font-size="14" text-anchor="start" fill="#252525" stroke="none" font-family="sans-serif">Return room air</text><text x="550" y="416" font-size="14" text-anchor="start" fill="#252525" stroke="none" font-family="sans-serif">at 75°F</text>
+    <text x="137" y="393" font-size="13" text-anchor="end" fill="#252525" stroke="none" font-family="sans-serif">Supply air to residence</text><text x="137" y="412" font-size="14" text-anchor="end" fill="#252525" stroke="none" font-family="sans-serif">at T &lt; 75°F</text>
+
+  </g>
+</svg>

@@ -23,3 +23,10 @@ Workflow **Check Tutor** menjalankan smoke Chromium pada hasil build. Fixture Ki
 - Sertakan ukuran viewport dan fitur yang betul-betul diuji ketika melaporkan hasil. Sebutkan batas uji (misalnya fallback 2D jika WebGL tidak tersedia).
 
 - Pada kutipan Tutor AI dan pratinjau pilihan teks, gunakan `MathMarkdown` agar LaTeX hasil pemilihan tetap tampil sebagai rumus. Uji teks biasa, rumus sebaris, dan rumus blok. Selama AI menunggu jawaban pertama, tampilkan status yang jelas dan animasi lokal pada indikator; jangan redupkan bacaan atau kutipan yang sudah tampil. Ganti status saat jawaban mulai terlihat, hapus saat selesai, batal, atau gagal, dan hormati reduced motion. Semua label status tersedia dalam bahasa Indonesia dan Inggris.
+
+
+## Alur baca dan navigasi langkah
+
+- Buka pembahasan dengan langkah pendek dan panjang. Setelah **Lanjut** atau **Sebelumnya**, tombol harus tetap di posisi yang sama; rumus, petunjuk dan visual di bawahnya boleh bertambah tinggi tanpa scrollbar vertikal kedua.
+- Saat membaca langkah panjang, gunakan navigasi yang menempel di bawah daftar bagian. Langkah baru harus dapat dibaca dari awal. Uji juga pemilih langkah lewat keyboard, mode semua langkah, dan gerak dikurangi.
+- Periksa materi yang memiliki dan tidak memiliki simulasi: setiap tautan daftar bagian harus menuju konten yang benar-benar ada. Judul besar, garis pemisah, dan penanda pendek memberi hierarki yang sama di materi, latihan, dan pembahasan, tanpa menambah kartu bertumpuk.

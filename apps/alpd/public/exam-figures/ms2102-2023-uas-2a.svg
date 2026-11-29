@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 212" role="img" aria-labelledby="title desc">
+  <title id="title">x(t)</title>
+  <desc id="desc">The signal is zero before t=0, rises from x=5 at t=0 to x=10 at t=5, then drops to zero.</desc>
+  <rect width="440" height="212" rx="8" fill="#fff"/>
+  <g fill="none" stroke="#202020" stroke-linejoin="round">
+    <path d="M32 175H402M150 175V30" stroke-width="1.45"/>
+    <path d="M32 175H150V111L222 47V175H389" stroke-width="2.1"/>
+    <path d="M150 47H222" stroke-dasharray="2 3" stroke-width="1"/>
+  </g>
+  <path d="m149.9 24-4.2 9.5h8.4zm259.1 151-9.5-4.2v8.4z" fill="#202020"/>
+  <g fill="#202020" font-family="Georgia, 'Times New Roman', serif" font-size="18">
+    <text x="150" y="20" text-anchor="middle" font-style="italic">x(t)</text>
+    <text x="418" y="180" font-style="italic">t</text>
+    <text x="142" y="53" text-anchor="end">10</text>
+    <text x="142" y="117" text-anchor="end">5</text>
+    <text x="150" y="196" text-anchor="middle">0</text>
+    <text x="222" y="196" text-anchor="middle">5</text>
+  </g>
+</svg>

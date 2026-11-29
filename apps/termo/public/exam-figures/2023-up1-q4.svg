@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 314" role="img" aria-label="Refrigerator with heat rejection and electrical input">
+  <rect width="420" height="314" fill="#fff"/>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="m0 0 10 5-10 5z" fill="#252525"/></marker></defs>
+  <g stroke="#252525" stroke-width="2" stroke-linejoin="round" fill="none">
+
+    <path fill="#d7dadb" d="m65 31 96-10 95 22v207l-95 15-96-36z"/>
+    <path d="M161 21v244M65 31l-16 3v192l16 3M49 91l16-2"/>
+    <path fill="#e5e5e3" d="m171 48 71 14v155l-71 22z"/>
+    <path d="m178 58 0 170m13-168v164m13-163v159m13-156v152m13-151v147"/>
+    <path d="M185 60q-16 0-9 14l55 11q13 8 0 15l-46-8q-16 0-9 14l55 10q13 8 0 15l-46-7q-16 0-9 14l55 9q13 8 0 15l-46-6q-16 0-9 14l55 8q13 8 0 15l-46-4q-16 4-9 14l55 0"/>
+    <path d="M244 119q7-12 14 0t14 0 14 0 14 0h12" marker-end="url(#arrow)" /><text x="319" y="124" font-size="14" text-anchor="start" fill="#252525" stroke="none" font-family="sans-serif">Q̇ₒᵤₜ = 0.6 kW</text>
+    <path d="M193 251q17 9 9 20t-3 16q7 10 31 10h18m-3-4v8m6-8v8"/>
+    <path d="M313 298h-55" marker-end="url(#arrow)" /><text x="320" y="302" font-size="14" text-anchor="start" fill="#252525" stroke="none" font-family="sans-serif">Ẇ = 0.15 kW</text>
+
+  </g>
+</svg>

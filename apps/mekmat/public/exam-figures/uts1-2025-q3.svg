@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 292" role="img" aria-label="Batang CD membentang di atas rel AB. Dari A, C berjarak 1000 mm, E berjarak 2000 mm dan D berjarak 3000 mm. Dua rol bawah C berjarak 400 mm. Jarak dari rol kanan C ke B adalah 1200 mm, dan dari B ke D adalah 600 mm. Gaya 3 kN bekerja ke bawah di D. Penampang I memiliki kedua sayap selebar 200 mm dan tebal 15 mm, badan tebal 30 mm, dan tinggi bersih badan 300 mm."><rect width="780" height="292" fill="white"/><defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#334155"/></marker></defs>
+<rect x="52" y="177" width="451" height="24" fill="#e2e8f0" stroke="#334155" stroke-width="1.35"/>
+<rect x="220" y="117" width="394" height="21" fill="#f1f5f9" stroke="#334155" stroke-width="1.35"/>
+<text x="35" y="195" text-anchor="middle" fill="#0f172a" font-family="system-ui,sans-serif" font-size="13">A</text>
+<text x="507" y="198" text-anchor="middle" fill="#0f172a" font-family="system-ui,sans-serif" font-size="13">B</text>
+<text x="209" y="134" text-anchor="middle" fill="#0f172a" font-family="system-ui,sans-serif" font-size="13">C</text>
+<text x="625" y="134" text-anchor="middle" fill="#0f172a" font-family="system-ui,sans-serif" font-size="13">D</text>
+<text x="434" y="161" text-anchor="middle" fill="#0f172a" font-family="system-ui,sans-serif" font-size="13">E</text>
+<line x1="610" y1="79" x2="610" y2="114" stroke="#334155" stroke-width="1.25" marker-end="url(#arrow)"/>
+<text x="610" y="68" text-anchor="middle" fill="#0f172a" font-family="system-ui,sans-serif" font-size="13">3 kN</text>
+<path d="M 47 220 L 56 198 L 65 220 Z M 40 223 H 71" fill="#e2e8f0" stroke="#334155"/><path d="M 220 137 V 188 M 184 190 H 259" fill="none" stroke="#334155" stroke-width="2"/>
+<circle cx="184" cy="190" r="10" fill="white" stroke="#334155" stroke-width="1.35"/>
+<circle cx="259" cy="190" r="10" fill="white" stroke="#334155" stroke-width="1.35"/>
+<circle cx="423" cy="164" r="12" fill="white" stroke="#334155" stroke-width="1.35"/>
+<circle cx="495" cy="213" r="11" fill="white" stroke="#334155" stroke-width="1.35"/>
+<line x1="480" y1="230" x2="510" y2="230" stroke="#334155" stroke-width="1.25"/>
+<text x="84" y="130" text-anchor="start" fill="#0f172a" font-family="system-ui,sans-serif" font-size="13">Motor drives two</text>
+<text x="84" y="148" text-anchor="start" fill="#0f172a" font-family="system-ui,sans-serif" font-size="13">rollers below flange</text>
+<line x1="169" y1="148" x2="201" y2="169" stroke="#334155" stroke-width="1.25" marker-end="url(#arrow)"/>
+<line x1="56" y1="83" x2="56" y2="112" stroke="#334155" stroke-width="1.25"/>
+<line x1="220" y1="83" x2="220" y2="112" stroke="#334155" stroke-width="1.25"/>
+<line x1="423" y1="83" x2="423" y2="112" stroke="#334155" stroke-width="1.25"/>
+<line x1="610" y1="83" x2="610" y2="112" stroke="#334155" stroke-width="1.25"/>
+<line x1="56" y1="93" x2="220" y2="93" stroke="#334155" stroke-width="1.25" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="138" y="85" text-anchor="middle" fill="#0f172a" font-family="system-ui,sans-serif" font-size="13">1000 mm</text>
+<line x1="220" y1="93" x2="423" y2="93" stroke="#334155" stroke-width="1.25" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="321.5" y="85" text-anchor="middle" fill="#0f172a" font-family="system-ui,sans-serif" font-size="13">1000 mm</text>
+<line x1="423" y1="93" x2="610" y2="93" stroke="#334155" stroke-width="1.25" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="516.5" y="85" text-anchor="middle" fill="#0f172a" font-family="system-ui,sans-serif" font-size="13">1000 mm</text>
+<line x1="184" y1="235" x2="184" y2="270" stroke="#334155" stroke-width="1.25"/>
+<line x1="259" y1="235" x2="259" y2="270" stroke="#334155" stroke-width="1.25"/>
+<line x1="495" y1="235" x2="495" y2="270" stroke="#334155" stroke-width="1.25"/>
+<line x1="610" y1="235" x2="610" y2="270" stroke="#334155" stroke-width="1.25"/>
+<line x1="184" y1="259" x2="259" y2="259" stroke="#334155" stroke-width="1.25" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="221.5" y="251" text-anchor="middle" fill="#0f172a" font-family="system-ui,sans-serif" font-size="13">400 mm</text>
+<line x1="259" y1="259" x2="495" y2="259" stroke="#334155" stroke-width="1.25" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="377" y="251" text-anchor="middle" fill="#0f172a" font-family="system-ui,sans-serif" font-size="13">1200 mm</text>
+<line x1="495" y1="259" x2="610" y2="259" stroke="#334155" stroke-width="1.25" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="552.5" y="251" text-anchor="middle" fill="#0f172a" font-family="system-ui,sans-serif" font-size="13">600 mm</text>
+<path d="M 655 70 H 735 V 80 H 701 V 225 H 735 V 235 H 655 V 225 H 689 V 80 H 655 Z" fill="#e2e8f0" stroke="#334155" stroke-width="1.35"/>
+<line x1="655" y1="58" x2="735" y2="58" stroke="#334155" stroke-width="1.25" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="695" y="50" text-anchor="middle" fill="#0f172a" font-family="system-ui,sans-serif" font-size="13">200 mm</text>
+<line x1="689" y1="144" x2="701" y2="144" stroke="#334155" stroke-width="1.25" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="709" y="137" text-anchor="middle" fill="#0f172a" font-family="system-ui,sans-serif" font-size="13">30 mm</text>
+<line x1="747" y1="81" x2="747" y2="224" stroke="#334155" stroke-width="1.25" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="756" y="154" text-anchor="middle" fill="#0f172a" font-family="system-ui,sans-serif" font-size="13">300 mm</text>
+<text x="750" y="75" text-anchor="middle" fill="#0f172a" font-family="system-ui,sans-serif" font-size="13">15 mm</text>
+<text x="750" y="239" text-anchor="middle" fill="#0f172a" font-family="system-ui,sans-serif" font-size="13">15 mm</text>
+</svg>
