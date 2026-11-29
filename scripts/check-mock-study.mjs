@@ -44,7 +44,7 @@ const earlyDiagramCases = [
 const storageKey = 'tutor:mock:v1:heat-transfer:up4-mc';
 const artifactDirectory = resolve(process.env.MOCK_STUDY_ARTIFACT_DIR || 'artifacts');
 await mkdir(artifactDirectory, { recursive: true });
-const report = { startedAt: new Date().toISOString(), pack: exam.id, questions: exam.questions.length, cases: [] };
+const report = { startedAt: new Date().toISOString(), pack: exam.id, questions: exam.questions.length, cases: [], captures: [] };
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json', '.svg': 'image/svg+xml' };
 let server;
 
@@ -176,13 +176,83 @@ async function captureFullscreenDiagram(page, frame, svgSelector, artifactName) 
   await dialog.waitFor();
   assert(await svg.evaluate(element => element.isConnected && !!element.closest('dialog[open]')), 'Fullscreen must keep the same diagram mounted.');
   await noOverflowOrMathErrors(page);
-  // Capture the actual SVG in the native dialog's top layer. In-page screenshots
-  // can be covered by the sticky course header and question-list bar.
-  await graphic.screenshot({ path: resolve(artifactDirectory, `mock-study-${artifactName}.png`), animations: 'disabled' });
+  await captureSettledSvg(page, graphic, dialog, artifactName);
   await page.keyboard.press('Escape');
   await dialog.waitFor({ state: 'hidden' });
   await page.waitForFunction(() => document.activeElement?.hasAttribute('data-visual-fullscreen-toggle'));
   assert(await svg.evaluate(element => element.isConnected));
+}
+
+async function captureSettledSvg(page, graphic, dialog, artifactName) {
+  const evidence = { artifact: `mock-study-${artifactName}.png`, status: 'pending' };
+  report.captures.push(evidence);
+  try {
+    // Wait for the actual native-dialog entrance. Finishing animations during an
+    // element screenshot can change its transform after the clip was measured.
+    await dialog.evaluate(async element => {
+      await document.fonts.ready;
+      const finite = element.getAnimations({ subtree: true }).filter(animation =>
+        (animation.playState === 'running' || animation.pending) && Number.isFinite(animation.effect?.getTiming().iterations));
+      await Promise.allSettled(finite.map(animation => animation.finished));
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    });
+    evidence.bounds = await graphic.evaluate(async element => {
+      const container = element.closest('dialog[open]');
+      if (!container) throw new Error('The SVG must remain in the open native dialog.');
+      const rect = node => {
+        const box = node.getBoundingClientRect();
+        return { x: box.x, y: box.y, width: box.width, height: box.height, right: box.right, bottom: box.bottom };
+      };
+      const before = rect(element);
+      const dialogBox = rect(container);
+      const top = Math.max(8, dialogBox.y + 8);
+      const bottom = Math.min(innerHeight - 8, dialogBox.bottom - 8);
+      const targetTop = top + (bottom - top - before.height) / 2;
+      // Scroll only the dialog. Element screenshot's automatic page scrolling
+      // can otherwise combine a stale document offset with a top-layer SVG.
+      container.scrollTo({ top: container.scrollTop + before.y - targetTop, left: 0, behavior: 'instant' });
+      let previous = rect(element);
+      let stableFrames = 0;
+      for (let index = 0; index < 12 && stableFrames < 3; index++) {
+        await new Promise(resolve => requestAnimationFrame(resolve));
+        const next = rect(element);
+        stableFrames = ['x', 'y', 'width', 'height'].every(key => Math.abs(next[key] - previous[key]) < 0.1) ? stableFrames + 1 : 0;
+        previous = next;
+      }
+      return {
+        before, svg: rect(element), dialog: rect(container), stableFrames,
+        viewport: { width: innerWidth, height: innerHeight },
+        dialogScroll: { top: container.scrollTop, left: container.scrollLeft },
+        pageScroll: { x: scrollX, y: scrollY },
+      };
+    });
+    const { svg, dialog: box, viewport, stableFrames } = evidence.bounds;
+    assert(stableFrames >= 3, `SVG layout did not settle: ${JSON.stringify(evidence.bounds)}`);
+    assert(svg.width > 0 && svg.height > 0, 'The SVG capture must have a nonzero area.');
+    assert(svg.x >= Math.max(0, box.x) && svg.y >= Math.max(0, box.y)
+      && svg.right <= Math.min(viewport.width, box.right) && svg.bottom <= Math.min(viewport.height, box.bottom),
+    `The complete SVG must fit the dialog viewport before capture: ${JSON.stringify(evidence.bounds)}`);
+    const clip = {
+      x: Math.floor(svg.x), y: Math.floor(svg.y),
+      width: Math.ceil(svg.right) - Math.floor(svg.x), height: Math.ceil(svg.bottom) - Math.floor(svg.y),
+    };
+    evidence.clip = clip;
+    // Page clips use viewport coordinates. Do not add window.scrollY: the SVG
+    // lives in a fixed top-layer dialog even when the lesson is far down-page.
+    // No screenshot-time animation mutation or automatic element scrolling.
+    await page.screenshot({ path: resolve(artifactDirectory, evidence.artifact), clip, fullPage: false, animations: 'allow' });
+    const after = await graphic.evaluate(element => {
+      const { x, y, width, height } = element.getBoundingClientRect();
+      return { x, y, width, height };
+    });
+    evidence.after = after;
+    assert(['x', 'y', 'width', 'height'].every(key => Math.abs(after[key] - svg[key]) < 0.1), 'The SVG bounds must stay fixed during screenshot capture.');
+    evidence.status = 'passed';
+  } catch (error) {
+    evidence.status = 'failed';
+    evidence.failure = error.stack ?? String(error);
+    throw error;
+  }
 }
 
 async function captureDiagram(page, index, name, kind) {
@@ -222,14 +292,19 @@ async function checkGeneratingSphere3d(page, name, entry) {
   assert.deepEqual(await profile.locator(':scope > text').allTextContents(), ['0', '40'], 'The source sphere radius is 40 mm.');
   const initialProbeX = Number(await profile.locator(':scope > circle').getAttribute('cx'));
   const slider = stage.getByRole('slider', { name: '3D: center-to-surface temperature: Probe position along the radius', exact: true });
+  // UI SDK uses a native range input and intentionally omits aria-valuenow.
+  // Read its live value, which is also what native accessibility exposes.
+  assert.equal(await slider.inputValue(), '40');
   await slider.press('End');
   await page.waitForFunction(element => Number(element.dataset.probeTemperature) === 65, await readout.elementHandle());
+  assert.equal(await slider.inputValue(), '100');
   const surface = await readValues();
   assert.deepEqual(surface.displayed, [65, 69, 48.25, 2400]);
   assert.equal(await spatial.locator('output').first().textContent(), '40');
   assert(Number(await profile.locator(':scope > circle').getAttribute('cx')) > initialProbeX);
   await slider.press('Home');
   await page.waitForFunction(element => Number(element.dataset.probeTemperature) === 69, await readout.elementHandle());
+  assert.equal(await slider.inputValue(), '0');
   const center = await readValues();
   assert.deepEqual(center.displayed, [69, 69, 48.25, 0]);
   assert.equal(await spatial.locator('output').first().textContent(), '0');
@@ -240,6 +315,37 @@ async function checkGeneratingSphere3d(page, name, entry) {
   assert.match(await scale.innerText(), /75\s*°C/);
   assert((await scene.locator('annotation[encoding="application/x-tex"]').allTextContents()).includes('T_s=65^\\circ\\mathrm C'), 'The 3D surface label must use the essay’s 65°C boundary.');
   await noOverflowOrMathErrors(page);
+  if (name === 'desktop') {
+    const row = scene.locator('..');
+    const evidence = { artifact: `mock-study-up1-sphere3d-inline-${name}.png`, status: 'pending' };
+    report.captures.push(evidence);
+    await row.evaluate(async element => {
+      await document.fonts.ready;
+      const animations = document.getAnimations().filter(animation =>
+        (animation.playState === 'running' || animation.pending) && Number.isFinite(animation.effect?.getTiming().iterations));
+      await Promise.allSettled(animations.map(animation => animation.finished));
+      window.scrollTo({ top: scrollY + element.getBoundingClientRect().top - 96, behavior: 'instant' });
+      for (let index = 0; index < 3; index++) await new Promise(resolve => requestAnimationFrame(resolve));
+    });
+    const [containerBox, sceneBox, profileBox, rowBox] = await Promise.all([
+      spatial.boundingBox(), scene.boundingBox(), profile.locator('..').boundingBox(), row.boundingBox(),
+    ]);
+    evidence.bounds = { container: containerBox, scene: sceneBox, profile: profileBox, row: rowBox, viewport: page.viewportSize() };
+    assert(containerBox && sceneBox && profileBox && rowBox, 'The inline 3D scene and profile must both have measurable bounds.');
+    assert(sceneBox.width >= containerBox.width * 0.35 && profileBox.width >= containerBox.width * 0.35,
+      `The desktop article must give the 3D scene and profile usable columns: ${JSON.stringify(evidence.bounds)}`);
+    const viewport = page.viewportSize();
+    assert(rowBox.x >= 0 && rowBox.y >= 80 && rowBox.x + rowBox.width <= viewport.width && rowBox.y + rowBox.height <= viewport.height,
+      `The inline 3D row must fit below the sticky header before capture: ${JSON.stringify(evidence.bounds)}`);
+    evidence.clip = {
+      x: Math.floor(rowBox.x), y: Math.floor(rowBox.y),
+      width: Math.ceil(rowBox.x + rowBox.width) - Math.floor(rowBox.x), height: Math.ceil(rowBox.y + rowBox.height) - Math.floor(rowBox.y),
+    };
+    await page.screenshot({ path: resolve(artifactDirectory, evidence.artifact), clip: evidence.clip, fullPage: false, animations: 'allow' });
+    evidence.after = await row.boundingBox();
+    assert(evidence.after && ['x', 'y', 'width', 'height'].every(key => Math.abs(evidence.after[key] - rowBox[key]) < 0.1), 'The inline 3D row must stay fixed during capture.');
+    evidence.status = 'passed';
+  }
   await stage.locator('[data-visual-fullscreen-toggle]').click();
   const dialog = page.locator('dialog[open]');
   await dialog.waitFor();
@@ -252,7 +358,7 @@ async function checkGeneratingSphere3d(page, name, entry) {
   await dialog.waitFor({ state: 'hidden' });
   await page.waitForFunction(() => document.activeElement?.hasAttribute('data-visual-fullscreen-toggle'));
   assert(await canvas.evaluate(element => element.isConnected));
-  assert.equal(await slider.getAttribute('aria-valuenow'), '0');
+  assert.equal(await slider.inputValue(), '0', 'Fullscreen must preserve the native probe slider value.');
   assert.equal((await readValues()).probe, 69);
   entry.sphere3d = { initial, surface, center, radiusMm: 40, screenshot: `mock-study-up1-sphere3d-${name}.png` };
 }
@@ -379,6 +485,10 @@ async function runCase(browser, origin, { name, viewport, reduced }) {
   } catch (error) {
     entry.status = 'failed';
     entry.failure = error.stack ?? String(error);
+    for (const capture of report.captures) if (capture.status === 'pending') {
+      capture.status = 'failed';
+      capture.failure = entry.failure;
+    }
     await page.screenshot({ path: resolve(artifactDirectory, `mock-study-failure-${name}.png`), fullPage: true, animations: 'disabled' }).catch(() => {});
     throw error;
   } finally {
