@@ -3,24 +3,10 @@ import assert from 'node:assert/strict';
 export async function checkCourseTour(browser, courseUrl, { width, height, reducedMotion = 'reduce', locale = 'en', screenshot } = {}) {
   const page = await browser.newPage({ viewport: { width, height }, reducedMotion });
   const tr = (id, en) => locale === 'id' ? id : en;
-  const modelText = tr('Grafik uji Tutor AI.', 'Tutor AI test plot.');
-  const plotTitle = tr('Grafik uji', 'Test plot');
   const requests = [];
   await page.route('**/api/ai', route => {
     requests.push(route.request().postDataJSON());
-    const usage = { promptTokens: 1, completionTokens: 1 };
-    const toolCall = { toolCallId: 'guided-plot', toolName: 'renderInteractivePlot', args: {
-      title: plotTitle, xLabel: 'x', xDomain: [-4, 4],
-      curves: [{ label: 'y', expression: 'A*sin(x)' }],
-      sliders: [{ key: 'A', label: 'A', min: 0.5, max: 3, step: 0.1, defaultValue: 1.4 }],
-    } };
-    const parts = requests.length === 1
-      ? [['f', { messageId: 'mock-guided-visual' }], ['0', modelText], ['9', toolCall],
-        ['a', { toolCallId: toolCall.toolCallId, result: { ok: true } }]]
-      : [['f', { messageId: 'mock-guided-visual-end' }], ['0', tr('Visual siap.', 'Visual ready.')]];
-    parts.push(['e', { finishReason: 'stop', usage, isContinued: false }], ['d', { finishReason: 'stop', usage }]);
-    return route.fulfill({ status: 200, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'x-vercel-ai-data-stream': 'v1' },
-      body: parts.map(([code, value]) => code + ':' + JSON.stringify(value) + '\n').join('') });
+    return route.abort();
   });
   page.setDefaultTimeout(25_000);
   page.setDefaultNavigationTimeout(90_000);
@@ -104,12 +90,9 @@ export async function checkCourseTour(browser, courseUrl, { width, height, reduc
     if (screenshot) await screenshot(page, 'visual-button');
     await visual.click();
     await finalCoach.waitFor({ state: 'detached' });
-    await thread.getByText(modelText, { exact: true }).waitFor();
-    assert(requests.length >= 1 && requests.length <= 2, 'Only the clicked visual turn and any model tool continuation may be sent.');
-    const prompt = requests[0].messages.at(-1).content;
-    assert.match(prompt, tr(/Buat visualisasi interaktif.*Teks yang saya pilih:/s, /Create an interactive visualization.*My selected text:/s));
-    const chart = thread.getByRole('img', { name: plotTitle });
-    await chart.waitFor();
+    const referenceVisual = thread.locator('[data-ai-reference-visual] [data-visual-frame]');
+    await referenceVisual.waitFor();
+    assert.equal(requests.length, 0, 'A verified tour visual must not call the model.');
     if (screenshot) await screenshot(page, 'grafik');
 
     await page.goto(url, { waitUntil: 'domcontentloaded' });

@@ -7,6 +7,7 @@ import type { DurableNamespaceLike } from './admin-state';
 import { resolveTutorSettings } from './tutor-settings';
 import { createGatewayFetch } from './gateway-fetch';
 import { readGeminiToolSignatures } from './gateway-stream';
+import { mayRenderTutorTool } from '../ai/visualization-policy';
 import { buildTutorSystemPrompt, type TutorPromptContext } from './teaching-prompt';
 import { tutorAgentTools } from '../ai/agent-tools';
 export { TutorAdminState } from './admin-state';
@@ -154,6 +155,7 @@ export function createTutorWorker(options: { admin?: boolean } = {}) {
     }>().catch(() => null);
     if (!body || (body.uiContext !== undefined && typeof body.uiContext !== 'string') ||
       (body.analysisFormat !== undefined && !['thermal-fluid', 'mechanics', 'general', 'mathematics'].includes(body.analysisFormat)) ||
+      (body.visualizationPolicy !== undefined && body.visualizationPolicy !== 'reference-only') ||
       (body.theoryOnly !== undefined && typeof body.theoryOnly !== 'boolean') ||
       !Array.isArray(body.messages) || body.messages.length > 100 || body.messages.some((message) => !message || !['user', 'assistant'].includes(message.role))) {
       return c.json({ error: 'Invalid conversation.' }, 400);
@@ -216,20 +218,22 @@ export function createTutorWorker(options: { admin?: boolean } = {}) {
           'Tampilkan peringatan kesalahan umum / jebakan ujian beserta koreksinya.',
         parameters: showPitfallWarningSchema,
       }),
-      renderInteractivePlot: tool({
-        description:
-          'Buat grafik fungsi 2D, bukan animasi mekanisme. Semua kurva pada satu sumbu keluaran harus berdimensi sama dengan satuan yang telah disamakan. Untuk besaran berbeda pakai tabel/readout terpisah; jangan menambah slider untuk data soal yang tetap.',
-        parameters: renderInteractivePlotSchema,
-      }),
-      renderInteractive3D: tool({
-        description:
-          'Buat visualisasi 3D interaktif (permukaan z=f(x,y) atau vektor 3D) yang bisa diputar siswa langsung.',
-        parameters: renderInteractive3DSchema,
-      }),
-      renderInteractiveSimulation: tool({
-        description: 'Create a live 2D simulation on the page, with time, play/pause/reset, parameter sliders, trajectories, vectors, and numeric readouts. Prefer a course-authored motion model when available. Supports particle paths, vectors and readouts, not cables, rigid linkages, or collision geometry. Use only when these primitives faithfully represent the requested motion. Supply checked kinematics, domains, physical units and stated conditions. Keep incompatible quantities in separate labeled readouts. Include physical units and assumptions when modeling a physical application; no HTML or JavaScript.',
-        parameters: renderInteractiveSimulationSchema,
-      }),
+      ...(mayRenderTutorTool(body.visualizationPolicy, 'renderInteractivePlot') ? {
+        renderInteractivePlot: tool({
+          description:
+            'Buat grafik fungsi 2D, bukan animasi mekanisme. Semua kurva pada satu sumbu keluaran harus berdimensi sama dengan satuan yang telah disamakan. Untuk besaran berbeda pakai tabel/readout terpisah; jangan menambah slider untuk data soal yang tetap.',
+          parameters: renderInteractivePlotSchema,
+        }),
+        renderInteractive3D: tool({
+          description:
+            'Buat visualisasi 3D interaktif (permukaan z=f(x,y) atau vektor 3D) yang bisa diputar siswa langsung.',
+          parameters: renderInteractive3DSchema,
+        }),
+        renderInteractiveSimulation: tool({
+          description: 'Create a live 2D simulation on the page, with time, play/pause/reset, parameter sliders, trajectories, vectors, and numeric readouts. Prefer a course-authored motion model when available. Supports particle paths, vectors and readouts, not cables, rigid linkages, or collision geometry. Use only when these primitives faithfully represent the requested motion. Supply checked kinematics, domains, physical units and stated conditions. Keep incompatible quantities in separate labeled readouts. Include physical units and assumptions when modeling a physical application; no HTML or JavaScript.',
+          parameters: renderInteractiveSimulationSchema,
+        }),
+      } : {}),
     };
 
     try {

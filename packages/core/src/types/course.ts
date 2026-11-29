@@ -1,4 +1,5 @@
 import type { Locale } from '../i18n/language';
+import type { RenderInteractivePlotInput } from '../ai/ui-sdk/tools';
 
 export type DifficultyLevel = 'dasar' | 'menengah' | 'lanjut';
 
@@ -244,6 +245,8 @@ export interface ProblemItem {
   tags?: string[];
   /** Optional course-authored model used by the explicit Create a visual action in the problem. */
   visualization?: SimulationSpec;
+  /** Vetted plot of source equations; never populated by a chat model. */
+  visualizationPlot?: RenderInteractivePlotInput & { explanation: string };
   statement: string;
   given?: string[];
   asked?: string;

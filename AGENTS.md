@@ -69,6 +69,9 @@ Pada checkout baru, jalankan `pnpm install` sebelum memakai generator atau valid
    - Pecah pembahasan menjadi langkah-langkah atomik (`steps[]`) dengan KaTeX, `checkpoint` 1-klik, `rationale` (*"Kenapa pakai cara ini?"*), petunjuk (`hint`), `finalAnswer`, dan `takeaway`.
 4. **Tambah Simulasi Interaktif (Bila Relevan)**:
    - Jika materi/soal sangat terbantu oleh grafik dinamis, solver numerik, atau visualisasi 3D, buat komponen terpisah dan daftarkan secara *lazy-loaded* via `registerSimulation(type, () => import('./...'))` sebelum render `<TutorApp />`.
+   - Aksi **Buat visualisasi** di pembahasan soal hanya memakai `ProblemItem.visualization` (simulasi yang cocok dengan naskah) atau `visualizationPlot` (grafik persamaan yang sudah diperiksa). Ini berlaku juga untuk percakapan lanjutan dan tidak bergantung pada model. Tanpa keduanya tampilkan tautan gambar/skema sumber, bukan animasi tebakan. Pertahankan asisten teks dan kontrol visual yang sudah terpasang.
+   - Untuk setiap grafik soal, periksa angka awal, arah/tanda, satuan, keadaan batas, dan kendala yang mengikat gerak. Nilai tetap harus berupa konstanta, bukan slider. Bagian grafik yang tidak mungkin secara fisik harus kosong dan dijelaskan, bukan dipaksa bernilai nol. Verifikasi kedua bahasa dan tambahkan uji regresi numerik.
+
 5. **Perbarui `COURSES.md`**:
    - Pastikan jumlah modul, daftar ujian, dan status deployment di `COURSES.md` selalu mutakhir.
 6. **Verifikasi Wajib Sebelum Selesai**:

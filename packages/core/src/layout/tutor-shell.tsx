@@ -75,9 +75,14 @@ export function TutorShell({
 
   const [isCourseGuiding, setCourseGuiding] = React.useState(false);
   const sampleProblem = React.useMemo(() => {
-    if (activeItem?.kind === 'problem' && !activeItem.examFacsimiles?.length && activeItem.sourceDetails?.originalStatus === 'verified') return activeItem;
+    const verifiedText = (item: ProblemItem) => item.sourceDetails?.originalStatus === 'verified';
+    const verifiedVisual = (item: ProblemItem) => !!(item.visualization || item.visualizationPlot);
     const problems = course.modules.flatMap(module => module.items).filter((item): item is ProblemItem => item.kind === 'problem' && !item.examFacsimiles?.length);
-    return problems.find(item => item.sourceDetails?.originalStatus === 'verified') ?? problems[0] ?? null;
+    const active = activeItem?.kind === 'problem' && !activeItem.examFacsimiles?.length ? activeItem : undefined;
+    if (active && verifiedText(active) && verifiedVisual(active)) return active;
+    return problems.find(item => verifiedText(item) && verifiedVisual(item))
+      ?? (active && verifiedText(active) ? active : undefined)
+      ?? problems.find(verifiedText) ?? problems[0] ?? null;
   }, [activeItem, course.modules]);
 
   React.useEffect(() => {

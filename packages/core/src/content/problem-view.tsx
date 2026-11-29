@@ -10,6 +10,7 @@ import { Callout } from './callout';
 import { StepDisclosure } from './step-disclosure';
 import { SimulationStage } from '../simulation/simulation-stage';
 import { InlineAiThread } from '../ai/inline-ai-thread';
+import { ProblemVisualizationContext } from '../ai/problem-visualization';
 
 export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, problem }: {
   courseSlug: string;
@@ -39,6 +40,10 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
     ...(problem.simulation ? [problem.simulation] : []),
     ...(problem.simulations ?? []),
   ];
+  const sourceVisual = problem.examFigures?.length || problem.examFacsimiles?.length
+    ? { href: `#${itemKey}:source-figure`, kind: 'figure' as const }
+    : simulations.length ? { href: `#${itemKey}:diagrams`, kind: 'diagram' as const }
+      : problem.sourceDetails?.url ? { href: problem.sourceDetails.url, kind: 'paper' as const } : { href: `#${itemKey}:analysis`, kind: 'solution' as const };
   const references = problem.sourceDetails?.references
     ?? (problem.sourceDetails?.reference ? [problem.sourceDetails.reference] : []);
   const hasNotes = !!(problem.given?.length || problem.asked || problem.assumptions?.length);
@@ -128,7 +133,7 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
       {assumptions}
     </div>}
   </>;
-  const diagrams = simulations.length > 0 && <div className="space-y-2">
+  const diagrams = simulations.length > 0 && <div id={`${itemKey}:diagrams`} className="scroll-mt-28 space-y-2">
     {needsFbd && simulations.length > 1 && <h3 className="text-sm font-semibold">{diagramLabel}</h3>}
     <Accordion key={itemKey} type="multiple" defaultValue={needsFbd ? simulations.map(simulation => simulation.id) : [simulations[0].id]}>
     {simulations.map((simulation) => {
@@ -172,6 +177,7 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
   );
 
   return (
+    <ProblemVisualizationContext.Provider value={{ simulation: problem.visualization, plot: problem.visualizationPlot, source: sourceVisual }}>
     <article ref={articleRef} className="tutor-reading-flow min-w-0 pb-6">
       <header className="space-y-2 pb-4">
         <h1 className="text-xl leading-snug font-semibold tracking-tight text-foreground sm:text-[1.6rem]">
@@ -222,7 +228,7 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
       <section id={sectionId('question')} data-reading-section="question" aria-labelledby={sectionId('question-heading')}
         data-ai-anchor={statementAnchor} className="scroll-mt-28 space-y-3 pt-5">
         <h2 id={sectionId('question-heading')} className="text-base font-semibold">{thermalFluid && !separateExamQuestion ? 'KNOWN' : t('Soal', 'Problem')}</h2>
-        {thermalFluid && !separateExamQuestion ? <MathMarkdown content={problem.known ?? problem.statement} /> : <ExamQuestion problem={problem} />}
+        {thermalFluid && !separateExamQuestion ? <MathMarkdown content={problem.known ?? problem.statement} /> : <ExamQuestion problem={problem} figureAnchor={`${itemKey}:source-figure`} />}
         {thermalFluid && !separateExamQuestion && <p className="text-xs text-muted-foreground">
           {t('Judul bagian ini membantu Anda mengikuti pembahasan. Untuk format jawaban ujian, ikuti petunjuk pada naskah soal.', 'These headings guide the worked solution. For your exam answer, follow the instructions on the paper.')}
         </p>}
@@ -254,7 +260,7 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
         )}
         <InlineAiThread anchorId={statementAnchor} anchorLabel={t('Soal', 'Problem')}
           courseSlug={courseSlug} courseTitle={courseTitle} itemKey={itemKey} itemTitle={problem.title}
-          contextText={problemContext} simulation={simulations[0]} stepCount={problem.steps.length} analysisFormat={analysisFormat} theoryOnly={problem.theoryOnly}  referenceVisual={problem.visualization} />
+          contextText={problemContext} simulation={simulations[0]} stepCount={problem.steps.length} analysisFormat={analysisFormat} theoryOnly={problem.theoryOnly}  />
       </section>
 
       {thermalFluid ? <>
@@ -320,5 +326,6 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
           heading={thermalFluid ? 'ANALYSIS' : mathematics ? t('Pembahasan', 'Solution') : t('Analisis', 'Analysis')} analysisFormat={analysisFormat} theoryOnly={problem.theoryOnly} />
       </div>
     </article>
+    </ProblemVisualizationContext.Provider>
   );
 }

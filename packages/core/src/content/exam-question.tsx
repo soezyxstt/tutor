@@ -31,7 +31,7 @@ function ExamImage({ image, facsimile, language }: {
   </InteractiveVisualFrame>;
 }
 
-export function ExamQuestion({ problem }: { problem: ProblemItem }) {
+export function ExamQuestion({ problem, figureAnchor }: { problem: ProblemItem; figureAnchor?: string }) {
   const { t } = useLanguage();
   const source = problem.sourceDetails;
   const original = verifiedExamText(problem);
@@ -42,7 +42,7 @@ export function ExamQuestion({ problem }: { problem: ProblemItem }) {
 
   return <div className="min-w-0 space-y-3" data-question-copy={scans.length ? 'facsimile' : original ? 'verbatim' : isExam ? 'summary' : 'authored'}>
     {scans.length > 0
-      ? scans.map(scan => <ExamImage key={scan.src} image={scan} facsimile language={source?.originalLanguage} />)
+      ? <div id={figureAnchor} className="scroll-mt-28 space-y-3">{scans.map(scan => <ExamImage key={scan.src} image={scan} facsimile language={source?.originalLanguage} />)}</div>
       : original
         ? <div data-tour-question-prose lang={source?.originalLanguage} className="[overflow-wrap:anywhere] text-[15px] leading-relaxed">
           {source?.originalFormat === 'markdown' ? <MathMarkdown content={original} /> : <div className="whitespace-pre-wrap">{original}</div>}
@@ -51,7 +51,7 @@ export function ExamQuestion({ problem }: { problem: ProblemItem }) {
           {isExam && <p className="text-xs font-medium text-muted-foreground">{t('Ringkasan soal. Redaksi lengkap belum diverifikasi.', 'Problem summary. The full wording has not been verified.')}</p>}
           <div data-tour-question-prose><MathMarkdown content={problem.statement} /></div>
         </>}
-    {!scans.length && figures.map(figure => <ExamImage key={figure.src} image={figure} facsimile={false} language={source?.originalLanguage} />)}
+    {!scans.length && !!figures.length && <div id={figureAnchor} className="scroll-mt-28 space-y-3">{figures.map(figure => <ExamImage key={figure.src} image={figure} facsimile={false} language={source?.originalLanguage} />)}</div>}
     {source?.originalCopyNote && <p className="text-xs text-muted-foreground">
       {t(source.originalCopyNote.id, source.originalCopyNote.en)}
     </p>}

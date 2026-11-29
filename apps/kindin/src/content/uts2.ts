@@ -1,3 +1,4 @@
+import { verifiedUts2Plot } from './uts2-verified-plots';
 import { uts2OriginalText } from './uts2-originals';
 import type { FormulaSource, ProblemItem, SolutionStep } from '@tutor/core';
 
@@ -156,6 +157,7 @@ function make(s:Sheet,en:boolean):ProblemItem {
      title:en?'Moving pulley: from rest to 2.5 m/s':'Katrol bergerak: dari diam hingga 2,5 m/s',
      params:[],playback:true,defaultPlaying:false,
    }}:{}),
+   visualizationPlot:verifiedUts2Plot(s.year,s.n,en),
    simulation:rolling?{id:'uts224-q3-roll',type:'kindin-rolling-carriage',title:en?'Rolling on a moving carriage':'Gelinding di atas gerobak',params:[],playback:true,defaultPlaying:false}:{id:id+'-fbd',type:'kindin-uts2-fbd',title:en?'Free-body diagram':'Diagram benda bebas',params:[],playback:false,data:{scene:s.year+'-'+s.n}},
  };
 }

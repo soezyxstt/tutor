@@ -1,3 +1,4 @@
+import { checkVerifiedProblemVisual } from './verified-visual-browser.mjs';
 import { checkCollarVisual } from './collar-visual-browser.mjs';
 import { checkCourseTour } from './course-tour-browser.mjs';
 import assert from 'node:assert/strict';
@@ -6,7 +7,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
 import { chromium } from 'playwright';
 
-const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
+const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
 const servers = [];
 async function serve(slug, handleAi) {
   const root = resolve('apps', slug, 'dist');
@@ -282,6 +283,8 @@ try {
       console.log(`Shared UI browser smoke passed: ${viewport.width}px, ${reduced ? 'reduced motion' : 'full motion'}`);
     }
   }
+  await checkVerifiedProblemVisual(browser, kindin, 390, 'id');
+  await checkVerifiedProblemVisual(browser, kindin, 1280, 'en');
   await checkCollarVisual(browser, kindin, { width: 390, height: 844, locale: 'id' });
   await checkCollarVisual(browser, kindin, { width: 1280, height: 900, locale: 'en' });
   await checkCourseTour(browser, kindin, { width: 390, height: 844, reducedMotion: 'reduce', locale: 'id' });
