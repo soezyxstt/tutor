@@ -41,3 +41,5 @@ jobs:
           fi
       - name: Verify shared motion and fullscreen in Chromium
         run: pnpm test:motion
+      - name: Verify catalog filters and saved preferences in Chromium
+        run: pnpm test:catalog

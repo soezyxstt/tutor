@@ -4,11 +4,13 @@ export const course: CourseConfig = {
   slug: 'starter',
   sourceLanguage: 'id',
   catalog: { status: 'draft' },
+  // Before publishing, verify the code, program, and semester at
+  // https://six.itb.ac.id/pub/kur2024 and add curriculum.placements.
+  // See docs/catalog-and-admin.md. Keep draft status until the mapping is known.
   code: 'MK1001',
   title: 'Nama Mata Kuliah',
   subtitle: 'Materi & Pembahasan Soal',
   domain: 'starter.tutor.adihnursyam.com',
-  semester: 'Semester 1',
   modules: [
     {
       id: 'mod-1',

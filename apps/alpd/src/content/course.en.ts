@@ -53,6 +53,6 @@ export const english: CourseTranslation = {
   title: 'Linear Algebra and Differential Equations',
   subtitle:
     '8 syllabus chapters, 3-tier practice sets, and 15 selected worked exam problems (2023 to 2025) from WF2102 and equivalent 2019 Curriculum courses.',
-  semester: 'Semester 1',
+  semester: 'Semester 3',
   modules,
 };

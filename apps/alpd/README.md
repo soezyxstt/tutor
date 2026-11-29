@@ -2,6 +2,10 @@
 
 Paket Indonesia dan Inggris ini memuat delapan bab silabus, latihan, dan 15 pembahasan soal pilihan dari 2023 sampai 2025. App memakai UI, navigasi, dan Tutor AI bersama dari `@tutor/core`. Kumpulan soal ini merupakan pilihan untuk belajar, bukan salinan lengkap semua soal yang terkait silabus.
 
+## Pemetaan kurikulum
+
+Tabel SIX Kurikulum ITB 2024 menempatkan **WF2102** pada semester 3 di [Teknik Mesin (131)](https://six.itb.ac.id/pub/kur2024/131), [Teknik Dirgantara (136)](https://six.itb.ac.id/pub/kur2024/136), dan [Teknik Material (137)](https://six.itb.ac.id/pub/kur2024/137). Pemeriksaan pada 29 November 2026 mencocokkan kode WF2102 pada kolom semester 3 di tiap tabel. `course.curriculum.placements` memakai ketiga pasangan prodi dan semester ini untuk filter katalog. Nama prodi tersedia dalam Indonesia dan Inggris.
+
 ## Alur pembahasan matematika
 
 ALPD memakai `analysisFormat: 'mathematics'`: **Soal → Pembahasan → Jawaban dan pemeriksaan**. Langkah mengikuti subsoal dan metode matematika, baik hitungan maupun bukti. Catatan memuat syarat yang perlu, seperti domain, determinan tak nol, normalisasi, dan kondisi awal. Visual membantu membaca konsep atau hasil.

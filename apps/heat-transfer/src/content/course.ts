@@ -117,11 +117,15 @@ const modules: CourseModule[] = topicLabels.map((topic, index) => ({
 export const course: CourseConfig = {
   slug: 'heat-transfer', code: 'MS3103', title: 'Perpindahan Panas dan Massa',
   subtitle: '16 bab, pembahasan ujian 2024 dan 2025, serta mock-up UP-3 dan UP-4/UAS.',
-  domain: 'perpan.tutor.adihnursyam.com', semester: 'Semester 1',
+  domain: 'perpan.tutor.adihnursyam.com', semester: 'Semester 5',
   sourceLanguage: 'id', analysisFormat: 'thermal-fluid', catalog: { status: 'published' },
+  curriculum: {
+    institution: 'ITB', year: 2024,
+    placements: [{ programCode: '131', programName: { id: 'Teknik Mesin', en: 'Mechanical Engineering' }, semester: 5, sourceUrl: 'https://six.itb.ac.id/pub/kur2024/131' }],
+  },
   modules, mockExams: [...up3MockExams, up4ChoiceExam, ...up4MockExams],
   translations: { en: {
-    title: 'Heat and Mass Transfer', subtitle: '16 topics, 2024 and 2025 exam solutions, and UP-3 and UP-4/UAS mock exams.', semester: 'Semester 1',
+    title: 'Heat and Mass Transfer', subtitle: '16 topics, 2024 and 2025 exam solutions, and UP-3 and UP-4/UAS mock exams.', semester: 'Semester 5',
     modules: Object.fromEntries(modules.map((module, index) => [module.id, {
       title: topicLabels[index].en, items: Object.fromEntries(module.items.map((item) => [item.id, lessonsById[item.id]])),
     }])),

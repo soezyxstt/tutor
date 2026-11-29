@@ -33,6 +33,13 @@ Perintah ini otomatis membuat:
 
 Pertahankan entry UI `TutorApp`, worker `createTutorWorker()`, dependensi `workspace:*`, dan CSS bersama dari starter. Generator memeriksa template sebelum menyalinnya. `pnpm validate` memeriksa batas yang sama pada setiap course: layer UI SDK, sumber Tailwind core/UI, rute API, gateway, dan binding setelan katalog. Tambahkan konten dan registrasi simulasi di app; ubah UI, prompt, atau alat Tutor yang berlaku umum di `packages/core` atau `packages/ui`.
 
+### Pemetaan katalog wajib sebelum publikasi
+
+1. Buka [SIX Kurikulum ITB 2024](https://six.itb.ac.id/pub/kur2024), lalu tabel prodi terkait. Cocokkan **kode mata kuliah** dengan tabel itu; jangan mengira semester dari judul, awalan kode, tahun ujian, atau teks `course.semester`.
+2. Isi `course.curriculum` dengan `institution: 'ITB'`, `year: 2024`, dan `placements`. Setiap placement menyimpan `programCode`, `programName: { id, en }`, `semester`, serta `sourceUrl` ke halaman `https://six.itb.ac.id/pub/kur2024/<kode-prodi>`. Contoh lengkap ada di `docs/catalog-and-admin.md`.
+3. Untuk mata kuliah lintas prodi, catat setiap pasangan prodi/semester yang terbukti di sumber. Kode mata kuliah yang berbeda tidak boleh digabung hanya karena namanya mirip. Pakai nama prodi yang sama dengan course lain untuk kode prodi yang sama.
+4. Tetap gunakan `catalog.status: 'draft'` sampai data ini pasti dan isi selesai. `pnpm validate` serta build katalog menolak course terbit yang belum punya pemetaan sah. Jangan menghapus pemeriksaan deploy atau memakai `catalog.listed: false` untuk melewatinya.
+
 ## Langkah 3 — Susun Konten & Simulasi
 - Ikuti skill `author-course-content` untuk mengisi `apps/<slug>/src/content/` (jika soal banyak, pecah per modul/ujian, misal `src/content/m1-konduksi.ts`, `src/content/m2-konveksi.ts`, lalu gabungkan di `src/content/course.ts`).
 - Sebelum menulis, buat matriks cakupan sumber: mata kuliah, ujian, nomor soal/subsoal, halaman, gambar, model analisis, dan rumus dasar. Mata kuliah termodinamika, mekanika fluida, dan perpindahan panas memakai enam bagian **KNOWN, FIND, SCHEMATIC, GIVEN DATA, ENGINEERING MODELS, ANALYSIS**. IPE memakai alur pengukuran dengan data, target, skema, model, asumsi, analisis, dan sumber, termasuk pada soal aliran atau suhu. Analisis gaya/gerak tetap memerlukan FBD; teori murni tanpa benda dapat memakai pengecualian yang dijelaskan. Ikuti rincian pada bagian **Format Pembahasan Teknik** di skill authoring.
@@ -52,6 +59,7 @@ pnpm --filter @tutor/app-<slug> build
 ```
 Pastikan:
 - 0 error TypeScript di seluruh workspace.
+- Pemetaan kurikulum sesuai tabel sumber dan lulus `pnpm validate`; pastikan filter mata kuliah/prodi/semester pada build katalog menampilkan course di pasangan yang benar.
 - Build produksi selesai bersih tanpa warning broken import.
 - Jalankan `pnpm --filter @tutor/app-<slug> preview` dan verifikasi tampilan desktop & mobile, termasuk pembahasan, pilihan teks, dan kontrol simulasi yang ditambahkan.
 - Rekonsiliasi matriks cakupan dengan konten jadi: semua subsoal, bagian analisis, gambar/FBD, dan catatan kaki rumus harus ada. Periksa halaman sumber pada contoh yang mewakili tiap hukum/model; jangan menganggap jumlah rujukan atau lolos TypeScript membuktikan kebenaran sumber.
@@ -59,6 +67,7 @@ Pastikan:
 
 ## Langkah 6 — Deploy
 - Commit pada feature branch atau push ke `main` sesuai instruksi pengguna.
+- Jalankan `pnpm validate` sebelum setiap deploy. Pertahankan langkah ini pada workflow baru maupun yang sudah ada. Build katalog otomatis membaca pemetaan terbaru dari setiap `course.ts`; jangan membuat daftar course manual.
 - Workflow `.github/workflows/deploy-<slug>.yml` otomatis berjalan saat ada perubahan di `apps/<slug>/**`, `packages/ui/**`, atau `packages/core/**`, lalu men-deploy ke `https://<slug>.tutor.adihnursyam.com`.
 - Workflow memakai secret bersama `CF_AIG_TOKEN` untuk gateway BYOK. Starter mewariskan binding `TUTOR_CONFIG` ke `tutor-catalog`; pilih model melalui admin katalog agar semua course memakai setelan yang sama. Variabel model pada starter hanya menjadi nilai cadangan saat setelan pusat tidak tersedia. Ikuti `docs/cloudflare-setup.md` dan `docs/catalog-and-admin.md` untuk infrastruktur bersama.
 - Uji generator pada `pnpm test` membuat course sementara, membangun UI aslinya, dan memeriksa worker beserta alat AI melalui provider lokal tiruan. Uji ini tidak menggantikan pemeriksaan domain dan provider setelah deploy.

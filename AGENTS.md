@@ -59,6 +59,7 @@ Pada checkout baru, jalankan `pnpm install` sebelum memakai generator atau valid
      ```
    - Jika mata kuliah **sudah ada** → langsung edit di `apps/<slug>/src/content/`.
 2. **Analisis Sumber Referensi**: Ekstrak konsep inti (untuk `kind: 'material'`), soal cek pemahaman (untuk `kind: 'practice'`), dan soal ujian/tutorial lengkap (untuk `kind: 'problem'`).
+   - **Petakan kurikulum sebelum publikasi**: Buka [SIX Kurikulum ITB 2024](https://six.itb.ac.id/pub/kur2024), lalu tabel program studi. Cocokkan `course.code` dengan kode mata kuliah yang sama pada tabel. Isi `course.curriculum` dengan tahun 2024 dan setiap pasangan prodi/semester beserta tautan sumbernya. Nama yang mirip, awalan kode, tahun ujian, dan teks `course.semester` bukan bukti semester studi. Contoh lengkap ada di `docs/catalog-and-admin.md`.
 3. **Susun Konten**:
    - Ikuti struktur 4 fase & anti-wall-of-text pada skill `pedagogical-structure`, serta gaya bahasa dari `bahasa-ajar` & `instructional-language`.
    - Terapkan **format analisis teknik wajib** pada bagian 3A di bawah sesuai mata kuliah dan arahan pengguna. Pilih model serta gambar dari isi soal, lalu tampilkan analisis dan sumber rumus sebagai bagian pembahasan yang dapat dibaca siswa.
@@ -116,6 +117,9 @@ Sebelum menyatakan pembahasan teknik selesai, audit urutan bagian, kecocokan gam
 - Gunakan `sourceLanguage` dan `translations` pada `CourseConfig`. Semua teks UI bersama memakai `useLanguage()` dari `@tutor/core`; jangan menambah teks antarmuka satu bahasa saja.
 - Pertahankan ID modul, item, langkah, opsi, dan parameter saat menerjemahkan. Terjemahkan teks saja. Jangan membuat ID baru per bahasa.
 - Starter memakai `catalog.status: 'draft'`. Setelah isi selesai dan lolos verifikasi, ubah ke `'published'` sebelum push ke `main`. Workflow katalog membaca data baru secara otomatis.
+- Semua mata kuliah yang diterbitkan wajib punya `curriculum`: `institution: 'ITB'`, `year: 2024`, dan `placements` berisi `programCode`, `programName.id/en`, `semester`, serta `sourceUrl` dari tabel prodi SIX yang sesuai. Pakai kode prodi yang tetap, bukan nama sebagai ID. Jika satu mata kuliah tercantum di beberapa prodi, tulis tiap pasangan prodi/semester sebagai placement terpisah. Jangan memisahkan keduanya menjadi dua daftar yang bisa salah dipasangkan.
+- `pnpm validate` dan build katalog menolak metadata kurikulum yang hilang/tidak sah. Workflow deploy wajib menjalankan validasi sebelum mengirim Worker. Jangan melewati pemeriksaan ini, menebak metadata, atau menyembunyikan course untuk meloloskan deploy. Pertahankan status draft jika pemetaan belum pasti; demo dan starter tetap di luar katalog.
+- Filter katalog memakai kode mata kuliah, kode prodi, dan semester studi dari metadata ini. Pilihan terakhir disimpan di browser. Perubahan daftar course harus tetap memulihkan pilihan yang masih sah dan membuang pilihan yang sudah tidak tersedia.
 - App `demo` hanya untuk referensi UI dan pengujian. Jangan masukkan demo ke katalog publik atau gunakan demo untuk mengisi katalog yang masih kosong.
 - Katalog menandai terjemahan yang belum lengkap dan menampilkan bahasa sumber sebagai pengganti. Jangan mengklaim terjemahan lengkap jika hanya judul yang diterjemahkan.
 - Untuk katalog/admin, gunakan entry point `@tutor/core/catalog` agar halaman tidak memuat engine simulasi dan matematika yang tidak dipakai.

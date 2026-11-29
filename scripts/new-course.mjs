@@ -201,6 +201,8 @@ jobs:
   console.log(`  Workflow : .github/workflows/deploy-${slug}.yml`);
   console.log(`  Indexed  : COURSES.md`);
   console.log(`  Catalog  : draft (set course.catalog.status to 'published' after authoring)`);
+  console.log(`  Curriculum: verify the course code, program, and semester at https://six.itb.ac.id/pub/kur2024`);
+  console.log(`  Add course.curriculum with paired program/semester placements before publishing; pnpm validate and catalog builds enforce this.`);
   console.log(`  UI/Tutor : shared @tutor/core and @tutor/ui; model settings from tutor-catalog`);
   console.log(`\nNext steps:`);
   console.log(`  pnpm install`);

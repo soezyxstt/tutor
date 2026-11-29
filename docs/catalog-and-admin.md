@@ -13,7 +13,8 @@ catalog entry or a change to the workflow.
 
 The generator skips `demo`, `starter`, `catalog`, empty courses, and courses with
 `catalog.listed: false` or `catalog.status: 'draft'`. `pnpm new-course` starts in
-draft status. After authoring and validation, publish the course with:
+draft status. Before publishing, verify its curriculum placement as described
+below. After authoring and validation, publish the course with:
 
 ```ts
 catalog: { status: 'published' },
@@ -22,6 +23,65 @@ catalog: { status: 'published' },
 Push the authored course to `main`. Its course workflow deploys the destination
 site, and the catalog workflow rebuilds the list. `COURSES.md` remains the human
 index; the public catalog reads the actual course data, not this Markdown file.
+
+### Course, program, and semester
+
+The catalog filters use `course.code` as the course identity and
+`course.curriculum.placements` for program/semester pairs. Verify the exact course
+code in the program table linked from [ITB's 2024 curriculum](https://six.itb.ac.id/pub/kur2024).
+Do not infer the program or study semester from the title, code prefix, exam year,
+or the old display-only `course.semester` field. Similar course names with different
+codes do not establish a shared course.
+
+For example, the [Mechanical Engineering table](https://six.itb.ac.id/pub/kur2024/131)
+places MS3103, MS3104, and MS3105 in semester 5:
+
+```ts
+curriculum: {
+  institution: 'ITB',
+  year: 2024,
+  placements: [{
+    programCode: '131',
+    programName: { id: 'Teknik Mesin', en: 'Mechanical Engineering' },
+    semester: 5,
+    sourceUrl: 'https://six.itb.ac.id/pub/kur2024/131',
+  }],
+},
+```
+
+Add one placement for each verified program/semester pair. A course can belong to
+more than one program, with a different semester in each. Keep those pairs intact
+when filtering. Reuse the same bilingual program names for the same program code
+throughout the repository. Both languages use stable codes as filter values.
+
+`pnpm validate` reads the actual exported course objects and checks all real
+published courses, including unlisted ones. The catalog generator applies the same
+checks before producing manifest schema version 2. Both reject missing metadata,
+invalid program codes, incomplete labels, semesters outside 1–8, repeated pairs,
+and source URLs that do not match the official year and program. Supplied metadata
+on drafts/examples is also checked; only absent metadata is allowed there.
+Validation runs offline and verifies the shape and source address. Authors must
+still read SIX and verify that the course occurs in the cited semester.
+
+The generator keeps new courses in draft and leaves curriculum metadata unset
+until an author verifies it. Publishing by changing the status alone fails. Every
+course deployment workflow must run `pnpm validate` before deploy; never remove
+the gate to publish an unclassified course. The course config remains the source
+for catalog entries, so adding a course needs no hand-edited catalog list.
+
+The catalog saves the user's filter choices in local storage on the catalog
+origin and restores them on the next visit. The preference belongs to that browser,
+not an account. Changing language keeps the selection. Invalid or removed options
+fall back to available choices; unavailable browser storage leaves filtering usable.
+Resetting the filters also resets the saved choice.
+
+Same-repository pull requests also build an isolated catalog preview using
+`tutor-catalog-pr-<number>`. Preview deployments have no production domain routes
+and receive no admin credentials or AI secrets. Their Durable Object state stays
+separate from production. The existing merged-PR cleanup workflow finds these
+previews through `prepare-course-preview.mjs` and removes them after merge.
+Manual runs on non-main branches use `tutor-catalog-preview`; only main deploys
+the production catalog and runs its authenticated live checks.
 
 ## Language preference
 

@@ -59,12 +59,36 @@ export const course: CourseConfig = {
   analysisFormat: 'mathematics',
   sourceLanguage: 'id',
   catalog: { status: 'published' },
+  curriculum: {
+    institution: 'ITB',
+    year: 2024,
+    placements: [
+      {
+        programCode: '131',
+        programName: { id: 'Teknik Mesin', en: 'Mechanical Engineering' },
+        semester: 3,
+        sourceUrl: 'https://six.itb.ac.id/pub/kur2024/131',
+      },
+      {
+        programCode: '136',
+        programName: { id: 'Teknik Dirgantara', en: 'Aerospace Engineering' },
+        semester: 3,
+        sourceUrl: 'https://six.itb.ac.id/pub/kur2024/136',
+      },
+      {
+        programCode: '137',
+        programName: { id: 'Teknik Material', en: 'Materials Engineering' },
+        semester: 3,
+        sourceUrl: 'https://six.itb.ac.id/pub/kur2024/137',
+      },
+    ],
+  },
   code: 'WF2102',
   title: 'Aljabar Linear dan Persamaan Diferensial',
   subtitle:
     'Materi 8 bab silabus, latihan 3 tingkat, dan 15 pembahasan soal ujian terpilih (2023 sampai 2025) dari WF2102 serta mata kuliah ekuivalen Kurikulum 2019.',
   domain: 'alpd.tutor.adihnursyam.com',
-  semester: 'Semester 1',
+  semester: 'Semester 3',
   modules,
   translations: { en: english },
 };

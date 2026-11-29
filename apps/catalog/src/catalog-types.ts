@@ -1,5 +1,15 @@
+import type { CourseCurriculum } from '@tutor/core/catalog';
+
 export type CatalogLocale = 'id' | 'en';
 export type CatalogFilter = 'all' | 'materials' | 'practices' | 'problems' | 'mockExams';
+
+export interface CatalogFilters {
+  program: string;
+  semester: string;
+  course: string;
+  content: CatalogFilter;
+  search: string;
+}
 
 export interface CatalogCourse {
   slug: string;
@@ -8,6 +18,7 @@ export interface CatalogCourse {
   sourceLanguage: CatalogLocale;
   status: 'published' | 'showcase';
   order: number;
+  curriculum: CourseCurriculum;
   counts: { modules: number; materials: number; practices: number; problems: number; mockExams?: number };
   locales: Record<CatalogLocale, {
     title: string;
@@ -23,6 +34,6 @@ export interface CatalogCourse {
 }
 
 export interface CatalogManifest {
-  schemaVersion: number;
+  schemaVersion: 2;
   courses: CatalogCourse[];
 }
