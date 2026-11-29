@@ -256,7 +256,7 @@ export default function ThermalSpatial({ spec, params, playing, resetSignal, set
     </div>
     <div className="grid items-center gap-3 xl:grid-cols-[1.05fr_1fr]">
       <SpatialViewport
-        className="relative h-[var(--simulation-viewport-height,260px)] w-full rounded-md bg-surface-subtle sm:h-[var(--simulation-viewport-height,310px)] [&:has([role=status])]:h-[140px]"
+        className="relative h-[var(--simulation-viewport-height,260px)] w-full rounded-md bg-surface-subtle sm:h-[var(--simulation-viewport-height,310px)] [&:has(>[role=status])]:h-[140px]"
         ariaLabel={t('Medan suhu 3D. Tombol panah memutar kamera; Home mengembalikan sudut pandang.', '3D temperature field. Arrow keys orbit the camera; Home restores the view.')}
         mathLayerAriaLabel={t('Label model panas 3D', '3D thermal model labels')}
         fallbackMessage={t('3D tidak tersedia pada perangkat ini. Profil, warna suhu, probe, dan angka di bawah tetap dapat digunakan.', '3D is unavailable on this device. The profile, temperature strip, probe, and values below remain available.')}
