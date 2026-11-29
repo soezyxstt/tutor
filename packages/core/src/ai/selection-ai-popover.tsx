@@ -4,6 +4,7 @@ import { createPortal } from 'react-dom';
 import { BotMessageSquare, ChartNoAxesCombined, ListOrdered, Text, X } from 'lucide-react';
 import { Button, cn } from '@tutor/ui';
 import { useTutorStore } from '../store/tutor-store';
+import { MathMarkdown } from '../content/math-markdown';
 import { readReadingSelection, selectionPrompt, selectionToolbarPosition, type SelectionPromptAction } from './reading-selection';
 
 const DESKTOP_TOOLBAR_WIDTH = 640;
@@ -211,7 +212,9 @@ export function SelectionAiPopover({
           <div className="min-w-0 flex-1 px-1">
             <p className="text-xs font-medium text-foreground">{selectionState.truncated
               ? t('8.000 karakter awal', 'First 8,000 characters') : t('Teks terpilih', 'Selected text')}</p>
-            <p className="truncate text-xs text-muted-foreground">{selectionState.text}</p>
+            <div data-ai-selection-preview className="max-h-20 overflow-y-auto text-muted-foreground">
+              <MathMarkdown content={selectionState.text} className="text-xs" />
+            </div>
           </div>
           {customButton}{closeButton}
         </div>
