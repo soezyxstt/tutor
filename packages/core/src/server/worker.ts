@@ -218,7 +218,7 @@ export function createTutorWorker(options: { admin?: boolean } = {}) {
       }),
       renderInteractivePlot: tool({
         description:
-          'Buat grafik 2D interaktif dengan ekspresi matematika dan slider parameter yang bisa digeser siswa langsung.',
+          'Buat grafik fungsi 2D, bukan animasi mekanisme. Semua kurva pada satu sumbu keluaran harus berdimensi sama dengan satuan yang telah disamakan. Untuk besaran berbeda pakai tabel/readout terpisah; jangan menambah slider untuk data soal yang tetap.',
         parameters: renderInteractivePlotSchema,
       }),
       renderInteractive3D: tool({
@@ -227,7 +227,7 @@ export function createTutorWorker(options: { admin?: boolean } = {}) {
         parameters: renderInteractive3DSchema,
       }),
       renderInteractiveSimulation: tool({
-        description: 'Create a live 2D simulation on the page, with time, play/pause/reset, parameter sliders, trajectories, vectors, and numeric readouts. Use for animation, motion, time response, or parameter experiments. Supply explicit math expressions, domains, and relevant conditions. Include physical units and assumptions when modeling a physical application; no HTML or JavaScript.',
+        description: 'Create a live 2D simulation on the page, with time, play/pause/reset, parameter sliders, trajectories, vectors, and numeric readouts. Prefer a course-authored motion model when available. Supports particle paths, vectors and readouts, not cables, rigid linkages, or collision geometry. Use only when these primitives faithfully represent the requested motion. Supply checked kinematics, domains, physical units and stated conditions. Keep incompatible quantities in separate labeled readouts. Include physical units and assumptions when modeling a physical application; no HTML or JavaScript.',
         parameters: renderInteractiveSimulationSchema,
       }),
     };

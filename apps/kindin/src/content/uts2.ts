@@ -151,6 +151,11 @@ function make(s:Sheet,en:boolean):ProblemItem {
  return {id,kind:'problem',slug:id,title:s.title[i],source:'MS2105 · UTS 2 · '+s.year+' · '+(en?'Q':'No. ')+s.n,exam:{term:'UTS 2',year:s.year,number:s.n},sourceDetails:{url:paper.url,file:'MS2105 · UTS 2 · '+s.year,pages:s.pages,original:uts2OriginalText[s.year]![s.n-1]!,originalLanguage:'id',originalStatus:'verified',originalFormat:'markdown',references:[{url:lecture.url,title:lecture.label,pages:[...pp]}]},analysisFormat:'mechanics',difficulty:'lanjut',estimatedMinutes:20,statement:s.statement[i],given:s.given,asked:s.asked[i],assumptions:[s.premise[i]],steps,finalAnswer:s.answer[i],takeaway:s.takeaway[i],
    examFigures:[{src:'/exam-figures/'+id+'.svg',page:s.pages[0]!,alt:(en?'Exam diagram: ':'Gambar soal: ')+s.title[i]}],
    ...(s.year===2024&&s.n===4?{sourceNotes:[en?'The Indonesian paper prints “mmm”; the English version in the same paper gives m for the fixed pulley. The solution uses m.':'Naskah bahasa Indonesia mencetak “mmm”; versi Inggris pada naskah yang sama menyebut m untuk katrol tetap. Pembahasan memakai m.']}:{}),
+   ...(s.year===2025&&s.n===1?{visualization:{
+     id:id+'-mechanism',type:'kindin-collar-pulley',
+     title:en?'Moving pulley: from rest to 2.5 m/s':'Katrol bergerak: dari diam hingga 2,5 m/s',
+     params:[],playback:true,defaultPlaying:false,
+   }}:{}),
    simulation:rolling?{id:'uts224-q3-roll',type:'kindin-rolling-carriage',title:en?'Rolling on a moving carriage':'Gelinding di atas gerobak',params:[],playback:true,defaultPlaying:false}:{id:id+'-fbd',type:'kindin-uts2-fbd',title:en?'Free-body diagram':'Diagram benda bebas',params:[],playback:false,data:{scene:s.year+'-'+s.n}},
  };
 }

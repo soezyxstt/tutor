@@ -1,3 +1,4 @@
+import { checkCollarVisual } from './collar-visual-browser.mjs';
 import { checkCourseTour } from './course-tour-browser.mjs';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
@@ -281,6 +282,8 @@ try {
       console.log(`Shared UI browser smoke passed: ${viewport.width}px, ${reduced ? 'reduced motion' : 'full motion'}`);
     }
   }
+  await checkCollarVisual(browser, kindin, { width: 390, height: 844, locale: 'id' });
+  await checkCollarVisual(browser, kindin, { width: 1280, height: 900, locale: 'en' });
   await checkCourseTour(browser, kindin, { width: 390, height: 844, reducedMotion: 'reduce', locale: 'id' });
   await checkCourseTour(browser, kindin, { width: 1280, height: 900, reducedMotion: 'no-preference' });
 } finally {

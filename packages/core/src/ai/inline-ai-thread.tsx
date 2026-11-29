@@ -13,6 +13,7 @@ import { learningContext } from './learning-context';
 import { useSimulationContextState } from '../simulation/simulation-registry';
 import { isTutorAgentTool, runTutorAgentTool, settleTutorUi, tutorUiContext } from './agent-runtime';
 import { updateAuthoredSimulationParams } from './authored-simulation-tool';
+import { SimulationStage } from '../simulation/simulation-stage';
 import { useStreamDisplay } from './use-stream-display';
 
 export function InlineAiThread({
@@ -24,6 +25,7 @@ export function InlineAiThread({
   itemTitle,
   contextText,
   simulation,
+  referenceVisual,
   stepCount,
   analysisFormat,
   theoryOnly,
@@ -38,6 +40,7 @@ export function InlineAiThread({
   itemTitle: string;
   contextText?: string;
   simulation?: SimulationSpec;
+  referenceVisual?: SimulationSpec;
   stepCount?: number;
   analysisFormat?: EngineeringFormat;
   theoryOnly?: boolean;
@@ -51,9 +54,13 @@ export function InlineAiThread({
   const revealStep = useTutorStore((s) => s.revealStep);
   const isOpen = !!thread?.open;
   const quotedText = thread?.quotedText;
-  const storedParams = useTutorStore((state) => simulation ? state.simParams[`${courseSlug}:${simulation.id}`] : undefined);
-  const simulationContextState = useSimulationContextState(simulation ? `${courseSlug}:${simulation.id}` : undefined);
+  const [showReferenceVisual, setShowReferenceVisual] = React.useState(false);
+  React.useEffect(() => { setShowReferenceVisual(false); }, [anchorId]);
+  const activeSimulation = showReferenceVisual && referenceVisual ? referenceVisual : simulation;
+  const storedParams = useTutorStore((state) => activeSimulation ? state.simParams[`${courseSlug}:${activeSimulation.id}`] : undefined);
+  const simulationContextState = useSimulationContextState(activeSimulation ? `${courseSlug}:${activeSimulation.id}` : undefined);
   const draftPrompt = thread?.draftPrompt;
+  const visualizeQuote = thread?.visualizeQuote;
   const [inputValue, setInputValue] = React.useState('');
   const [failed, setFailed] = React.useState(false);
   const turn = React.useRef(new AbortController());
@@ -66,9 +73,9 @@ export function InlineAiThread({
     anchorLabel,
     analysisFormat,
     theoryOnly,
-    quotedText: learningContext(contextText, quotedText, simulation, storedParams, simulationContextState),
-    simulationId: simulation?.id,
-    simulationParams: simulation?.params.map((p) => p.key),
+    quotedText: learningContext(contextText, quotedText, activeSimulation, storedParams, simulationContextState),
+    simulationId: activeSimulation?.id,
+    simulationParams: activeSimulation?.params.map((p) => p.key),
   };
 
   const { messages, append, setMessages, status, reload, stop } = useChat({
@@ -88,7 +95,7 @@ export function InlineAiThread({
       if (!checked.ok) return checked;
       const invocation = checked.invocation;
       if (invocation.toolName === 'updateSimulationParams') {
-        return updateAuthoredSimulationParams({ courseSlug, itemKey, simulation }, invocation.args, turn.current.signal);
+        return updateAuthoredSimulationParams({ courseSlug, itemKey, simulation: activeSimulation }, invocation.args, turn.current.signal);
       }
       if (invocation.toolName === 'revealSolutionStep') {
         if (stepCount === undefined || invocation.args.stepIndex >= stepCount) return { ok: false, error: 'That solution step is unavailable in this section.' };
@@ -154,6 +161,18 @@ export function InlineAiThread({
     }
   }, [anchorId, clearInlineDraft, draftPrompt, isOpen, isBusy, sendPrompt]);
 
+  const requestVisual = React.useCallback((quote?: string) => {
+    if (referenceVisual) { setShowReferenceVisual(true); return; }
+    void sendPrompt(quote ? selectionPrompt('visualize', quote, locale)
+      : t('Buat visualisasi interaktif untuk bagian ini.', 'Create an interactive visual for this part.'));
+  }, [referenceVisual, sendPrompt, locale, t]);
+
+  React.useEffect(() => {
+    if (!isOpen || !visualizeQuote || isBusy) return;
+    clearInlineDraft(anchorId);
+    requestVisual(visualizeQuote);
+  }, [isOpen, visualizeQuote, isBusy, clearInlineDraft, anchorId, requestVisual]);
+
   const quickPrompts = [
     t('Jelaskan arti simbol pada persamaannya', 'Explain the symbols in the equation'),
     t('Mengapa cara ini sesuai untuk soal ini?', 'Why does this method apply here?'),
@@ -187,12 +206,14 @@ export function InlineAiThread({
         )}
         <div data-agent-hidden className="mb-2">
           <Button type="button" variant="secondary" size="sm" data-tour-visualize disabled={isBusy}
-            onClick={() => void sendPrompt(quotedText
-              ? selectionPrompt('visualize', quotedText, locale)
-              : t('Buat visualisasi interaktif untuk bagian ini.', 'Create an interactive visual for this part.'))}>
+            onClick={() => requestVisual(quotedText)}>
             {t('Buat visualisasi', 'Create a visual')}
           </Button>
         </div>
+        {showReferenceVisual && referenceVisual && <div data-ai-reference-visual className="mb-4">
+          <p className="mb-1 text-xs font-medium text-muted-foreground">{t('Simulasi dari pembahasan', 'Course-authored simulation')}</p>
+          <SimulationStage courseSlug={courseSlug} spec={referenceVisual} />
+        </div>}
         {displayMessages.length === 0 ? (!isBusy && (
           <div className="mb-3 flex flex-wrap gap-x-4 gap-y-1">
             {quickPrompts.map((prompt) => (

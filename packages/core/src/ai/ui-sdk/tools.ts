@@ -142,10 +142,12 @@ export const renderInteractive3DSchema = z.object({
 
 export const renderInteractiveSimulationSchema = z.object({
   title: z.string().min(1).max(200),
-  description: z.string().min(1).max(1200).describe('Jelaskan model, asumsi, satuan, dan satu hal yang perlu diamati saat parameter berubah.'),
+  description: z.string().min(1).max(1200).describe('Jelaskan model, asumsi, satuan, dan satu hal yang perlu diamati saat parameter berubah. Gunakan LaTeX inline untuk notasi seperti $m_B$, termasuk di judul, label, dan satuan.'),
   duration: z.number().finite().min(0.1).max(120).describe('Durasi simulasi dalam detik. Variabel t berjalan dari 0 hingga duration.'),
   xDomain: domainSchema,
   yDomain: domainSchema,
+  axisScale: z.enum(['equal', 'independent']).optional()
+    .describe('equal untuk koordinat jarak dengan satuan sama; independent jika besaran/satuannya berbeda, misalnya waktu vs respons.'),
   xLabel: z.string().max(100).optional(),
   yLabel: z.string().max(100).optional(),
   particles: z.array(z.object({

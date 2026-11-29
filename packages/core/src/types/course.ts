@@ -242,6 +242,8 @@ export interface ProblemItem {
   difficulty: DifficultyLevel;
   estimatedMinutes?: number;
   tags?: string[];
+  /** Optional course-authored model used by the explicit Create a visual action in the problem. */
+  visualization?: SimulationSpec;
   statement: string;
   given?: string[];
   asked?: string;

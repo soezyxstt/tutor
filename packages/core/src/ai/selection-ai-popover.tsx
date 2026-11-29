@@ -136,7 +136,8 @@ export function SelectionAiPopover({
     if (guide) { guide.onAsk(anchorId, text); return; }
     openInlineAi(anchorId, {
       quotedText: text,
-      draftPrompt: action ? selectionPrompt(action, text, locale) : undefined,
+      visualizeQuote: action === 'visualize' ? text : undefined,
+      draftPrompt: action && action !== 'visualize' ? selectionPrompt(action, text, locale) : undefined,
     });
     if (focusFrame.current !== null) cancelAnimationFrame(focusFrame.current);
     // Wait for this user-opened composer to mount. Presets keep the keyboard

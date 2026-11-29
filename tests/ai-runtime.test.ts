@@ -98,7 +98,7 @@ test('the AI route accepts mathematics and sends math-only teaching rules to the
     assert.match(system, language === 'en' ? /Problem, Solution, Answer and check/ : /Soal, Pembahasan, Jawaban dan cek/);
     assert.doesNotMatch(system, /KNOWN|SCHEMATIC|FBD|free-body|benda bebas|theory-only exception|pengecualian teori/);
     const description = payload.tools.find((entry: any) => entry.function.name === 'renderInteractiveSimulation')?.function.description;
-    assert.match(description, /domains, and relevant conditions/);
+    assert.match(description, /domains, physical units and stated conditions/);
     assert.match(description, /physical units and assumptions when modeling a physical application/);
   }
   const invalid = await app.request('/api/ai', {

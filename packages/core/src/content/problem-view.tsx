@@ -254,7 +254,7 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
         )}
         <InlineAiThread anchorId={statementAnchor} anchorLabel={t('Soal', 'Problem')}
           courseSlug={courseSlug} courseTitle={courseTitle} itemKey={itemKey} itemTitle={problem.title}
-          contextText={problemContext} simulation={simulations[0]} stepCount={problem.steps.length} analysisFormat={analysisFormat} theoryOnly={problem.theoryOnly} />
+          contextText={problemContext} simulation={simulations[0]} stepCount={problem.steps.length} analysisFormat={analysisFormat} theoryOnly={problem.theoryOnly}  referenceVisual={problem.visualization} />
       </section>
 
       {thermalFluid ? <>

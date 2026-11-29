@@ -91,7 +91,7 @@ test('selection presets send the chosen task and exact quote; a custom question 
       });
       const cases = [
         { label: locale === 'id' ? 'Jelaskan per langkah' : 'Explain step by step', intent: /per langkah|step by step/, detail: /simbol|symbols/ },
-        { label: locale === 'id' ? 'Buat visualisasi' : 'Create a visual', intent: /visualisasi interaktif|interactive visualization/, detail: /grafik|graph/ },
+        { visual: true, label: locale === 'id' ? 'Buat visualisasi' : 'Create a visual', intent: /visualisasi interaktif|interactive visualization/, detail: /grafik|graph/ },
         { label: locale === 'id' ? 'Permudah bahasa' : 'Simplify the wording', intent: /Tulis ulang|Rewrite/, detail: /makna|meaning/ },
       ];
       for (const action of cases) {
@@ -102,11 +102,16 @@ test('selection presets send the chosen task and exact quote; a custom question 
         assert.equal(thread?.open, true);
         assert.equal(thread.quotedText, selected);
         assert.equal(Object.keys(useTutorStore.getState().inlineThreads).length, 1, 'The chosen block supplies the anchor, not the page fallback.');
-        assert.ok(thread.draftPrompt?.includes(`"${selected}"`), 'The queued task must include the exact selected excerpt.');
-        assert.match(thread.draftPrompt!, action.intent);
-        assert.match(thread.draftPrompt!, action.detail);
-        assert.match(thread.draftPrompt!, /satuan|units/);
-        assert.doesNotMatch(thread.draftPrompt!, /renderInteractive|SDK|tool call|pemanggilan tool/);
+        if (action.visual) {
+          assert.equal(thread.visualizeQuote, selected, 'The authored-or-generated route must retain the exact quote.');
+          assert.equal(thread.draftPrompt, undefined, 'Do not bypass the authored visual with an automatic model prompt.');
+        } else {
+          assert.ok(thread.draftPrompt?.includes(`"${selected}"`), 'The queued task must include the exact selected excerpt.');
+          assert.match(thread.draftPrompt!, action.intent);
+          assert.match(thread.draftPrompt!, action.detail);
+          assert.match(thread.draftPrompt!, /satuan|units/);
+          assert.doesNotMatch(thread.draftPrompt!, /renderInteractive|SDK|tool call|pemanggilan tool/);
+        }
         await React.act(async () => { await new Promise((resolve) => setTimeout(resolve, 25)); });
         assert.notEqual(browser.document.activeElement, host.querySelector('textarea'), 'A preset must not open the mobile keyboard.');
       }
@@ -116,6 +121,7 @@ test('selection presets send the chosen task and exact quote; a custom question 
       const custom = useTutorStore.getState().inlineThreads[anchorId];
       assert.equal(custom.open, true);
       assert.equal(custom.quotedText, selected);
+      assert.equal(custom.visualizeQuote, undefined);
       assert.equal(custom.draftPrompt, undefined, 'A custom question must clear the earlier preset and wait for the learner to type.');
       await React.act(async () => { await new Promise((resolve) => setTimeout(resolve, 40)); });
       assert.equal(browser.document.activeElement, host.querySelector('textarea'), 'The custom action must focus its local composer.');
