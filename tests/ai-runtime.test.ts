@@ -78,6 +78,39 @@ test('all tutor and UI SDK tools retain compatible optional schemas through the 
   }
 });
 
+test('GPT-6 Terra and Luna accept visual function tools without leaking Chat Completions settings to another provider', async (t) => {
+  const attempts: { model: string; effort: string | undefined }[] = [];
+  t.mock.method(globalThis, 'fetch', async (_input: RequestInfo | URL, init?: RequestInit) => {
+    const payload = JSON.parse(String(init?.body));
+    attempts.push({ model: payload.model, effort: payload.reasoning_effort });
+    assert.ok(payload.tools.some((entry: any) => entry.function.name === 'renderInteractivePlot'));
+    if (payload.model.includes('gpt-6') && payload.reasoning_effort !== 'none') {
+      return Response.json({ error: { message: 'Use responses or set reasoning_effort to none for function tools.', param: 'reasoning_effort' } }, { status: 400 });
+    }
+    if (payload.model === 'openai/gpt-6.1-terra') return Response.json({ error: { message: 'Temporarily unavailable.' } }, { status: 429 });
+    return successfulCompletion();
+  });
+  const app = createTutorWorker();
+  for (const env of [
+    { CF_ACCOUNT_ID: 'account', CF_AI_GATEWAY_ID: 'gateway', CF_AIG_TOKEN: 'test', AI_MODEL: 'openai/gpt-6.1-terra', AI_FALLBACK_MODELS: 'openai/gpt-6-luna' },
+    { OPENAI_API_KEY: 'test', AI_MODEL: 'openai/gpt-6-luna', AI_FALLBACK_MODELS: '' },
+    { CF_ACCOUNT_ID: 'account', CF_AI_GATEWAY_ID: 'gateway', CF_AIG_TOKEN: 'test', AI_MODEL: 'openai/gpt-6.1-terra', AI_FALLBACK_MODELS: 'google-ai-studio/gemini-3.5-flash-lite' },
+  ]) {
+    const response = await app.request('/api/ai', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: [{ role: 'user', content: 'Buat grafik.' }], language: 'id' }),
+    }, { ...env, TUTOR_CONFIG_URL: 'disabled' });
+    assert.match(await response.text(), /Penjelasan tutor tersedia/);
+  }
+  assert.deepEqual(attempts, [
+    { model: 'openai/gpt-6.1-terra', effort: 'none' },
+    { model: 'openai/gpt-6-luna', effort: 'none' },
+    { model: 'gpt-6-luna', effort: 'none' },
+    { model: 'openai/gpt-6.1-terra', effort: 'none' },
+    { model: 'google-ai-studio/gemini-3.5-flash-lite', effort: undefined },
+  ]);
+});
+
 test('the AI route accepts mathematics and sends math-only teaching rules to the provider', async (t) => {
   const captured: Record<string, any>[] = [];
   t.mock.method(globalThis, 'fetch', async (_input: RequestInfo | URL, init?: RequestInit) => {
