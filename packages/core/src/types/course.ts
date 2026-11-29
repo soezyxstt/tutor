@@ -61,6 +61,8 @@ export interface SolutionStep {
   rationale?: StepRationale;
   /** Primary references for the formula or derivation used in this step. */
   formulaSources?: FormulaSource[];
+  /** Exact table cells used by this step, including both rows for interpolation. */
+  referenceTables?: ReferenceTableUse[];
   /** A visual tied to this step, using the same shared controls and AI parameter state. */
   simulation?: SimulationSpec;
 }
@@ -75,6 +77,30 @@ export interface FormulaSource {
   sourceFormula?: string;
   /** Equation number or a short source label, when verified. */
   sourceFormulaLabel?: string;
+}
+
+/** A source excerpt or clearly labelled set of supplied/model data, never an image-only table. */
+export interface ReferenceTable {
+  id: string;
+  title: string;
+  description?: string;
+  presentation: 'sheet' | 'inline';
+  provenance: 'source-excerpt' | 'problem-data' | 'model-data';
+  /** Only neutral lookup tables may be available during a timed mock exam. */
+  examAvailable?: boolean;
+  rowLabel?: string;
+  columns: Array<{ id: string; label: string; unit?: string }>;
+  /** Values retain the source precision and stay identical in every language. */
+  rows: Array<{ id: string; label?: string; values: Record<string, string> }>;
+  sources: FormulaSource[];
+  notes?: string[];
+}
+
+export interface ReferenceTableUse {
+  tableId: string;
+  caption?: string;
+  /** Highlight only the listed cells; row/column indices are not stable identifiers. */
+  highlights?: Array<{ rowId: string; columnIds: string[] }>;
 }
 
 export interface MaterialDerivation {
@@ -107,6 +133,7 @@ export interface MaterialItem {
   /** Phase 1: Problem-first exam hook framing why the theory matters */
   examHook?: ExamHook;
   body: string;
+  referenceTables?: ReferenceTableUse[];
   /** Phase 2: Chunked micro-theory units (<= 180 words) with analytical decision checks */
   microUnits?: MicroTheoryUnit[];
   keyFormula?: {
@@ -136,6 +163,8 @@ export interface PracticeQuestion {
   correctOptionId: string;
   hint?: string;
   explanation: string;
+  /** Shown with the explanation, after the student has answered. */
+  referenceTables?: ReferenceTableUse[];
 }
 
 export interface GuidedPracticeTask {
@@ -177,6 +206,7 @@ export interface PracticeItem {
   estimatedMinutes?: number;
   tags?: string[];
   intro?: string;
+  referenceTables?: ReferenceTableUse[];
   /** Tier 1: Analytical Micro-MCQ */
   questions: PracticeQuestion[];
   /** Tier 2: Guided / Partial Essay (Spot-the-Error, Complete-the-Bridge) */
@@ -249,6 +279,7 @@ export interface ProblemItem {
   visualizationPlot?: RenderInteractivePlotInput & { explanation: string };
   statement: string;
   given?: string[];
+  referenceTables?: ReferenceTableUse[];
   asked?: string;
   simulation?: SimulationSpec;
   /** Additional source visuals, in reading order. */
@@ -268,6 +299,8 @@ export interface MockChoiceQuestion extends PracticeQuestion {
   difficulty?: DifficultyLevel;
   solutionId?: string;
   sources?: FormulaSource[];
+  /** Shown only in direct study or after submission, never during a timed attempt. */
+  solutionSimulation?: SimulationSpec;
 }
 
 export interface MockEssayQuestion {
@@ -281,6 +314,8 @@ export interface MockEssayQuestion {
   rubric: RubricCriterion[];
   solutionId: string;
   sources?: FormulaSource[];
+  /** Solution lookups appear only in study mode or after submission. */
+  referenceTables?: ReferenceTableUse[];
 }
 
 export type MockExamQuestion = MockChoiceQuestion | MockEssayQuestion;
@@ -307,7 +342,7 @@ export interface CourseModule {
 }
 
 /** Translation overlays only replace display text; stable IDs, answer keys and physics stay in the source. */
-type TranslationInvariant = 'id' | 'key' | 'slug' | 'kind' | 'type' | 'mode' | 'code' | 'domain' | 'difficulty' | 'correctOptionId' | 'misconceptionTag' | 'latex' | 'unit' | 'data' | 'sourceDetails' | 'examFacsimiles' | 'examFigures' | 'relatedProblemId' | 'solutionId' | 'analysisFormat' | 'theoryOnly' | 'url' | 'playback' | 'defaultPlaying' | 'sourceFormula' | 'sourceFormulaLabel';
+type TranslationInvariant = 'id' | 'key' | 'slug' | 'kind' | 'type' | 'mode' | 'code' | 'domain' | 'difficulty' | 'correctOptionId' | 'misconceptionTag' | 'latex' | 'unit' | 'data' | 'sourceDetails' | 'examFacsimiles' | 'examFigures' | 'relatedProblemId' | 'solutionId' | 'analysisFormat' | 'theoryOnly' | 'url' | 'playback' | 'defaultPlaying' | 'sourceFormula' | 'sourceFormulaLabel' | 'presentation' | 'provenance' | 'values' | 'tableId' | 'highlights' | 'expression' | 'color';
 export type TextTranslation<T> = T extends string ? string
   : T extends readonly (infer E)[] ? E extends string ? string[]
     : Array<TextTranslation<E> & (E extends { id: string } ? { id: string } : E extends { key: string } ? { key: string } : unknown)>
@@ -322,6 +357,7 @@ export interface CourseTranslation {
   subtitle?: string;
   semester?: string;
   mockExams?: Record<string, MockExamTranslation>;
+  referenceTables?: Record<string, TextTranslation<ReferenceTable>>;
   /** Key modules and lessons by source IDs, never by translated titles or array positions. */
   modules?: Record<string, {
     title?: string;
@@ -362,4 +398,5 @@ export interface CourseConfig {
   curriculum?: CourseCurriculum;
   modules: CourseModule[];
   mockExams?: MockExam[];
+  referenceTables?: ReferenceTable[];
 }

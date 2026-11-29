@@ -14,7 +14,40 @@ pnpm test:motion
 
 Workflow **Check Tutor** menjalankan smoke Chromium pada hasil build. Fixture KinDin mewakili langkah, rujukan rumus, dan simulasi yang ditulis pengajar. Halaman `?view=components&lang=en` di demo memakai komponen yang sama untuk dialog, accordion, dan visual hasil Tutor AI tanpa membutuhkan akses ke model. Fixture ALPD memilih teks yang berisi rumus, membuka Tutor AI, menahan respons tiruan sebelum potongan pertama, lalu memeriksa aliran jawaban, kegagalan, coba lagi, dan pembatalan. Jika menambah primitif, tambahkan fixture atau perluas uji; jangan bergantung pada screenshot diam atau sekadar keberadaan kelas CSS.
 
+### Mock-up: mode belajar dan ujian
+
+```bash
+pnpm --filter @tutor/app-heat-transfer build
+pnpm test:mock
+```
+
+Uji memakai paket UP-4/UAS PG yang sebenarnya pada desktop 1280 × 900 dan ponsel 390 × 844, dengan gerak normal dan reduced motion. Satu sesi memeriksa 40 soal beserta alasan empat opsi. Setiap ukuran menguji lembar rumus lengkap, label matematika, batas lebar halaman, gambar spektrum dan profil difusi, fullscreen dan Escape, serta fokus setelah tombol Next. Soal yang sedang keluar harus inert agar tombolnya tidak menerima fokus.
+
+Pada ukuran dan setelan gerak yang sama, uji membuka skema bola berpembangkit dari esai UP-1, sirip dari PG UP-1, serta lapisan batas dengan bagian depan tanpa pemanasan dari PG UP-2. Jenis diagram dan ID soal berasal dari data paket. Gambar bukti mengambil SVG di layar penuh agar header halaman tidak menutup label; uji tetap memeriksa lebar halaman sebelum membuka layar penuh. Keterangan diagram memakai `MathMarkdown` bersama agar simbol tampil sebagai rumus.
+
+Untuk gerak normal, uji juga membuka model 3D bola pada kedua ukuran. Uji harus mendapat canvas WebGL, radius 40 mm, suhu muka 65°C, dan suhu pusat 69°C. Slider probe mencapai kedua ujung, sementara profil suhu tetap dan penanda serta angkanya berubah. Fullscreen mempertahankan canvas dan posisi probe. Gambar 3D dan profil disimpan terpisah agar keduanya terlihat utuh di ponsel.
+
+Alur uji juga membuka pembahasan lengkap, memakai Back/Forward, memuat ulang, memulai ujian, lalu beralih ke belajar dan kembali ke ujian. Mode belajar tidak boleh menulis percobaan; jawaban dan batas waktu tetap sama setelah kembali. URL harus mempertahankan mode, soal, dan parameter lain tanpa memuat jawaban.
+
+Workflow mengunggah `mock-study-browser-review`, yang berisi `artifacts/mock-study-desktop.png`, `artifacts/mock-study-mobile.png`, versi reduced motion, gambar tiap diagram, dan `mock-study-report.json`. Saat uji gagal setelah browser terbuka, skrip juga menyimpan tangkapan layar saat gagal. Hasil tipe/unit atau skrip yang belum dijalankan bukan bukti uji Chromium lulus.
+
+Secara default skrip menyajikan `apps/heat-transfer/dist` pada port lokal. `PLAYWRIGHT_CHROMIUM_EXECUTABLE` dapat menunjuk biner Chromium yang tersedia. `MOCK_STUDY_BASE_URL` memilih server Heat Transfer lain untuk pemeriksaan, dan `MOCK_STUDY_ARTIFACT_DIR` mengubah lokasi hasil. Jangan memakai server yang memiliki isi berbeda dari source yang sedang diuji.
+
 ## Pemeriksaan pada halaman yang berubah
+
+### Tabel sifat dan konstanta
+
+```bash
+pnpm --filter @tutor/app-heat-transfer build
+pnpm --filter @tutor/app-termo build
+pnpm test:tables
+```
+
+Uji halaman Heat Transfer dan Engineering Thermodynamics yang benar-benar memakai tabel. Buka panel dari navbar dan tautan pada langkah. Periksa dua baris interpolasi, angka dan satuan, sumber serta nomor halaman, judul kolom yang tetap terlihat, dan scroll lokal pada ponsel. Buka-tutup tabel kecil lewat bagian lipat; Escape harus menutup panel besar dan mengembalikan fokus. Ganti bahasa serta pilihan tabel, lalu gunakan Back, Forward, dan reload. Tabel dan caption harus sesuai soal aktif.
+
+Dalam mode belajar, sorotan menunjukkan sel yang dipakai. Dalam ujian yang belum selesai, panel hanya menampilkan tabel umum tanpa sorotan pembahasan. Uji juga URL langsung ke tabel khusus pembahasan, solusi yang terkunci, percobaan yang sudah selesai, dan keadaan saat penyimpanan browser gagal. Ulangi interaksi utama dengan reduced motion. Simpan laporan dan tangkapan layar kedua mata kuliah dari Chromium.
+
+### Daftar periksa umum
 
 - Di ponsel dan desktop, uji keadaan awal, buka, tutup, dan buka lagi sebelum transisi sebelumnya selesai. Panel harus bergerak ke ukuran yang benar tanpa meloncat atau menggeser fokus secara tidak terduga. Coba navigasi dengan keyboard, terutama Escape, Tab, dan fokus setelah menutup.
 - Aktifkan **reduced motion**. Fungsi dan semantik harus sama, tanpa gerak yang tidak perlu.

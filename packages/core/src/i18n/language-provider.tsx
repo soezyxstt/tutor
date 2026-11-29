@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { singleSearchParam, updateUrlSearchParams, useUrlSearch } from '../navigation/url-state';
 import {
   detectLocale,
   isLanguagePreference,
@@ -33,6 +34,7 @@ function initialPreference(): LanguagePreference {
 }
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
+  const search = useUrlSearch();
   const [preference, updatePreference] = React.useState<LanguagePreference>(initialPreference);
   const [clientLocale, setClientLocale] = React.useState<Locale>(systemLocale);
   const locale = preference === 'system' ? clientLocale : preference;
@@ -40,13 +42,15 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const setPreference = React.useCallback((next: LanguagePreference) => {
     if (!isLanguagePreference(next)) return;
     updatePreference(next);
-    if (typeof window !== 'undefined') {
-      const url = new URL(window.location.href);
-      if (next === 'system') url.searchParams.delete('lang');
-      else url.searchParams.set('lang', next);
-      window.history.replaceState(window.history.state, '', url);
-    }
+    updateUrlSearchParams({ lang: next }, { history: 'replace' });
   }, []);
+
+  React.useEffect(() => {
+    if (window.location.search !== search) return;
+    const explicit = singleSearchParam(new URLSearchParams(search), 'lang');
+    if (isLanguagePreference(explicit)) updatePreference(explicit);
+    else updateUrlSearchParams({ lang: preference }, { history: 'replace' });
+  }, [search, preference]);
 
   React.useEffect(() => {
     document.documentElement.lang = locale;
@@ -58,11 +62,14 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     const updateSystem = () => setClientLocale(systemLocale());
     const syncPreference = () => {
       updateSystem();
+      // A shared URL remains authoritative even when another tab saves a choice.
+      const explicit = singleSearchParam(new URLSearchParams(window.location.search), 'lang');
+      if (isLanguagePreference(explicit)) { updatePreference(explicit); return; }
       const shared = readLanguageCookie(document.cookie) ?? storedPreference();
       if (isLanguagePreference(shared)) setPreference(shared);
     };
     const onStorage = (event: StorageEvent) => {
-      if (event.key === LANGUAGE_STORAGE_KEY && isLanguagePreference(event.newValue)) setPreference(event.newValue);
+      if (event.key === LANGUAGE_STORAGE_KEY) syncPreference();
     };
     const onVisibility = () => { if (document.visibilityState === 'visible') syncPreference(); };
     window.addEventListener('languagechange', updateSystem);

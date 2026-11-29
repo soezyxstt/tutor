@@ -57,7 +57,7 @@ test('essay and choice solution routes, study navigation and AI stay locked unti
     await React.act(async () => { control.click(); await new Promise((resolve) => setTimeout(resolve, 30)); });
   };
   const locked = async () => {
-    assert.ok(host.textContent?.includes('Solutions unlock after the exam'));
+    assert.ok(host.textContent?.includes('Choose how to open solutions'));
     assert.ok(!host.querySelector('main')?.textContent?.includes('PRIVATE_FINAL_ANSWER'));
     assert.equal(host.querySelector('[data-ai-anchor]'), null);
     assert.equal(host.querySelector('[data-tutor-agent-scope]'), null);
@@ -118,6 +118,16 @@ test('essay and choice solution routes, study navigation and AI stay locked unti
       await new Promise((resolve) => setTimeout(resolve, 5));
       await externalSave(startMockAttempt(exam));
       await locked();
+      const savedBeforeStudy = browser.localStorage.getItem(storageKey);
+      await click('Read solution now');
+      assert.equal(new URL(browser.location.href).searchParams.get('mode'), 'study');
+      assert.ok(host.querySelector('main')?.textContent?.includes('PRIVATE_FINAL_ANSWER'));
+      assert.ok(host.querySelector('[data-ai-anchor]'));
+      assert.equal(browser.localStorage.getItem(storageKey), savedBeforeStudy);
+      await click('Back to mock exam solutions');
+      assert.ok(host.querySelector('[data-mock-mode=study]'));
+      assert.equal(host.querySelector('[role=timer], textarea'), null);
+      assert.equal(browser.localStorage.getItem(storageKey), savedBeforeStudy);
     }
   } finally { await React.act(async () => { root.unmount(); }); }
 });

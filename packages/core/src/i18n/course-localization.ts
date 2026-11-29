@@ -5,6 +5,7 @@ const invariantKeys = new Set([
   'id', 'key', 'slug', 'kind', 'type', 'mode', 'code', 'domain', 'difficulty',
   'correctOptionId', 'misconceptionTag', 'latex', 'unit', 'data', 'sourceDetails', 'examFacsimiles', 'examFigures', 'relatedProblemId',
   'solutionId', 'analysisFormat', 'theoryOnly', 'url', 'playback', 'defaultPlaying', 'sourceFormula', 'sourceFormulaLabel',
+  'presentation', 'provenance', 'values', 'tableId', 'highlights', 'expression', 'color',
 ]);
 
 type MergeState = { missing: boolean; translated: boolean };
@@ -53,8 +54,11 @@ export function resolveCourseLocale(source: CourseConfig, locale: Locale) {
   const translatedMockExamIds: string[] = [];
   const missingMockExamIds: string[] = [];
   const partiallyTranslatedMockExamIds: string[] = [];
+  const translatedReferenceTableIds: string[] = [];
+  const missingReferenceTableIds: string[] = [];
+  const partiallyTranslatedReferenceTableIds: string[] = [];
   if (sourceLanguage === locale) {
-    return { course: source, sourceLanguage, translatedItemIds: source.modules.flatMap((module) => module.items.map((item) => item.id)), missingItemIds, partiallyTranslatedItemIds, translatedMockExamIds: (source.mockExams ?? []).map((exam) => exam.id), missingMockExamIds, partiallyTranslatedMockExamIds };
+    return { course: source, sourceLanguage, translatedItemIds: source.modules.flatMap((module) => module.items.map((item) => item.id)), missingItemIds, partiallyTranslatedItemIds, translatedMockExamIds: (source.mockExams ?? []).map((exam) => exam.id), missingMockExamIds, partiallyTranslatedMockExamIds, translatedReferenceTableIds: (source.referenceTables ?? []).map((table) => table.id), missingReferenceTableIds, partiallyTranslatedReferenceTableIds };
   }
   const translation = source.translations?.[locale];
   const course: CourseConfig = {
@@ -62,6 +66,14 @@ export function resolveCourseLocale(source: CourseConfig, locale: Locale) {
     title: translation?.title ?? source.title,
     subtitle: translation?.subtitle ?? source.subtitle,
     semester: translation?.semester ?? source.semester,
+    referenceTables: source.referenceTables?.map((table) => {
+      const state: MergeState = { missing: false, translated: false };
+      const localized = mergeText(table, translation?.referenceTables?.[table.id], state) as typeof table;
+      if (state.missing) missingReferenceTableIds.push(table.id);
+      else translatedReferenceTableIds.push(table.id);
+      if (state.missing && state.translated) partiallyTranslatedReferenceTableIds.push(table.id);
+      return localized;
+    }),
     mockExams: source.mockExams?.map((exam) => {
       const state: MergeState = { missing: false, translated: false };
       const localized = mergeText(exam, translation?.mockExams?.[exam.id], state) as typeof exam;
@@ -82,5 +94,5 @@ export function resolveCourseLocale(source: CourseConfig, locale: Locale) {
       }),
     })),
   };
-  return { course, sourceLanguage, translatedItemIds, missingItemIds, partiallyTranslatedItemIds, translatedMockExamIds, missingMockExamIds, partiallyTranslatedMockExamIds };
+  return { course, sourceLanguage, translatedItemIds, missingItemIds, partiallyTranslatedItemIds, translatedMockExamIds, missingMockExamIds, partiallyTranslatedMockExamIds, translatedReferenceTableIds, missingReferenceTableIds, partiallyTranslatedReferenceTableIds };
 }

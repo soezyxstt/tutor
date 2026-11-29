@@ -17,6 +17,7 @@ import { Callout } from './callout';
 import { SimulationStage } from '../simulation/simulation-stage';
 import { InlineAiThread } from '../ai/inline-ai-thread';
 import { DecisionCheck } from './decision-check';
+import { ReferenceTableUses } from './reference-tables';
 
 export function MaterialView({
   courseSlug,
@@ -53,6 +54,7 @@ export function MaterialView({
   const heading = {
     case: t('Mulai dari kasus', 'Start with a case'),
     concept: opening?.[1].trim() || t('Penjelasan konsep', 'Concept overview'),
+    references: t('Tabel rujukan', 'Reference tables'),
     units: t('Pelajari per konsep', 'Explore each concept'),
     simulation: t('Eksplorasi model', 'Explore the model'),
     derivations: t('Penurunan dan pendalaman', 'Derivations and details'),
@@ -61,6 +63,7 @@ export function MaterialView({
   const parts = [
     ...(material.examHook ? ['case' as const] : []),
     ...(material.body.trim() ? ['concept' as const] : []),
+    ...(material.referenceTables?.length ? ['references' as const] : []),
     ...(material.microUnits?.length ? ['units' as const] : []),
     ...(material.simulation ? ['simulation' as const] : []),
     ...(material.derivations?.length ? ['derivations' as const] : []),
@@ -150,6 +153,11 @@ export function MaterialView({
         {material.body.trim() && <section id={targetId('concept')} className="tutor-reading-part">
           <h2 className="tutor-reading-title">{heading.concept}</h2>
           <MathMarkdown content={lessonBody} />
+        </section>}
+
+        {!!material.referenceTables?.length && <section id={targetId('references')} className="tutor-reading-part">
+          <h2 className="tutor-reading-title">{heading.references}</h2>
+          <ReferenceTableUses uses={material.referenceTables} />
         </section>}
 
         {!!material.microUnits?.length && (

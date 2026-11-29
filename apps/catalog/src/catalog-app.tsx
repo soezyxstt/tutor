@@ -1,16 +1,19 @@
 import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, BookOpen, CheckCheck, ClipboardList, FileText, RotateCcw, Search, SearchX, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { CatalogShell, languageHref, useLanguage } from '@tutor/core/catalog';
+import { CatalogShell, languageHref, useLanguage, useUrlSearch, updateUrlSearchParams } from '@tutor/core/catalog';
 import { Button, Input, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@tutor/ui';
 import generatedCatalog from './generated/catalog.json';
 import type { CatalogCourse, CatalogFilter, CatalogFilters, CatalogManifest } from './catalog-types';
 import {
   DEFAULT_CATALOG_FILTERS,
+  catalogFilterParams,
   filterCatalogCourses,
   getCatalogOptions,
+  hasCatalogUrlFilters,
   normalizeCatalogFilters,
   readCatalogFilters,
+  readCatalogUrlFilters,
   writeCatalogFilters,
 } from './catalog-filters';
 
@@ -115,7 +118,11 @@ function CatalogSelect({ id, label, value, allLabel, options, onChange, classNam
 export function CatalogApp() {
   const { locale, t } = useLanguage();
   const courses = manifest.courses;
-  const [filters, setFilters] = useState<CatalogFilters>(() => readCatalogFilters(courses));
+  const urlSearch = useUrlSearch();
+  const [savedFilters] = useState<CatalogFilters>(() => readCatalogFilters(courses));
+  const [search, setSearch] = useState(() => hasCatalogUrlFilters(urlSearch) ? '' : savedFilters.search);
+  const selection = useMemo(() => readCatalogUrlFilters(urlSearch, courses, savedFilters), [urlSearch, courses, savedFilters]);
+  const filters = useMemo(() => ({ ...selection, search }), [selection, search]);
   const deferredSearch = useDeferredValue(filters.search);
   const options = useMemo(() => getCatalogOptions(courses, filters, locale), [courses, filters, locale]);
   const contentFilters: { value: CatalogFilter; label: string }[] = [
@@ -133,10 +140,17 @@ export function CatalogApp() {
   const hasFilters = filters.program !== 'all' || filters.semester !== 'all'
     || filters.course !== 'all' || filters.content !== 'all' || filters.search.length > 0;
   const updateFilter = (key: keyof CatalogFilters, value: string) => {
-    setFilters((previous) => normalizeCatalogFilters({ ...previous, [key]: value }, courses));
+    if (key === 'search') { setSearch(value); return; }
+    updateUrlSearchParams(catalogFilterParams(normalizeCatalogFilters({ ...filters, [key]: value }, courses)));
   };
-  const resetFilters = () => setFilters({ ...DEFAULT_CATALOG_FILTERS });
+  const resetFilters = () => {
+    setSearch('');
+    updateUrlSearchParams(catalogFilterParams({ ...DEFAULT_CATALOG_FILTERS }));
+  };
 
+  useEffect(() => {
+    if (window.location.search === urlSearch) updateUrlSearchParams(catalogFilterParams(selection), { history: 'replace' });
+  }, [selection, urlSearch]);
   useEffect(() => { writeCatalogFilters(filters); }, [filters]);
   useEffect(() => { document.title = t('Materi dan pembahasan · Tutor', 'Materials and solutions · Tutor'); }, [t]);
 

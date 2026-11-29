@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { ArrowDown, ArrowUp, BotMessageSquare, Check, Loader2, LogOut, Plus, RefreshCw, Search, X } from 'lucide-react';
-import { CatalogShell, useLanguage } from '@tutor/core/catalog';
+import { CatalogShell, useLanguage, useUrlState, updateUrlSearchParams } from '@tutor/core/catalog';
 import { Button, Checkbox, CollapsibleMotion, Input, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, cn } from '@tutor/ui';
 
 type Provider = 'custom-muse' | 'google-ai-studio' | 'openai';
@@ -63,8 +63,8 @@ export default function AdminPage() {
   const [settings, setSettings] = useState<Settings | null>(null);
   const [inventory, setInventory] = useState<Inventory | null>(null);
   const [query, setQuery] = useState('');
-  const [provider, setProvider] = useState('all');
-  const [inputFilter, setInputFilter] = useState('all');
+  const [provider, setProvider] = useUrlState('provider', ['all', ...providers], 'all');
+  const [inputFilter, setInputFilter] = useUrlState('input', ['all', 'multimodal', 'unknown'], 'all');
   const [visibleCount, setVisibleCount] = useState(36);
   const [manualOpen, setManualOpen] = useState(false);
   const [manualProvider, setManualProvider] = useState<Provider>('custom-muse');
@@ -209,7 +209,7 @@ export default function AdminPage() {
       const model: Model = { id, provider: manualProvider, label: value, inputModalities: [], toolCalling: null, selectable: true, status: 'unverified', source: 'manual', capabilitySource: 'unknown' };
       setInventory(current => current ? { ...current, models: [...current.models, model] } : { models: [model], providers: [] });
     }
-    setQuery(value); setProvider(manualProvider); setInputFilter('all'); setManualId(''); setManualOpen(false);
+    setQuery(value); updateUrlSearchParams({ provider: manualProvider, input: null }); setManualId(''); setManualOpen(false);
   }
 
   function modalityName(value: string) {

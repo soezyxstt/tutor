@@ -12,6 +12,8 @@ export type {
   ExamHook,
   ExamRef,
   FormulaSource,
+  ReferenceTable,
+  ReferenceTableUse,
   GuidedPracticeTask,
   LessonItem,
   LessonKind,
@@ -42,6 +44,8 @@ export {
 } from './store/tutor-store';
 
 export { TutorApp } from './app/tutor-app';
+export { useUrlSearch, useUrlState, updateUrlSearchParams } from './navigation/url-state';
+export type { UrlParamPatch, UrlUpdateOptions } from './navigation/url-state';
 export { TutorShell } from './layout/tutor-shell';
 export {
   TutorSidebarContent,
@@ -54,6 +58,7 @@ export { QuickSearchDialog } from './layout/quick-search-dialog';
 export { MathMarkdown } from './content/math-markdown';
 export { MathExpression } from './content/math-expression';
 export { Callout, type CalloutTone } from './content/callout';
+export { ReferenceTablesProvider, ReferenceTablesButton, ReferenceTableUses, ReferenceTableGrid } from './content/reference-tables';
 export { StepDisclosure } from './content/step-disclosure';
 export { ProblemView } from './content/problem-view';
 export { MaterialView } from './content/material-view';

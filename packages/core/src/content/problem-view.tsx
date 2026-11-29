@@ -11,6 +11,7 @@ import { StepDisclosure } from './step-disclosure';
 import { SimulationStage } from '../simulation/simulation-stage';
 import { InlineAiThread } from '../ai/inline-ai-thread';
 import { ProblemVisualizationContext } from '../ai/problem-visualization';
+import { ReferenceTableUses } from './reference-tables';
 
 export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, problem }: {
   courseSlug: string;
@@ -46,7 +47,7 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
       : problem.sourceDetails?.url ? { href: problem.sourceDetails.url, kind: 'paper' as const } : { href: `#${itemKey}:analysis`, kind: 'solution' as const };
   const references = problem.sourceDetails?.references
     ?? (problem.sourceDetails?.reference ? [problem.sourceDetails.reference] : []);
-  const hasNotes = !!(problem.given?.length || problem.asked || problem.assumptions?.length);
+  const hasNotes = !!(problem.given?.length || problem.asked || problem.assumptions?.length || problem.referenceTables?.length);
   const hasSetup = hasNotes || simulations.length > 0;
   const setupLabel = mechanics && simulations.length ? t('Diagram', 'Diagrams')
     : mechanics ? t('Catatan pembahasan', 'Solution notes') : t('Data dan model', 'Data and model');
@@ -116,6 +117,7 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
   const assumptions = problem.assumptions?.map((assumption, index) =>
     <MathMarkdown key={index} content={assumption} className="text-sm" />);
   const setupNotes = <>
+    <ReferenceTableUses uses={problem.referenceTables} />
     {(!!problem.given?.length || problem.asked) && (
       <dl className="grid min-w-0 gap-4 sm:grid-cols-2 sm:gap-6">
         {!!problem.given?.length && <div className="min-w-0">
@@ -260,7 +262,7 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
         )}
         <InlineAiThread anchorId={statementAnchor} anchorLabel={t('Soal', 'Problem')}
           courseSlug={courseSlug} courseTitle={courseTitle} itemKey={itemKey} itemTitle={problem.title}
-          contextText={problemContext} simulation={simulations[0]} stepCount={problem.steps.length} analysisFormat={analysisFormat} theoryOnly={problem.theoryOnly}  />
+          contextText={problemContext} simulation={simulations[0]} stepCount={problem.steps.length} analysisFormat={analysisFormat} theoryOnly={problem.theoryOnly} />
       </section>
 
       {thermalFluid ? <>
@@ -286,6 +288,7 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
           className="mt-6 scroll-mt-28 space-y-3 border-t border-border pt-5">
           <h2 id={sectionId('given-heading')} className="text-base font-semibold">GIVEN DATA</h2>
           {givenData}
+          <ReferenceTableUses uses={problem.referenceTables} />
         </section>
         <section id={sectionId('models')} data-reading-section="models" aria-labelledby={sectionId('models-heading')}
           data-ai-anchor={setupAnchor} className="mt-6 scroll-mt-28 space-y-3 border-t border-border pt-5">
@@ -313,6 +316,8 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
       )}
 
       <div id={sectionId('analysis')} data-reading-section="analysis" className="scroll-mt-28">
+        {mathematics && !problem.steps.length && diagrams}
+        {mathematics && <ReferenceTableUses uses={problem.referenceTables} />}
         <StepDisclosure courseSlug={courseSlug} courseTitle={courseTitle} itemKey={itemKey} steps={problem.steps}
           problemTitle={problem.title} problemContext={problemContext} simulation={simulations[0]} completion={result}
           introduction={mathematics ? <>

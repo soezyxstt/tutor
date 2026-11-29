@@ -1,4 +1,5 @@
 import { useLanguage } from '../i18n/language-provider';
+import { ReferenceTableUses } from './reference-tables';
 import * as React from 'react';
 import {
   Bookmark,
@@ -147,6 +148,7 @@ export function PracticeView({
 
       <Separator className="my-5" />
 
+      <ReferenceTableUses uses={practice.referenceTables} />
       {practice.intro && (
         <div className="mb-6">
           <MathMarkdown content={practice.intro} />
@@ -300,6 +302,7 @@ export function PracticeView({
                       content={q.explanation}
                       className="text-[13.5px] leading-relaxed text-muted-foreground"
                     />
+                    <ReferenceTableUses uses={q.referenceTables} />
                     {q.relatedProblemId && <a href={languageHref(`?item=${encodeURIComponent(q.relatedProblemId)}`, preference)} className="inline-block pt-2 text-sm text-primary underline underline-offset-4">{t('Lihat pembahasan terkait', 'Read the related worked solution')}</a>}
                   </div>
                 </div>

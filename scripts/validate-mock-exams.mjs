@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { checkExamEvidence } from './validate-exam-evidence.mjs';
+import { checkReferenceTables } from './validate-reference-tables.mjs';
 
 export function checkMockExams(course) {
   const errors = [];
@@ -30,6 +31,11 @@ export function checkMockExams(course) {
         const optionIds = question.options.map((option) => option.id);
         if (new Set(optionIds).size !== optionIds.length || !optionIds.every(validId) || !question.options.every((option) => nonempty(option.label))) fail(`${question.id}: choices must have distinct IDs and labels.`);
         if (!optionIds.includes(question.correctOptionId) || !nonempty(question.explanation)) fail(`${question.id}: a valid answer key and explanation are required.`);
+        if (!question.options.every((option) => nonempty(option.feedback))) fail(`${question.id}: every option needs feedback explaining why it is correct or incorrect.`);
+        if (question.solutionSimulation !== undefined) {
+          const visual = question.solutionSimulation;
+          if (!visual || !validId(visual.id) || !nonempty(visual.type) || !nonempty(visual.title) || !Array.isArray(visual.params)) fail(`${question.id}: solutionSimulation needs an ID, type, title and parameter list.`);
+        }
       } else if (question.kind === 'essay') {
         if (!Array.isArray(question.rubric) || !question.rubric.length || Math.abs(question.rubric.reduce((sum, criterion) => sum + criterion.weight, 0) - 100) > 0.001
           || !question.rubric.every((criterion) => validId(criterion.id) && nonempty(criterion.label) && nonempty(criterion.fullCredit) && Number.isFinite(criterion.weight) && criterion.weight > 0)
@@ -53,7 +59,7 @@ export async function validateMockExamCourses(rootDir) {
       await build({ entryPoints: [source], bundle: true, platform: 'node', format: 'esm', packages: 'external', outfile: output, logLevel: 'silent' });
       const exports = await import(pathToFileURL(output).href);
       const courses = [...new Set(Object.values(exports).filter((value) => value && typeof value === 'object' && value.slug === app.name && Array.isArray(value.modules)))];
-      for (const course of courses) for (const issue of [...checkMockExams(course), ...checkExamEvidence(course, join(rootDir, 'apps', app.name))]) failures.push({ file: `apps/${app.name}/src/content/course.ts`, message: issue });
+      for (const course of courses) for (const issue of [...checkMockExams(course), ...checkReferenceTables(course), ...checkExamEvidence(course, join(rootDir, 'apps', app.name))]) failures.push({ file: `apps/${app.name}/src/content/course.ts`, message: issue });
     }
   } finally { await rm(directory, { recursive: true, force: true }); }
   return failures;

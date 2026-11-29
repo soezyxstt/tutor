@@ -119,7 +119,9 @@ test('six source-linked 3D placements preserve exam content and translation-inva
     assert.equal(enhanced.kind, 'problem');
     if (enhanced.kind !== 'problem') continue;
     assert.equal(enhanced.statement, original.statement);
-    assert.deepEqual(enhanced.steps, original.steps);
+    // The course also attaches table lookups. Keep the complete original
+    // analysis invariant while allowing that separately validated metadata.
+    assert.deepEqual(enhanced.steps.map(({ referenceTables: _references, ...step }) => step), original.steps);
     assert.equal(enhanced.finalAnswer, original.finalAnswer);
   }
   const english = resolveCourseLocale(course, 'en').course.modules.flatMap(module => module.items);
