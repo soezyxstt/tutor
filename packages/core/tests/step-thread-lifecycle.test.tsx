@@ -37,7 +37,7 @@ test('an open step tutor keeps its draft and DOM through step and reading-mode c
     globalThis.setInterval = originalInterval;
     globalThis.fetch = originalFetch;
   });
-  for (const name of ['window', 'document', 'navigator', 'localStorage', 'Node', 'NodeFilter', 'Element', 'ShadowRoot', 'MutationObserver', 'Event', 'EventTarget', 'CustomEvent', 'KeyboardEvent', 'MouseEvent', 'PointerEvent', 'DOMRect', 'getComputedStyle', 'requestAnimationFrame', 'cancelAnimationFrame', ...Object.getOwnPropertyNames(browser).filter((name) => /^(HTML|SVG).*Element$/.test(name))]) {
+  for (const name of ['window', 'document', 'navigator', 'localStorage', 'Node', 'NodeFilter', 'Element', 'ShadowRoot', 'DocumentFragment', 'MutationObserver', 'Event', 'EventTarget', 'CustomEvent', 'KeyboardEvent', 'MouseEvent', 'PointerEvent', 'DOMRect', 'getComputedStyle', 'requestAnimationFrame', 'cancelAnimationFrame', ...Object.getOwnPropertyNames(browser).filter((name) => /^(HTML|SVG).*Element$/.test(name))]) {
     const value = name === 'window' ? browser : browser[name as keyof typeof browser];
     Object.defineProperty(globalThis, name, {
       value: typeof value === 'function' && ['getComputedStyle', 'requestAnimationFrame', 'cancelAnimationFrame'].includes(name) ? value.bind(browser) : value,
@@ -109,7 +109,7 @@ test('an open step tutor keeps its draft and DOM through step and reading-mode c
       assert.match(firstThread.textContent ?? '', /Step 1.*Identify the input/, 'The retained thread must keep its original context label.');
     };
 
-    await React.act(async () => { button('Step 2: Evaluate the model').click(); });
+    await React.act(async () => { button('Next').click(); });
     button('Hint for step 2');
     assert.match(host.textContent ?? '', /Second-step content\./);
     unchangedThread();
@@ -123,7 +123,7 @@ test('an open step tutor keeps its draft and DOM through step and reading-mode c
     button('Hint for step 2');
     unchangedThread();
 
-    await React.act(async () => { button('Step 1: Identify the input').click(); });
+    await React.act(async () => { button('Previous').click(); });
     button('Hint for step 1');
     unchangedThread();
     assert.equal(requests, 0, 'Changing steps and reading mode must not send or restart a tutor turn.');
