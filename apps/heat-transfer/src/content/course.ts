@@ -10,6 +10,7 @@ import { up4MockExams, up4Solutions } from './mock-up4';
 import { up4MockTranslations, up4SolutionTranslations } from './mock-up4.en';
 import { up4ChoiceExam, up4ChoiceTranslation, up4ChoiceSeeds, up4ChoiceSolutions, up4ChoiceSolutionTranslations } from './mock-up4-choice';
 import { materialFiles } from './source-files';
+import { withHeatReferenceTables } from './property-tables';
 
 const supplemental = [
   ['Persiapan UAS Perpan', '10zbZND0AhKTnT8JFNrW9KhFwpsj3DUgS'],
@@ -121,7 +122,7 @@ const modules: CourseModule[] = topicLabels.map((topic, index) => ({
   ],
 }));
 
-export const course: CourseConfig = {
+export const course: CourseConfig = withHeatReferenceTables({
   slug: 'heat-transfer', code: 'MS3103', title: 'Perpindahan Panas dan Massa',
   subtitle: '16 bab, pembahasan ujian 2024 dan 2025, serta mock-up UP-1 sampai UP-4/UAS.',
   domain: 'perpan.tutor.adihnursyam.com', semester: 'Semester 5',
@@ -138,4 +139,4 @@ export const course: CourseConfig = {
     }])),
     mockExams: { ...up12MockTranslations, ...up3MockTranslations, [up4ChoiceExam.id]: up4ChoiceTranslation, ...up4MockTranslations },
   } },
-};
+});

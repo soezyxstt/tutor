@@ -40,6 +40,7 @@ that would skip the shared subscription.
 | Mock exams | `mock`, `mode`, `question` | Pack ID (`all` for the pack list), `exam` or `study`, and a valid question ID. |
 | Mock solution | `item` with `mock`, `mode`, `question` | Keeps the parent pack and current question while reading its worked solution. The return button preserves that context. |
 | Shared UI | `lang` | `id`, `en`, or `system`; explicit valid URL choice wins over saved browser preferences. |
+| Reference tables | `table` | Opens a course table by its stable ID. Removing it closes the shared sheet. The eligible list narrows to neutral exam tables during an unfinished mock or locked solution. |
 | Component showcase | `view=components`, `showcaseTopic`, `showcaseDifficulty`, `showcaseView`, `showcaseTab` | Shareable select, toggle, and tab examples. |
 | Admin model list | `provider`, `input` | Listing filters only; they do not alter the saved model settings. |
 
@@ -48,6 +49,13 @@ A mock solution keeps context only for an exam that actually contains that
 solution. An ordinary lesson discards attached mock context. URLs carry no
 completion grant: exam review still checks the saved completed attempt, while
 explicit study mode grants only the matching solution in that exam.
+
+Table URLs contain no cell selection or answer data. Highlights come from the
+current lesson or reviewed question, and disappear during an unfinished exam.
+An invalid, repeated, removed, or ineligible table ID closes the panel and is
+removed with `replace`. Table changes, opening, and closing use `push`, preserve
+the lesson/mock context, and restore through Back/Forward and reload. Small
+inline table disclosures remain local reading state.
 
 ## Catalog preferences
 

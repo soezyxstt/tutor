@@ -18,6 +18,7 @@ import { Callout } from './callout';
 import { SimulationStage } from '../simulation/simulation-stage';
 import { InlineAiThread } from '../ai/inline-ai-thread';
 import { DecisionCheck } from './decision-check';
+import { ReferenceTableUses } from './reference-tables';
 
 export function MaterialView({
   courseSlug,
@@ -120,6 +121,7 @@ export function MaterialView({
         )}
 
         <MathMarkdown content={material.body} />
+        {!!material.referenceTables?.length && <div className="my-5"><ReferenceTableUses uses={material.referenceTables} /></div>}
 
         {!!material.microUnits?.length && (
           <Accordion type="multiple" defaultValue={[material.microUnits[0].id]} className="my-6 border-t border-border">

@@ -27,7 +27,7 @@ function clockText(seconds: number) {
   return hours ? `${hours}:${String(minutes).padStart(2, '0')}:${String(rest).padStart(2, '0')}` : `${minutes}:${String(rest).padStart(2, '0')}`;
 }
 
-export function MockExamView({ course, examId, mode = null, questionId = null, onSelectExam, onModeChange, onQuestionChange, onOpenSolution }: {
+export function MockExamView({ course, examId, mode = null, questionId = null, onSelectExam, onModeChange, onQuestionChange, onOpenSolution, onSessionChange }: {
   course: CourseConfig;
   examId: string | null;
   onSelectExam: (id: string | null) => void;
@@ -36,12 +36,13 @@ export function MockExamView({ course, examId, mode = null, questionId = null, o
   onModeChange?: (mode: MockMode) => void;
   onQuestionChange?: (id: string) => void;
   onOpenSolution: (id: string, attempt?: MockAttempt) => void;
+  onSessionChange?: () => void;
 }) {
   const { t } = useLanguage();
   const exams = course.mockExams ?? [];
   const selected = exams.find((exam) => exam.id === examId);
   if (selected && mode === 'study') return <MockStudyView key={`${course.slug}:${mockExamSignature(selected)}`} courseSlug={course.slug} exam={selected} questionId={questionId} onQuestionChange={onQuestionChange ?? (() => {})} onTakeExam={() => onModeChange?.('exam')} onBack={() => onSelectExam(null)} onOpenSolution={(id) => onOpenSolution(id)} />;
-  if (selected) return <MockExamSession key={`${course.slug}:${mockExamSignature(selected)}`} courseSlug={course.slug} exam={selected} questionId={questionId} onQuestionChange={onQuestionChange} onStudy={onModeChange ? () => onModeChange('study') : undefined} onStart={() => onModeChange?.('exam')} onBack={() => onSelectExam(null)} onOpenSolution={onOpenSolution} />;
+  if (selected) return <MockExamSession key={`${course.slug}:${mockExamSignature(selected)}`} courseSlug={course.slug} exam={selected} questionId={questionId} onQuestionChange={onQuestionChange} onStudy={onModeChange ? () => onModeChange('study') : undefined} onStart={() => onModeChange?.('exam')} onBack={() => onSelectExam(null)} onOpenSolution={onOpenSolution} onSessionChange={onSessionChange} />;
   const terms = [...new Set(exams.map((exam) => exam.term))];
   return <section className="space-y-8">
     <header className="space-y-3">
@@ -80,8 +81,9 @@ function MockExamRow({ courseSlug, exam, onSelect }: { courseSlug: string; exam:
   </article>;
 }
 
-function MockExamSession({ courseSlug, exam, questionId, onQuestionChange, onStudy, onStart, onBack, onOpenSolution }: {
+function MockExamSession({ courseSlug, exam, questionId, onQuestionChange, onStudy, onStart, onBack, onOpenSolution, onSessionChange }: {
   courseSlug: string; exam: MockExam; questionId: string | null; onQuestionChange?: (id: string) => void; onStudy?: () => void; onStart: () => void; onBack: () => void; onOpenSolution: (id: string, attempt?: MockAttempt) => void;
+  onSessionChange?: () => void;
 }) {
   const { t } = useLanguage();
   const reducedMotion = useReducedMotion();
@@ -101,7 +103,8 @@ function MockExamSession({ courseSlug, exam, questionId, onQuestionChange, onStu
     attemptRef.current = next;
     setAttempt(next);
     setStorageError(!saveMockSession(storageKey, next));
-  }, [storageKey]);
+    onSessionChange?.();
+  }, [storageKey, onSessionChange]);
 
   React.useEffect(() => { if (initial.attempt?.finishedAt !== undefined) commit(initial.attempt); }, [initial, commit]);
 
@@ -126,6 +129,7 @@ function MockExamSession({ courseSlug, exam, questionId, onQuestionChange, onStu
         discardUnsavedMockAttempt(storageKey);
         attemptRef.current = null;
         setAttempt(null);
+        onSessionChange?.();
         return;
       }
       const next = parseMockAttempt(event.newValue, exam);
@@ -133,11 +137,12 @@ function MockExamSession({ courseSlug, exam, questionId, onQuestionChange, onStu
         discardUnsavedMockAttempt(storageKey);
         attemptRef.current = next;
         setAttempt(next);
+        onSessionChange?.();
       }
     };
     window.addEventListener('storage', sync);
     return () => window.removeEventListener('storage', sync);
-  }, [storageKey, exam]);
+  }, [storageKey, exam, onSessionChange]);
 
   const completed = attempt?.finishedAt !== undefined;
   React.useEffect(() => { if (completed) setFinishOpen(false); }, [completed]);

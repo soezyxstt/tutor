@@ -9,6 +9,7 @@ import { Callout } from './callout';
 import { StepDisclosure } from './step-disclosure';
 import { SimulationStage } from '../simulation/simulation-stage';
 import { InlineAiThread } from '../ai/inline-ai-thread';
+import { ReferenceTableUses } from './reference-tables';
 
 export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, problem }: {
   courseSlug: string;
@@ -39,7 +40,7 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
   ];
   const references = problem.sourceDetails?.references
     ?? (problem.sourceDetails?.reference ? [problem.sourceDetails.reference] : []);
-  const hasNotes = !!(problem.given?.length || problem.asked || problem.assumptions?.length);
+  const hasNotes = !!(problem.given?.length || problem.asked || problem.assumptions?.length || problem.referenceTables?.length);
   const hasSetup = hasNotes || simulations.length > 0;
   const setupLabel = mechanics && simulations.length ? t('Diagram', 'Diagrams')
     : mechanics ? t('Catatan pembahasan', 'Solution notes') : t('Data dan model', 'Data and model');
@@ -90,6 +91,7 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
   const assumptions = problem.assumptions?.map((assumption, index) =>
     <MathMarkdown key={index} content={assumption} className="text-sm" />);
   const setupNotes = <>
+    <ReferenceTableUses uses={problem.referenceTables} />
     {(!!problem.given?.length || problem.asked) && (
       <dl className="grid min-w-0 gap-4 sm:grid-cols-2 sm:gap-6">
         {!!problem.given?.length && <div className="min-w-0">
@@ -239,6 +241,7 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
           className="mt-6 scroll-mt-28 space-y-3 border-t border-border pt-5">
           <h2 id={sectionId('given-heading')} className="text-base font-semibold">GIVEN DATA</h2>
           {givenData}
+          <ReferenceTableUses uses={problem.referenceTables} />
         </section>
         <section id={sectionId('models')} data-reading-section="models" aria-labelledby={sectionId('models-heading')}
           data-ai-anchor={setupAnchor} className="mt-6 scroll-mt-28 space-y-3 border-t border-border pt-5">

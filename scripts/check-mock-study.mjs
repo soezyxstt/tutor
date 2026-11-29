@@ -128,19 +128,26 @@ async function nextWithKeyboard(page, index, mode) {
   const section = currentMock(page);
   const previousHeading = await section.locator('h2[tabindex="-1"]').elementHandle();
   assert(previousHeading);
+  const stableControl = await section.getByRole('button', { name: /^Question list/ }).elementHandle();
+  assert(stableControl);
   const next = section.getByRole('button', { name: 'Next', exact: true });
   await next.focus();
   await next.press('Enter');
   await page.waitForFunction(element => !element.isConnected || !!element.closest('[inert][aria-hidden="true"]'), previousHeading, { polling: 'raf' });
-  const leaving = await previousHeading.evaluate(element => {
+  const leaving = await previousHeading.evaluate((element, outside) => {
     if (!element.isConnected) return { detached: true };
     const container = element.closest('[inert][aria-hidden="true"]');
     const control = container?.querySelector('button, input, textarea, [tabindex]');
-    control?.focus();
-    return { detached: false, inert: !!container, focusInside: !!container?.contains(document.activeElement) };
-  });
+    // A newly inert subtree may temporarily retain the old Next button as its
+    // activeElement. First establish focus outside it, then test a new request.
+    outside.focus({ preventScroll: true });
+    const outsideFocused = document.activeElement === outside;
+    control?.focus({ preventScroll: true });
+    return { detached: false, inert: !!container, outsideFocused, attempted: !!control, focusInside: !!container?.contains(document.activeElement) };
+  }, stableControl);
   if (!leaving.detached) {
     assert(leaving.inert, 'An exiting question must be inert and hidden from assistive technology.');
+    assert(leaving.outsideFocused && leaving.attempted, 'The focus probe must begin on a live control outside the exiting question.');
     assert.equal(leaving.focusInside, false, 'Exiting controls must not accept keyboard focus.');
   }
   await question(page, index + 1, mode);
@@ -186,7 +193,13 @@ async function captureFullscreenDiagram(page, frame, svgSelector, artifactName) 
 async function captureSettledSvg(page, graphic, dialog, artifactName) {
   const evidence = { artifact: `mock-study-${artifactName}.png`, status: 'pending' };
   report.captures.push(evidence);
+  const originalPageScroll = await page.evaluate(() => ({ x: scrollX, y: scrollY }));
+  evidence.originalPageScroll = originalPageScroll;
   try {
+    // Chromium's screenshot backend adds the page offset to a viewport clip.
+    // A native top-layer dialog stays fixed, so normalize only the page behind
+    // it for capture, then restore the lesson's original position in finally.
+    await page.evaluate(() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }));
     // Wait for the actual native-dialog entrance. Finishing animations during an
     // element screenshot can change its transform after the clip was measured.
     await dialog.evaluate(async element => {
@@ -227,6 +240,7 @@ async function captureSettledSvg(page, graphic, dialog, artifactName) {
       };
     });
     const { svg, dialog: box, viewport, stableFrames } = evidence.bounds;
+    assert.deepEqual(evidence.bounds.pageScroll, { x: 0, y: 0 }, 'Top-layer capture requires a zero underlying page offset.');
     assert(stableFrames >= 3, `SVG layout did not settle: ${JSON.stringify(evidence.bounds)}`);
     assert(svg.width > 0 && svg.height > 0, 'The SVG capture must have a nonzero area.');
     assert(svg.x >= Math.max(0, box.x) && svg.y >= Math.max(0, box.y)
@@ -252,6 +266,8 @@ async function captureSettledSvg(page, graphic, dialog, artifactName) {
     evidence.status = 'failed';
     evidence.failure = error.stack ?? String(error);
     throw error;
+  } finally {
+    await page.evaluate(({ x, y }) => window.scrollTo({ top: y, left: x, behavior: 'instant' }), originalPageScroll);
   }
 }
 

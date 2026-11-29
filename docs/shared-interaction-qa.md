@@ -35,6 +35,20 @@ Secara default skrip menyajikan `apps/heat-transfer/dist` pada port lokal. `PLAY
 
 ## Pemeriksaan pada halaman yang berubah
 
+### Tabel sifat dan konstanta
+
+```bash
+pnpm --filter @tutor/app-heat-transfer build
+pnpm --filter @tutor/app-termo build
+pnpm test:tables
+```
+
+Uji halaman Heat Transfer dan Engineering Thermodynamics yang benar-benar memakai tabel. Buka panel dari navbar dan tautan pada langkah. Periksa dua baris interpolasi, angka dan satuan, sumber serta nomor halaman, judul kolom yang tetap terlihat, dan scroll lokal pada ponsel. Buka-tutup tabel kecil lewat bagian lipat; Escape harus menutup panel besar dan mengembalikan fokus. Ganti bahasa serta pilihan tabel, lalu gunakan Back, Forward, dan reload. Tabel dan caption harus sesuai soal aktif.
+
+Dalam mode belajar, sorotan menunjukkan sel yang dipakai. Dalam ujian yang belum selesai, panel hanya menampilkan tabel umum tanpa sorotan pembahasan. Uji juga URL langsung ke tabel khusus pembahasan, solusi yang terkunci, percobaan yang sudah selesai, dan keadaan saat penyimpanan browser gagal. Ulangi interaksi utama dengan reduced motion. Simpan laporan dan tangkapan layar kedua mata kuliah dari Chromium.
+
+### Daftar periksa umum
+
 - Di ponsel dan desktop, uji keadaan awal, buka, tutup, dan buka lagi sebelum transisi sebelumnya selesai. Panel harus bergerak ke ukuran yang benar tanpa meloncat atau menggeser fokus secara tidak terduga. Coba navigasi dengan keyboard, terutama Escape, Tab, dan fokus setelah menutup.
 - Aktifkan **reduced motion**. Fungsi dan semantik harus sama, tanpa gerak yang tidak perlu.
 - Buka visual di layar penuh. Ubah parameter, posisi waktu atau kamera, lalu keluar. Pastikan renderer tidak dipasang ulang, kontrol tetap dapat dijangkau, dan tidak ada scroll mendatar pada halaman.

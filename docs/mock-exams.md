@@ -25,6 +25,13 @@ An essay uses `kind: 'essay'`, `id`, `title`, `prompt`, `points`, `rubric` and `
 
 `formulaSheet` is Markdown with KaTeX. It holds only formulas and allowed reference data. Students can open it before, during and after the attempt. Put worked answers in explanations or linked solutions instead.
 
+Use the shared [reference tables](reference-tables.md) for property and constant
+lookups. Neutral tables marked `examAvailable` remain available from the navbar
+during an attempt, without solution highlights. Question `referenceTables` and
+their exact cell highlights appear only during study or completed review. A
+supplied or calculated solution-state table must not be marked exam-available.
+Adding table references does not alter an attempt's grading signature.
+
 Use `sources` for specific files/pages or source sections that support the pack and its questions. Clearly distinguish adapted mock questions from historical exam questions.
 
 ## Attempts

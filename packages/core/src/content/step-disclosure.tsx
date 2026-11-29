@@ -11,6 +11,7 @@ import {
 import { AnimatePresence, motion } from 'motion/react';
 import { Button, CollapsibleMotion, TUTOR_EASE, cn } from '@tutor/ui';
 import type { EngineeringFormat, SimulationSpec, SolutionStep } from '../types/course';
+import { ReferenceTableUses } from './reference-tables';
 import { useTutorStore } from '../store/tutor-store';
 import { MathMarkdown } from './math-markdown';
 import { InlineAiThread } from '../ai/inline-ai-thread';
@@ -192,6 +193,7 @@ export function StepDisclosure({
         )}
 
         <MathMarkdown content={step.content} />
+        <ReferenceTableUses uses={step.referenceTables} />
         <FormulaReferences sources={step.formulaSources} />
 
         {step.simulation && (

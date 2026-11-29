@@ -13,6 +13,9 @@ import { mockStorageKey, type MockAttempt } from '../mock/mock-attempt';
 import { initializeTutorAgent } from '../ai/agent-runtime';
 import { readTutorRoute, tutorRouteParams, type MockMode, type TutorRoute } from '../navigation/app-route';
 import { updateUrlSearchParams, useUrlSearch } from '../navigation/url-state';
+import { ReferenceTablesProvider } from '../content/reference-tables';
+import { lessonReferenceTableUses, lessonReferenceTableLookupUses } from '../content/reference-table-model';
+import { readMockSession } from '../mock/mock-session-storage';
 
 interface FlatEntry { moduleLabel: string; item: LessonItem }
 
@@ -41,6 +44,12 @@ function LocalizedTutorApp({ source }: { source: CourseConfig }) {
   const access = mockSolutionAccess(course, activeEntry?.item.id, (key) => typeof window === 'undefined' ? null : window.localStorage.getItem(key), reviewGrant, Date.now(), { examId: route.mockId, mode: route.mode, questionId: route.questionId });
   const solutionLocked = access.kind === 'locked';
   const reviewMockId = route.mockId ?? (access.kind === 'review' || access.kind === 'study' ? access.examId : null);
+  const completedMock = !!activeMock && readMockSession(course.slug, activeMock).attempt?.finishedAt !== undefined;
+  const referenceRestricted = activeView === 'lesson' ? solutionLocked : activeView === 'mock' && route.mode !== 'study' && !completedMock;
+  const referenceQuestion = activeMock?.questions.find((question) => question.id === route.questionId) ?? activeMock?.questions[0];
+  const referenceUses = referenceRestricted ? [] : activeView === 'lesson'
+    ? lessonReferenceTableUses(activeEntry?.item) : activeView === 'mock' ? referenceQuestion?.referenceTables ?? [] : [];
+  const referenceLookupUses = !referenceRestricted && activeView === 'lesson' ? lessonReferenceTableLookupUses(activeEntry?.item) : referenceUses;
 
   React.useEffect(() => {
     // A child can restore its question during this commit. Never overwrite that
@@ -120,6 +129,7 @@ function LocalizedTutorApp({ source }: { source: CourseConfig }) {
   const sectionLabel = activeView === 'showcase' ? t('Komponen Core UI', 'Core UI components') : activeView === 'mock' ? t('Mock-up ujian', 'Mock exams') : activeEntry?.moduleLabel ?? course.subtitle;
 
   return <ThemeProvider defaultTheme="light"><MotionProvider><TooltipProvider delayDuration={200}>
+    <ReferenceTablesProvider tables={course.referenceTables ?? []} uses={referenceUses} lookupUses={referenceLookupUses} restricted={referenceRestricted} scopeKey={`${activeView}:${activeItemId ?? activeMockId}:${route.mode}:${route.questionId}`}>
     <TutorShell course={studyCourse} activeItem={activeView === 'lesson' && !solutionLocked ? activeEntry?.item ?? null : null} activeView={activeView} activeMockId={activeMockId} sectionLabel={sectionLabel} prevItem={prevItem} nextItem={nextItem} onSelectItem={handleSelectItem} onSelectMock={course.mockExams?.length ? handleSelectMock : undefined} onSelectShowcase={course.enableShowcase ? handleSelectShowcase : undefined}>
       <div className="min-w-0" data-tutor-agent-scope={activeView === 'lesson' && activeEntry && !solutionLocked ? `${course.slug}:${activeEntry.item.id}` : undefined}>
         {activeView === 'lesson' && !solutionLocked && reviewMockId && <Button variant="link" className="mb-5" onClick={handleReturnMock}>{route.mode === 'study' ? t('Kembali ke pembahasan mock-up', 'Back to mock exam solutions') : t('Kembali ke hasil mock-up', 'Back to mock exam results')}</Button>}
@@ -127,12 +137,13 @@ function LocalizedTutorApp({ source }: { source: CourseConfig }) {
           {localization.partiallyTranslatedItemIds.includes(activeEntry.item.id) ? t('Sebagian teks masih memakai bahasa sumber. Terjemahan lengkap belum tersedia.', 'Some text still uses the source language. A full translation is not available yet.') : localization.sourceLanguage === 'id' ? t('Materi ini tersedia dalam Bahasa Indonesia.', 'This lesson is available in Indonesian. Its English translation is not available yet.') : t('Materi ini tersedia dalam bahasa Inggris. Terjemahan Indonesia belum tersedia.', 'This lesson is available in English.')}
         </p>}
         {activeView === 'mock' && activeMockId && localization.missingMockExamIds.includes(activeMockId) && <p role="status" className="mb-5 border-l-2 border-border pl-3 text-sm text-muted-foreground">{t('Sebagian isi mock-up masih memakai bahasa sumber.', 'Some mock exam content still uses the source language.')}</p>}
-        {activeView === 'showcase' ? <CoreShowcaseView /> : activeView === 'mock' ? <MockExamView course={course} examId={activeMockId} mode={route.mode} questionId={route.questionId} onModeChange={handleMockMode} onQuestionChange={handleMockQuestion} onSelectExam={handleSelectMock} onOpenSolution={handleOpenSolution} /> : access.kind === 'locked' ? <section className="space-y-4 py-8" data-agent-hidden>
+        {activeView === 'showcase' ? <CoreShowcaseView /> : activeView === 'mock' ? <MockExamView course={course} examId={activeMockId} mode={route.mode} questionId={route.questionId} onModeChange={handleMockMode} onQuestionChange={handleMockQuestion} onSelectExam={handleSelectMock} onOpenSolution={handleOpenSolution} onSessionChange={refreshAccess} /> : access.kind === 'locked' ? <section className="space-y-4 py-8" data-agent-hidden>
           <h1 className="text-2xl font-semibold tracking-tight">{t('Pilih cara membuka pembahasan', 'Choose how to open solutions')}</h1>
           <p className="max-w-[60ch] text-base leading-relaxed text-muted-foreground">{t('Kerjakan mock-up lalu baca pembahasannya setelah selesai, atau langsung belajar dari pembahasan tanpa menjawab soal.', 'Take the mock exam and review solutions after finishing, or study the solutions now without answering.')}</p>
           <div className="flex flex-wrap gap-3"><Button size="lg" onClick={() => handleSelectMock(access.examId)}>{t('Buka mock-up', 'Open mock exam')}</Button><Button size="lg" variant="outline" onClick={handleStudySolution}>{t('Langsung lihat pembahasan', 'Read solution now')}</Button></div>
         </section> : activeEntry ? activeEntry.item.kind === 'problem' ? <ProblemView courseSlug={course.slug} courseTitle={course.title} courseAnalysisFormat={course.analysisFormat} problem={activeEntry.item} /> : activeEntry.item.kind === 'practice' ? <PracticeView courseSlug={course.slug} courseTitle={course.title} courseAnalysisFormat={course.analysisFormat} practice={activeEntry.item} /> : <MaterialView courseSlug={course.slug} courseTitle={course.title} courseAnalysisFormat={course.analysisFormat} material={activeEntry.item} /> : <div className="py-12 text-sm text-muted-foreground">{t('Belum ada materi atau soal pada mata kuliah ini.', 'No lessons or problems are available for this course yet.')}</div>}
       </div>
     </TutorShell>
+    </ReferenceTablesProvider>
   </TooltipProvider></MotionProvider></ThemeProvider>;
 }

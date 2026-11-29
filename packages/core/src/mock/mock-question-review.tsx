@@ -5,6 +5,7 @@ import { useLanguage } from '../i18n/language-provider';
 import { MathMarkdown } from '../content/math-markdown';
 import { FormulaReferences } from '../content/formula-references';
 import { SimulationStage } from '../simulation/simulation-stage';
+import { ReferenceTableUses } from '../content/reference-tables';
 
 export function MockQuestionReview({ courseSlug, question, answer = '', study = false, onOpenSolution }: {
   courseSlug: string;
@@ -17,6 +18,7 @@ export function MockQuestionReview({ courseSlug, question, answer = '', study = 
   const [checked, setChecked] = React.useState<string[]>([]);
   return <section className="space-y-5 border-t border-border pt-5" aria-label={t('Pembahasan soal', 'Question explanation')}>
     <h3 className="text-base font-semibold">{question.kind === 'choice' ? t('Pembahasan', 'Explanation') : study ? t('Kriteria jawaban', 'Answer criteria') : t('Tinjau alur jawabanmu', 'Review your reasoning')}</h3>
+    <ReferenceTableUses uses={question.referenceTables} />
     {question.kind === 'choice' ? <>
       {!study && !answer && <p className="text-sm text-muted-foreground">{t('Kamu belum menjawab soal ini.', 'You did not answer this question.')}</p>}
       <MathMarkdown content={question.explanation} />

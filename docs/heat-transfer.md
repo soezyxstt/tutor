@@ -68,6 +68,15 @@ Students choose a timed attempt or direct study. The formula sheet stays availab
 
 All 136 linked solutions stay out of ordinary study navigation. Their routes require either a completed associated attempt or an explicit matching study context. A bare locked solution offers direct study as a student choice. Mock ID, mode and question use shared URL state, so reload, Back and Forward restore the same view. Answers and essay drafts stay off the URL. See [url-state.md](url-state.md).
 
+## Property and constant tables
+
+The shared navbar now exposes the course's property/reference tables; small
+constant and supplied-data tables appear in inline disclosures. Worked steps
+point to exact cells and both interpolation brackets. Source excerpts retain
+their printed precision and cite the PDF and printed table/page. Problem data
+and supplementary model values remain separately labelled. The full inventory,
+source checks, and usage mapping are in [heat-transfer-reference-tables.md](heat-transfer-reference-tables.md).
+
 ## Source issues retained in the teaching
 
 - The 2024 coated-wire question omits metal conductivity. The interface temperature can be calculated, but the maximum temperature retains the unknown conductivity.
