@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { verifiedUts2Plot } from '../src/content/uts2-verified-plots';
+import { uts2Id, uts2En } from '../src/content/uts2';
+import { radius, rollingState, stopTime } from '../src/simulations/rolling-model.mjs';
 import { compileMathExpression } from '../../../packages/core/src/ai/ui-sdk/safe-math';
 import { validateAiToolCall } from '../../../packages/core/src/ai/ui-sdk/tools';
 
@@ -30,3 +32,21 @@ for (const en of [false, true]) {
     assert.equal(verifiedUts2Plot(2025, 1, en), undefined);
   });
 }
+
+test('the verified rolling animation matches the source data and keeps inline state independent', () => {
+  for (const questions of [uts2Id, uts2En]) {
+    const problem = questions.find(item => item.id === 'uts2-2024-q3')!;
+    assert.equal(problem.sourceDetails?.originalStatus, 'verified');
+    assert.match(problem.sourceDetails!.original, /200 mm.*9 kg.*3 kg.*15 N.*1[.,]2 s/s);
+    assert.equal(problem.simulation?.type, 'kindin-rolling-carriage');
+    assert.equal(problem.visualization?.type, problem.simulation?.type);
+    assert.notEqual(problem.visualization?.id, problem.simulation?.id);
+    assert.equal(problem.visualization?.data?.defaultView, '2d');
+    assert.equal(problem.visualization?.params.length, 0);
+  }
+  close(radius, .2); close(stopTime, 1.2);
+  const final = rollingState(stopTime);
+  close(final.vB, 1);
+  close(final.vA, 5/3);
+  close(final.vContact, final.vB);
+});

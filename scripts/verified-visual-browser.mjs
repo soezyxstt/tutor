@@ -23,7 +23,7 @@ export async function checkVerifiedProblemVisual(browser, courseUrl, width, loca
   await page.addInitScript(() => localStorage.setItem('tutor-course-tour-v1', '1'));
   page.setDefaultTimeout(25_000);
   try {
-    for (const item of ['uts2-2025-q2', 'uts2-2025-q3', 'uts2-2025-q4', 'uts2-2024-q2']) {
+    for (const item of ['uts2-2025-q2', 'uts2-2025-q3', 'uts2-2025-q4', 'uts2-2024-q3', 'uts2-2024-q2']) {
       await page.goto(`${courseUrl}/?item=${item}&lang=${locale}`, { waitUntil: 'domcontentloaded' });
       const prose = page.locator('main [data-tour-question-prose] .tutor-prose p').first();
       await prose.scrollIntoViewIfNeeded();
@@ -44,10 +44,15 @@ export async function checkVerifiedProblemVisual(browser, courseUrl, width, loca
       await reference.waitFor();
       assert.equal(requests.length, 0, 'The explicit action must never call the model for a worked problem.');
       if (item === 'uts2-2024-q2') {
-        assert.match(await reference.textContent(), tr(/Belum ada visual/, /no verified interactive visual/));
+        assert.match(await reference.textContent(), tr(/Belum ada visual interaktif yang ditautkan/, /No interactive visual is linked/));
         const link = reference.getByRole('link', { name: tr('Lihat gambar soal', 'See the problem figure') });
         const target = (await link.getAttribute('href')).slice(1);
         assert.ok(await page.evaluate(id => !!document.getElementById(id)?.querySelector('img'), target));
+      } else if (item === 'uts2-2024-q3') {
+        const stage = reference.locator('[data-simulation-id="uts224-q3-roll-inline"]');
+        await stage.getByRole('img', { name: tr(/^Tampak samping/, /^Side view/) }).waitFor();
+        await stage.getByRole('button', { name: tr(/Jalankan simulasi/, /Play simulation/) }).click();
+        await stage.getByText(/A: 1[.,]67 m\/s/).waitFor();
       } else {
         const frame = reference.locator('[data-visual-frame="plot"]');
         await frame.locator('canvas').waitFor();

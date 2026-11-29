@@ -148,7 +148,10 @@ function make(s:Sheet,en:boolean):ProblemItem {
    formulaSources:k===0?[paper,lecture]:[lecture,...(k===s.walks.length-1&&official?[{...official,note:s.n===3?(en?'The supplied sheet illustrates the same method with imperial data; the result here uses the SI exam data.':'Lembar solusi memakai contoh bersatuan imperial; hasil di sini dihitung dari data SI naskah ujian.'):(en?'Cross-check for this worked solution.':'Pembanding untuk hasil pembahasan ini.')}]:[])],
    ...(k===0?{rationale:{whyThisMethod:s.why[i]},hint:s.cue[i],checkpoint:{prompt:en?'Which choice preserves the model?':'Pilihan mana yang sesuai model?',options:[{id:'valid',label:s.cue[i],feedback:s.why[i]},{id:'other',label:s.distractor[i],feedback:s.why[i],misconceptionTag:id+'-constraint'}],correctOptionId:'valid'}}:{}),
  }));
- const rolling=s.year===2024&&s.n===3;
+ const rolling: ProblemItem['simulation']=s.year===2024&&s.n===3?{
+   id:'uts224-q3-roll',type:'kindin-rolling-carriage',title:en?'Rolling on a moving carriage':'Gelinding di atas gerobak',
+   params:[],playback:true,defaultPlaying:false,
+ }:undefined;
  return {id,kind:'problem',slug:id,title:s.title[i],source:'MS2105 · UTS 2 · '+s.year+' · '+(en?'Q':'No. ')+s.n,exam:{term:'UTS 2',year:s.year,number:s.n},sourceDetails:{url:paper.url,file:'MS2105 · UTS 2 · '+s.year,pages:s.pages,original:uts2OriginalText[s.year]![s.n-1]!,originalLanguage:'id',originalStatus:'verified',originalFormat:'markdown',references:[{url:lecture.url,title:lecture.label,pages:[...pp]}]},analysisFormat:'mechanics',difficulty:'lanjut',estimatedMinutes:20,statement:s.statement[i],given:s.given,asked:s.asked[i],assumptions:[s.premise[i]],steps,finalAnswer:s.answer[i],takeaway:s.takeaway[i],
    examFigures:[{src:'/exam-figures/'+id+'.svg',page:s.pages[0]!,alt:(en?'Exam diagram: ':'Gambar soal: ')+s.title[i]}],
    ...(s.year===2024&&s.n===4?{sourceNotes:[en?'The Indonesian paper prints “mmm”; the English version in the same paper gives m for the fixed pulley. The solution uses m.':'Naskah bahasa Indonesia mencetak “mmm”; versi Inggris pada naskah yang sama menyebut m untuk katrol tetap. Pembahasan memakai m.']}:{}),
@@ -156,9 +159,9 @@ function make(s:Sheet,en:boolean):ProblemItem {
      id:id+'-mechanism',type:'kindin-collar-pulley',
      title:en?'Moving pulley: from rest to 2.5 m/s':'Katrol bergerak: dari diam hingga 2,5 m/s',
      params:[],playback:true,defaultPlaying:false,
-   }}:{}),
+   }}:rolling?{visualization:{...rolling,id:rolling.id+'-inline',data:{defaultView:'2d'}}}:{}),
    visualizationPlot:verifiedUts2Plot(s.year,s.n,en),
-   simulation:rolling?{id:'uts224-q3-roll',type:'kindin-rolling-carriage',title:en?'Rolling on a moving carriage':'Gelinding di atas gerobak',params:[],playback:true,defaultPlaying:false}:{id:id+'-fbd',type:'kindin-uts2-fbd',title:en?'Free-body diagram':'Diagram benda bebas',params:[],playback:false,data:{scene:s.year+'-'+s.n}},
+   simulation:rolling??{id:id+'-fbd',type:'kindin-uts2-fbd',title:en?'Free-body diagram':'Diagram benda bebas',params:[],playback:false,data:{scene:s.year+'-'+s.n}},
  };
 }
 export const uts2Id:ProblemItem[]=sheets.map(s=>make(s,false));

@@ -229,7 +229,7 @@ export function InlineAiThread({
             <MathMarkdown content={problemVisual.plot!.explanation} className="text-sm" />
             <AiToolInvocationView invocation={referencePlot} />
           </> : <div className="space-y-1.5 rounded-md border border-border px-3 py-2 text-sm text-muted-foreground">
-            <p role="status">{t('Belum ada visual interaktif yang terverifikasi untuk soal ini.', 'There is no verified interactive visual for this problem yet.')}</p>
+            <p role="status">{t('Belum ada visual interaktif yang ditautkan di sini.', 'No interactive visual is linked here yet.')}</p>
             {problemVisual.source && <a href={problemVisual.source.href}
               target={problemVisual.source.kind === 'paper' ? '_blank' : undefined}
               rel={problemVisual.source.kind === 'paper' ? 'noreferrer' : undefined}

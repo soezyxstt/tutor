@@ -41,10 +41,12 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
     ...(problem.simulation ? [problem.simulation] : []),
     ...(problem.simulations ?? []),
   ];
-  const sourceVisual = problem.examFigures?.length || problem.examFacsimiles?.length
-    ? { href: `#${itemKey}:source-figure`, kind: 'figure' as const }
-    : simulations.length ? { href: `#${itemKey}:diagrams`, kind: 'diagram' as const }
-      : problem.sourceDetails?.url ? { href: problem.sourceDetails.url, kind: 'paper' as const } : { href: `#${itemKey}:analysis`, kind: 'solution' as const };
+  const diagramsSource = { href: `#${itemKey}:diagrams`, kind: 'diagram' as const };
+  const sourceVisual = simulations.some(simulation => simulation.playback === true) ? diagramsSource
+    : problem.examFigures?.length || problem.examFacsimiles?.length
+      ? { href: `#${itemKey}:source-figure`, kind: 'figure' as const }
+      : simulations.length ? diagramsSource
+        : problem.sourceDetails?.url ? { href: problem.sourceDetails.url, kind: 'paper' as const } : { href: `#${itemKey}:analysis`, kind: 'solution' as const };
   const references = problem.sourceDetails?.references
     ?? (problem.sourceDetails?.reference ? [problem.sourceDetails.reference] : []);
   const hasNotes = !!(problem.given?.length || problem.asked || problem.assumptions?.length || problem.referenceTables?.length);
