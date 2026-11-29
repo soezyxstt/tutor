@@ -104,7 +104,16 @@ test('the general IPE renderer keeps source data, targets, assumptions, diagrams
           assert.ok(!headings.includes(forbidden), `${id}.${locale}: unexpected thermal-course heading ${forbidden}`);
         }
         const rendered = (content: string, className?: string) => renderToStaticMarkup(createElement(MathMarkdown, { content, className }));
-        assert.ok(html.includes(rendered(problem.statement)), `${id}.${locale}: source statement disappeared`);
+        const source = problem.sourceDetails;
+        if (source?.originalStatus === 'verified') {
+          assert.match(html, /data-question-copy="verbatim"/);
+          const original = source.originalFormat === 'markdown'
+            ? rendered(source.original)
+            : renderToStaticMarkup(createElement('span', null, source.original)).slice(6, -7);
+          assert.ok(html.includes(original), `${id}.${locale}: verified exam wording disappeared`);
+        } else {
+          assert.ok(html.includes(rendered(problem.statement)), `${id}.${locale}: labeled question summary disappeared`);
+        }
         for (const given of problem.given ?? []) assert.ok(html.includes(rendered(given, 'min-w-0 text-sm')), `${id}.${locale}: given data disappeared`);
         assert.ok(html.includes(rendered(problem.asked!, 'text-sm')), `${id}.${locale}: target disappeared`);
         for (const assumption of problem.assumptions ?? []) assert.ok(html.includes(rendered(assumption, 'text-sm')), `${id}.${locale}: model assumption disappeared`);

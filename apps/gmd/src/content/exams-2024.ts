@@ -127,8 +127,8 @@ export const uts1_2024_3: ProblemItem = {
   source: 'UTS 1 2024 · Soal 3', exam: { term: 'UTS 1', year: 2024, number: 3 }, difficulty: 'menengah', estimatedMinutes: 18,
   sourceDetails: { ...sourceFile('1hocYU6SjWCFIZG9BPr-GBB69gG5JvGTU', 'UTS1 MS3104 Sem 1 20242025.pdf', [2], `3. [25%] Theoretical Question
 a. [10%] Based on the practicum, explain four methods to determine the stiffness of a linear coil spring.
-b. [8%] How can you determine, based on the system's response, whether the damping is viscous or Coulomb?
-c. [7%] Based on the practicum, does the initial condition affect the natural frequency of a mass-spring system? Provide a reason for your answer.`), references: [refs.free, refs.viscous, refs.decrement, refs.harmonic] },
+b. [8%] How can you determine, based on the system’s response, whether the damping is viscous or Coulomb?
+c. [7%] Based on the practicum, does the initial condition affect the natural frequency of a mass-spring system? Provide a reason for your answer.`), originalStatus: 'verified', references: [refs.free, refs.viscous, refs.decrement, refs.harmonic] },
   statement: 'Jelaskan empat cara menentukan kekakuan pegas, cara membedakan redaman viskos dari gesekan Coulomb lewat respons, dan pengaruh kondisi awal terhadap frekuensi alami.',
   given: ['Pegas bekerja dalam daerah linear.', 'Panduan praktikum rinci tidak ada dalam folder materi yang diberikan.'],
   asked: '(a) Empat metode uji/perhitungan kekakuan. (b) Ciri respons dua model redaman. (c) Peran kondisi awal.',
@@ -240,12 +240,12 @@ Jika $k$ dipilih lebih kecil, kecepatan kritis juga lebih kecil. Model tanpa red
 export const uts2_2024_2: ProblemItem = {
   id: 'gmd-2024-uts2-2', slug: '2024-uts2-batang-dua-massa', kind: 'problem', title: 'Gerak naik-turun dan putar pada batang dua massa',
   source: 'UTS 2 2024 · Soal 2', exam: { term: 'UTS 2', year: 2024, number: 2 }, difficulty: 'lanjut', estimatedMinutes: 28,
-  sourceDetails: { ...sourceFile('1lJUkxGVZ-lvyp1gece5pWKGWhCoG-8RV', 'UTS2 (1)_Getmek_2024.jpg dan UTS2 (2)_Getmek_2024.jpg.jpg', [1, 2], tex`2. A 2-DoF Vibration System
+  sourceDetails: { ...sourceFile('1lJUkxGVZ-lvyp1gece5pWKGWhCoG-8RV', 'UTS2 (1)_Getmek_2024.jpg', [1], tex`2. A 2-DoF Vibration System
 A mechanical system consists of a massless rigid rod and two masses, m and 2m. This system is suspended by two springs, each with a spring stiffness k, as shown in the figure below. This system undergoes vibrations with 2 degrees of freedom. Using coordinates y and θ as illustrated in the figure below, please answer the following questions.
 a. [5%] Draw a free body diagram of the system.
 b. [10%] Derive the equations of motion of the system in matrix form.
 c. [10%] Determine the natural frequencies of the system, i.e., ωn1 and ωn2.
-d. [10%] Determine the mode shapes of the system, i.e., Y/Θ.`), references: [refs.modes, { url: 'https://drive.google.com/file/d/1tvaCvoMe5ChtGfRvPGSMZm7OWvzrVv2E/view', title: 'Gambar batang dan koordinat, UTS 2 2024 halaman 2', pages: [2] }] },
+d. [10%] Determine the mode shapes of the system, i.e., Y/Θ.`), additionalPapers: [{ url: 'https://drive.google.com/file/d/1tvaCvoMe5ChtGfRvPGSMZm7OWvzrVv2E/view', file: 'UTS2 (2)_Getmek_2024.jpg.jpg', pages: [2] }], references: [refs.modes, { url: 'https://drive.google.com/file/d/1tvaCvoMe5ChtGfRvPGSMZm7OWvzrVv2E/view', title: 'Gambar batang dan koordinat, UTS 2 2024 halaman 2', pages: [2] }] },
   statement: tex`Batang tak bermassa memiliki panjang $3l$. Pegas $k$ menopang kedua ujungnya. Massa $m$ berada pada jarak $l$ dari ujung kiri dan massa $2m$ pada jarak $2l$. Koordinat $y$ positif ke atas di ujung kiri; sudut kecil $\theta$ positif berlawanan arah jarum jam. Cari matriks, frekuensi, dan rasio ragam dengan kedua koordinat itu.`,
   given: [tex`Posisi sepanjang batang: pegas kiri 0, massa m di l, massa 2m di 2l, pegas kanan di 3l.`, 'Batang kaku, tak bermassa; kedua pegas bernilai k.'],
   asked: tex`(a) FBD. (b) Matriks $\mathbf M$ dan $\mathbf K$ untuk $\mathbf q=[y,\theta]^T$. (c) $\omega_{n1},\omega_{n2}$. (d) $Y/\Theta$ setiap ragam.`,
@@ -366,13 +366,13 @@ const uasNotes = ['Arsip berada di folder 2024 untuk tahun akademik 2024/2025; n
 export const uas_2024_1: ProblemItem = {
   id: 'gmd-2024-uas-1', slug: '2024-uas-balok-respons', kind: 'problem', title: 'Identifikasi pegas dan redaman pada balok berengsel',
   source: 'UAS 2024/2025 · Soal 1', exam: { term: 'UAS', year: 2024, number: 1 }, difficulty: 'lanjut', estimatedMinutes: 28,
-  sourceDetails: { ...sourceFile('1J7Xke6sgAvYocp58_qsSHnxwp5F76OQH', 'UAS (1)_Getmek_2024.jpg dan UAS (2)_Getmek_2024.jpg', [1, 2], tex`1. [35%] 1-DoF Free Vibration
+  sourceDetails: { ...sourceFile('1J7Xke6sgAvYocp58_qsSHnxwp5F76OQH', 'UAS (1)_Getmek_2024.jpg', [1], tex`1. [35%] 1-DoF Free Vibration
 A uniform beam with a mass m and length L is suspended by a hinge at point O, and connected to a damper c and a spring k, as shown in Figure 1. The center of gravity G of the beam is located at its midpoint. Figure 2 shows the system's response after an initial condition is applied to the beam. The given parameters are as follows: m=4 kg, L=1 m, a=20 cm, b=80 cm, d=1 cm, $J_G=\frac1{12}mL^2$.
 a. [10%] Draw a free body diagram of the beam.
 b. [10%] Derive the equation of motion of the beam.
 c. [5%] Based on the response, calculate the damping ratio ζ of the system.
 d. [5%] Calculate the spring stiffness, k.
-e. [5%] Calculate the damping constant, c.`), references: [refs.viscous, refs.decrement, { url: 'https://drive.google.com/file/d/14BnVC6Gwx7csBN_9NL18ku44t6xc7_Gt/view', title: 'Lanjutan perintah soal 1, UAS 2024/2025 halaman 2', pages: [2] }] },
+e. [5%] Calculate the damping constant, c.`), additionalPapers: [{ url: 'https://drive.google.com/file/d/14BnVC6Gwx7csBN_9NL18ku44t6xc7_Gt/view', file: 'UAS (2)_Getmek_2024.jpg', pages: [2] }], references: [refs.viscous, refs.decrement, { url: 'https://drive.google.com/file/d/14BnVC6Gwx7csBN_9NL18ku44t6xc7_Gt/view', title: 'Lanjutan perintah soal 1, UAS 2024/2025 halaman 2', pages: [2] }] },
   statement: tex`Balok homogen bermassa $4\,\text{kg}$ dan panjang $1\,\text{m}$ berengsel $d=1$ cm dari ujung kiri. Peredam berjarak $a=20$ cm dari engsel, pegas berjarak $b=80$ cm. Grafik memberi puncak $0.0289305\,\text{rad}$ pada $1.010$ s dan $0.0144972\,\text{rad}$ pada $3.622$ s. Di antara kedua puncak ada 11 siklus. Cari persamaan gerak, rasio redaman, $k$, dan $c$.`,
   given: [tex`$m=4\,\text{kg},\ L=1\,\text{m},\ d=0.01\,\text{m},\ a=0.20\,\text{m},\ b=0.80\,\text{m}$.`, tex`$(t_1,\Theta_1)=(1.010,0.0289305)$ dan $(t_2,\Theta_2)=(3.622,0.0144972)$.`, 'Grafik menunjukkan 11 selang puncak searah di antara dua penanda.'],
   asked: '(a) FBD. (b) Model sudut kecil. (c) ζ. (d) k. (e) c.',

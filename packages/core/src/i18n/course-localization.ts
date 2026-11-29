@@ -3,9 +3,9 @@ import type { Locale } from './language';
 
 const invariantKeys = new Set([
   'id', 'key', 'slug', 'kind', 'type', 'mode', 'code', 'domain', 'difficulty',
-  'correctOptionId', 'misconceptionTag', 'latex', 'unit', 'data', 'sourceDetails', 'relatedProblemId',
-  'solutionId', 'analysisFormat', 'theoryOnly', 'url', 'playback', 'defaultPlaying',
-  'presentation', 'provenance', 'values', 'tableId', 'highlights',
+  'correctOptionId', 'misconceptionTag', 'latex', 'unit', 'data', 'sourceDetails', 'examFacsimiles', 'examFigures', 'relatedProblemId',
+  'solutionId', 'analysisFormat', 'theoryOnly', 'url', 'playback', 'defaultPlaying', 'sourceFormula', 'sourceFormulaLabel',
+  'presentation', 'provenance', 'values', 'tableId', 'highlights', 'expression', 'color',
 ]);
 
 type MergeState = { missing: boolean; translated: boolean };

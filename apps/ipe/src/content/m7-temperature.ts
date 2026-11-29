@@ -133,6 +133,13 @@ export const module: CourseModule = {
       "slug": "2025-uts2-q2",
       "title": "Termokopel J dan suhu referensi",
       "source": "UTS 2 2025 · Soal 2",
+      "examFigures": [
+        {
+          "src": "/exam-figures/2025-uts2-q2-thermocouple.svg",
+          "alt": "A rightward arrow in the pipe is labelled Air, V = 50 m/s. The measuring junction is inside the pipe. One wire returns through the boxed reference junction Tref below the pipe; the two horizontal output terminals are labelled emf.",
+          "page": 2
+        }
+      ],
       "sourceDetails": {
         "url": "https://drive.google.com/file/d/1tRISSpQUyRHUlKDTYSP6EtmURv4h8GT0/view",
         "file": "2025-uts2.pdf",
@@ -141,7 +148,9 @@ export const module: CourseModule = {
           2,
           4
         ],
-        "original": "2. Temperature Sensor: Thermocouple\nA Type J thermocouple is used to measure temperature of air inside a pipe, as shown in the following figure. Hint: Use the table in the appendix to answer the following questions.\na. [5%] If the reference junction temperature is 0°C, calculate the percentage non-linearity at 150°C for a measurement range of 0 to 400°C.\nb. [10%] Calculate the temperature inside a pipe if an emf of 12.7 mV is measured relative to a reference junction of 20°C.\nFigure data: Air, V = 50 m/s; emf measured against Tref. Appendix: Type J thermocouple, reference junctions at 0°C. Relevant table entries (°C → mV): 0 → 0.000; 20 → 1.019; 150 → 8.010; 252 → 13.666; 253 → 13.722; 400 → 21.848.",
+        "original": "**2. Temperature Sensor: Thermocouple**\n\nA Type J thermocouple is used to measure temperature of air inside a pipe, as shown in the following figure. *Hint: Use the table in the appendix to answer the following questions.*\n\na. [5%] If the reference junction temperature is 0°C, calculate the percentage non-linearity at 150°C for a measurement range of 0 to 400°C.\n\nb. [10%] Calculate the temperature inside a pipe if an emf of 12.7 mV is measured relative to a reference junction of 20°C.",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {
@@ -326,13 +335,22 @@ export const module: CourseModule = {
       "slug": "2025-uts2-q5",
       "title": "RTD pada jembatan Wheatstone",
       "source": "UTS 2 2025 · Soal 5",
+      "examFigures": [
+        {
+          "src": "/exam-figures/2025-uts2-q5-bridge.svg",
+          "alt": "Wheatstone bridge from the exam: the upper arms R₂ and R₃ are both 100 Ω; the lower left arm is adjustable R₁, set to 25 Ω at 0 °C under balanced bridge conditions; the lower right arm is the RTD. The input eᵢ is across the left and right nodes, and galvanometer G is across the top and bottom nodes.",
+          "page": 3
+        }
+      ],
       "sourceDetails": {
         "url": "https://drive.google.com/file/d/1tRISSpQUyRHUlKDTYSP6EtmURv4h8GT0/view",
         "file": "2025-uts2.pdf",
         "pages": [
           3
         ],
-        "original": "5. RTD Sensor and Signal Conditioning\nAn RTD (Resistance Temperature Detector) is used as one arm (R4) of a Wheatstone bridge, as shown in the figure below. The RTD is used to measure a constant temperature, with the bridge operating in deflection mode. The RTD has a resistance of 25 Ω at a temperature of 0°C, and a thermal coefficient of resistance, β = 0.004 °C⁻¹. The resistance of the RTD as a function of temperature is given by: R(T) = R0(1 + βT).\na. [5%] If the RTD is subjected to a temperature of 100°C, calculate the resistance of RTD.\nb. [5%] Then, if the input voltage to the bridge is 5 V, calculate the output voltage of the bridge.\nFigure data: R2 = R3 = 100 Ω; R1 = 25 Ω at 0°C and balanced bridge conditions. Excitation connects the left and right diamond nodes; the galvanometer connects the upper and lower nodes.",
+        "original": "5. RTD Sensor and Signal Conditioning\nAn RTD (Resistance Temperature Detector) is used as one arm ($R_4$) of a Wheatstone bridge, as shown in the figure below. The RTD is used to measure a constant temperature, with the bridge operating in deflection mode. The RTD has a resistance of 25 Ω at a temperature of 0°C, and a thermal coefficient of resistance, $\\beta = 0.004\\,^\\circ\\mathrm{C}^{-1}$. The resistance of the RTD as a function of temperature is given by:\n\n$$R(T) = R_0(1 + \\beta T).$$\n\na. [5%] If the RTD is subjected to a temperature of 100°C, calculate the resistance of RTD.\nb. [5%] Then, if the input voltage to the bridge is 5 V, calculate the output voltage of the bridge.",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {
@@ -503,7 +521,9 @@ export const module: CourseModule = {
           2,
           4
         ],
-        "original": "4. [10%] Thermocouple\nA table of Type T Thermocouple relative to a reference junction temperature of 0°C is presented in the Appendix. Use the table to calculate:\na. [5%] The percentage non-linearity at 200°C if the temperature range is 0 to 400°C.\nb. [5%] The temperature inside a vessel is an e.m.f of 11.5 mV is measured relative to a reference junction of 25°C.\nRelevant appendix entries (°C → mV): 0 → 0.000; 25 → 0.992; 200 → 9.288; 258 → 12.461; 259 → 12.518; 400 → 20.872.",
+        "original": "**4. [10%] Thermocouple**\n\nA table of Type T Thermocouple relative to a reference junction temperature of 0 °C is presented in the Appendix. Use the table to calculate:\n\na. [5%] The percentage non-linearity at 200 °C if the temperature range is 0 to 400 °C.\n\nb. [5%] The temperature inside a vessel is an e.m.f of 11.5 mV is measured relative to a reference junction of 25 °C.",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {
@@ -658,7 +678,9 @@ export const module: CourseModule = {
         "pages": [
           1
         ],
-        "original": "1. [5%] The resistance \\(R(\\theta)\\) of a thermistor at temperature \\(\\theta\\) K is given by \\(R(\\theta)=\\alpha e^{(\\beta/\\theta)}\\). Given that the resistance at the ice point \\((\\theta=273.15\\ \\mathrm K)\\) is 9.00 kΩ and the resistance at the steam point \\((\\theta=373.15\\ \\mathrm K)\\) is 0.50 kΩ, find the resistance at 25°C.",
+        "original": "**1. [5%]** The resistance $R(\\theta)$ of a thermistor at temperature $\\theta\\ \\mathrm{K}$ is given by $R(\\theta) = \\alpha e^{(\\beta/\\theta)}$. Given that the resistance at the ice point ($\\theta = 273.15\\ \\mathrm{K}$) is 9.00 kΩ and the resistance at the steam point ($\\theta = 373.15\\ \\mathrm{K}$) is 0.50 kΩ, find the resistance at 25 °C.",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {
@@ -803,6 +825,13 @@ export const module: CourseModule = {
       "slug": "2024-uts2-q1",
       "title": "Memilih sensor dan mencari suhu referensi",
       "source": "UTS 2 2024 · Soal 1",
+      "examFigures": [
+        {
+          "src": "/exam-figures/2024-uts2-q1-thermocouple-voltmeter.svg",
+          "alt": "Thermocouple junction 1 at T₁ is inside the measuring environment. Wire A connects it to the upper voltmeter terminal; wire B travels down to junction 2 at T₂, then a second wire A goes to the lower voltmeter terminal.",
+          "page": 1
+        }
+      ],
       "sourceDetails": {
         "url": "https://drive.google.com/file/d/1sB0GcdD36cf5MQ-G5BtzZUJSWgA4Zsv3/view",
         "file": "2024-uts2.pdf",
@@ -810,7 +839,9 @@ export const module: CourseModule = {
           1,
           4
         ],
-        "original": "1. Temperature Sensors: RTD, Thermistor, Thermocouple\n(a) [5%] What are the differences between an RTD (Resistance Temperature Detector) and a thermistor, in terms of their characteristics and measurement ranges?\n(b) [5%] If you need to measure the temperature of approximately 1000°C, which sensor would you choose among an RTD, a thermistor, and a thermocouple? Explain why you choose this sensor.\n(c) [10%] A type J thermocouple is used to measure temperature \\(T_1\\), with the reference temperature \\(T_2\\), as shown in the figure below. The voltage output is measured using a voltmeter. If the measured temperature \\(T_1\\) is 450°C and the voltage recorded by the voltmeter is 15 mV, determine the reference temperature \\(T_2\\). Use the table provided on the last page to answer this question.",
+        "original": "**1. Temperature Sensors: RTD, Thermistor, Thermocouple**\n\na. [5%] What are the differences between an RTD (Resistance Temperature Detector) and a thermistor, in terms of their characteristics and measurement ranges?\n\nb. [5%] If you need to measure the temperature of approximately 1000°C, which sensor would you choose among an RTD, a thermistor, and a thermocouple? Explain why you choose this sensor.\n\nc. [10%] A type J thermocouple is used to measure temperature $T_1$, with the reference temperature $T_2$, as shown in the figure below. The voltage output is measured using a voltmeter. If the measured temperature $T_1$ is 450°C and the voltage recorded by the voltmeter is 15 mV, determine the reference temperature $T_2$. Use the table provided on the last page to answer this question.",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {
@@ -989,13 +1020,22 @@ export const module: CourseModule = {
       "slug": "2024-uas-q2",
       "title": "RTD pada jembatan Wheatstone",
       "source": "UAS 2024 · Soal 2",
+      "examFigures": [
+        {
+          "src": "/exam-figures/2025-uts2-q5-bridge.svg",
+          "alt": "Wheatstone bridge from the exam: upper arms R₂ and R₃ are 100 Ω. The lower left arm R₁ is 25 Ω at 0 °C and balanced bridge conditions. The lower right arm is the RTD. The input eᵢ is across the left and right nodes, and galvanometer G is across the top and bottom nodes.",
+          "page": 1
+        }
+      ],
       "sourceDetails": {
         "url": "https://drive.google.com/file/d/1Je4tNBBjAyJ5AefzK95kFZW5Bb0wweCX/view",
         "file": "2024-uas.pdf",
         "pages": [
           1
         ],
-        "original": "2. [15%] Temperature Sensor (RTD) and Signal Conditioning (Wheatstone Bridge)\nAn RTD serves as one arm (\\(R_4\\)) of a Wheatstone bridge, as shown in figure below. The RTD is used to measure a constant temperature, with the bridge operating in deflection mode. The RTD has a resistance of 25 Ω at a temperature of 0°C, and a thermal coefficient of resistance, \\(\\alpha=0.003925\\ {}^\\circ\\mathrm C^{-1}\\). If the RTD is subjected to a temperature of 100°C and the input voltage to the bridge is 5 V, calculate the output voltage of the bridge.\nFigure labels: \\(R_2=R_3=100\\ \\Omega\\); \\(R_1=25\\ \\Omega\\) at 0°C and balanced bridge conditions. Supply is between the left and right nodes; the detector is between the upper and lower nodes.\nThe resistance of the RTD as a function of temperature is given by \\(R(T)=R_0(1+\\alpha T)\\).",
+        "original": "**2. [15%] Temperature Sensor (RTD) and Signal Conditioning (Wheatstone Bridge)**\n\nAn RTD serves as one arm ($R_4$) of a Wheatstone bridge, as shown in figure below. The RTD is used to measure a constant temperature, with the bridge operating in deflection mode. The RTD has a resistance of 25 Ω at a temperature of 0 °C, and a thermal coefficient of resistance, $\\alpha = 0.003925\\ ^\\circ\\mathrm{C}^{-1}$. If the RTD is subjected to a temperature of 100 °C and the input voltage to the bridge is 5 V, calculate the output voltage of the bridge.\n\nThe resistance of the RTD as a function of temperature is given by the equation: $R(T) = R_0(1+\\alpha T)$",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {
@@ -1160,7 +1200,9 @@ export const module: CourseModule = {
           1,
           4
         ],
-        "original": "2. Temperature Sensors: Thermocouple & RTD\na. [10%] A type K thermocouple is used to measure the machine temperature of T = 340 °C. The reference temperatur for the thermocouple is Tref = 100 °C. Calculate the output voltage of the thermocouple during the measurement. You may see the table given in the attachment to this document.\nb. [10%] An RTD can be modeled as a first order system with a time constant 0.5 seconds and a sensitivity 0.004 Ω/°C. There are no biases in the system. Initially the RTD is at steady 20 °C with its resistance 100 Ω. The temperature suddenly changes at t = 1 second to 100 °C.\ni. Find the differential equation model of the RTD that relates changes temperature input to resistance output.\nii. What will be the RTD's resistance at t = 2 seconds?\nAttached type K table, reference junction 0 °C: E(100 °C)=4.096 mV; E(340 °C)=13.874 mV.",
+        "original": "2. Temperature Sensors: Thermocouple & RTD\n\na. [10%] A type K thermocouple is used to measure the machine temperature of T = 340 °C. The reference temperatur for the thermocouple is Tref = 100 °C. Calculate the output voltage of the thermocouple during the measurement. You may see the table given in the attachment to this document.\n\nb. [10%] An RTD can be modeled as a first order system with a time constant 0.5 seconds and a sensitivity 0.004 Ω/°C. There are no biases in the system. Initially the RTD is at steady 20 °C with its resistance 100 Ω. The temperature suddenly changes at t = 1 second to 100 °C.\n\ni. Find the differential equation model of the RTD that relates changes temperature input to resistance output.\n\nii. What will be the RTD's resistance at t = 2 seconds?",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {

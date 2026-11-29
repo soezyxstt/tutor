@@ -3,6 +3,7 @@ import { materials } from './materials';
 import { practices } from './practice';
 import { problems2023_2024 } from './exams-2023-2024';
 import { problems2025 } from './exams-2025';
+import { originals2025 } from './exam-originals-2025';
 import { studyGuide } from './guide';
 import { withFormulaSources } from './formula-sources';
 import { english } from './course.en';
@@ -26,7 +27,14 @@ for (const bank of [problems2023_2024, problems2025]) {
   for (const [moduleId, problems] of Object.entries(bank)) {
     const key = moduleId.replace(/^gmd-/, '');
     const topic = aliases[key] ?? key;
-    problemsByTopic[topic] = [...(problemsByTopic[topic] ?? []), ...problems.map(withFormulaSources)];
+    problemsByTopic[topic] = [...(problemsByTopic[topic] ?? []), ...problems.map(problem => {
+      const original = originals2025[problem.id];
+      return withFormulaSources(original && problem.sourceDetails ? {
+        ...problem,
+        examFigures: original.examFigures,
+        sourceDetails: { ...problem.sourceDetails, original: original.original, originalStatus: 'verified', originalFormat: 'markdown' },
+      } : problem);
+    })];
   }
 }
 const examOrder: Record<string, number> = { 'UTS 1': 1, 'UTS 2': 2, UAS: 3 };

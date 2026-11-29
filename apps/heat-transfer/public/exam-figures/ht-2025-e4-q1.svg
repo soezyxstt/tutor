@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 292" role="img" aria-label="Square opening of a reflective enclosure, with Q leaving the opening">
+  <rect width="470" height="292" fill="#fafafa"/>
+  <g stroke="#414141" stroke-width="2" stroke-linejoin="round">
+    <path d="M126 106 240 51 365 63 281 117Z" fill="#bcc1c4"/>
+    <path d="M281 117 365 63 365 180 281 238Z" fill="#cbd0d1"/>
+    <path d="M126 106 281 117 281 238 126 227Z" fill="#ececec"/>
+    <path d="M135 115 273 125 273 229 135 219Z" fill="#dbe0e2"/>
+    <path d="m135 219 84-45 54 5v50Z" fill="#c4c9ce"/>
+    <path d="m219 121 54 4v54l-54-5Z" fill="#555b60"/>
+    <path d="m233 153-154 86" fill="none" stroke-width="3"/>
+    <path d="m76 242 16-3-8-11Z" fill="#414141"/>
+  </g>
+  <g fill="none" stroke="#757575">
+    <path d="M123 101v-22l116-58 126 12v25M370 65h35v117h-35"/>
+  </g>
+  <g fill="#272727" font-family="sans-serif" font-size="15">
+    <text x="51" y="222">Q</text>
+    <text x="162" y="42" transform="rotate(-26 162 42)">30.00</text>
+    <text x="286" y="19">20.00</text>
+    <text x="416" y="105" transform="rotate(90 416 105)">20.00</text>
+  </g>
+</svg>

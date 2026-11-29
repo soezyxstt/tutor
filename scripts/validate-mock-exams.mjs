@@ -3,6 +3,7 @@ import { readdir, mkdtemp, mkdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { checkExamEvidence } from './validate-exam-evidence.mjs';
 import { checkReferenceTables } from './validate-reference-tables.mjs';
 
 export function checkMockExams(course) {
@@ -58,7 +59,7 @@ export async function validateMockExamCourses(rootDir) {
       await build({ entryPoints: [source], bundle: true, platform: 'node', format: 'esm', packages: 'external', outfile: output, logLevel: 'silent' });
       const exports = await import(pathToFileURL(output).href);
       const courses = [...new Set(Object.values(exports).filter((value) => value && typeof value === 'object' && value.slug === app.name && Array.isArray(value.modules)))];
-      for (const course of courses) for (const issue of [...checkMockExams(course), ...checkReferenceTables(course)]) failures.push({ file: `apps/${app.name}/src/content/course.ts`, message: issue });
+      for (const course of courses) for (const issue of [...checkMockExams(course), ...checkReferenceTables(course), ...checkExamEvidence(course, join(rootDir, 'apps', app.name))]) failures.push({ file: `apps/${app.name}/src/content/course.ts`, message: issue });
     }
   } finally { await rm(directory, { recursive: true, force: true }); }
   return failures;

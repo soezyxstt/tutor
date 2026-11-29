@@ -39,7 +39,17 @@ $$S = \{(6, -2, 4),\; (1, 0, -2),\; (5, -1, -2)\}$$
         UTS2024_ID,
         'UTS 2024 / 1744907870394.jpg (WF2101 Aljabar Linier dan Persamaan Diferensial, 7 Nov 2024)',
         [1],
-        '4. Diberikan set vektor berikut / Given the following vectors set: (15%) {(6 -2 4), (1 0 -2), (5 -1 -2)} a. Tunjukkan dan tentukan apakah set di atas bebas/tidak bebas linier b. Tentukan basis yang bisa digunakan untuk mendefinisikan set di atas',
+        tex`4\. Diberikan set vektor berikut / *Given the following vectors set:* (15%)
+
+$$\{(6\;\;-2\;\;4),(1\;\;0\;\;-2),(5\;\;-1\;\;-2)\}$$
+
+a. Tunjukkan dan tentukan apakah set di atas bebas/tidak bebas linier
+
+*Show and determine whether the set above is linearly dependent / independent*
+
+b. Tentukan basis yang bisa digunakan untuk mendefinisikan set di atas
+
+*Determine the basis that can be used for defining the set above*`,
         'id',
         [refs.ms2102Bab3([18, 24])],
       ),
@@ -125,7 +135,26 @@ $$\begin{bmatrix}2 & -6 & 2\\ 2 & -4 & 5\\ 1 & -1 & -5\end{bmatrix}\begin{bmatri
         UTS2024_ID,
         'UTS 2024 / 1744907870394.jpg (WF2101 Aljabar Linier dan Persamaan Diferensial, 7 Nov 2024)',
         [1],
-        '1. Diketahui suatu sistem persamaan linier berikut (35%): [2 -6 2; 2 -4 5; 1 -1 -5][x1; x2; x3] = [2-2x1; -1+x3; -3x2]. a. OBE b. Dekomposisi LU c. Determinan berdasarkan langkah (a).',
+        tex`1\. Diketahui suatu sistem persamaan linier berikut / *Given the following system of linear equations :* (35%)
+
+$$
+\begin{bmatrix}2&-6&2\\2&-4&5\\1&-1&-5\end{bmatrix}
+\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}
+=
+\begin{bmatrix}2-2x_1\\-1+x_3\\-3x_2\end{bmatrix}
+$$
+
+a. Hitung solusinya dengan menggunakan operasi baris elementer /
+
+*Compute the solution using Elementary Row Operation*
+
+b. Hitung solusinya dengan menggunakan dekomposisi LU /
+
+*Compute the solution using LU decomposition*
+
+c. Hitung determinan matriks koefisien sistem persamaan linier di atas berdasarkan langkah perhitungan (a). /
+
+*Compute the determinant of coefficient matrix based on the procesure taken in (a).*`,
         'id',
         [refs.ms2102Bab3([12, 13, 14, 15, 27, 28]), refs.anumMatrix([3, 4])],
       ),
@@ -233,7 +262,18 @@ $$(s^2 - 4)X_1 - 6X_2 = F_2$$
         UTS2024_ID,
         'UTS 2024 / 1744907870394.jpg (WF2101 Aljabar Linier dan Persamaan Diferensial, 7 Nov 2024)',
         [1],
-        '3. Diketahui suatu sistem persamaan linier berikut (15%): (s+2)X1 + 2sX2 = F1; (s^2-4)X1 - 6X2 = F2. a. Tentukan X1 dan X2 sebagai fungsi F1 dan F2. b. Tentukan fungsi X2/F1.',
+        tex`3\. Diketahui suatu sistem persamaan linier berikut / *Observe the following system of linear equations:* (15%)
+
+$$
+\begin{aligned}
+(s+2)X_1+2sX_2 &= F_1\\
+(s^2-4)X_1-6X_2 &= F_2
+\end{aligned}
+$$
+
+a. Tentukan $X_1$ dan $X_2$ sebagai fungsi $F_1$ dan $F_2$ / *Determine $X_1$ and $X_2$ as functions of $F_1$ and $F_2$*
+
+b. Tentukan fungsi $X_2/F_1$ / *Determine the function $X_2/F_1$*`,
         'id',
         [refs.ms2102Bab3([25, 29, 30])],
       ),
@@ -316,7 +356,29 @@ $$A = \begin{bmatrix}4 & -1 & -2\\ 5 & -5 & 2\\ 2 & 4 & 7\end{bmatrix}$$
         UTS2024_ID,
         'UTS 2024 / 1744907870394.jpg (WF2101 Aljabar Linier dan Persamaan Diferensial, 7 Nov 2024)',
         [1],
-        '2. Diketahui persamaan kuadratik Q(x) = x^T A x, A = [4 -1 -2; 5 -5 2; 2 4 7]. a. Q(x) b. Matriks simetrik B, Eigenvalue & Eigenvector B (salah satu -6,08) c. Diagonalisasi B, transformasi, Q(y)=y^T D y d. Q(x) dan Q(y) untuk x=[3 0 -1]^T.',
+        tex`2\. Diketahui persamaan kuadratik berikut / *Consider the following quadratic function :* (35%)
+
+$$Q(\vec{x}) = \vec{x}^{T}A\vec{x}$$
+
+di mana / *where*
+
+$$A = \begin{bmatrix}4&-1&-2\\5&-5&2\\2&4&7\end{bmatrix}$$
+
+a. Tentukan formulasi kuadratik $Q(x)$
+
+*Determine the quadratic formulation $Q(x)$*
+
+b. Jika B adalah matriks simetrik yang akan memberikan nilai fungsi kuadratik $Q(x)=x^T\mathrm{B}x$ yang sama dengan nilai fungsi di atas, tentukan Eigenvalue dan Eigenvector B (salah satu Eigenvalue B adalah -6,08).
+
+*Suppose B is a symmetric matrix that can give a quadratic function $Q(x)=x^T\mathrm{B}x$ whose value is equal to the value of the function above, determine the eigenvalues and eigenvectors of B (one of the eigenvalues of B is -6.08).*
+
+c. Diagonalisasi B dan tunjukkan fungsi transformasi yang menghubungkan variabel baru dengan variabel asal, serta tunjukkan pula bentuk baru fungsi kuadratik diagonal yang diperoleh $Q(\vec{y})=\vec{y}^T\mathrm{D}\vec{y}$. /
+
+*Diagonalize B and show the transformation relating the new variable to the original variable, and show also the resulted diagonalized quadratic form $Q(\vec{y})=\vec{y}^T\mathrm{D}\vec{y}$.*
+
+d. Hitung nilai fungsi kuadrat $Q(x)$ untuk $\vec{x}=[3\;\;0\;\;-1]$, dan tunjukkan hasil perhitungan pada fungsi quadratic diagonal $Q(y)$. /
+
+*Compute the value of quadratic function $Q(x)$ for $\vec{x}=[3\;\;0\;\;-1]$, and show the same computation using diagonalized quadratic function $Q(y)$.*`,
         'id',
         [refs.ms2102Bab3([10, 11, 51, 52, 53, 54, 55])],
       ),
@@ -426,7 +488,13 @@ Jadi perubahan koordinat menjaga nilai fungsi, sedangkan pembulatan menambah sel
         UAS2025_ID,
         'UAS WF2102 Sem 1 20252026.pdf (19 Des 2025)',
         [1],
-        '1. Tentukan solusi persamaan diferensial berikut menggunakan metode yang ditentukan (30%): a. dy/dt + 3y = 9t, y(0)=2 (integrating factor); b. d^2y/dt^2 + 5dy/dt - 14y = e^(2t), y(0)=1, y\'(0)=2 (undetermined coefficient); c. d^2y/dt^2 + 9y = 2t, y(0)=0, y\'(0)=1 (variasi parameter).',
+        tex`1\. Tentukan solusi persamaan diferensial berikut menggunakan metode yang ditentukan / *Compute the solutions of the following differential equation using the suggested method* (30%):
+
+a. $\dfrac{dy}{dt}+3y=9t,\quad y(0)=2$ (metode *integrating factor*)
+
+b. $\dfrac{d^2y}{dt^2}+5\dfrac{dy}{dt}-14y=e^{2t},\quad y(0)=1,\quad y'(0)=2$ (metode undetermined coefficient)
+
+c. $\dfrac{d^2y}{dt^2}+9y=2t,\quad y(0)=0,\quad y'(0)=1$ (metode variasi parameter)`,
         'id',
         [refs.ms2102Bab6([10, 11, 22, 23, 28, 29, 31])],
       ),
@@ -516,7 +584,11 @@ $$y(t) = \frac{2}{9}t + \frac{7}{27}\sin(3t).$$`,
         UAS2025_ID,
         'UAS WF2102 Sem 1 20252026.pdf (19 Des 2025)',
         [1, 2],
-        '2. Selesaikan persamaan diferensial berikut dengan metode yang ditentukan (20%): a. x\'\' + 4x\' + 5x = 8; x(0)=10, x\'(0)=4 (metode transformasi Laplace); b. x\'\' - 2x\' + 10x = 5; x(0)=1, x\'(0)=1 (metode candidate of solution).',
+        tex`2\. Selesaikan persamaan diferensial berikut dengan metode yang ditentukan / *Solve the following DEs using the suggested methods* (20%)
+
+a. $\ddot{x}+4\dot{x}+5x=8;\quad x(0)=10,\ \dot{x}(0)=4$ (metode transformasi Laplace)
+
+b. $\ddot{x}-2\dot{x}+10x=5;\quad x(0)=1,\ \dot{x}(0)=1$ (metode *candidate of solution*)`,
         'id',
         [refs.wf2102Uas2025([2]), refs.ms2102Bab7([8, 9, 12, 13, 14]), refs.ms2102Bab6([22, 23, 28])],
       ),
@@ -608,7 +680,21 @@ $$\vec{x} = [x_1\;\; x_2]^T,\qquad \vec{x}(0) = [-1\;\; 1]^T$$
         UAS2025_ID,
         'UAS WF2102 Sem 1 20252026.pdf (19 Des 2025)',
         [1],
-        '3. Perhatikan sistem persamaan diferensial berikut (25%): x1\' - 3x1 - 4x2 = e^(2t)(3 - 2e^(-2t)x2); x2\' - 2x1 - 3x2 = 2t; x = [x1 x2]^T; x(0) = [-1 1]^T. b. Bentuk fungsi eksponensial e^(At) dengan teknik diagonalisasi matriks A. c. Hitung solusi homogen persamaan diferensial di atas.',
+        tex`3\. Perhatikan sistem persamaan diferensial berikut / *Consider the following system of ODE* (25%):
+
+$$
+\begin{aligned}
+\dot{x}_1-3x_1-4x_2 &= e^{2t}(3-2e^{-2t}x_2)\\
+\dot{x}_2-2x_1-3x_2 &= 2t\\
+\vec{x} &= [x_1\;\;x_2]^T;\quad\vec{x}(0)=[-1\;\;1]^T
+\end{aligned}
+$$
+
+b. Bentuk fungsi eksponensial $e^{At}$ dengan menggunakan teknik diagonalisasi matriks A /
+
+*Form the exponential $e^{At}$ using matrix diagonalization*
+
+c. Hitung solusi homogen persamaan differensial di atas / *Compute the homogenous solution of the system above.*`,
         'id',
         [refs.ms2102Bab3([51, 52, 53, 54, 55])],
       ),
@@ -688,7 +774,17 @@ $$\frac{d^2 y}{dt^2} + 2\frac{dy}{dt} - 15y = 2t,\qquad y(0) = 0,\; y'(0) = 1$$
         UAS2025_ID,
         'UAS WF2102 Sem 1 20252026.pdf (19 Des 2025)',
         [1],
-        '4. Perhatikan persamaan diferensial berikut (25%): d^2y/dt^2 + 2dy/dt - 15y = 2t, y(0)=0, y\'(0)=1. a. Konversi ke sistem PDB orde satu b. Hitung matriks fundamental dari 4a c. Hitung solusi total sistem PDB di atas.',
+        tex`4\. Perhatikan persamaan diferensial berikut / *Consider the following differential equations* (25%) :
+
+$$\dfrac{d^2y}{dt^2}+2\dfrac{dy}{dt}-15y=2t,\quad y(0)=0,\quad y'(0)=1$$
+
+a. Konversi persamaan di atas menjadi bentuk sistem persamaan diferensial biasa orde satu / *Convert the equation above into the form of a first-order system of ordinary differential equations*
+
+b. Hitung matriks fundamental sistem persamaan diferensial berdasarkan hasil dari 4a/
+
+*Compute the fundamental matrix of the system based on the result from 4a.*
+
+c. Hitung solusi total sistem persamaan differensial di atas / *Compute the total solution of the system above.*`,
         'id',
         [refs.ms2102Bab3([51, 52, 53]), refs.ms2102Bab6([31])],
       ),

@@ -1,4 +1,5 @@
 import type { Locale } from '../i18n/language';
+import type { RenderInteractivePlotInput } from '../ai/ui-sdk/tools';
 
 export type DifficultyLevel = 'dasar' | 'menengah' | 'lanjut';
 
@@ -72,6 +73,10 @@ export interface FormulaSource {
   pages?: number[];
   /** State whether this is a quoted formula, a derivation, or source data. */
   note?: string;
+  /** Verbatim source equation, raw TeX without delimiters. Keep source notation. */
+  sourceFormula?: string;
+  /** Equation number or a short source label, when verified. */
+  sourceFormulaLabel?: string;
 }
 
 /** A source excerpt or clearly labelled set of supplied/model data, never an image-only table. */
@@ -217,6 +222,13 @@ export interface ExamRef {
   number?: number;
 }
 
+/** An exam image audited against a specific physical page in the source. */
+export interface ExamQuestionImage {
+  src: string;
+  alt: string;
+  page: number;
+}
+
 export interface ProblemItem {
   id: string;
   kind: 'problem';
@@ -228,13 +240,26 @@ export interface ProblemItem {
     url: string;
     file: string;
     pages: number[];
+    additionalPapers?: Array<{ url: string; file: string; pages: number[] }>;
+    /** Transcription or legacy excerpt; only 'verified' can replace the localized summary. */
     original: string;
-    originalLanguage: Locale;
+    originalStatus?: 'verified' | 'unverified';
+    /** Use Markdown only for faithful treatment of source layout and mathematics. */
+    originalFormat?: 'markdown';
+    /** Flag an audited missing or source-only figure independently from exact wording. */
+    figureAvailability?: 'missing' | 'source-only';
+    /** A localized note about the source copy, never part of the transcription. */
+    originalCopyNote?: { id: string; en: string };
+    originalLanguage?: Locale;
     /** Prefer plural references when a solution draws on several course sources. */
     references?: Array<{ url: string; title: string; pages: number[] }>;
     /** Compatibility with courses authored before multiple references were supported. */
     reference?: { url: string; title: string; pages?: number[] };
   };
+  /** Exact question crops, only when publication of the image is authorized. */
+  examFacsimiles?: ExamQuestionImage[];
+  /** Faithful redraws of source figures, not worked-solution diagrams. */
+  examFigures?: ExamQuestionImage[];
   /** Source-grounded explanations, translated with the rest of the lesson. */
   sourceNotes?: string[];
   /** Override the course's subject-specific solution structure for this problem. */
@@ -248,6 +273,10 @@ export interface ProblemItem {
   difficulty: DifficultyLevel;
   estimatedMinutes?: number;
   tags?: string[];
+  /** Optional course-authored model used by the explicit Create a visual action in the problem. */
+  visualization?: SimulationSpec;
+  /** Vetted plot of source equations; never populated by a chat model. */
+  visualizationPlot?: RenderInteractivePlotInput & { explanation: string };
   statement: string;
   given?: string[];
   referenceTables?: ReferenceTableUse[];
@@ -313,7 +342,7 @@ export interface CourseModule {
 }
 
 /** Translation overlays only replace display text; stable IDs, answer keys and physics stay in the source. */
-type TranslationInvariant = 'id' | 'key' | 'slug' | 'kind' | 'type' | 'mode' | 'code' | 'domain' | 'difficulty' | 'correctOptionId' | 'misconceptionTag' | 'latex' | 'unit' | 'data' | 'sourceDetails' | 'relatedProblemId' | 'solutionId' | 'analysisFormat' | 'theoryOnly' | 'url' | 'playback' | 'defaultPlaying' | 'presentation' | 'provenance' | 'values' | 'tableId' | 'highlights';
+type TranslationInvariant = 'id' | 'key' | 'slug' | 'kind' | 'type' | 'mode' | 'code' | 'domain' | 'difficulty' | 'correctOptionId' | 'misconceptionTag' | 'latex' | 'unit' | 'data' | 'sourceDetails' | 'examFacsimiles' | 'examFigures' | 'relatedProblemId' | 'solutionId' | 'analysisFormat' | 'theoryOnly' | 'url' | 'playback' | 'defaultPlaying' | 'sourceFormula' | 'sourceFormulaLabel' | 'presentation' | 'provenance' | 'values' | 'tableId' | 'highlights' | 'expression' | 'color';
 export type TextTranslation<T> = T extends string ? string
   : T extends readonly (infer E)[] ? E extends string ? string[]
     : Array<TextTranslation<E> & (E extends { id: string } ? { id: string } : E extends { key: string } ? { key: string } : unknown)>

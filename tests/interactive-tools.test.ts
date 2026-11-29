@@ -92,7 +92,21 @@ test('both tutor languages require render calls and honest UI action results', (
     assert.match(prompt, language === 'id' ? /Daftar parameternya bukan daftar seluruh kontrol/ : /parameter list is not a list of every control/);
     assert.match(prompt, language === 'id' ? /periksa kontrol nyata dalam hasil galat/ : /inspect the actual controls returned in the error/);
     assert.doesNotMatch(prompt, /Use updateSimulationParams when the reader wants to test a change|Gunakan updateSimulationParams saat pembaca ingin menguji perubahan parameter/);
-    assert.match(prompt, language === 'id' ? /panggil alat yang sesuai pada giliran ini/ : /call the matching render or quiz tool in this turn/);
+    assert.match(prompt, language === 'id' ? /panggil alat render atau kuis generik pada giliran ini/i : /call a generic render or quiz tool on this turn/i);
     assert.doesNotMatch(prompt, /[\u2013\u2014]/);
   }
+});
+
+test('physical motion guidance prefers grounded authored models and dimensionally valid displays', () => {
+  const en = buildTutorSystemPrompt({ language: 'en', analysisFormat: 'mechanics', simulationId: 'attached-model' });
+  assert.match(en, /snapshot\/query to look for a matching authored simulation/);
+  assert.match(en, /do not invent masses, lengths, loads, time limits/);
+  assert.match(en, /check the start state, one later state/i);
+  assert.match(en, /If units are incompatible .* use separate labeled readouts\/panels/);
+
+  const id = buildTutorSystemPrompt({ language: 'id', analysisFormat: 'mechanics' });
+  assert.match(id, /periksa snapshot\/query lebih dahulu/);
+  assert.match(id, /jangan mengarang massa, panjang, beban, durasi/);
+  assert.match(id, /periksa kondisi awal, satu kondisi kemudian/);
+  assert.match(id, /Jika satuan tidak sebanding .* gunakan readout atau panel berlabel terpisah/);
 });

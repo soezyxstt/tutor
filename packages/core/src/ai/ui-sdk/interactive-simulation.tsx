@@ -8,6 +8,8 @@ import { MathMarkdown } from '../../content/math-markdown';
 import { compileMathExpression } from './safe-math';
 import { formatNumeric, InteractiveParameterControls } from './interactive-controls';
 import type { RenderInteractiveSimulationInput } from './tools';
+import { fitSimulationArrow, simulationViewport } from './simulation-viewport';
+import { SimulationLabel, simulationMathMarkdown } from './simulation-labels';
 
 const COLOR_VARIABLES = { primary: '--primary', success: '--success', warning: '--warning', destructive: '--destructive' };
 const DEFAULT_COLORS = ['primary', 'success', 'warning', 'destructive'] as const;
@@ -27,7 +29,7 @@ export default function InteractiveSimulationBlock({ data }: { data: RenderInter
   const [displayTime, setDisplayTime] = React.useState(0);
   const clock = React.useRef(0);
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
-  const readoutRefs = React.useRef<(HTMLOutputElement | null)[]>([]);
+  const readoutRefs = React.useRef<(HTMLSpanElement | null)[]>([]);
   const [unavailable, setUnavailable] = React.useState(false);
   const compiled = React.useMemo(() => ({
     particles: data.particles.map((particle) => ({ ...particle, x: compileMathExpression(particle.xExpression), y: compileMathExpression(particle.yExpression) })),
@@ -39,6 +41,8 @@ export default function InteractiveSimulationBlock({ data }: { data: RenderInter
     const variables = { ...params, t: time };
     return { time, x: particle.x(variables), y: particle.y(variables) };
   }) : []), [compiled.particles, params, data.duration]);
+
+  const axisScale = data.axisScale ?? (data.particles.every(particle => particle.xExpression.trim() === 't') ? 'independent' : 'equal');
 
   const draw = React.useCallback(() => {
     const canvas = canvasRef.current;
@@ -55,39 +59,44 @@ export default function InteractiveSimulationBlock({ data }: { data: RenderInter
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
     const styles = getComputedStyle(document.documentElement);
     const color = (name: keyof typeof COLOR_VARIABLES = 'primary') => styles.getPropertyValue(COLOR_VARIABLES[name]).trim();
-    const foreground = styles.getPropertyValue('--foreground').trim();
     const muted = styles.getPropertyValue('--muted-foreground').trim();
     const border = styles.getPropertyValue('--border').trim();
     context.fillStyle = styles.getPropertyValue('--surface-subtle').trim();
     context.fillRect(0, 0, width, height);
-    const pad = { left: width < 360 ? 40 : 48, right: 18, top: 20, bottom: 35 };
-    const plotWidth = width - pad.left - pad.right;
-    const plotHeight = height - pad.top - pad.bottom;
-    const x = (value: number) => pad.left + (value - data.xDomain[0]) * plotWidth / (data.xDomain[1] - data.xDomain[0]);
-    const y = (value: number) => pad.top + (data.yDomain[1] - value) * plotHeight / (data.yDomain[1] - data.yDomain[0]);
+    const viewport = simulationViewport(width, height, data.xDomain, data.yDomain, axisScale);
+    if (!viewport) return;
+    const { bounds: { left, top, right, bottom }, toX: x, toY: y } = viewport;
+    const plotWidth = right - left, plotHeight = bottom - top;
+    const xTicks = plotWidth < 160 ? plotWidth < 70 ? 0 : 2 : 4;
+    const yTicks = plotHeight < 90 ? plotHeight < 30 ? 0 : 2 : 4;
     context.font = '11px ui-monospace, monospace';
     context.lineWidth = 1;
-    for (let index = 0; index <= 4; index++) {
-      const horizontal = pad.left + plotWidth * index / 4;
-      const vertical = pad.top + plotHeight * index / 4;
-      context.strokeStyle = border;
-      context.beginPath();
-      context.moveTo(horizontal, pad.top); context.lineTo(horizontal, pad.top + plotHeight);
-      context.moveTo(pad.left, vertical); context.lineTo(pad.left + plotWidth, vertical); context.stroke();
-      context.fillStyle = muted;
+    context.strokeStyle = border;
+    context.strokeRect(left, top, plotWidth, plotHeight);
+    context.fillStyle = muted;
+    for (let index = 0; xTicks > 0 && index <= xTicks; index++) {
+      const horizontal = left + plotWidth * index / xTicks;
+      if (index > 0 && index < xTicks) {
+        context.beginPath(); context.moveTo(horizontal, top); context.lineTo(horizontal, bottom); context.stroke();
+      }
       context.textAlign = 'center'; context.textBaseline = 'top';
-      context.fillText(formatNumeric(data.xDomain[0] + (data.xDomain[1] - data.xDomain[0]) * index / 4), horizontal, pad.top + plotHeight + 6);
-      context.textAlign = 'right'; context.textBaseline = 'middle';
-      context.fillText(formatNumeric(data.yDomain[1] - (data.yDomain[1] - data.yDomain[0]) * index / 4), pad.left - 6, vertical, pad.left - 8);
+      context.fillText(formatNumeric(data.xDomain[0] + (data.xDomain[1] - data.xDomain[0]) * index / xTicks), horizontal, bottom + 9, 48);
     }
-    context.fillStyle = foreground; context.font = '12px system-ui, sans-serif';
-    context.textAlign = 'left'; context.textBaseline = 'top';
-    context.fillText(data.yLabel ?? 'y', pad.left, 3, plotWidth);
-    context.textAlign = 'right';
-    context.fillText(data.xLabel ?? 'x', width - pad.right, height - 14, plotWidth);
+    for (let index = 0; yTicks > 0 && index <= yTicks; index++) {
+      const vertical = top + plotHeight * index / yTicks;
+      if (index > 0 && index < yTicks) {
+        context.beginPath(); context.moveTo(left, vertical); context.lineTo(right, vertical); context.stroke();
+      }
+      context.textAlign = 'right'; context.textBaseline = 'middle';
+      context.fillText(formatNumeric(data.yDomain[1] - (data.yDomain[1] - data.yDomain[0]) * index / yTicks), left - 9, vertical, 37);
+    }
 
+    // A few pixels outside the plot keep boundary markers and arrowheads
+    // intact without taking pixels reserved for tick labels.
+    const drawingBounds = { left: left - 7, right: right + 7, top: top - 7, bottom: bottom + 7 };
+    let clipped = false;
     context.save();
-    context.beginPath(); context.rect(pad.left, pad.top, plotWidth, plotHeight); context.clip();
+    context.beginPath(); context.rect(drawingBounds.left, drawingBounds.top, plotWidth + 14, plotHeight + 14); context.clip();
     const variables = { ...params, t: clock.current };
     compiled.particles.forEach((particle, index) => {
       const trail = paths[index];
@@ -113,25 +122,33 @@ export default function InteractiveSimulationBlock({ data }: { data: RenderInter
       const vx = vector.x(variables); const vy = vector.y(variables);
       if (![ox, oy, vx, vy].every(Number.isFinite)) continue;
       const sx = x(ox); const sy = y(oy); const ex = x(ox + vx); const ey = y(oy + vy);
-      const angle = Math.atan2(ey - sy, ex - sx);
+      const arrow = fitSimulationArrow({ x: sx, y: sy }, { x: ex, y: ey }, { left: left - 3, right: right + 3, top: top - 3, bottom: bottom + 3 });
+      if (!arrow) continue;
+      clipped ||= arrow.clipped;
       const vectorColor = color(seriesColor(vector.color, data.particles.length + index));
       context.strokeStyle = vectorColor; context.fillStyle = vectorColor; context.lineWidth = 2;
-      context.beginPath(); context.moveTo(sx, sy); context.lineTo(ex, ey); context.stroke();
-      if (Math.hypot(ex - sx, ey - sy) > 1) {
-        context.beginPath(); context.moveTo(ex, ey);
-        context.lineTo(ex - 8 * Math.cos(angle - 0.4), ey - 8 * Math.sin(angle - 0.4));
-        context.lineTo(ex - 8 * Math.cos(angle + 0.4), ey - 8 * Math.sin(angle + 0.4)); context.closePath(); context.fill();
-      }
+      context.setLineDash(arrow.clipped ? [4, 3] : []);
+      context.beginPath(); context.moveTo(sx, sy); context.lineTo(arrow.x, arrow.y); context.stroke();
+      context.setLineDash([]);
+      const head = Math.min(8, arrow.length);
+      context.beginPath(); context.moveTo(arrow.x, arrow.y);
+      context.lineTo(arrow.x - head * Math.cos(arrow.angle - 0.4), arrow.y - head * Math.sin(arrow.angle - 0.4));
+      context.lineTo(arrow.x - head * Math.cos(arrow.angle + 0.4), arrow.y - head * Math.sin(arrow.angle + 0.4));
+      context.closePath(); context.fill();
     }
     context.restore();
+    if (canvas.hasAttribute('data-shortened-vectors') !== clipped) canvas.toggleAttribute('data-shortened-vectors', clipped);
     compiled.readouts.forEach((readout, index) => {
       const output = readoutRefs.current[index];
       if (output) {
         const value = readout.fn(variables);
-        output.textContent = Number.isFinite(value) ? `${formatNumeric(value)}${readout.unit ? ` ${readout.unit}` : ''}` : t('Tidak terdefinisi', 'Undefined');
+        const formatted = Number.isFinite(value) ? formatNumeric(value) : t('Tidak terdefinisi', 'Undefined');
+        if (output.textContent !== formatted) output.textContent = formatted;
+        const unit = output.nextElementSibling;
+        if (unit instanceof HTMLElement && unit.hidden === Number.isFinite(value)) unit.hidden = !Number.isFinite(value);
       }
     });
-  }, [compiled, data.duration, data.xDomain, data.yDomain, data.xLabel, data.yLabel, params, paths, t]);
+  }, [axisScale, compiled, data.particles.length, data.xDomain, data.yDomain, params, paths, t]);
   const drawRef = React.useRef(draw);
   drawRef.current = draw;
 
@@ -166,7 +183,7 @@ export default function InteractiveSimulationBlock({ data }: { data: RenderInter
   return <InteractiveVisualFrame label={data.title} kind="simulation" enabled={!unavailable}>
     {({titleId,fullscreenButton})=><section className="my-3 mx-auto w-full min-w-0 max-w-screen-xl space-y-3 border-y border-border/80 py-3" aria-labelledby={titleId}>
     <div className="flex min-w-0 items-center justify-between gap-3">
-      <h4 id={titleId} className="min-w-0 break-words text-sm font-semibold text-foreground">{data.title}</h4>
+      <h4 id={titleId} className="min-w-0 break-words text-sm font-semibold text-foreground"><SimulationLabel text={data.title} /></h4>
       <div className="flex shrink-0 gap-1">
         <AgentButton variant="ghost" size="xs" aria-label={playing ? t(`Jeda ${data.title}`, `Pause ${data.title}`) : t(`Putar ${data.title}`, `Play ${data.title}`)} disabled={unavailable} onClick={() => {
           if (clock.current >= data.duration) { clock.current = 0; setDisplayTime(0); }
@@ -178,19 +195,24 @@ export default function InteractiveSimulationBlock({ data }: { data: RenderInter
         {fullscreenButton}
       </div>
     </div>
-    <MathMarkdown content={data.description} className="text-[13px] text-muted-foreground" />
-    {unavailable ? <p role="status" className="text-sm text-destructive">{t('Peramban ini belum dapat menggambar simulasi.', 'This browser could not draw the simulation.')}</p> : <canvas ref={canvasRef} role="img" aria-label={`${data.title}. ${t('Kontrol waktu dan parameter berada di bawah gambar.', 'Time and parameter controls follow the image.')}`} className="block h-[var(--simulation-viewport-height,230px)] w-full rounded-sm sm:h-[var(--simulation-viewport-height,260px)]" />}
+    <MathMarkdown content={simulationMathMarkdown(data.description)} className="text-[13px] text-muted-foreground" />
+    {unavailable ? <p role="status" className="text-sm text-destructive">{t('Peramban ini belum dapat menggambar simulasi.', 'This browser could not draw the simulation.')}</p> : <div className="min-w-0 space-y-1.5">
+      <div className="min-w-0 [overflow-wrap:anywhere] text-xs text-muted-foreground"><SimulationLabel text={data.yLabel ?? 'y'} /></div>
+      <canvas data-axis-scale={axisScale} ref={canvasRef} role="img" aria-label={`${data.title}. ${t('Kontrol waktu dan parameter berada di bawah gambar.', 'Time and parameter controls follow the image.')}`} className="block h-[var(--simulation-viewport-height,230px)] w-full rounded-sm sm:h-[var(--simulation-viewport-height,260px)]" />
+      <div className="min-w-0 [overflow-wrap:anywhere] text-right text-xs text-muted-foreground"><SimulationLabel text={data.xLabel ?? 'x'} /></div>
+    </div>}
     {/* Keep names in a wrapping text legend. Drawing them beside moving points
         makes every label collide when signals share the same initial value. */}
     <ul aria-label={t('Keterangan simulasi', 'Simulation legend')} className="flex min-w-0 flex-wrap gap-x-4 gap-y-1.5 text-[13px] text-muted-foreground">
       {data.particles.map((particle, index) => <li key={`particle-${index}`} className="flex min-w-0 max-w-full items-start gap-1.5">
         <span aria-hidden="true" className="mt-1 size-2.5 shrink-0 rounded-full" style={{ backgroundColor: `var(${COLOR_VARIABLES[seriesColor(particle.color, index)]})` }} />
-        <span className="min-w-0 break-words">{particle.label}</span>
+        <span className="min-w-0 break-words"><SimulationLabel text={particle.label} /></span>
       </li>)}
       {(data.vectors ?? []).map((vector, index) => <li key={`vector-${index}`} className="flex min-w-0 max-w-full items-start gap-1.5">
         <svg aria-hidden="true" viewBox="0 0 16 12" className="mt-1 h-3 w-4 shrink-0" style={{ color: `var(${COLOR_VARIABLES[seriesColor(vector.color, data.particles.length + index)]})` }}><path d="M1 6h13m-4-4 4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-        <span className="min-w-0 break-words">{vector.label}</span>
+        <span className="min-w-0 break-words"><SimulationLabel text={vector.label} /></span>
       </li>)}
+      {!!compiled.vectors.length && <li className="min-w-0 max-w-full break-words text-xs">{t('Panah putus-putus berlanjut di luar rentang gambar.', 'Dashed arrows continue beyond the drawing range.')}</li>}
     </ul>
     <div className="flex min-w-0 items-center gap-3">
       <span className="shrink-0 font-mono text-xs tabular-nums">t = {displayTime.toFixed(2)} s</span>
@@ -198,9 +220,9 @@ export default function InteractiveSimulationBlock({ data }: { data: RenderInter
     </div>
     {compiled.readouts.length > 0 && <dl className="flex flex-wrap gap-x-5 gap-y-2 text-[13px]">{compiled.readouts.map((readout, index) => {
       const value = readout.fn({ ...params, t: displayTime });
-      return <div key={index} className="flex min-w-0 max-w-full flex-wrap gap-x-2"><dt className="min-w-0 break-words text-muted-foreground">{readout.label}</dt><dd className="min-w-0 break-words"><output aria-label={readout.label} ref={(element) => { readoutRefs.current[index] = element; }} className="font-mono text-foreground">{Number.isFinite(value) ? `${formatNumeric(value)}${readout.unit ? ` ${readout.unit}` : ''}` : t('Tidak terdefinisi', 'Undefined')}</output></dd></div>;
+      return <div key={index} className="flex min-w-0 max-w-full flex-wrap gap-x-2"><dt className="min-w-0 break-words text-muted-foreground"><SimulationLabel text={readout.label} /></dt><dd className="min-w-0 break-words"><output aria-label={readout.label} aria-live="off" className="text-foreground"><span ref={(element) => { readoutRefs.current[index] = element; }} className="font-mono tabular-nums">{Number.isFinite(value) ? formatNumeric(value) : t('Tidak terdefinisi', 'Undefined')}</span>{readout.unit && <span hidden={!Number.isFinite(value)} className="ms-1"><SimulationLabel text={readout.unit} /></span>}</output></dd></div>;
     })}</dl>}
-    <InteractiveParameterControls title={data.title} sliders={data.sliders} params={params} onChange={setParams} />
+    <InteractiveParameterControls mathLabels title={data.title} sliders={data.sliders} params={params} onChange={setParams} />
   </section>}
   </InteractiveVisualFrame>;
 }

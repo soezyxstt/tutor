@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 250">
+  <defs><marker id="tip" viewBox="0 0 9 8" markerWidth="7" markerHeight="7" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0 9 4 0 8z" fill="#26313a"/></marker></defs>
+  <rect width="870" height="250" rx="8" fill="#fff"/>
+  <g stroke-linecap="round">
+    <path d="M104 122h267m164 0h277" stroke="#37424c" stroke-width="14"/>
+    <path d="M104 122h267m164 0h277" stroke="#9eabb6" stroke-width="10"/>
+  </g>
+  <g fill="#26313a"><circle cx="104" cy="122" r="4"/><circle cx="237" cy="122" r="4"/><circle cx="535" cy="122" r="4"/><circle cx="669" cy="122" r="4"/></g>
+  <g fill="none" stroke="#26313a" stroke-width="2.5" marker-end="url(#tip)">
+    <path d="M28 122h65"/><path d="M104 111V43"/><path d="M237 138v87"/>
+    <path d="M127 158c32-25 32-59-6-78"/>
+    <path d="M669 109V42"/><path d="M682 122h69"/><path d="M636 105c0 55 31 69 66 48"/>
+  </g>
+  <g fill="none" stroke="#48555f" stroke-width="1.2" marker-start="url(#tip)" marker-end="url(#tip)">
+    <path d="M112 154h118"/><path d="M540 90h122"/>
+  </g>
+  <path d="M430 30v59m0-15h52m-77-11a29 29 0 0 1 48 25" fill="none" stroke="#48555f" stroke-width="1.5"/>
+  <g fill="#26313a" font-family="Georgia,serif" font-size="22" font-style="italic">
+    <text x="30" y="148">P<tspan baseline-shift="sub" font-size="13">x</tspan></text>
+    <text x="74" y="86">P<tspan baseline-shift="sub" font-size="13">y</tspan></text>
+    <text x="145" y="77">M</text><text x="89" y="149">P</text><text x="239" y="109">G</text><text x="250" y="194">W</text>
+    <text x="482" y="92">x</text><text x="414" y="29">y</text>
+    <text x="521" y="151">P</text><text x="680" y="109">G</text>
+    <text x="683" y="78">mā<tspan baseline-shift="sub" font-size="13">y</tspan></text>
+    <text x="745" y="158">mā<tspan baseline-shift="sub" font-size="13">x</tspan></text>
+    <text x="654" y="191">Īα</text>
+  </g>
+  <g fill="#26313a" font-family="Georgia,serif" font-size="18" text-anchor="middle">
+    <rect x="158" y="144" width="22" height="18" fill="#fff"/>
+    <text x="169" y="153" font-style="italic">L</text><path d="M162 157h14" stroke="#26313a"/><text x="169" y="175">2</text>
+    <rect x="591" y="76" width="22" height="25" fill="#fff"/>
+    <text x="602" y="86" font-style="italic">L</text><path d="M595 90h14" stroke="#26313a"/><text x="602" y="108">2</text>
+  </g>
+</svg>

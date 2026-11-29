@@ -8,6 +8,8 @@ const directory = await mkdtemp(join('packages/core/node_modules', '.tutor-tests
 try {
   const serverTest = join(directory, 'admin.test.mjs');
   await build({ entryPoints: ['tests/admin.test.ts'], bundle: true, platform: 'node', format: 'esm', outfile: serverTest, logLevel: 'warning' });
+  const interactiveToolsTest = join(directory, 'interactive-tools.test.mjs');
+  await build({ entryPoints: ['tests/interactive-tools.test.ts'], bundle: true, platform: 'node', format: 'esm', outfile: interactiveToolsTest, logLevel: 'warning' });
   const packageTests = [];
   for (const pkg of await readdir('packages', { withFileTypes: true })) {
     if (!pkg.isDirectory()) continue;
@@ -41,7 +43,7 @@ try {
       courseTests.push(output);
     }
   }
-  const result = spawnSync(process.execPath, ['--experimental-strip-types', '--test', serverTest, 'tests/admin.workerd.mjs', 'tests/catalog.test.mjs', 'tests/contrast.test.mjs', 'tests/new-course.test.mjs', 'tests/cleanup-course-previews.test.mjs', ...packageTests, ...courseTests], { stdio: 'inherit' });
+  const result = spawnSync(process.execPath, ['--experimental-strip-types', '--test', serverTest, interactiveToolsTest, 'tests/admin.workerd.mjs', 'tests/catalog.test.mjs', 'tests/contrast.test.mjs', 'tests/new-course.test.mjs', 'tests/cleanup-course-previews.test.mjs', ...packageTests, ...courseTests], { stdio: 'inherit' });
   process.exitCode = result.status ?? 1;
 } finally {
   await rm(directory, { recursive: true, force: true });

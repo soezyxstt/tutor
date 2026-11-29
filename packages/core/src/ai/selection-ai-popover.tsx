@@ -21,9 +21,12 @@ type SelectionState = Omit<ReadingSelection, 'range'> & {
 export function SelectionAiPopover({
   containerRef,
   fallbackAnchorId,
+  guide,
 }: {
   containerRef: React.RefObject<HTMLElement | null>;
   fallbackAnchorId: string | null;
+  /** Use the same real selection reader in a tour without contacting AI. */
+  guide?: { onAsk: (anchorId: string, text: string) => void };
 }) {
   const openInlineAi = useTutorStore((s) => s.openInlineAi);
   const { t, locale } = useLanguage();
@@ -56,7 +59,7 @@ export function SelectionAiPopover({
         height: viewport?.height ?? window.innerHeight,
         top: viewport?.offsetTop,
         left: viewport?.offsetLeft,
-      }, { width: DESKTOP_TOOLBAR_WIDTH, height: selected.truncated ? 72 : 52 });
+      }, { width: guide ? 156 : DESKTOP_TOOLBAR_WIDTH, height: selected.truncated ? 72 : 52 });
       if (!position) {
         setSelectionState(null);
         return;
@@ -118,7 +121,7 @@ export function SelectionAiPopover({
       window.visualViewport?.removeEventListener('scroll', scheduleUpdate);
       dockQuery.removeEventListener('change', scheduleUpdate);
     };
-  }, [containerRef, fallbackAnchorId]);
+  }, [containerRef, fallbackAnchorId, guide]);
 
   // Hide the previous page's quote immediately, before effect cleanup runs.
   if (!selectionState || selectionState.scopeId !== fallbackAnchorId) return null;
@@ -130,9 +133,11 @@ export function SelectionAiPopover({
   const ask = (action?: SelectionPromptAction) => {
     const { anchorId, text } = selectionState;
     dismiss();
+    if (guide) { guide.onAsk(anchorId, text); return; }
     openInlineAi(anchorId, {
       quotedText: text,
-      draftPrompt: action ? selectionPrompt(action, text, locale) : undefined,
+      visualizeQuote: action === 'visualize' ? text : undefined,
+      draftPrompt: action && action !== 'visualize' ? selectionPrompt(action, text, locale) : undefined,
     });
     if (focusFrame.current !== null) cancelAnimationFrame(focusFrame.current);
     // Wait for this user-opened composer to mount. Presets keep the keyboard
@@ -180,6 +185,16 @@ export function SelectionAiPopover({
     aria-label={t('Tutup pilihan teks', 'Dismiss text selection')} onClick={dismiss}>
     <X className="size-3.5" />
   </Button>;
+
+  if (guide) {
+    return createPortal(<div ref={toolbarRef} data-ai-selection-toolbar data-guide-selection
+      role="toolbar" aria-label={t('Tanya AI tentang teks terpilih', 'Ask AI about the selected text')}
+      className="fixed z-50 flex -translate-x-1/2 items-center rounded-lg border border-border bg-popover px-1 shadow-md"
+      style={{ left: selectionState.left, top: selectionState.top }}
+      onPointerDown={(event) => event.preventDefault()} onMouseDown={(event) => event.preventDefault()}>
+      {customButton}{closeButton}
+    </div>, document.body);
+  }
 
   return createPortal(
     <div

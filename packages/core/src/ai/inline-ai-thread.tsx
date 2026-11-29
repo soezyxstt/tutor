@@ -2,6 +2,7 @@ import * as React from 'react';
 import { useChat } from '@ai-sdk/react';
 import { ArrowUp, BotMessageSquare, LoaderCircle, RotateCcw, Square, X } from 'lucide-react';
 import { Button, CollapsibleMotion, Skeleton, Textarea, cn } from '@tutor/ui';
+import { selectionPrompt } from './reading-selection';
 import type { EngineeringFormat, SimulationSpec } from '../types/course';
 import { useTutorStore } from '../store/tutor-store';
 import { MathMarkdown } from '../content/math-markdown';
@@ -12,7 +13,10 @@ import { learningContext } from './learning-context';
 import { useSimulationContextState } from '../simulation/simulation-registry';
 import { isTutorAgentTool, runTutorAgentTool, settleTutorUi, tutorUiContext } from './agent-runtime';
 import { updateAuthoredSimulationParams } from './authored-simulation-tool';
+import { SimulationStage } from '../simulation/simulation-stage';
 import { useStreamDisplay } from './use-stream-display';
+import { ProblemVisualizationContext } from './problem-visualization';
+import { mayRenderTutorTool } from './visualization-policy';
 
 export function InlineAiThread({
   anchorId,
@@ -44,15 +48,25 @@ export function InlineAiThread({
   className?: string;
 }) {
   const { locale, t } = useLanguage();
+  const problemVisual = React.useContext(ProblemVisualizationContext);
+  const visualizationPolicy = problemVisual ? 'reference-only' as const : undefined;
+  const referenceVisual = problemVisual?.simulation;
+  const checkedPlot = React.useMemo(() => problemVisual?.plot
+    ? validateAiToolCall('renderInteractivePlot', problemVisual.plot) : undefined, [problemVisual?.plot]);
+  const referencePlot = checkedPlot?.ok ? checkedPlot.invocation : undefined;
   const thread = useTutorStore((s) => s.inlineThreads[anchorId]);
   const closeInlineAi = useTutorStore((s) => s.closeInlineAi);
   const clearInlineDraft = useTutorStore((s) => s.clearInlineDraft);
   const revealStep = useTutorStore((s) => s.revealStep);
   const isOpen = !!thread?.open;
   const quotedText = thread?.quotedText;
-  const storedParams = useTutorStore((state) => simulation ? state.simParams[`${courseSlug}:${simulation.id}`] : undefined);
-  const simulationContextState = useSimulationContextState(simulation ? `${courseSlug}:${simulation.id}` : undefined);
+  const [showReferenceVisual, setShowReferenceVisual] = React.useState(false);
+  React.useEffect(() => { setShowReferenceVisual(false); }, [anchorId]);
+  const activeSimulation = showReferenceVisual && referenceVisual ? referenceVisual : simulation;
+  const storedParams = useTutorStore((state) => activeSimulation ? state.simParams[`${courseSlug}:${activeSimulation.id}`] : undefined);
+  const simulationContextState = useSimulationContextState(activeSimulation ? `${courseSlug}:${activeSimulation.id}` : undefined);
   const draftPrompt = thread?.draftPrompt;
+  const visualizeQuote = thread?.visualizeQuote;
   const [inputValue, setInputValue] = React.useState('');
   const [failed, setFailed] = React.useState(false);
   const turn = React.useRef(new AbortController());
@@ -65,9 +79,10 @@ export function InlineAiThread({
     anchorLabel,
     analysisFormat,
     theoryOnly,
-    quotedText: learningContext(contextText, quotedText, simulation, storedParams, simulationContextState),
-    simulationId: simulation?.id,
-    simulationParams: simulation?.params.map((p) => p.key),
+    visualizationPolicy,
+    quotedText: learningContext(contextText, quotedText, activeSimulation, storedParams, simulationContextState),
+    simulationId: activeSimulation?.id,
+    simulationParams: activeSimulation?.params.map((p) => p.key),
   };
 
   const { messages, append, setMessages, status, reload, stop } = useChat({
@@ -83,11 +98,14 @@ export function InlineAiThread({
     onToolCall: async ({ toolCall }) => {
       if (turn.current.signal.aborted) return { ok: false, error: 'The turn was stopped.' };
       if (isTutorAgentTool(toolCall.toolName)) return runTutorAgentTool(itemKey, toolCall.toolName, toolCall.args, turn.current.signal);
+      if (!mayRenderTutorTool(visualizationPolicy, toolCall.toolName)) {
+        return { ok: false, error: 'Only verified course visuals are available for this problem.' };
+      }
       const checked = validateAiToolCall(toolCall.toolName, toolCall.args);
       if (!checked.ok) return checked;
       const invocation = checked.invocation;
       if (invocation.toolName === 'updateSimulationParams') {
-        return updateAuthoredSimulationParams({ courseSlug, itemKey, simulation }, invocation.args, turn.current.signal);
+        return updateAuthoredSimulationParams({ courseSlug, itemKey, simulation: activeSimulation }, invocation.args, turn.current.signal);
       }
       if (invocation.toolName === 'revealSolutionStep') {
         if (stepCount === undefined || invocation.args.stepIndex >= stepCount) return { ok: false, error: 'That solution step is unavailable in this section.' };
@@ -117,7 +135,7 @@ export function InlineAiThread({
     ? lastMessage.parts.some((part) => {
       if (part.type === 'text') return !!part.text.trim();
       return part.type === 'tool-invocation' && part.toolInvocation.state !== 'partial-call'
-        && !isTutorAgentTool(part.toolInvocation.toolName);
+        && !isTutorAgentTool(part.toolInvocation.toolName) && mayRenderTutorTool(visualizationPolicy, part.toolInvocation.toolName);
     })
     : !!lastMessage.content.trim());
   const messageViews = React.useMemo(() => displayMessages.map((message) => (
@@ -127,14 +145,14 @@ export function InlineAiThread({
         if (part.type === 'text') return <MathMarkdown key={`text-${index}`} content={part.text} className="text-[13.5px] leading-relaxed" />;
         if (part.type !== 'tool-invocation' || part.toolInvocation.state === 'partial-call') return null;
         const call = part.toolInvocation;
-        if (isTutorAgentTool(call.toolName)) return null;
+        if (isTutorAgentTool(call.toolName) || !mayRenderTutorTool(visualizationPolicy, call.toolName)) return null;
         const result = call.state === 'result' && call.result && typeof call.result === 'object' ? call.result as { ok?: boolean } : undefined;
         const checked = validateAiToolCall(call.toolName, call.args);
         if (!checked.ok || result?.ok === false) return <p key={call.toolCallId} role="status" className="text-xs text-muted-foreground">{t('Interaksi ini belum bisa dijalankan. Tutor dapat memperbaikinya pada langkah berikutnya.', 'This interaction could not run. The tutor can correct it in the next step.')}</p>;
         return <AiToolInvocationView key={call.toolCallId} invocation={checked.invocation} />;
       }) : message.content && <MathMarkdown content={message.content} className="text-[13.5px] leading-relaxed" />}
     </div>
-  )), [displayMessages, t]);
+  )), [displayMessages, t, visualizationPolicy]);
   const stopTurn = React.useCallback(() => { turn.current.abort(); stop(); }, [stop]);
   const sendPrompt = React.useCallback(async (text: string) => {
     const trimmed = text.trim();
@@ -153,10 +171,21 @@ export function InlineAiThread({
     }
   }, [anchorId, clearInlineDraft, draftPrompt, isOpen, isBusy, sendPrompt]);
 
+  const requestVisual = React.useCallback((quote?: string) => {
+    if (problemVisual) { setShowReferenceVisual(true); return; }
+    void sendPrompt(quote ? selectionPrompt('visualize', quote, locale)
+      : t('Buat visualisasi interaktif untuk bagian ini.', 'Create an interactive visual for this part.'));
+  }, [problemVisual, sendPrompt, locale, t]);
+
+  React.useEffect(() => {
+    if (!isOpen || !visualizeQuote || isBusy) return;
+    clearInlineDraft(anchorId);
+    requestVisual(visualizeQuote);
+  }, [isOpen, visualizeQuote, isBusy, clearInlineDraft, anchorId, requestVisual]);
+
   const quickPrompts = [
     t('Jelaskan arti simbol pada persamaannya', 'Explain the symbols in the equation'),
     t('Mengapa cara ini sesuai untuk soal ini?', 'Why does this method apply here?'),
-    t('Tunjukkan lewat grafik atau simulasi interaktif', 'Show this with an interactive graph or simulation'),
     t('Beri satu pertanyaan cek pemahaman', 'Give me one question to check my understanding'),
     ...(simulation ? [t('Bantu saya menguji pengaruh satu parameter', 'Help me test how one parameter changes the result')] : []),
   ];
@@ -185,6 +214,33 @@ export function InlineAiThread({
             <MathMarkdown content={quotedText} className="text-xs italic" />
           </blockquote>
         )}
+        <div data-agent-hidden className="mb-2">
+          <Button type="button" variant="secondary" size="sm" data-tour-visualize disabled={isBusy}
+            onClick={() => requestVisual(quotedText)}>
+            {t('Buat visualisasi', 'Create a visual')}
+          </Button>
+        </div>
+        {showReferenceVisual && problemVisual && <div data-ai-reference-visual className="mb-4">
+          {referenceVisual ? <>
+            <p className="mb-1 text-xs font-medium text-muted-foreground">{t('Simulasi dari pembahasan', 'Course-authored simulation')}</p>
+            <SimulationStage courseSlug={courseSlug} spec={referenceVisual} />
+          </> : referencePlot ? <>
+            <p className="mb-1 text-xs font-medium text-muted-foreground">{t('Grafik dari persamaan pembahasan', 'Plot from the worked solution')}</p>
+            <MathMarkdown content={problemVisual.plot!.explanation} className="text-sm" />
+            <AiToolInvocationView invocation={referencePlot} />
+          </> : <div className="space-y-1.5 rounded-md border border-border px-3 py-2 text-sm text-muted-foreground">
+            <p role="status">{t('Belum ada visual interaktif yang ditautkan di sini.', 'No interactive visual is linked here yet.')}</p>
+            {problemVisual.source && <a href={problemVisual.source.href}
+              target={problemVisual.source.kind === 'paper' ? '_blank' : undefined}
+              rel={problemVisual.source.kind === 'paper' ? 'noreferrer' : undefined}
+              className="inline-block font-medium text-primary underline underline-offset-4">
+              {problemVisual.source.kind === 'figure' ? t('Lihat gambar soal', 'See the problem figure')
+                : problemVisual.source.kind === 'diagram' ? t('Lihat diagram pembahasan', 'See the solution diagram')
+                  : problemVisual.source.kind === 'paper' ? t('Buka naskah ujian', 'Open the exam paper')
+                    : t('Lihat langkah pembahasan', 'See the worked solution')}
+            </a>}
+          </div>}
+        </div>}
         {displayMessages.length === 0 ? (!isBusy && (
           <div className="mb-3 flex flex-wrap gap-x-4 gap-y-1">
             {quickPrompts.map((prompt) => (

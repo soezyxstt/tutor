@@ -1,4 +1,6 @@
 import type { FormulaSource, ProblemItem, SolutionStep } from '@tutor/core';
+import { uts124Originals, uts124FigureAlt } from './uts1-2024-originals';
+import { uts1Originals2025 } from './uts1-originals-2025';
 
 type Pair = readonly [string, string];
 type Lang = 0 | 1;
@@ -27,16 +29,6 @@ const refs = {
   sol: ['1PXavaSY3p3JZajWVu_1M6rMtCdleQ9PC', 'Solusi UTS 1 no. 1', [1, 2, 3]],
 } satisfies Record<string, Ref>;
 
-const examExcerpts: Record<string, string> = {
-  '2024-1': 'Pesawat A dan B terbang pada ketinggian yang sama dan melacak pusat badai C.',
-  '2024-2': 'Dengan metode konsep kerja – energi, tentukan kecepatan balok, v, setelah menempuh jarak 100 mm.',
-  '2024-3': 'Tentukan kecepatan titik D pada saat posisi yang ditunjukkan pada Gambar 3.',
-  '2024-4': 'Tentukan percepatan pinggul H dan percepatan sudut paha HK pada saat ini.',
-  '2025-1': 'Pertanyaan konsep:',
-  '2025-2': 'Tentukan kecepatan relatif dan percepatan relatif mobil B terhadap A pada saat ini.',
-  '2025-3': 'Tentukan kecepatan dan percepatan titik A pada cakram tersebut.',
-  '2025-4': 'Gambarkan diagram kinematik dari mekanisme tersebut.',
-};
 const items: Item[] = [
   {
     year: 2024, n: 1, title: ['Kecepatan relatif dua pesawat', 'Relative velocity of two aircraft'],
@@ -179,9 +171,11 @@ function toProblem(item: Item, lang: Lang): ProblemItem {
     source: `UTS 1 ${year} ·  ${lang ? 'p.' : 'hal.'} ${examPage}`,
     sourceDetails: {
       url: examUrl, file: examFile, pages: [examPage],
-      original: examExcerpts[`${year}-${n}`]!, originalLanguage: 'id',
+      original: year === 2024 ? uts124Originals[n] : uts1Originals2025[n].original, originalLanguage: 'id',
+      originalStatus: 'verified', originalFormat: 'markdown',
     },
-    sourceNotes: [lang ? 'This is a short excerpt; open the linked paper for the complete question and figure.' : 'Bagian ini hanya memuat kutipan singkat. Buka tautan naskah untuk soal dan gambar lengkap.'],
+    examFigures: year === 2024 ? [{ src: `/exam-figures/uts1-2024-${n}.svg`, alt: uts124FigureAlt[n], page: examPage }] : uts1Originals2025[n].figures,
+    ...(year === 2024 && n === 4 ? { sourceNotes: [lang ? 'The paper also contains a photo of the athlete; the source link opens that photo.' : 'Naskah juga menampilkan foto atlet. Foto dapat dilihat melalui tautan naskah.'] } : {}),
     statement: item.statement[lang],
     known: item.statement[lang],
     assumptions: item.models.map(x => x[lang]),

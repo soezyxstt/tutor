@@ -5,6 +5,7 @@ import { advancedProblems, advancedTranslations } from './historical-advanced';
 import { mockExams as baseMockExams, mockSolutions, mockSolutionTranslations, mockTranslations } from './mock-exams';
 import { withPistonLab, withPistonTranslations } from './piston-lab';
 import { files } from './references';
+import { withExamSource } from './exam-source-text';
 import {
   referenceTables, referenceTableTranslations, withReferenceTables, withReferenceTableTranslations,
   withMockReferenceTables, withMockReferenceTableTranslations,
@@ -81,7 +82,7 @@ const guideTranslation: LessonTranslation = {
 };
 const materials = withReferenceTables(withPistonLab(baseMaterials));
 const practices = withReferenceTables(basePractices);
-const allSolutions = withReferenceTables([...foundationProblems, ...advancedProblems, ...mockSolutions]);
+const allSolutions = withReferenceTables([...[...foundationProblems, ...advancedProblems].map(withExamSource), ...mockSolutions]);
 const mockExams = withMockReferenceTables(baseMockExams);
 const lessons: Record<string, LessonTranslation> = withReferenceTableTranslations({
   ...withPistonTranslations(learningTranslations), ...foundationTranslations, ...advancedTranslations,

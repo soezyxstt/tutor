@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 310" role="img" aria-label="Piston-cylinder arrangement as supplied in the exam">
+  <rect width="320" height="310" fill="#fff"/>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="m0 0 10 5-10 5z" fill="#252525"/></marker></defs>
+  <g stroke="#252525" stroke-width="2" stroke-linejoin="round" fill="none">
+
+    <path fill="#d1d4d6" d="M39 48h28v184h184V48h28v210H39z"/>
+    <rect x="67" y="70" width="184" height="43" fill="#b9c0c4"/>
+    <path d="M138 27h-23v62"  /><text x="138" y="28" font-size="15" text-anchor="start" fill="#252525" stroke="none" font-family="sans-serif">Piston</text>
+    <text x="243" y="65" font-size="15" text-anchor="end" fill="#252525" stroke="none" font-family="sans-serif">pₐₜₘ = 1 bar</text>
+    <text x="158" y="175" font-size="17" text-anchor="middle" fill="#252525" stroke="none" font-family="sans-serif">Gas</text>
+    <path d="M146 297q18-7 3-15t0-15 1-15 0-15v-14" marker-end="url(#arrow)" />
+    <text x="127" y="290" font-size="17" text-anchor="start" fill="#252525" stroke="none" font-family="sans-serif">Q</text>
+
+  </g>
+</svg>

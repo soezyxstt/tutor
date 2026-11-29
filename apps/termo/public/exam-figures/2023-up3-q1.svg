@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 645 540" role="img" aria-label="Rankine cycle steam plant">
+  <rect width="645" height="540" fill="#fff"/>
+  <defs>
+    <marker id="flow" markerWidth="7" markerHeight="7" refX="9" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0 0L10 5 0 10z" fill="#25252b"/></marker>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#f0f1f2"/><path d="M0 6L6 0" stroke="#c7c9cc" stroke-width="0.8"/></pattern>
+  </defs>
+  <g fill="none" stroke="#25252b" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
+
+    <rect x="63" y="126" width="155" height="150" fill="none"/><rect x="333" y="252" width="148" height="124" fill="none"/>
+    <path d="M173 150h111" marker-end="url(#flow)"/>
+    <path d="M107 276v-29q0-11 11-20l10-8q3-3 0-6l-13-10q-4-3 0-6t8 0l28 17q7 4 9 0t-3-6l-29-22q-3-3 0-6t8 0l30 20q4 3 7 0t-2-7l-32-23q-3-3 0-6t8 0l25 18q4 3 8 1t-1-7l-16-17 11-9"/>
+    <path d="M133 55q-11 7 0 14t0 14 0 14 0 14 0 14 0 14 0 14v13" marker-end="url(#flow)"/>
+    <text x="133" y="41" fill="#25252b" stroke="none" font-family="sans-serif" font-size="15" text-anchor="middle">Q̇ᵢₙ/ṁ = 3400 kJ/kg</text>
+    <text x="143" y="246" fill="#25252b" stroke="none" font-family="sans-serif" font-size="15" text-anchor="middle">Steam generator</text>
+    <path d="M285 112l123-29v108l-123-28z" fill="url(#hatch)"/>
+    <text x="343" y="142" fill="#25252b" stroke="none" font-family="sans-serif" font-size="15" text-anchor="middle">Turbine</text>
+    <path d="M408 128h58v11h-58z"/><path d="M448 129q-6-29-15-9t0 45q13 17 16-24" marker-end="url(#flow)"/>
+    <path d="M474 134h97" marker-end="url(#flow)"/><text x="530" y="121" fill="#25252b" stroke="none" font-family="sans-serif" font-size="15" text-anchor="middle">Power out</text>
+    <path d="M408 191v59" marker-end="url(#flow)"/>
+    <path d="M406 376v77H262"/><circle cx="245" cy="453" r="20" fill="white"/><text x="273" y="443" fill="#25252b" stroke="none" font-family="sans-serif" font-size="15" text-anchor="start">Pump</text>
+    <path d="M226 453H108V277" marker-end="url(#flow)"/>
+    <path d="M245 510v-35" marker-end="url(#flow)"/><text x="256" y="505" fill="#25252b" stroke="none" font-family="sans-serif" font-size="15" text-anchor="start">Ẇᵢₙ/ṁ = 4 kJ/kg</text>
+    <path d="M405 286h-38q-17 0-17 12t17 12h66q17 0 17 12t-17 12h-66q-17 0-17 12t17 12h196" marker-end="url(#flow)"/>
+    <path d="M563 286H405" marker-end="url(#flow)"/>
+    <path d="M253 144v12m149 66h12m-58 225v12m-254-93h12"/>
+    <text x="256" y="177" fill="#25252b" stroke="none" font-family="sans-serif" font-size="15" text-anchor="start">1</text><text x="223" y="113" fill="#25252b" stroke="none" font-family="sans-serif" font-size="15" text-anchor="start">p₁ = 4 MPa</text><text x="223" y="133" fill="#25252b" stroke="none" font-family="sans-serif" font-size="15" text-anchor="start">T₁ = 600°C</text>
+    <text x="419" y="227" fill="#25252b" stroke="none" font-family="sans-serif" font-size="15" text-anchor="start">2</text><text x="302" y="209" fill="#25252b" stroke="none" font-family="sans-serif" font-size="15" text-anchor="start">p₂ = 0.2 bar,</text><text x="303" y="229" fill="#25252b" stroke="none" font-family="sans-serif" font-size="15" text-anchor="start">saturated vapor</text>
+    <text x="360" y="477" fill="#25252b" stroke="none" font-family="sans-serif" font-size="15" text-anchor="start">3</text><text x="91" y="371" fill="#25252b" stroke="none" font-family="sans-serif" font-size="15" text-anchor="start">4</text><text x="328" y="326" fill="#25252b" stroke="none" font-family="sans-serif" font-size="15" text-anchor="end">Condenser</text>
+    <text x="497" y="261" fill="#25252b" stroke="none" font-family="sans-serif" font-size="15" text-anchor="start">Cooling water in</text><text x="497" y="279" fill="#25252b" stroke="none" font-family="sans-serif" font-size="15" text-anchor="start">at T₅ = 15°C</text><text x="540" y="307" fill="#25252b" stroke="none" font-family="sans-serif" font-size="15" text-anchor="start">5</text>
+    <text x="540" y="349" fill="#25252b" stroke="none" font-family="sans-serif" font-size="15" text-anchor="start">6</text><text x="497" y="384" fill="#25252b" stroke="none" font-family="sans-serif" font-size="15" text-anchor="start">Cooling water out</text><text x="497" y="403" fill="#25252b" stroke="none" font-family="sans-serif" font-size="15" text-anchor="start">at T₆ = 35°C</text>
+
+  </g>
+</svg>

@@ -39,7 +39,7 @@ test('thermal and fluid worked solutions show their six teaching sections withou
   try {
     const doc = dom.window.document;
     assert.deepEqual([...doc.querySelectorAll('h2')].map(node => node.textContent), [
-      'KNOWN', 'FIND', 'SCHEMATIC', 'GIVEN DATA', 'ENGINEERING MODELS (assumptions)', 'ANALYSIS', 'Result and review',
+      'KNOWN', 'FIND', 'SCHEMATIC', 'GIVEN DATA', 'ENGINEERING MODELS (assumptions)', 'ANALYSIS',
     ]);
     assert.match(doc.querySelector('[data-reading-section="question"]')!.textContent!, /follow the instructions on the paper/i);
     assert.equal(doc.querySelector('[data-reading-section="question"] .tutor-prose')?.textContent, problem.known);
@@ -49,6 +49,7 @@ test('thermal and fluid worked solutions show their six teaching sections withou
     const refs = doc.querySelector('[aria-label="Formula references"]')!;
     assert.equal(refs.querySelector('button')?.getAttribute('aria-expanded'), 'false', 'Formula sources start collapsed.');
     assert.equal(refs.querySelector('a'), null, 'Closed formula references do not expose hidden links.');
+    assert.ok(doc.querySelector('[data-tutor-transition] [data-problem-review]'), 'A one-step solution has its result inside that step.');
     assert.ok(doc.querySelector('[data-reading-section="analysis"]')?.contains(refs), 'References belong to the analysis step that uses the formula.');
     assert.equal(doc.querySelector('.katex-error, [data-math-error]'), null);
   } finally { dom.window.close(); }
@@ -72,8 +73,8 @@ test('a mathematics course keeps its solution flow even when an item requests th
   const dom = render({ ...problem, analysisFormat: 'thermal-fluid' }, 'mathematics');
   try {
     const doc = dom.window.document;
-    assert.deepEqual([...doc.querySelectorAll('h2')].map(node => node.textContent), ['Problem', 'Solution', 'Answer and checks']);
-    assert.deepEqual([...doc.querySelectorAll('[data-reading-section]')].map(node => node.getAttribute('data-reading-section')), ['question', 'analysis', 'result']);
+    assert.deepEqual([...doc.querySelectorAll('h2')].map(node => node.textContent), ['Problem', 'Solution']);
+    assert.deepEqual([...doc.querySelectorAll('[data-reading-section]')].map(node => node.getAttribute('data-reading-section')), ['question', 'analysis']);
     assert.equal(doc.querySelectorAll('dt').length, 0, 'Mathematics does not prescribe separate Known or Find blocks.');
     assert.ok(doc.querySelector('[data-reading-section="analysis"]')?.textContent?.includes('Solution notes'));
     assert.ok(doc.querySelector('[data-reading-section="analysis"]')?.textContent?.includes('Supporting visual'));
@@ -109,4 +110,55 @@ test('static diagrams omit playback controls while animated diagrams can start p
     assert.ok(names(pausedDiagram).some(name => name.includes('Play simulation')));
     assert.ok(names(legacyDiagram).some(name => name.includes('Pause simulation')));
   } finally { staticDiagram.window.close(); pausedDiagram.window.close(); legacyDiagram.window.close(); }
+});
+
+test('a verified exam appears once before the separate thermal solution', () => {
+  const original = 'Printed statement, including every subpart.\n(b) State your answer.';
+  const value: ProblemItem = { ...problem, exam: { term: 'UTS', year: 2025, number: 1 },
+    sourceDetails: { original, originalStatus: 'verified', originalLanguage: 'id',
+      url: 'https://example.com/paper.pdf', file: 'Paper.pdf', pages: [2, 3] },
+    examFigures: [{ src: '/exam-figures/pipe.svg', alt: 'Pipe with two stations labeled in the original.', page: 2 }],
+  };
+  const dom = render(value, 'thermal-fluid');
+  try {
+    const doc = dom.window.document;
+    const copy = doc.querySelector('[data-question-copy="verbatim"]')!;
+    assert.equal(doc.querySelector('h2')?.textContent, 'Problem');
+    assert.equal(copy.querySelector('[lang="id"]')?.textContent, original);
+    assert.equal(doc.body.textContent?.split(original).length, 2);
+    assert.ok(!doc.body.textContent?.includes(problem.statement));
+    assert.equal(copy.querySelector('a')?.href, value.sourceDetails!.url);
+    assert.equal(copy.querySelector('img')?.getAttribute('src'), '/exam-figures/pipe.svg');
+    assert.match(copy.querySelector('figcaption')!.textContent!, /redrawn/);
+    assert.equal(doc.querySelector('[data-reading-section="known"] .tutor-prose')?.textContent, problem.known);
+    const localized = localizeLesson(value, { examFigures: [{ src: '/not-the-source.svg' }] } as never).item as ProblemItem;
+    assert.equal(localized.examFigures, value.examFigures);
+  } finally { dom.window.close(); }
+});
+
+test('legacy excerpts are not treated as exact wording and known papers remain linked', () => {
+  const original = 'An unchecked legacy excerpt';
+  const value: ProblemItem = { ...problem, exam: { term: 'UTS', year: 2025, number: 1 },
+    sourceDetails: { original, url: 'https://example.com/paper.pdf', file: 'Paper.pdf', pages: [2] },
+  };
+  const dom = render(value, 'general');
+  try {
+    const copy = dom.window.document.querySelector('[data-question-copy="summary"]')!;
+    assert.match(copy.textContent!, /full wording has not been verified/i);
+    assert.ok(copy.textContent!.includes(value.statement));
+    assert.ok(!copy.textContent!.includes(original));
+    assert.match(copy.textContent!, /pages 2/);
+    assert.equal(copy.querySelector('a')?.href, value.sourceDetails!.url);
+  } finally { dom.window.close(); }
+});
+
+
+test('multi-step solutions do not expose the final result or its navigation link on the first step', () => {
+  const dom = render({ ...problem, steps: [...problem.steps, { id: 'second', title: 'Second step', content: 'Continue.' }] }, 'mechanics');
+  try {
+    const doc = dom.window.document;
+    assert.equal(doc.querySelector('[data-problem-review]'), null);
+    assert.equal(doc.querySelector('a[href$=":result"]'), null);
+    assert.ok(!doc.body.textContent?.includes('Final answer'));
+  } finally { dom.window.close(); }
 });

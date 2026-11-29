@@ -69,13 +69,22 @@ export const module: CourseModule = {
       "slug": "2025-uts2-q1",
       "title": "Debit oli melalui orifis",
       "source": "UTS 2 2025 · Soal 1",
+      "examFigures": [
+        {
+          "src": "/exam-figures/2025-uts2-q1-orifice.svg",
+          "alt": "Section of a horizontal orifice flowmeter showing the pipe diameter D, vena contracta diameter d, rightward streamlines beyond the plate, and a differential pressure gauge connected by taps on the bottom wall on opposite sides of the plate.",
+          "page": 1
+        }
+      ],
       "sourceDetails": {
         "url": "https://drive.google.com/file/d/1tRISSpQUyRHUlKDTYSP6EtmURv4h8GT0/view",
         "file": "2025-uts2.pdf",
         "pages": [
           1
         ],
-        "original": "1. Flow Measurement: Orifice Flowmeter\nA hydraulic oil with a density of \\(\\rho=870\\ \\mathrm{kg/m^3}\\) flows inside a pipe with an internal diameter (D) of 500 mm. An orifice flowmeter is used to measure the flow, yielding a vena contracta with a diameter (d) of 300 mm, as shown in the following figure. In addition, the pressure difference (ΔP) between the upstream and downstream sections of the orifice is measured using a pressure gauge, giving a value of 1.6 MPa. The absolute viscosity (μ) of the oil is given as 0.059 Ns/m².\na. [15%] Calculate the volumetric flowrate of the oil in m³/s. Hint: Use Bernoulli’s equation and the continuity equation.\nb. [5%] Calculate the mass flowrate of the oil in kg/s.\nc. [5%] There is a pressure difference between the upstream and downstream sections of the orifice plate. Which section has higher pressure? Explain briefly.\nd. [5%] What are the advantages and disadvantages of an orifice flowmeter compared to a venturi flowmeter?\nDischarge-coefficient table: columns Re = 10⁴, 10⁵, 10⁶, 10⁷. Rows d/D: 0.2 → 0.60, 0.595, 0.594, 0.594; 0.4 → 0.61, 0.603, 0.598, 0.598; 0.5 → 0.62, 0.608, 0.603, 0.603; 0.6 → 0.63, 0.610, 0.608, 0.608; 0.7 → 0.64, 0.614, 0.609, 0.609.",
+        "original": "**1. Flow Measurement: Orifice Flowmeter**\n\nA hydraulic oil with a density of $\\rho = 870\\ \\mathrm{kg/m^3}$ flows inside a pipe with an internal diameter ($D$) of 500 mm. An orifice flowmeter is used to measure the flow, yielding a vena contracta with a diameter ($d$) of 300 mm, as shown in the following figure. In addition, the pressure difference ($\\Delta P$) between the upstream and downstream sections of the orifice is measured using a pressure gauge, giving a value of 1.6 MPa. The absolute viscosity ($\\mu$) of the oil is given as $0.059\\ \\mathrm{Ns/m^2}$.\n\n**Discharge Coefficient ($C_d$)**\n\n| Diameter Ratio ($d/D$) | Reynolds Number ($R_e$) $10^4$ | $10^5$ | $10^6$ | $10^7$ |\n| --- | --- | --- | --- | --- |\n| 0.2 | 0.60 | 0.595 | 0.594 | 0.594 |\n| 0.4 | 0.61 | 0.603 | 0.598 | 0.598 |\n| 0.5 | 0.62 | 0.608 | 0.603 | 0.603 |\n| 0.6 | 0.63 | 0.610 | 0.608 | 0.608 |\n| 0.7 | 0.64 | 0.614 | 0.609 | 0.609 |\n\na. [15%] Calculate the volumetric flowrate of the oil in $\\mathrm{m^3/s}$.\n\n*Hint: Use Bernoulli’s equation and the continuity equation.*\n\nb. [5%] Calculate the mass flowrate of the oil in kg/s.\n\nc. [5%] There is a pressure difference between the upstream and downstream sections of the orifice plate. Which section has higher pressure? Explain briefly.\n\nd. [5%] What are the advantages and disadvantages of an orifice flowmeter compared to a venturi flowmeter?",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {
@@ -222,6 +231,13 @@ export const module: CourseModule = {
       "slug": "2025-uas-q5",
       "title": "Orifis dengan manometer raksa",
       "source": "UAS 2025 · Soal 5",
+      "examFigures": [
+        {
+          "src": "/exam-figures/2025-uas-q5-orifice-manometer.svg",
+          "alt": "The fluid flows right at v₁ in the pipe of diameter D and contracts downstream of the orifice to diameter d. Two bottom-wall taps connect to a U-tube. Mercury is lower on the upstream left, higher downstream on the right; the height difference is h.",
+          "page": 2
+        }
+      ],
       "sourceDetails": {
         "url": "https://drive.google.com/file/d/1B_rfO3mnIdOr2a_DUd_M8AkJnBR0nCk5/view",
         "file": "2025-uas.pdf",
@@ -229,7 +245,9 @@ export const module: CourseModule = {
           2,
           3
         ],
-        "original": "5. [20%] Flow Measurement System\na. [10%] Derive the equation for v1 as a function of the mercury (Hg) manometer height difference h, the density of mercury ρm, the density of the fluid ρf, and the ratio of cross-sectional diameters (d/D), as shown in Figure 1.\nb. [5%] For D = 300 mm, d = 180 mm, a mercury height difference of 100 mm, mercury density of 13,600 kg/m³, and fluid density of 900 kg/m³, determine the mass flow rate of the fluid flowing in the pipe (m³/s).\nc. [5%] Check whether the flow is laminar or turbulent.\nFigure 1: horizontal pipe, orifice, and differential mercury U-tube manometer. The discharge-coefficient table has Re columns 10⁴, 10⁵, 10⁶, 10⁷. At d/D = 0.6, Cd = 0.63, 0.610, 0.608, 0.608. Other rows d/D: 0.2 → 0.60, 0.595, 0.594, 0.594; 0.4 → 0.61, 0.603, 0.598, 0.598; 0.5 → 0.62, 0.608, 0.603, 0.603; 0.7 → 0.64, 0.614, 0.609, 0.609.\nUseful formulas: Re = ρvD/μ; Q = Av.",
+        "original": "**5. [20%] Flow Measurement System**\n\na. [10%] Derive the equation for $v_1$ as a function of the mercury (Hg) manometer height difference $h$, the density of mercury $\\rho_m$, the density of the fluid $\\rho_f$, and the ratio of cross-sectional diameters ($d/D$), as shown in Figure 1.\n\nb. [5%] For $D = 300\\ \\mathrm{mm}$, $d = 180\\ \\mathrm{mm}$, a mercury height difference of 100 mm, mercury density of $13{,}600\\ \\mathrm{kg/m^3}$, and fluid density of $900\\ \\mathrm{kg/m^3}$, determine the mass flow rate of the fluid flowing in the pipe ($\\mathrm{m^3/s}$).\n\nc. [5%] Check whether the flow is laminar or turbulent.\n\n**Discharge Coefficient ($C_d$)**\n\n| Diameter Ratio ($d/D$) | Reynolds Number ($R_e$) $10^4$ | $10^5$ | $10^6$ | $10^7$ |\n| --- | --- | --- | --- | --- |\n| 0.2 | 0.60 | 0.595 | 0.594 | 0.594 |\n| 0.4 | 0.61 | 0.603 | 0.598 | 0.598 |\n| 0.5 | 0.62 | 0.608 | 0.603 | 0.603 |\n| 0.6 | 0.63 | 0.610 | 0.608 | 0.608 |\n| 0.7 | 0.64 | 0.614 | 0.609 | 0.609 |",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {
@@ -403,6 +421,18 @@ export const module: CourseModule = {
       "slug": "2024-uts2-q3",
       "title": "Debit dari Pitot dan manometer",
       "source": "UTS 2 2024 · Soal 3",
+      "examFigures": [
+        {
+          "src": "/exam-figures/2024-uts2-q3-pitot.svg",
+          "alt": "Point 1 is upstream of point 2 in a horizontal pipe. The Pitot Tube turns toward point 2. Its two pressure connections lead to the Manometer, where the hatched mercury level in the right limb stands hₘ above the left.",
+          "page": 2
+        },
+        {
+          "src": "/exam-figures/2024-uts2-q3-velocity-profiles.svg",
+          "alt": "The supplied useful formulas show a parabolic Laminar profile with vₘₐₓ = 2vₐᵥg and a blunt Turbulent profile with vₘₐₓ = 1.23vₐᵥg.",
+          "page": 3
+        }
+      ],
       "sourceDetails": {
         "url": "https://drive.google.com/file/d/1sB0GcdD36cf5MQ-G5BtzZUJSWgA4Zsv3/view",
         "file": "2024-uts2.pdf",
@@ -410,7 +440,9 @@ export const module: CourseModule = {
           2,
           3
         ],
-        "original": "3. Pitot Tube: Flow Measurement\nA pitot tube is used to measure the water flow inside a pipe with an internal diameter of 100 mm. The tube is connected to a U-tube manometer filled with mercury, as depicted in the following figure. Given that the density of water and mercury are 1000 kg/m³ and 13600 kg/m³, respectively, and the absolute viscosity of water at 27°C is \\(8.62\\times10^{-3}\\ \\mathrm{Ns/m^2}\\). The gravity constant is 10 m/s².\n(a) [5%] By using Bernoulli’s equation, determine the pressure difference between Point 1 and Point 2, i.e. \\(P_2-P_1\\).\n(b) [10%] By using Pascal’s Law, determine the water flow (\\(v_1\\)) in terms of the mercury height difference (\\(h_m\\)).\n(c) [10%] If \\(h_m=5\\) mm, calculate the volumetric flowrate in m³/s.\n(d) [5%] Check whether the water flow is laminar or turbulent?\nUseful formulas supplied: \\(Re=\\rho vD/\\mu\\); laminar \\(v_{max}=2v_{avg}\\); turbulent \\(v_{max}=1.23v_{avg}\\).",
+        "original": "**3. Pitot Tube: Flow Measurement**\n\nA pitot tube is used to measure the water flow inside a pipe with an internal diameter of 100 mm. The tube is connected to a U-tube manometer filled with mercury, as depicted in the following figure. Given that the density of water and mercury are $1000\\ \\mathrm{kg/m^3}$ and $13600\\ \\mathrm{kg/m^3}$, respectively, and the absolute viscosity of water at 27°C is $8.62\\times10^{-3}\\ \\mathrm{Ns/m^2}$. The gravity constant is $10\\ \\mathrm{m/s^2}$.\n\na. [5%] By using Bernoulli’s equation, determine the pressure difference between Point 1 and Point 2, i.e. $P_2-P_1$.\n\nb. [10%] By using Pascal’s Law, determine the water flow ($v_1$) in terms of the mercury height difference ($h_m$).\n\nc. [10%] If the $h_m = 5\\ \\mathrm{mm}$, calculate the volumetric flowrate in ($\\mathrm{m^3/s}$).\n\nd. [5%] Check whether the water flow is laminar or turbulent?\n\n**Useful Formulas:**\n\n$$Re = \\frac{\\rho vD}{\\mu}$$",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {
@@ -560,7 +592,9 @@ export const module: CourseModule = {
         "pages": [
           2
         ],
-        "original": "4. [25%] Flow Measurement: Orifice Plate Flowmeter\nAn orifice plate flowmeter is situated in a horizontal pipe with an internal diameter of 90 mm in which water flows. The diameter of the sharp-edged orifice is 30 mm. The discharge coefficient (\\(C_d\\)) for the flowmeter is 0.65, and the coefficient of contraction is 0.67. The static pressure difference across the orifice is 0.3 bar. The water density is 1000 kg/m³.\n(a) [10%] Using Bernoulli’s equation and the continuity equation between positions before and after the orifice plate, derive the equation for the water velocity at the position before the orifice plate.\n(b) [5%] Calculate the cross-sectional areas of the pipe and vena contracta.\n(c) [5%] Calculate the ideal (theoretical) volumetric flow rate of the water in the pipe.\n(d) [5%] Calculate the actual (real) mass flow rate of the water in the pipe.",
+        "original": "**4. [25%] Flow Measurement: Orifice Plate Flowmeter**\n\nAn orifice plate flowmeter is situated in a horizontal pipe with an internal diameter of 90 mm in which water flows. The diameter of the sharp-edged orifice is 30 mm. The discharge coefficient ($C_d$) for the flowmeter is 0.65, and the coefficient of contraction is 0.67. The static pressure difference across the orifice is 0.3 bar. The water density is $1000\\ \\mathrm{kg/m^3}$.\n\na. [10%] Using Bernoulli’s equation and the continuity equation between positions before and after the orifice plate, derive the equation for the water velocity at the position before the orifice plate.\n\nb. [5%] Calculate the cross-sectional areas of the pipe and vena contracta.\n\nc. [5%] Calculate the ideal (theoretical) volumetric flow rate of the water in the pipe.\n\nd. [5%] Calculate the actual (real) mass flow rate of the water in the pipe.",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {
@@ -727,13 +761,22 @@ export const module: CourseModule = {
       "slug": "2023-uts2-q1",
       "title": "Debit orifice dan pilihan sensor",
       "source": "UTS 2 2023 · Soal 1",
+      "examFigures": [
+        {
+          "src": "/exam-figures/ipe-2023-uts2-q1-orifice.svg",
+          "alt": "Orifice plate with pipe diameter D, contracted jet diameter d, and a differential U-tube manometer with mercury head h.",
+          "page": 1
+        }
+      ],
       "sourceDetails": {
         "url": "https://drive.google.com/file/d/1W1pKt1ZgIU5T5oLpV7nOYfv4ofcNyMe7/view",
         "file": "2023-uts2.pdf",
         "pages": [
           1
         ],
-        "original": "1. Flowmeter Sensors\nAn orifice-type flowmeter measures the flow of water with density of \\(\\rho_w=1000\\,\\mathrm{kg/m^3}\\) and the absolute viscosity of water at 25 °C is \\(9.53\\times10^{-3}\\,\\mathrm{Ns/m^2}\\). The flowmeter utilizes a tube filled up by mercury with density of \\(\\rho_m=13600\\,\\mathrm{kg/m^3}\\). Pipe diameter and vena contracta diameter are \\(D=800\\,\\mathrm{mm}\\) and \\(d=160\\,\\mathrm{mm}\\), respectively. During the measurement, mercury levels indicate discrepancy as \\(h=45\\,\\mathrm{cm}\\).\na. [15%] Calculate flowrate (q) of the water in m³/s.\nb. [10%] What type of sensor is suitable for measuring the flow rate of a conductive fluid such as H₂SO₄? Explain.\nc. [10%] Which type of sensor can be used to measure mass flow rate in kilograms per second? Explain.\nTable 1. Coefficient of discharge Cd for orifice plate: Reynolds number columns 10⁴, 10⁵, 10⁶, 10⁷. Rows d/D: 0.2 → 0.600, 0.595, 0.594, 0.594; 0.4 → 0.610, 0.603, 0.598, 0.598; 0.5 → 0.620, 0.608, 0.603, 0.603; 0.6 → 0.630, 0.610, 0.608, 0.608; 0.7 → 0.640, 0.614, 0.609, 0.609.",
+        "original": "1. Flowmeter Sensors\nAn orifice-type flowmeter measures the flow of water with density of $\\rho_w=1000\\,\\mathrm{kg/m^3}$ and the absolute viscosity of water at 25 °C is $9.53\\times10^{-3}\\,\\mathrm{Ns/m^2}$. The flowmeter utilizes a tube filled up by mercury with density of $\\rho_m=13600\\,\\mathrm{kg/m^3}$. Pipe diameter and vena contracta diameter are $D=800\\,\\mathrm{mm}$ and $d=160\\,\\mathrm{mm}$, respectively. During the measurement, mercury levels indicate discrepancy as $h=45\\,\\mathrm{cm}$.\n\na. [15%] Calculate flowrate (q) of the water in m³/s.\n\nb. [10%] What type of sensor is suitable for measuring the flow rate of a conductive fluid such as H₂SO₄? Explain.\n\nc. [10%] Which type of sensor can be used to measure mass flow rate in kilograms per second? Explain.\n\nTable 1. Coefficient of discharge $C_d$ for orifice plate\n\nReynolds Number - Re\n\n| d/D | $10^4$ | $10^5$ | $10^6$ | $10^7$ |\n| --- | --- | --- | --- | --- |\n| 0.2 | 0.60 | 0.595 | 0.594 | 0.594 |\n| 0.4 | 0.61 | 0.603 | 0.598 | 0.598 |\n| 0.5 | 0.62 | 0.608 | 0.603 | 0.603 |\n| 0.6 | 0.63 | 0.610 | 0.608 | 0.608 |\n| 0.7 | 0.64 | 0.614 | 0.609 | 0.609 |",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {
@@ -889,7 +932,9 @@ export const module: CourseModule = {
         "pages": [
           1
         ],
-        "original": "1. Flowmeter Sensor\nVenturi-type flowmeter measurement is used to measure fluid flow inside a pipe with an inner diameter of 80 mm at the larger section (A) and an inner diameter of 20 mm at the smaller section (B). A U-tube manometer containing mercury is connected to sections A dan B. When measuring the flow of fluid with a mass density of 950 kg/m³, the upper surfaces of the mercury in the U-tube have a differential height of 50 mm. The discharge coefficient (Cd) of the venturi-meter is 0.97, and the mass density of mercury is 13600 kg/m³.\na. [5%] Sketch the venturi-meter sensor, including the U-tube manometer.\nb. [7%] Use the Bernoulli equation to derive the flow at section A.\nc. [8%] Calculate the flow of fluid in m³/s.\nd. [10%] If we replace the venturi type with the nozzle type (with the same inner diameter), explain what will happen to the mercury height and discharge coefficient. Explain why this happens.",
+        "original": "1. Flowmeter Sensor\nVenturi-type flowmeter measurement is used to measure fluid flow inside a pipe with an inner diameter of 80 mm at the larger section (A) and an inner diameter of 20 mm at the smaller section (B). A U-tube manometer containing mercury is connected to sections A dan B. When measuring the flow of fluid with a mass density of 950 kg/m³, the upper surfaces of the mercury in the U-tube have a differential height of 50 mm. The discharge coefficient (Cd) of the venturi-meter is 0.97, and the mass density of mercury is 13600 kg/m³.\n\na. [5%] Sketch the venturi-meter sensor, including the U-tube manometer.\n\nb. [7%] Use the Bernoulli equation to derive the flow at section A.\n\nc. [8%] Calculate the flow of fluid in m³/s.\n\nd. [10%] If we replace the venturi type with the nozzle type (with the same inner diameter), explain what will happen to the mercury height and discharge coefficient. Explain why this happens.",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {

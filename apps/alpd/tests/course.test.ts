@@ -18,6 +18,7 @@ test('ALPD keeps all eight syllabus modules and a fully translated English cours
     assert.equal(translated.id, lessons[index].id);
     if (translated.kind === 'problem' && lessons[index].kind === 'problem') {
       assert.deepEqual(translated.sourceDetails, lessons[index].sourceDetails);
+      assert.deepEqual(translated.examFigures, lessons[index].examFigures);
       assert.deepEqual(translated.steps.map(step => step.id), lessons[index].steps.map(step => step.id));
     }
   }
@@ -28,9 +29,26 @@ test('every selected exam is dated 2023 onward and keeps source-course labels an
     assert.ok(problem.exam && problem.exam.year >= 2023, problem.id);
     assert.ok(problem.sourceDetails?.url.startsWith('https://drive.google.com/file/d/'), problem.id);
     assert.ok(problem.sourceDetails.pages.length > 0, problem.id);
+    assert.equal(problem.sourceDetails.originalStatus, 'verified', problem.id);
+    assert.equal(problem.sourceDetails.originalFormat, 'markdown', problem.id);
+    assert.match(problem.sourceDetails.original, /^\d+\\\./, problem.id);
+    for (const figure of problem.examFigures ?? []) assert.ok(problem.sourceDetails.pages.includes(figure.page), problem.id);
     if (!problem.id.includes('wf2102')) assert.match(problem.source ?? '', /MS(?:2102|2202).*Kurikulum 2019/, problem.id);
     for (const step of problem.steps) assert.ok(step.formulaSources?.length, `${problem.id}: ${step.id}`);
   }
+});
+
+test('historical ALPD prompts preserve bilingual wording, labels, and the paper figure', () => {
+  const wfMidterm = problems.find(item => item.id === 'alpd-wf2102-uts24-q1')!;
+  assert.match(wfMidterm.sourceDetails!.original, /Compute the solution using Elementary Row Operation/);
+  assert.match(wfMidterm.sourceDetails!.original, /bmatrix/);
+  const wfFinal = problems.find(item => item.id === 'alpd-wf2102-uas25-q3')!;
+  assert.match(wfFinal.sourceDetails!.original, /^b\. Bentuk/m);
+  assert.match(wfFinal.sourceDetails!.original, /^c\. Hitung/m);
+  assert.doesNotMatch(wfFinal.sourceDetails!.original, /^a\./m);
+  const laplace = problems.find(item => item.id === 'alpd-ms2102-uas23-q2')!;
+  assert.deepEqual(laplace.examFigures?.map(figure => [figure.src, figure.page]), [['/exam-figures/ms2102-2023-uas-2a.svg', 1]]);
+  assert.ok(laplace.sourceNotes?.some(note => /dicoret/.test(note)));
 });
 
 test('content has no accidental string-escape control characters', () => {

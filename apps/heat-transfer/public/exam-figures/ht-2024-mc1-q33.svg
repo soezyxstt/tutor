@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 320" role="img">
+  <rect width="430" height="320" fill="#fafafa"/>
+  <g font-family="sans-serif" fill="#272727" font-size="15">
+    <path d="M46 148q15-7 21-35c8-34 32-54 69-56l111-3q30 0 34 28l17 53q15 18 21 26H179v140q-31 10-52-12l-15-7q-42 3-42-32t-24-44q-17-12 0-58Z" fill="none" stroke="#666" stroke-width="2"/>
+    <path d="M108 61v242m70-249v247m70-245v104M64 90h224M35 161h283M70 231h108" fill="none" stroke="#666"/>
+    <path d="M143 124h71v37h-36v36h-35Z" fill="#f8d0bd" fill-opacity=".65" stroke="#bc5d55" stroke-width="2" stroke-dasharray="4 3"/>
+    <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0l10 5-10 5Z" fill="#bc5d55"/></marker></defs>
+    <g fill="none" stroke="#bc5d55" marker-end="url(#a)"><path d="M178 98v23"/><path d="M116 161h24"/><path d="M246 142h-30"/><path d="M170 222v-23"/><path d="M205 189v-24"/><path d="M196 175h-15"/></g>
+    <g fill="#333"><circle cx="108" cy="161" r="4"/><circle cx="178" cy="90" r="4"/><circle cx="178" cy="161" r="4"/><circle cx="248" cy="161" r="4"/><circle cx="178" cy="231" r="4"/></g>
+    <path d="M108 273v23m70-23v23m-70-10h70m121-196h30m-11 0v71m-19 0h30" fill="none" stroke="#555"/>
+    <text x="183" y="84">m, n + 1</text><text x="42" y="183">m − 1, n</text><text x="247" y="183">m + 1, n</text><text x="184" y="238">m, n − 1</text>
+    <text x="133" y="308">Δx</text><text x="323" y="128">Δy</text><text x="260" y="228">T∞, h</text>
+    <g font-size="12"><text x="186" y="117">qcond</text><text x="106" y="154">qcond</text><text x="246" y="139">qcond</text><text x="133" y="216">qcond</text><text x="205" y="202">qconv</text></g>
+  </g>
+</svg>

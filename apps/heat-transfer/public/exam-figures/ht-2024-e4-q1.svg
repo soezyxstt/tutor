@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 187" role="img" aria-label="Tube, surrounding radiation shield and air gap">
+  <rect width="660" height="187" fill="#fafafa"/>
+  <g stroke="#333" stroke-width="2" fill="none">
+    <path d="M165 85q13-15 30-15h239q-13 11-13 15M163 119q8 17 30 17h242q-16-7-16-17"/>
+    <path d="M169 85q-16 0-18 12t10 22h284q13-3 11-14t-11-20Z" fill="#ededed"/>
+    <path d="m162 84-12-17h-42m57 23-9 10m289-14q-14 12 0 25m-224-42-11-20h-36m162 1h-12v30m96-6 26-19h25m-21 54 22 8h23"/>
+  </g>
+  <g font-family="sans-serif" font-size="17" fill="#333">
+    <text x="16" y="72">T₁ = 120°C</text>
+    <text x="186" y="42">T₂ = 35°C</text>
+    <text x="340" y="52">Air gap</text>
+    <text x="465" y="57">Shield, D₂ = 120 mm,</text>
+    <text x="480" y="77">ε₂ = 0.1</text>
+    <text x="499" y="122">Tube, D₁ = 100 mm,</text>
+    <text x="510" y="143">ε₁ = 0.8</text>
+  </g>
+</svg>

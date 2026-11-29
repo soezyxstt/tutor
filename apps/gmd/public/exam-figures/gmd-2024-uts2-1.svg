@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 658 279" role="img" aria-label="Carbody on a sinusoidal road">
+ <rect width="658" height="279" fill="#fff"/>
+ <defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#202833"/></marker>
+  <pattern id="h" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#ebedf0"/><path d="M0 5L5 0" stroke="#a6adb7" stroke-width="1"/></pattern>
+ </defs>
+ <g fill="none" stroke="#293342" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+ <rect x="99" y="47" width="90" height="55" fill="#f1f4f6"/><text x="143" y="81" font-family="sans-serif" font-size="18" text-anchor="middle" fill="#202833" stroke="none">m</text>
+ <path d="M190 74L228 74" marker-end="url(#a)"/><text x="235" y="79" font-family="sans-serif" font-size="15" text-anchor="start" fill="#202833" stroke="none">v</text>
+ <path d="M72 102L72 62" marker-end="url(#a)"/><text x="70" y="49" font-family="sans-serif" font-size="15" text-anchor="middle" fill="#202833" stroke="none">x(t)</text>
+ <g transform="translate(120 103) rotate(90)"><path d="M0 0H6l6 -6l6 12l6 -12l6 12l6 -12l6 12l6 -6H54"/></g><g transform="translate(169 103) rotate(90)"><path d="M0 0h27m0-6v12m-7-12h14v12h-14m14-6H54"/></g><path d="M120 157l24 22 25-22"/>
+ <circle cx="144" cy="179" r="19" fill="none"/><circle cx="144" cy="179" r="4" fill="#293342"/><text x="96" y="141" font-family="sans-serif" font-size="15" text-anchor="start" fill="#202833" stroke="none">k</text><text x="183" y="141" font-family="sans-serif" font-size="15" text-anchor="start" fill="#202833" stroke="none">c</text>
+ <path d="M30 204.00 L34 201.10 L38 198.22 L42 195.39 L46 192.64 L50 189.99 L54 187.46 L58 185.08 L62 182.86 L66 180.83 L70 179.01 L74 177.40 L78 176.03 L82 174.90 L86 174.03 L90 173.42 L94 173.08 L98 173.01 L102 173.21 L106 173.69 L110 174.43 L114 175.43 L118 176.68 L122 178.17 L126 179.89 L130 181.82 L134 183.95 L138 186.25 L142 188.71 L146 191.30 L150 194.01 L154 196.80 L158 199.65 L162 202.55 L166 205.45 L170 208.35 L174 211.20 L178 213.99 L182 216.70 L186 219.29 L190 221.75 L194 224.05 L198 226.18 L202 228.11 L206 229.83 L210 231.32 L214 232.57 L218 233.57 L222 234.31 L226 234.79 L230 234.99 L234 234.92 L238 234.58 L242 233.97 L246 233.10 L250 231.97 L254 230.60 L258 228.99 L262 227.17 L266 225.14 L270 222.92 L274 220.54 L278 218.01 L282 215.36 L286 212.61 L290 209.78 L294 206.90 L298 204.00 L302 201.10 L306 198.22 L310 195.39 L314 192.64 L318 189.99 L322 187.46 L326 185.08 L330 182.86 L334 180.83 L338 179.01 L342 177.40 L346 176.03 L350 174.90 L354 174.03 L358 173.42 L362 173.08 L366 173.01 L370 173.21 L374 173.69 L378 174.43 L382 175.43 L386 176.68 L390 178.17 L394 179.89 L398 181.82 L402 183.95 L406 186.25 L410 188.71 L414 191.30 L418 194.01 L422 196.80 L426 199.65 L430 202.55 L434 205.45 L438 208.35 L442 211.20 L446 213.99 L450 216.70 L454 219.29 L458 221.75 L462 224.05 L466 226.18 L470 228.11 L474 229.83 L478 231.32 L482 232.57 L486 233.57 L490 234.31 L494 234.79 L498 234.99 L502 234.92 L506 234.58 L510 233.97 L514 233.10 L518 231.97 L522 230.60 L526 228.99 L530 227.17 L534 225.14 L538 222.92 L542 220.54 L546 218.01 L550 215.36 L554 212.61 L558 209.78 L562 206.90 L566 204.00 L570 201.10 L574 198.22 L578 195.39 L582 192.64 L586 189.99 L590 187.46 L594 185.08 L598 182.86 L602 180.83 L606 179.01 L610 177.40 L614 176.03 L618 174.90 L622 174.03 L626 173.42 L630 173.08 L634 173.01"/>
+ <path d="M31 202h603" stroke-dasharray="5 4"/>
+ <path d="M368 173v-45m264 45v-45"/><path d="M370 137L631 137" marker-end="url(#a)" marker-start="url(#a)"/><text x="500.5" y="129.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#202833" stroke="none">λ</text>
+ <path d="M271 201L271 167" marker-end="url(#a)"/><text x="267" y="155" font-family="sans-serif" font-size="15" text-anchor="middle" fill="#202833" stroke="none">y(t)</text>
+ <text x="593" y="232" font-family="sans-serif" font-size="15" text-anchor="start" fill="#202833" stroke="none">Road</text>
+
+ </g>
+</svg>

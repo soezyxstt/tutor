@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 355" role="img" aria-labelledby="title desc">
+  <title id="title">Wheatstone bridge</title>
+  <desc id="desc">Exam reconstruction: R₂ and R₃ are 100 ohms; R₁ is adjustable and 25 ohms at zero degrees Celsius when balanced. The RTD occupies the lower right arm. The supply and galvanometer are connected across opposite node pairs.</desc>
+  <rect width="560" height="355" rx="12" fill="#fff"/>
+  <g fill="none" stroke="#252525" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path id="upper-left-arm" d="M 180 153 L 216 117 l -3 -10 10 3 -3 -10 10 3 -3 -10 10 3 L 290 43"/>
+    <path id="upper-right-arm" d="M 290 43 L 332 85 l 10 -3 -3 10 10 -3 -3 10 10 -3 -3 10 L 400 153"/>
+    <path id="lower-left-arm" d="M 180 153 L 222 195 l 10 -3 -4 9 10 -3 -4 9 10 -3 -4 9 L 290 263 M 206 179 l 19 -19 25 25 -12 12"/>
+    <path id="lower-right-arm" d="M 290 263 L 322 231 M 368 185 L 400 153"/>
+    <rect x="313" y="195" width="65" height="26" transform="rotate(-45 345 208)" fill="#f2f2f2"/>
+    <path id="galvanometer-wire" d="M 290 43 H 472 V 133 M 472 173 V 263 H 409 M 391 263 H 290"/>
+    <circle cx="472" cy="153" r="20"/>
+    <path id="supply-wire" d="M 180 153 V 313 H 273 M 307 313 H 400 V 153 M 273 296 V 330 M 282 303 V 323 M 298 296 V 330 M 307 303 V 323 M 282 313 H 298"/>
+  </g>
+  <g fill="#252525">
+    <circle cx="180" cy="153" r="3.7"/><circle cx="290" cy="43" r="3.7"/>
+    <circle cx="400" cy="153" r="3.7"/><circle cx="290" cy="263" r="3.7"/>
+  </g>
+  <g fill="#252525" font-family="system-ui, sans-serif" font-size="15">
+    <text x="89" y="99">R₂ = R₃ = 100 Ω</text>
+    <text x="229" y="130">R₂</text><text x="337" y="128">R₃</text>
+    <text x="240" y="234">R₁</text>
+    <text x="345" y="213" text-anchor="middle" transform="rotate(-45 345 208)">RTD</text>
+    <text x="472" y="158" text-anchor="middle">G</text>
+    <text x="290" y="346" text-anchor="middle">eᵢ</text>
+    <text x="166" y="215" text-anchor="end"><tspan x="166">R₁ = 25 Ω at</tspan><tspan x="166" dy="19">0°C and balanced</tspan><tspan x="166" dy="19">bridge conditions</tspan></text>
+  </g>
+</svg>

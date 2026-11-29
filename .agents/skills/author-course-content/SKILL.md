@@ -96,6 +96,7 @@ Untuk bidang teknik lain, sertakan visual model, asumsi, rumus bersumber, dan an
 
 - Audit setiap langkah: catat rumus yang dipakai, dari mana asalnya, dan halaman yang benar-benar memuat dasar rumus itu. Prioritaskan **lembar soal** untuk data/geometri/rumus yang diberikan dan **materi kuliah** untuk hukum atau model. Pakai sumber primer tambahan hanya jika keduanya belum mendukung bagian yang diperlukan.
 - Gunakan `SolutionStep.formulaSources` untuk catatan kaki yang tampil pada langkah terkait. Setiap entri harus memiliki judul/label, URL, penunjuk halaman bila ada, dan catatan hubungan rumus dengan sumber. Jangan menaruh seluruh modul pada semua langkah atau menganggap link folder sebagai sumber rumus.
+- Bila persamaan benar-benar tertulis pada halaman rujukan, isi `sourceFormula` dengan TeX mentah sesuai sumber, tanpa delimiter, dan `sourceFormulaLabel` jika nomor tercetak terverifikasi. Jangan mengisi dari persamaan turunan yang tidak muncul di sumber. Panel rujukan menampilkan persamaan dalam KaTeX dengan tautan konteks.
 - Nyatakan status dengan jelas: **tertulis pada sumber**, **diturunkan dari rumus/model sumber**, atau **data/geometri soal**. Hasil aljabar dan angka hitungan sendiri tidak boleh disebut jawaban resmi atau rumus yang disalin dari dosen.
 - Bila satu langkah menurunkan beberapa baris dari satu hukum, satu catatan kaki yang menyebut hukum dan lingkup penurunan cukup. Tambahkan rujukan saat memakai hukum baru, hubungan sifat baru, atau data dari sumber lain.
 - Pertahankan notasi sumber: simbol, indeks, besar/arah, satuan, nama titik, dan urutan koordinat. Beri definisi alias bila benturan simbol terjadi. Koreksi salah cetak secara terbuka dengan cek dimensi atau penurunan; tetap simpan transkripsi sumber aslinya.
@@ -115,7 +116,14 @@ Tetapkan `CourseConfig.analysisFormat` sesuai mata kuliah: `'thermal-fluid'` unt
 | Data | `given`: nilai, simbol, satuan, serta asal data; pisahkan dari asumsi dan hasil hitung. |
 | Model dan asumsi | `assumptions`: asumsi beserta alasan dan dampaknya pada persamaan. |
 | Analisis | `steps`: penurunan dan pemeriksaan; `formulaSources` berada pada langkah yang memakai rumus tersebut. |
-| Naskah asli | `sourceDetails`: berkas, halaman, teks asli, dan bahasa sumber; bukan pengganti catatan kaki rumus. |
+| Naskah asli | `sourceDetails`: berkas, halaman, teks asli, bahasa sumber, dan status verifikasi; bukan pengganti catatan kaki rumus. `examFigures` untuk gambar soal yang direplikasi setia; `examFacsimiles` untuk cuplikan yang diizinkan untuk publikasi. |
+
+
+#### Pisahkan naskah ujian dari penjelasan
+
+- Tampilkan naskah utuh sebagai isi utama Soal, bukan parafrasa yang diikuti salinan dalam panel terlipat. Bandingkan redaksi, semua subsoal, opsi, data, satuan, notasi, dan urutan terhadap lembar yang benar. Setel `sourceDetails.originalStatus: 'verified'` hanya setelah perbandingan tersebut dan isi `originalLanguage`. Kutipan pendek, hasil OCR yang belum diperiksa, atau kesamaan angka bukan bukti redaksi persis. Simpan teks sumber tanpa penerjemahan. Pakai `originalFormat: 'markdown'` hanya untuk memulihkan struktur, tabel, dan notasi matematika (KaTeX) tanpa menulis ulang redaksinya.
+- Gambar naskah juga bagian dari soal. Cocokkan geometri, dimensi, arah panah, simbol, urutan, dan semua label; sertakan deskripsi alternatif. Gambar ulang sebagai `examFigures` tanpa menambahkan jawaban. Buat FBD, sorotan, dan simulasi analisis terpisah. Gunakan `examFacsimiles` hanya jika publikasi cuplikan asli diizinkan dan sertakan transkripsi yang telah diperiksa untuk aksesibilitas. Akses ke folder sumber bukan izin otomatis untuk menyebarluaskan pindaian.
+- Jika sumber tidak ada atau belum bisa diperiksa, pertahankan soal sementara sebagai ringkasan, tautkan berkas yang diketahui, dan catat kekurangannya. Jangan menerbitkan ulang scan tak berizin atau mengisi naskah dari dugaan. Mock-up dan soal karangan bukan naskah historis. Ringkasan analisis boleh dipakai dalam bagian KNOWN untuk mata kuliah yang memilih pola energi, terpisah dari redaksi soal.
 
 `theoryOnly: true` hanya boleh dipakai setelah memastikan soal tidak menganalisis benda atau sistem fisik. Soal metode ukur yang masih memakai sistem massa–pegas, soal yang hanya memberi grafik respons mesin, dan penyelesaian dengan metode energi tetap memerlukan skema/FBD sesuai modelnya. Data visual contoh harus diberi label contoh dan tidak boleh masuk daftar data ujian.
 

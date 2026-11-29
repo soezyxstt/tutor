@@ -33,8 +33,6 @@ for (const locale of ['id', 'en'] as const) {
     const errors: string[] = [];
     let checked = 0;
     const visit = (value: unknown, path: string, key = '') => {
-      // Original exam transcriptions are displayed verbatim, not as Markdown.
-      if (key === 'sourceDetails') return;
       if (typeof value === 'string' && (key === 'latex' || /\$|\\[([]/.test(value))) {
         checked++;
         const content = key === 'latex' ? `$$\n${value}\n$$` : value;
@@ -102,16 +100,22 @@ for (const locale of ['id', 'en'] as const) {
   test(`ALPD ${locale} teaches a mathematical solution flow on every exam and practice page`, () => {
     assert.equal(localized.analysisFormat, 'mathematics');
     const expectedHeadings = locale === 'id'
-      ? ['Soal', 'Pembahasan', 'Jawaban dan pemeriksaan']
-      : ['Problem', 'Solution', 'Answer and checks'];
+      ? ['Soal', 'Pembahasan']
+      : ['Problem', 'Solution'];
     for (const item of lessons) {
       if (item.kind === 'problem') {
         const html = renderLocalized(locale, createElement(ProblemView, {
           courseSlug: course.slug, courseAnalysisFormat: localized.analysisFormat, problem: item,
         }));
         assert.deepEqual([...html.matchAll(/<h2\b[^>]*>(.*?)<\/h2>/g)].map(match => match[1]), expectedHeadings, item.id);
-        assert.deepEqual([...html.matchAll(/data-reading-section="([^"]+)"/g)].map(match => match[1]), ['question', 'analysis', 'result'], item.id);
+        assert.deepEqual([...html.matchAll(/data-reading-section="([^"]+)"/g)].map(match => match[1]), ['question', 'analysis'], item.id);
         if (item.assumptions?.length) assert.ok(html.includes(`data-ai-anchor="${course.slug}:${item.id}:setup"`), `${item.id}: highlighted solution notes keep their own discussion anchor`);
+        assert.match(html, /data-question-copy="verbatim"/, item.id);
+        assert.doesNotMatch(html, /Redaksi lengkap belum diverifikasi|The full wording has not been verified/, item.id);
+        if (item.id === 'alpd-ms2102-uas23-q2') {
+          assert.match(html, /src="\/exam-figures\/ms2102-2023-uas-2a\.svg"/);
+          assert.match(html, /Find Laplace transform for given/);
+        }
         assert.doesNotMatch(html, /katex-error|data-math-error/, item.id);
         assert.match(html, /application\/x-tex/, `${item.id}: the solution equations stay visible`);
       } else if (item.kind === 'practice') {

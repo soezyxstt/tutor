@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 527 232" role="img"><title>Figure 4. An experimental bump-test trace decays. The 67 ms bracket spans two peak-to-peak intervals.</title><rect width="527" height="232" fill="white"/><defs><marker id="a" viewBox="0 0 7 7" refX="6.5" refY="3.5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L7 3.5L0 7Z" fill="#233849"/></marker></defs><g stroke="#233849" stroke-width="1.6" font-family="system-ui,sans-serif" font-size="14" stroke-linejoin="round" fill="none">
+<path d="M36 44C60 55 71 188 92 193C112 197 126 83 154 83C182 83 192 166 218 165C240 165 257 110 278 111C306 112 319 152 342 150C370 148 381 123 405 123C431 124 446 143 468 142C486 141 497 135 507 138" fill="none"  stroke-width="2.5"/>
+<line x1="154" y1="36" x2="154" y2="83"  />
+<line x1="405" y1="36" x2="405" y2="123"  />
+<line x1="154" y1="42" x2="405" y2="42" marker-end="url(#a)" marker-start="url(#a)"/><text x="279.5" y="35" text-anchor="middle" stroke="none" fill="#233849">67 ms</text>
+<text x="263" y="221" text-anchor="middle" stroke="none" fill="#233849">Figure 4 Experimental data acquired during practicum</text></g></svg>

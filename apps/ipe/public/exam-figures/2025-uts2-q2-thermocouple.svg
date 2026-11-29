@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 250" role="img" aria-labelledby="title description">
+  <title id="title">Type J thermocouple measurement in an air pipe</title><desc id="description">Air V = 50 m/s flows to the right. A junction is shown in the pipe. A dashed box surrounds reference junction Tref below the pipe, and the two output terminals are labelled emf.</desc>
+  <rect width="530" height="250" fill="#fff"/>
+  <g fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M34 33h407M34 131h407M61 79h93m-9-6 9 6-9 6"/>
+    <path d="M228 81l17-16h108v93h76M228 81l17 16h74v98l17 16 17-16v-23h76"/>
+    <rect x="302" y="183" width="68" height="55" rx="2" stroke-dasharray="4 5"/>
+    <circle cx="228" cy="81" r="4.6" fill="#222"/>
+  </g>
+  <g fill="#222" font-family="sans-serif" font-size="18"><text x="89" y="70" font-style="italic">Air</text><text x="51" y="103">V = 50 m/s</text><text x="437" y="171">emf</text><text x="321" y="230" font-style="italic">T<tspan baseline-shift="sub" font-size="13">ref</tspan></text></g>
+</svg>

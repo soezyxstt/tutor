@@ -3,6 +3,8 @@ import { materials as baseMaterials, practices, materialTranslations, topicLabel
 import { withThermalLabs, withThermalLabTranslations } from './thermal-labs';
 import { withSpatialMaterials, withSpatialMaterialTranslations, withSpatialProblems, withSpatialProblemTranslations } from './spatial-labs';
 import { historicalProblems, historicalTranslations } from './historical';
+import { addHistoricalExamEvidence } from './historical-exam-sources';
+import { addExamFormulaSources, addExamFormulaTranslations } from './historical-exam-formulas';
 import { up12MockExams, up12MockTranslations, up12MockSolutions, up12MockSolutionTranslations } from './mock-up12';
 import { up3MockExams, up3Solutions } from './mock-up3';
 import { up3MockTranslations, up3SolutionTranslations } from './mock-up3.en';
@@ -106,10 +108,10 @@ const mockSolutionModule: Record<string, number> = {
 };
 const mockSolutions = [...up12MockSolutions, ...up3Solutions, ...up4Solutions, ...up4ChoiceSolutions];
 const materials = withSpatialMaterials(withThermalLabs(baseMaterials));
-const sourceProblems = withSpatialProblems(historicalProblems);
+const sourceProblems = addExamFormulaSources(withSpatialProblems(addHistoricalExamEvidence(historicalProblems)));
 const lessonsById: Record<string, LessonTranslation> = {
   ...up12MockSolutionTranslations,
-  ...withSpatialMaterialTranslations(withThermalLabTranslations(materialTranslations)), ...withSpatialProblemTranslations(historicalTranslations), ...up3SolutionTranslations, ...up4SolutionTranslations, ...up4ChoiceSolutionTranslations,
+  ...withSpatialMaterialTranslations(withThermalLabTranslations(materialTranslations)), ...addExamFormulaTranslations(withSpatialProblemTranslations(historicalTranslations)), ...up3SolutionTranslations, ...up4SolutionTranslations, ...up4ChoiceSolutionTranslations,
   [guide.id]: guideTranslation,
 };
 const modules: CourseModule[] = topicLabels.map((topic, index) => ({

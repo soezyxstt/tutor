@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 224" role="img" aria-label="Bola A berjari-jari r menggelinding menuruni bidang miring sejauh d. Lingkaran putus-putus menandai posisi akhir.">
+<rect width="430" height="224" fill="#fff"/><defs><marker id="arr" viewBox="0 0 7 7" refX="6" refY="3.5" orient="auto-start-reverse" markerWidth="6" markerHeight="6"><path fill="#1f2937" d="M0 0L7 3.5L0 7Z"/></marker></defs>
+<g stroke="#1f2937" stroke-width="1.6" stroke-linejoin="round" fill="none">
+<g transform="translate(64 103) rotate(18)">
+<rect x="-13" y="0" width="308" height="15" fill="#cbd5e1"/>
+<circle cx="35" cy="-27" r="27" fill="#cbd5e1"/>
+<circle cx="245" cy="-27" r="27" fill="none" stroke-dasharray="5 4"/>
+<line x1="35" y1="-27" x2="53" y2="-43"/>
+<line x1="35" y1="-65" x2="35" y2="-90"/>
+<line x1="245" y1="-65" x2="245" y2="-90"/>
+<line x1="35" y1="-78" x2="245" y2="-78" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<g font-family="system-ui,sans-serif" stroke="none" font-size="15" fill="#1f2937"><text x="14" y="-53" text-anchor="middle">A</text><text x="44" y="-33" text-anchor="middle">r</text><text x="140" y="-84" text-anchor="middle">d</text></g></g></g>
+<g font-family="system-ui,sans-serif" font-size="15" fill="#1f2937">
+</g>
+</svg>

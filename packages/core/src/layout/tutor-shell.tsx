@@ -10,11 +10,12 @@ import {
   TUTOR_EASE,
   cn,
 } from '@tutor/ui';
-import type { CourseConfig, LessonItem } from '../types/course';
+import type { CourseConfig, LessonItem, ProblemItem } from '../types/course';
 import { useTutorStore, type ReadingFontSize } from '../store/tutor-store';
 import { TutorSidebarContent } from './tutor-sidebar';
 import { TutorTopbar } from './tutor-topbar';
 import { QuickSearchDialog } from './quick-search-dialog';
+import { CourseTour } from './course-tour';
 import { SelectionAiPopover } from '../ai/selection-ai-popover';
 
 const fontSizeScale: Record<ReadingFontSize, string> = {
@@ -65,10 +66,24 @@ export function TutorShell({
 
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [searchOpen, setSearchOpen] = React.useState(false);
+  const [tourRequest, startTour] = React.useReducer((n: number) => n + 1, 0);
   const mainRef = React.useRef<HTMLElement | null>(null);
 
   const primaryAnchorId =
     activeView === 'lesson' ? getPrimaryAnchorId(course.slug, activeItem) : null;
+  const tourEnabled = activeView === 'lesson' && !!activeItem && course.slug !== 'demo' && course.slug !== 'starter';
+
+  const [isCourseGuiding, setCourseGuiding] = React.useState(false);
+  const sampleProblem = React.useMemo(() => {
+    const verifiedText = (item: ProblemItem) => item.sourceDetails?.originalStatus === 'verified';
+    const verifiedVisual = (item: ProblemItem) => !!(item.visualization || item.visualizationPlot);
+    const problems = course.modules.flatMap(module => module.items).filter((item): item is ProblemItem => item.kind === 'problem' && !item.examFacsimiles?.length);
+    const active = activeItem?.kind === 'problem' && !activeItem.examFacsimiles?.length ? activeItem : undefined;
+    if (active && verifiedText(active) && verifiedVisual(active)) return active;
+    return problems.find(item => verifiedText(item) && verifiedVisual(item))
+      ?? (active && verifiedText(active) ? active : undefined)
+      ?? problems.find(verifiedText) ?? problems[0] ?? null;
+  }, [activeItem, course.modules]);
 
   React.useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -158,6 +173,7 @@ export function TutorShell({
           sectionLabel={sectionLabel}
           onOpenMobileMenu={() => setMobileOpen(true)}
           onOpenSearch={activeView === 'mock' ? undefined : () => setSearchOpen(true)}
+          onOpenTour={tourEnabled && sampleProblem ? startTour : undefined}
         />
 
         <main
@@ -216,10 +232,17 @@ export function TutorShell({
       </div>
 
       {/* Highlight-to-Ask Inline AI Popover */}
-      {activeView === 'lesson' && activeItem && <SelectionAiPopover
+      {activeView === 'lesson' && activeItem && !isCourseGuiding && <SelectionAiPopover
         containerRef={mainRef}
         fallbackAnchorId={primaryAnchorId}
       />}
+
+      <CourseTour enabled={tourEnabled && !!sampleProblem} mainRef={mainRef} request={tourRequest}
+        sampleId={sampleProblem?.id ?? null} activeItemId={activeItem?.id ?? null} primaryAnchorId={primaryAnchorId} onGuidanceChange={setCourseGuiding}
+        onOpenProblem={id => {
+          const problem = course.modules.flatMap(module => module.items).find(item => item.id === id && item.kind === 'problem');
+          if (problem) handleSelectItem(problem);
+        }} />
 
       {/* Quick Search Dialog (Ctrl+K) */}
       {activeView !== 'mock' && <QuickSearchDialog

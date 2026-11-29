@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 285" role="img" aria-label="Batang AB sepanjang 750 mm miring 30° ke bawah dari garis horizontal di A. Kerah A meluncur pada rel vertikal kiri. Ujung B terhubung oleh kabel vertikal ke C di sisi kanan.">
+<rect width="468" height="285" fill="#fff"/><defs><marker id="arr" viewBox="0 0 7 7" refX="6" refY="3.5" orient="auto-start-reverse" markerWidth="6" markerHeight="6"><path fill="#1f2937" d="M0 0L7 3.5L0 7Z"/></marker></defs>
+<g stroke="#1f2937" stroke-width="1.6" stroke-linejoin="round" fill="none">
+<rect x="59" y="20" width="345" height="15" fill="#cbd5e1"/>
+<rect x="63" y="241" width="75" height="13" fill="#cbd5e1"/>
+<rect x="94" y="35" width="11" height="206" fill="#e2e8f0"/>
+<rect x="86" y="81" width="27" height="44" fill="#cbd5e1"/>
+<line x1="99" y1="103" x2="371" y2="260"/>
+<path d="M98 107L369 264L374 255L102 99Z" fill="#e2e8f0" />
+<circle cx="99" cy="103" r="4" fill="#ffffff"/>
+<circle cx="373" cy="260" r="4" fill="#ffffff"/>
+<circle cx="373" cy="44" r="5" fill="#ffffff"/>
+<line x1="373" y1="48" x2="373" y2="256"/>
+<line x1="108" y1="103" x2="233" y2="103"/>
+<path d="M157 103A58 58 0 0 1 149 132" fill="none" />
+<line x1="98" y1="125" x2="85" y2="148"/>
+<line x1="366" y1="264" x2="357" y2="278"/>
+<line x1="86" y1="141" x2="360" y2="273" marker-start="url(#arr)" marker-end="url(#arr)"/></g>
+<g font-family="system-ui,sans-serif" font-size="15" fill="#1f2937">
+<text x="74" y="109" text-anchor="middle">A</text>
+<text x="391" y="47" text-anchor="middle">C</text>
+<text x="390" y="266" text-anchor="middle">B</text>
+<text x="190" y="129" text-anchor="middle">θ = 30°</text>
+<text x="204" y="213" text-anchor="middle">L = 750 mm</text></g>
+</svg>

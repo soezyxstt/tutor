@@ -1,3 +1,5 @@
+import { verifiedUts2Plot } from './uts2-verified-plots';
+import { uts2OriginalText } from './uts2-originals';
 import type { FormulaSource, ProblemItem, SolutionStep } from '@tutor/core';
 
 type Pair = [string,string];
@@ -7,6 +9,13 @@ const refs={
  energy:['10ZrW7e14qQu8PhXNQ7BgqJkmi9TYVj9-','09b · Work and energy',[3,4,5,7]],
  impulse:['1uEPiTF6x8XZIZxZrjjKLBhHA0RvHbSwi','09c · Impulse and momentum',[2,3,4,5]],
  lagrange:['1iQO-_VIShh1DoQTcxXp00laKrib_7SQN','10 · Lagrangian dynamics',[11,12,21]],
+} as const;
+// Formula notation transcribed from the cited MS2105 lecture slides.
+const lectureFormula = {
+ force:{page:2,sourceFormulaLabel:'General Equations of Motion',sourceFormula:String.raw`\begin{aligned}\sum\mathbf{F}&=m\bar{\mathbf{a}}\\\sum M_G&=\bar I\alpha\end{aligned}`},
+ energy:{page:4,sourceFormulaLabel:'Kinetic Energy',sourceFormula:String.raw`\begin{gathered}T=\dfrac12mv^2\\T=\dfrac12I_O\omega^2\end{gathered}`},
+ impulse:{page:2,sourceFormulaLabel:'Momentum Linier- Definisi',sourceFormula:String.raw`\mathbf{G}=m\mathbf{v}`},
+ lagrange:{page:11,sourceFormulaLabel:'Lagrangian Mechanics: the Lagrangian',sourceFormula:String.raw`L=L\left(T,V\right)`},
 } as const;
 const exams:Record<number,string>={2024:'1cu2Eurw4EunHmQPvDipNVwi-ZRESiIYl',2025:'1XeGWyciR9bQTzezw1liSKfG2I5AtWj_3'};
 type Walk=[heading:Pair,explanation:Pair,equation?:string];
@@ -127,13 +136,11 @@ const sheets:Sheet[]=[
 },
 ];
 // Short evidence excerpts identify the original task without republishing the paper.
-const excerpts:Record<number,string[]>={
-  2024:['Batang ramping seragam memiliki massa 9 kg.', 'Kecepatan silinder A saat mencapai tanah', 'silinder menggelinding tanpa tergelincir di atas gerobak', 'katrol bergerak memiliki massa 2m'],
-  2025:['Sistem berada dalam keadaan diam ketika gaya konstan 150 N diberikan pada collar B.', 'Batang seragam AB bermassa m dan panjang 2L', 'Panel pintu berbentuk persegi panjang dengan massa 50 kg', 'Disk A dan B dipasang menjadi satu'],
-};
+
 function make(s:Sheet,en:boolean):ProblemItem {
  const i=en?1:0;const id='uts2-'+s.year+'-q'+s.n;const [refId,label,pp]=refs[s.method];
- const lecture:FormulaSource={label,url:url(refId),pages:[...pp]};
+ const {page,sourceFormula,sourceFormulaLabel}=lectureFormula[s.method];
+ const lecture:FormulaSource={label,url:url(refId),pages:[page,...pp.filter(p=>p!==page)],sourceFormula,sourceFormulaLabel};
  const paper:FormulaSource={label:'MS2105 · UTS 2 · '+s.year,url:url(exams[s.year]),pages:s.pages};
  const official = s.year!==2024?undefined:s.n===4?{label:'Solusi UTS2 No. 4',url:url('1t_yoh0cofQCG-7NY6T7C5zA7AOB8EFzZ'),pages:[1]}:{label:'Solusi UTS2 KinDin No 1, 2, 3',url:url('1p6Y_jFNQ2IwvYUX2iwMyHSnLWEoGBGF5'),pages:s.n===1?[1,2]:s.n===2?[3,4,5,6]:[7,8,9]};
  const steps:SolutionStep[]=s.walks.map(([title,explain,equation],k)=>({
@@ -141,9 +148,20 @@ function make(s:Sheet,en:boolean):ProblemItem {
    formulaSources:k===0?[paper,lecture]:[lecture,...(k===s.walks.length-1&&official?[{...official,note:s.n===3?(en?'The supplied sheet illustrates the same method with imperial data; the result here uses the SI exam data.':'Lembar solusi memakai contoh bersatuan imperial; hasil di sini dihitung dari data SI naskah ujian.'):(en?'Cross-check for this worked solution.':'Pembanding untuk hasil pembahasan ini.')}]:[])],
    ...(k===0?{rationale:{whyThisMethod:s.why[i]},hint:s.cue[i],checkpoint:{prompt:en?'Which choice preserves the model?':'Pilihan mana yang sesuai model?',options:[{id:'valid',label:s.cue[i],feedback:s.why[i]},{id:'other',label:s.distractor[i],feedback:s.why[i],misconceptionTag:id+'-constraint'}],correctOptionId:'valid'}}:{}),
  }));
- const rolling=s.year===2024&&s.n===3;
- return {id,kind:'problem',slug:id,title:s.title[i],source:'MS2105 · UTS 2 · '+s.year+' · '+(en?'Q':'No. ')+s.n,exam:{term:'UTS 2',year:s.year,number:s.n},sourceDetails:{url:paper.url,file:'MS2105 · UTS 2 · '+s.year,pages:s.pages,original:excerpts[s.year][s.n-1],originalLanguage:'id',references:[{url:lecture.url,title:lecture.label,pages:[...pp]}]},analysisFormat:'mechanics',difficulty:'lanjut',estimatedMinutes:20,statement:s.statement[i],given:s.given,asked:s.asked[i],assumptions:[s.premise[i]],steps,finalAnswer:s.answer[i],takeaway:s.takeaway[i],
-   simulation:rolling?{id:'uts224-q3-roll',type:'kindin-rolling-carriage',title:en?'Rolling on a moving carriage':'Gelinding di atas gerobak',params:[],playback:true,defaultPlaying:false}:{id:id+'-fbd',type:'kindin-uts2-fbd',title:en?'Free-body diagram':'Diagram benda bebas',params:[],playback:false,data:{scene:s.year+'-'+s.n}},
+ const rolling: ProblemItem['simulation']=s.year===2024&&s.n===3?{
+   id:'uts224-q3-roll',type:'kindin-rolling-carriage',title:en?'Rolling on a moving carriage':'Gelinding di atas gerobak',
+   params:[],playback:true,defaultPlaying:false,
+ }:undefined;
+ return {id,kind:'problem',slug:id,title:s.title[i],source:'MS2105 · UTS 2 · '+s.year+' · '+(en?'Q':'No. ')+s.n,exam:{term:'UTS 2',year:s.year,number:s.n},sourceDetails:{url:paper.url,file:'MS2105 · UTS 2 · '+s.year,pages:s.pages,original:uts2OriginalText[s.year]![s.n-1]!,originalLanguage:'id',originalStatus:'verified',originalFormat:'markdown',references:[{url:lecture.url,title:lecture.label,pages:[...pp]}]},analysisFormat:'mechanics',difficulty:'lanjut',estimatedMinutes:20,statement:s.statement[i],given:s.given,asked:s.asked[i],assumptions:[s.premise[i]],steps,finalAnswer:s.answer[i],takeaway:s.takeaway[i],
+   examFigures:[{src:'/exam-figures/'+id+'.svg',page:s.pages[0]!,alt:(en?'Exam diagram: ':'Gambar soal: ')+s.title[i]}],
+   ...(s.year===2024&&s.n===4?{sourceNotes:[en?'The Indonesian paper prints “mmm”; the English version in the same paper gives m for the fixed pulley. The solution uses m.':'Naskah bahasa Indonesia mencetak “mmm”; versi Inggris pada naskah yang sama menyebut m untuk katrol tetap. Pembahasan memakai m.']}:{}),
+   ...(s.year===2025&&s.n===1?{visualization:{
+     id:id+'-mechanism',type:'kindin-collar-pulley',
+     title:en?'Moving pulley: from rest to 2.5 m/s':'Katrol bergerak: dari diam hingga 2,5 m/s',
+     params:[],playback:true,defaultPlaying:false,
+   }}:rolling?{visualization:{...rolling,id:rolling.id+'-inline',data:{defaultView:'2d'}}}:{}),
+   visualizationPlot:verifiedUts2Plot(s.year,s.n,en),
+   simulation:rolling??{id:id+'-fbd',type:'kindin-uts2-fbd',title:en?'Free-body diagram':'Diagram benda bebas',params:[],playback:false,data:{scene:s.year+'-'+s.n}},
  };
 }
 export const uts2Id:ProblemItem[]=sheets.map(s=>make(s,false));

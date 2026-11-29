@@ -124,7 +124,8 @@ function Loads() {
 export default function RollingCarriage({playing,resetSignal,setPlaying,contextState,setContextState,spec}:SimulationRendererProps) {
   const {t}=useLanguage(); useThemeRevision();
   const [gpu]=useState(supportsWebGL2);
-  const view=contextState?.view==='2d'||!gpu?'2d':'3d';
+  const selectedView=contextState?.view??spec?.data?.defaultView;
+  const view=selectedView==='2d'||!gpu?'2d':'3d';
   const clock=useRef(0),wake=useRef<(()=>void)|null>(null), nowOutput=useRef<HTMLOutputElement>(null);
   const flatCart=useRef<SVGGElement>(null),flatBody=useRef<SVGGElement>(null),flatRim=useRef<SVGGElement>(null);
   const flatWheels=useRef<(SVGGElement|null)[]>([]);

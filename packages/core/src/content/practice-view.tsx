@@ -72,7 +72,7 @@ export function PracticeView({
   ).length;
 
   return (
-    <article className="pb-16">
+    <article className="tutor-reading-flow pb-16">
       <header className="space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
@@ -126,7 +126,7 @@ export function PracticeView({
                 <Circle className="size-4" />
               )}
             </Button>
-            <Button
+            <Button data-tour-ai
               variant="ghost"
               size="sm"
               onClick={() =>
@@ -165,6 +165,7 @@ export function PracticeView({
         </section>
       )}
 
+      {practice.questions.length > 0 && <h2 className="tutor-reading-title mb-4">{t('Uji pemahaman', 'Test your understanding')}</h2>}
       <ol className="divide-y divide-border">
         {practice.questions.map((q, index) => {
           const qKey = `${itemKey}:${q.id}`;

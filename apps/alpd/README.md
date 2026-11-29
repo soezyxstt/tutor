@@ -42,7 +42,9 @@ Setiap soal lama mencantumkan nama mata kuliah asal dan **Kurikulum 2019**: MS21
 
 Catatan membedakan rumus atau data yang ada di sumber dari penurunan dalam pembahasan. Contohnya, Bab 3 halaman 18 membahas rank; halaman 54 dan 55 membahas nilai serta vektor eigen. Pemilihan basis kolom, diagonalisasi ortogonal, matriks eksponensial, dan matriks fundamental merupakan penerapan atau penurunan di paket, bukan kutipan rumus dari halaman tersebut.
 
-App menyimpan tautan dan teks sumber, bukan salinan PDF, foto, atau hasil render audit.
+Naskah soal di bagian utama mempertahankan teks, bahasa (termasuk dua bahasa jika tercetak), nomor bagian, bobot, dan notasi dari ketujuh naskah sumber. Rumus ditata ulang dengan KaTeX. Satu grafik cetak, MS2102 UAS 2023 No. 2(a), digambar ulang sebagai SVG; model interaktif untuk pembahasan tetap terpisah. Catatan Soal No. 2 menjelaskan angka waktu dan suku kondisi awal yang dicoret pada naskah.
+
+App menyimpan tautan dan transkripsi sumber, bukan salinan PDF, foto, atau hasil render audit.
 
 ## Visual dan batas model
 

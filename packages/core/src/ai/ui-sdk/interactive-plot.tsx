@@ -6,6 +6,7 @@ import { useLanguage } from '../../i18n/language-provider';
 import { AgentButton, AgentSlider } from '../agent-controls';
 import { compileMathExpression, samplePlotCurve, type PlotPoint } from './safe-math';
 import { formatNumeric, InteractiveParameterControls } from './interactive-controls';
+import { SimulationLabel } from './simulation-labels';
 import type { RenderInteractivePlotInput } from './tools';
 
 const COLOR_VAR: Record<string, string> = { primary: '--primary', success: '--success', warning: '--warning', destructive: '--destructive' };
@@ -95,7 +96,7 @@ export default function InteractivePlotBlock({ data }: { data: RenderInteractive
   return <InteractiveVisualFrame label={data.title} kind="plot">
     {({titleId,fullscreenButton})=><section className="my-3 mx-auto w-full min-w-0 max-w-screen-xl space-y-3 border-y border-border/80 py-3" aria-labelledby={titleId}>
     <div className="flex min-w-0 items-center justify-between gap-3">
-      <h4 id={titleId} className="min-w-0 break-words text-sm font-semibold text-foreground">{data.title}</h4>
+      <h4 id={titleId} className="min-w-0 break-words text-sm font-semibold text-foreground"><SimulationLabel text={data.title} /></h4>
       <div className="flex shrink-0 items-center gap-1">
         <AgentButton variant="icon" size="icon-xs" className="shrink-0" aria-label={t(`Ulangi ${data.title}`, `Reset ${data.title}`)} onClick={() => { setParams(defaults); setProbe((xMin + xMax) / 2); }}><RotateCcw className="size-3.5" /></AgentButton>
         {fullscreenButton}
@@ -114,10 +115,10 @@ export default function InteractivePlotBlock({ data }: { data: RenderInteractive
     <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
       {compiled.map((curve, index) => {
         const value = curve.fn({ ...params, x: probe, t: probe });
-        return <span key={index} className="inline-flex min-w-0 max-w-full items-center gap-1.5"><span className="h-0.5 w-3 shrink-0" style={{ backgroundColor: `var(${COLOR_VAR[curve.color ?? 'primary']})` }} /><span className="min-w-0 break-words">{curve.label}: <output className="font-mono text-foreground">{Number.isFinite(value) ? formatNumeric(value) : t('Tidak terdefinisi', 'Undefined')}</output></span></span>;
+        return <span key={index} className="inline-flex min-w-0 max-w-full items-center gap-1.5"><span className="h-0.5 w-3 shrink-0" style={{ backgroundColor: `var(${COLOR_VAR[curve.color ?? 'primary']})` }} /><span className="min-w-0 break-words"><SimulationLabel text={curve.label} />: <output className="font-mono text-foreground">{Number.isFinite(value) ? formatNumeric(value) : t('Tidak terdefinisi', 'Undefined')}</output></span></span>;
       })}
     </div>
-    <InteractiveParameterControls title={data.title} sliders={data.sliders} params={params} onChange={setParams} />
+    <InteractiveParameterControls mathLabels title={data.title} sliders={data.sliders} params={params} onChange={setParams} />
   </section>}
   </InteractiveVisualFrame>;
 }

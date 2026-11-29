@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 505 310">
+ <defs>
+  <marker id="arr" viewBox="0 0 9 8" markerWidth="7" markerHeight="7" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0 9 4 0 8z" fill="#28333b"/></marker>
+  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v6" stroke="#76838e" stroke-width="2"/></pattern>
+ </defs>
+ <rect width="505" height="310" rx="8" fill="#fff"/>
+ <g fill="none" stroke="#37444f" stroke-width="2">
+ <path d="M92 254 88 185 177 158 181 214z" stroke-width="2" fill="#a2afb9"/>
+ <path d="M238 144C218 126 221 83 204 36L223 29c26 54 30 80 29 113z" stroke-width="2" fill="#ccd4db"/>
+ <path d="M245 152c16-26 7-21 119-75l31 21-128 67z" stroke-width="2" fill="#c0cbd3"/>
+ <path d="M247 156c17 2 32 43 109 68l-18 19c-44-1-78-36-102-74z" stroke-width="2" fill="#c0cbd3"/>
+ <ellipse cx="229" cy="155" rx="57" ry="27" fill="#7c8e9b"/>
+ <ellipse cx="244" cy="155" rx="25" ry="18" fill="#b9c4ce"/>
+ <path d="M249 143 140 179l-5 24 123-37z" stroke-width="2" fill="#a2afb9"/>
+ <ellipse cx="141" cy="191" rx="11" ry="15" fill="#c0cbd3"/>
+ <path d="M222 165c-21-6-19-28 4-25" stroke-width="1.6" marker-end="url(#arr)"/>
+ <text x="209" y="124" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#202b34" stroke="none">ω</text>
+ <path d="M165 113l37 43m-96 15 41 24" stroke-width="1" />
+ <text x="157" y="106" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#202b34" stroke="none">Shaft</text>
+ <text x="76" y="166" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#202b34" stroke="none">Turbine</text>
+ </g>
+</svg>

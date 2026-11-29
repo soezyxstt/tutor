@@ -28,6 +28,8 @@ export const sourceFile = (
   pages,
   original,
   originalLanguage,
+  originalStatus: 'verified',
+  originalFormat: 'markdown',
   ...(references ? { references } : {}),
 });
 

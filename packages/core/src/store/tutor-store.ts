@@ -7,6 +7,7 @@ export interface InlineAiAnchorState {
   open: boolean;
   quotedText?: string;
   draftPrompt?: string;
+  visualizeQuote?: string;
 }
 
 interface TutorState {
@@ -49,7 +50,7 @@ interface TutorState {
 
   openInlineAi: (
     anchorId: string,
-    options?: { quotedText?: string; draftPrompt?: string }
+    options?: { quotedText?: string; draftPrompt?: string; visualizeQuote?: string }
   ) => void;
   closeInlineAi: (anchorId: string) => void;
   clearInlineDraft: (anchorId: string) => void;
@@ -232,6 +233,7 @@ export const useTutorStore = create<TutorState>()(
               quotedText:
                 options?.quotedText ?? state.inlineThreads[anchorId]?.quotedText,
               draftPrompt: options?.draftPrompt,
+              visualizeQuote: options?.visualizeQuote,
             },
           },
         })),
@@ -244,6 +246,7 @@ export const useTutorStore = create<TutorState>()(
               ...(state.inlineThreads[anchorId] ?? { open: false }),
               open: false,
               draftPrompt: undefined,
+              visualizeQuote: undefined,
             },
           },
         })),
@@ -255,7 +258,7 @@ export const useTutorStore = create<TutorState>()(
           return {
             inlineThreads: {
               ...state.inlineThreads,
-              [anchorId]: { ...existing, draftPrompt: undefined },
+              [anchorId]: { ...existing, draftPrompt: undefined, visualizeQuote: undefined },
             },
           };
         }),

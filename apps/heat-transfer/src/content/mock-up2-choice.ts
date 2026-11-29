@@ -270,7 +270,7 @@ export const up2ChoiceSeeds: EarlyChoiceSeed[] = [
       o(tex`$1.5\,\mathrm{W/(m^2K)}$`, tex`$1.5\,\mathrm{W/(m^2K)}$`, 'Membagi fluks dengan 80°C memakai suhu dinding saja dan mengabaikan suhu aliran 20°C.', 'Dividing by 80°C uses wall temperature alone and ignores the 20°C stream.'),
     ],
     analysis: [tex`Samakan dua bentuk fluks yang sama:
- 
+
 $$
 -k_f(\partial T/\partial y)_w=h(T_s-T_\infty).
 $$

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 280" role="img">
+  <rect width="460" height="280" fill="#fafafa"/>
+  <g font-family="sans-serif" fill="#272727" font-size="15">
+    <path d="M100 25h340v205H100Z" fill="#ffe9db" stroke="#333"/>
+    <g fill="none" stroke="#a44e40" stroke-width="2">
+      <path d="M100 25Q165 158 307 226M100 25Q192 170 360 223M100 25Q232 177 408 213M100 25Q282 179 424 195"/>
+    </g>
+    <path d="M100 155h280m-185 0v75m52-75v75m48-75v75m55-75v75" fill="none" stroke="#777" stroke-dasharray="5 4"/>
+    <text x="83" y="31">1</text><text x="53" y="160">0.368</text><text x="83" y="234">0</text>
+    <text x="19" y="137" transform="rotate(-90 19 137)">θ/θᵢ = (T − T∞)/(Tᵢ − T∞)</text>
+    <text x="227" y="59">τₜ = ρVc/(hAₛ) = RₜCₜ</text><path d="m216 65-52 39" stroke="#333" fill="none"/>
+    <text x="184" y="249">τₜ,₁</text><text x="235" y="249">τₜ,₂</text><text x="284" y="249">τₜ,₃</text><text x="337" y="249">τₜ,₄</text><text x="265" y="269">t</text>
+  </g>
+</svg>

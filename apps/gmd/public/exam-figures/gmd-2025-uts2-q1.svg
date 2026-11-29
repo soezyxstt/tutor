@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 565 249" role="img"><title>Figure 1. Beam m₁ with c at L/4, k at L/2 and the machine at L. The unbalanced mass has eccentricity r₁, phase ωt, and force mω²r₁.</title><rect width="565" height="249" fill="white"/><defs><marker id="a" viewBox="0 0 7 7" refX="6.5" refY="3.5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L7 3.5L0 7Z" fill="#233849"/></marker></defs><g stroke="#233849" stroke-width="1.6" font-family="system-ui,sans-serif" font-size="14" stroke-linejoin="round" fill="none">
+<path d="M52 78v48 m0 -42 -6 6m6 -1 -6 6m6 -1 -6 6m6 -1 -6 6m6 -1 -6 6m6 -1 -6 6m6 -1 -6 6" fill="none" />
+<circle cx="61" cy="102" r="6" fill="#fff"/>
+<rect x="65" y="98" width="370" height="10" fill="#dbe7f0"/>
+<path d="M155 108V130.62m-7 0h14m-9 -6v20h18v-20M155 144.62V166" fill="none" />
+<path d="M246 108L246 113.8L252 119.6L240 125.4L252 131.2L240 137L252 142.8L240 148.6L252 154.4L246 160.2L246 166" fill="none" />
+<path d="M136 166h38 m-33 0 -6 6m12 -6 -6 6m12 -6 -6 6m12 -6 -6 6m12 -6 -6 6m12 -6 -6 6" fill="none" />
+<path d="M227 166h38 m-33 0 -6 6m12 -6 -6 6m12 -6 -6 6m12 -6 -6 6m12 -6 -6 6m12 -6 -6 6" fill="none" />
+<rect x="407" y="76" width="66" height="63" fill="#dbe7f0"/>
+<circle cx="438" cy="102" r="24" fill="none"/>
+<line x1="438" y1="102" x2="456" y2="87"  />
+<circle cx="456" cy="87" r="4" fill="#233849"/>
+<line x1="456" y1="87" x2="500" y2="55" marker-end="url(#a)" />
+<line x1="438" y1="102" x2="499" y2="102"  />
+<path d="M488 102Q486 81 476 72" fill="none" marker-end="url(#a)"/>
+<line x1="62" y1="102" x2="329" y2="68"  />
+<path d="M315 99Q316 80 313 72" fill="none" marker-end="url(#a)"/>
+<line x1="61" y1="198" x2="155" y2="198" marker-end="url(#a)" marker-start="url(#a)"/><text x="108" y="191" text-anchor="middle" stroke="none" fill="#233849">L/4</text>
+<line x1="155" y1="198" x2="246" y2="198" marker-end="url(#a)" marker-start="url(#a)"/><text x="200.5" y="191" text-anchor="middle" stroke="none" fill="#233849">L/4</text>
+<line x1="246" y1="198" x2="438" y2="198" marker-end="url(#a)" marker-start="url(#a)"/><text x="342" y="191" text-anchor="middle" stroke="none" fill="#233849">L/2</text>
+<text x="176" y="140" text-anchor="middle" stroke="none" fill="#233849">c</text>
+<text x="264" y="140" text-anchor="middle" stroke="none" fill="#233849">k</text>
+<text x="264" y="123" text-anchor="middle" stroke="none" fill="#233849">m₁</text>
+<text x="334" y="88" text-anchor="middle" stroke="none" fill="#233849">θ</text>
+<text x="442" y="62" text-anchor="middle" stroke="none" fill="#233849">r₁</text>
+<text x="522" y="53" text-anchor="middle" stroke="none" fill="#233849">mω²r₁</text>
+<text x="516" y="89" text-anchor="middle" stroke="none" fill="#233849">ωt</text>
+<text x="511" y="137" text-anchor="middle" stroke="none" fill="#233849">(M − m)</text>
+<text x="468" y="159" text-anchor="middle" stroke="none" fill="#233849">Machine</text>
+<text x="120" y="59" text-anchor="middle" stroke="none" fill="#233849">Jɢ = m₁L²/12</text>
+<text x="281" y="227" text-anchor="middle" stroke="none" fill="#233849">Figure 1 Vibration due to rotating unbalance</text></g></svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 622 285" role="img" aria-label="Massless rod with masses m and 2m">
+ <rect width="622" height="285" fill="#fff"/>
+ <defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#202833"/></marker>
+  <pattern id="h" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#ebedf0"/><path d="M0 5L5 0" stroke="#a6adb7" stroke-width="1"/></pattern>
+ </defs>
+ <g fill="none" stroke="#293342" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+ <rect x="61" y="245" width="517" height="13" fill="url(#h)"/><path d="M116 149L517 149"/><g transform="translate(116 150) rotate(90)"><path d="M0 0H26.5l6 -6l6 12l6 -12l6 12l6 -12l6 12l6 -6H95"/></g><g transform="translate(517 150) rotate(90)"><path d="M0 0H26.5l6 -6l6 12l6 -12l6 12l6 -12l6 12l6 -6H95"/></g>
+ <circle cx="250" cy="149" r="18" fill="#eff1f4"/><circle cx="385" cy="149" r="18" fill="#eff1f4"/><text x="250" y="190" font-family="sans-serif" font-size="15" text-anchor="middle" fill="#202833" stroke="none">m</text><text x="385" y="190" font-family="sans-serif" font-size="15" text-anchor="middle" fill="#202833" stroke="none">2m</text>
+ <text x="91" y="204" font-family="sans-serif" font-size="15" text-anchor="start" fill="#202833" stroke="none">k</text><text x="536" y="204" font-family="sans-serif" font-size="15" text-anchor="start" fill="#202833" stroke="none">k</text>
+ <path d="M116 149L116 54" marker-end="url(#a)"/><text x="116" y="41" font-family="sans-serif" font-size="15" text-anchor="middle" fill="#202833" stroke="none">y, ẏ, ÿ</text>
+ <path d="M116 149l77-19m-4 20q0-10-5-18" stroke-dasharray="5 4"/><text x="166" y="116" font-family="sans-serif" font-size="15" text-anchor="middle" fill="#202833" stroke="none">θ, θ̇, θ̈</text>
+ <path d="M116 90v53m134-53v39m135-39v39m132-39v54"/>
+ <path d="M116 92L250 92" marker-end="url(#a)" marker-start="url(#a)"/><text x="183.0" y="84.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#202833" stroke="none">ℓ</text><path d="M250 92L385 92" marker-end="url(#a)" marker-start="url(#a)"/><text x="317.5" y="84.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#202833" stroke="none">ℓ</text><path d="M385 92L517 92" marker-end="url(#a)" marker-start="url(#a)"/><text x="451.0" y="84.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#202833" stroke="none">ℓ</text>
+
+ </g>
+</svg>

@@ -1,6 +1,14 @@
 import { isGeminiGatewayModel, normalizeGeminiStream, restoreGeminiToolSignatures } from './gateway-stream';
 import type { GeminiToolSignature } from './gateway-stream';
 
+// On Chat Completions, GPT-6 Luna/Terra require reasoning_effort "none"
+// when function tools are present. Apply per attempt, including fallbacks, so
+// unsupported provider-specific fields do not leak to another provider.
+function requiresToolCompatibleReasoning(model: string, direct: boolean) {
+  const openAIModel = model.startsWith('openai/') ? model.slice('openai/'.length) : direct ? model : '';
+  return /^gpt-6(?:\.\d+)?-(?:luna|terra)(?:-\d{4}-\d{2}-\d{2})?$/.test(openAIModel);
+}
+
 /** Retry a rejected request before streaming any output to the client. The AI
  * SDK starts network work asynchronously, so a try/catch around streamText alone
  * cannot implement provider fallback. Network and HTTP startup failures belong
@@ -35,7 +43,12 @@ export function createGatewayFetch(options: {
       );
       try {
         const signals = [startup.signal, ...(init?.signal ? [init.signal] : [])];
-        const payload = { ...original, model };
+        const payload = {
+          ...original,
+          model,
+          ...(Array.isArray(original.tools) && original.tools.some((tool) => tool?.type === 'function')
+            && requiresToolCompatibleReasoning(model, options.direct) ? { reasoning_effort: 'none' } : {}),
+        };
         const request = isGeminiGatewayModel(model) ? restoreGeminiToolSignatures(payload, options.toolSignatures ?? []) : payload;
         const response = await fetcher(input, { ...init, headers, body: JSON.stringify(request), signal: AbortSignal.any(signals) });
         // A fetch abort signal also controls its response body. Stop this

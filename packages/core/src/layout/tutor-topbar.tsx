@@ -1,6 +1,7 @@
 import { LanguageSwitcher } from '../i18n/language-switcher';
 import { useLanguage } from '../i18n/language-provider';
 import {
+  CircleHelp,
   Menu,
   PanelLeftClose,
   PanelLeftOpen,
@@ -26,11 +27,13 @@ export function TutorTopbar({
   sectionLabel,
   onOpenMobileMenu,
   onOpenSearch,
+  onOpenTour,
 }: {
   courseTitle: string;
   sectionLabel: string;
   onOpenMobileMenu: () => void;
   onOpenSearch?: () => void;
+  onOpenTour?: () => void;
 }) {
   const sidebarCollapsed = useTutorStore((s) => s.sidebarCollapsed);
   const { t } = useLanguage();
@@ -44,7 +47,7 @@ export function TutorTopbar({
 
   return (
     <header className="sticky top-0 z-30 flex h-11 shrink-0 items-center justify-between gap-2 border-b border-border bg-background/90 px-3 backdrop-blur-sm sm:h-12 sm:px-4">
-      <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
+      <div data-tour-navigation className="flex min-w-0 items-center gap-1.5 sm:gap-2">
         <Button
           variant="icon"
           size="icon"
@@ -96,6 +99,11 @@ export function TutorTopbar({
           onClick={onOpenSearch}
         >
           <Search className="size-4" />
+        </Button>}
+
+        {onOpenTour && <Button data-tour-relaunch variant="icon" size="icon" onClick={onOpenTour}
+          aria-label={t('Buka tur Tutor', 'Open Tutor tour')} title={t('Tur Tutor', 'Tutor tour')}>
+          <CircleHelp aria-hidden="true" className="size-4" />
         </Button>}
 
         <Popover>

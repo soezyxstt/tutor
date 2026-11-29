@@ -1,10 +1,13 @@
+import { checkVerifiedProblemVisual } from './verified-visual-browser.mjs';
+import { checkCollarVisual } from './collar-visual-browser.mjs';
+import { checkCourseTour } from './course-tour-browser.mjs';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
 import { chromium } from 'playwright';
 
-const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
+const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
 const servers = [];
 async function serve(slug, handleAi) {
   const root = resolve('apps', slug, 'dist');
@@ -199,13 +202,43 @@ try {
         const link = panel.getByRole('link').first();
         assert.match(await link.getAttribute('href'), /^https:\/\/drive\.google\.com\//);
       });
-      const next = analysis.getByRole('button', { name: 'Next' });
+      const dock = analysis.getByRole('navigation', { name: 'Step navigation' });
+      const next = dock.getByRole('button', { name: 'Next' });
+      const review = analysis.locator('[data-problem-review]');
+      assert.equal(await review.count(), 0, 'The first step cannot reveal the final answer.');
+
+      await analysis.locator('.tutor-step-start').evaluate(el => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
+      const nextBefore = await next.boundingBox();
+      const beforeHeight = await analysis.locator('[data-tutor-transition]').first().evaluate(el => el.clientHeight);
+      assert(nextBefore && nextBefore.height >= 44);
       await next.press('Enter');
       await analysis.locator('[data-tutor-transition] h3').filter({ hasText: /^2\./ }).waitFor();
       await analysis.locator('[data-tutor-transition] h3').filter({ hasText: /^1\./ }).waitFor({ state: 'detached' });
       assert.equal(await analysis.locator('[data-tutor-transition]').count(), 1);
+      const nextAfter = await next.boundingBox();
+      assert(nextAfter && Math.abs(nextBefore.y - nextAfter.y) <= 2 && Math.abs(nextBefore.x - nextAfter.x) <= 2,
+        'Next must stay in place when switching between differently sized steps');
+      const secondHeight = await analysis.locator('[data-tutor-transition]').first().evaluate(el => el.clientHeight);
+      assert.notEqual(beforeHeight, secondHeight);
+      assert.equal(await next.evaluate(el => el === document.activeElement), true);
+      assert.equal(await review.count(), 0, 'An intermediate step cannot reveal the final answer.');
+      await next.press('Enter');
+      await review.waitFor();
+      assert.equal(await review.locator('xpath=ancestor::*[@data-tutor-transition]').count(), 1, 'The review belongs to the final step.');
+      await dock.getByRole('button', { name: 'Previous' }).press('Enter');
+      await review.waitFor({ state: 'detached' });
+
+      const jump = dock.getByRole('combobox');
+      await jump.press('Enter');
+      await page.getByRole('option').first().press('Enter');
+      await analysis.locator('[data-tutor-transition] h3').filter({ hasText: /^1\./ }).waitFor();
+      assert.equal(await dock.getByRole('button', { name: 'Previous' }).getAttribute('aria-disabled'), 'true');
 
       await page.goto(kindin + '/?item=computational-materi&lang=en');
+      const lessonIndex = page.getByRole('navigation', { name: 'Lesson sections' });
+      assert(await lessonIndex.getByRole('link').count() >= 3);
+      await lessonIndex.getByRole('link', { name: /Explore the model/ }).press('Enter');
+      assert(page.url().includes(':read:simulation'));
       const stage = page.locator('[data-visual-frame="lesson"]').filter({
         has: page.locator('[data-simulation-id="kd-slider-crank"]'),
       });
@@ -250,6 +283,12 @@ try {
       console.log(`Shared UI browser smoke passed: ${viewport.width}px, ${reduced ? 'reduced motion' : 'full motion'}`);
     }
   }
+  await checkVerifiedProblemVisual(browser, kindin, 390, 'id');
+  await checkVerifiedProblemVisual(browser, kindin, 1280, 'en');
+  await checkCollarVisual(browser, kindin, { width: 390, height: 844, locale: 'id' });
+  await checkCollarVisual(browser, kindin, { width: 1280, height: 900, locale: 'en' });
+  await checkCourseTour(browser, kindin, { width: 390, height: 844, reducedMotion: 'reduce', locale: 'id' });
+  await checkCourseTour(browser, kindin, { width: 1280, height: 900, reducedMotion: 'no-preference' });
 } finally {
   await browser?.close();
   await Promise.all(servers.map(server => new Promise(done => {

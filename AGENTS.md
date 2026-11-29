@@ -64,10 +64,14 @@ Pada checkout baru, jalankan `pnpm install` sebelum memakai generator atau valid
    - Ikuti struktur 4 fase & anti-wall-of-text pada skill `pedagogical-structure`, serta gaya bahasa dari `bahasa-ajar` & `instructional-language`.
    - Terapkan **format analisis teknik wajib** pada bagian 3A di bawah sesuai mata kuliah dan arahan pengguna. Pilih model serta gambar dari isi soal, lalu tampilkan analisis dan sumber rumus sebagai bagian pembahasan yang dapat dibaca siswa.
    - Kelompokkan berdasarkan **Bab / Modul** di `course.modules`.
+   - Tampilkan naskah historis yang telah dicocokkan sebagai soal utama, bukan parafrasa dengan salinan rangkap. Isi status verifikasi dan sumber; letakkan gambar soal di dekat naskah dan visual analisis di pembahasan. Jangan menandai kutipan atau ringkasan sebagai naskah utuh, atau menyalin pindaian tanpa hak publikasi. Ikuti rincian pada skill `author-course-content`.
    - Untuk soal ujian (UTS/UAS/Kuis), **wajib** isi field `exam: { term, year, number }` agar otomatis muncul di tab **`Per Ujian`** pada sidebar meski soal ujian mencakup lintas bab.
    - Pecah pembahasan menjadi langkah-langkah atomik (`steps[]`) dengan KaTeX, `checkpoint` 1-klik, `rationale` (*"Kenapa pakai cara ini?"*), petunjuk (`hint`), `finalAnswer`, dan `takeaway`.
 4. **Tambah Simulasi Interaktif (Bila Relevan)**:
    - Jika materi/soal sangat terbantu oleh grafik dinamis, solver numerik, atau visualisasi 3D, buat komponen terpisah dan daftarkan secara *lazy-loaded* via `registerSimulation(type, () => import('./...'))` sebelum render `<TutorApp />`.
+   - Aksi **Buat visualisasi** di pembahasan soal hanya memakai `ProblemItem.visualization` (simulasi yang cocok dengan naskah) atau `visualizationPlot` (grafik persamaan yang sudah diperiksa). Ini berlaku juga untuk percakapan lanjutan dan tidak bergantung pada model. Tanpa keduanya tampilkan tautan gambar/skema sumber, bukan animasi tebakan. Pertahankan asisten teks dan kontrol visual yang sudah terpasang.
+   - Untuk setiap grafik soal, periksa angka awal, arah/tanda, satuan, keadaan batas, dan kendala yang mengikat gerak. Nilai tetap harus berupa konstanta, bukan slider. Bagian grafik yang tidak mungkin secara fisik harus kosong dan dijelaskan, bukan dipaksa bernilai nol. Verifikasi kedua bahasa dan tambahkan uji regresi numerik.
+
 5. **Perbarui `COURSES.md`**:
    - Pastikan jumlah modul, daftar ujian, dan status deployment di `COURSES.md` selalu mutakhir.
 6. **Verifikasi Wajib Sebelum Selesai**:
@@ -114,6 +118,8 @@ Sebelum menyatakan pembahasan teknik selesai, audit urutan bagian, kecocokan gam
 ---
 
 ## 4. Aturan Desain & Invarian UI (Jangan Dilanggar)
+
+Ikuti [standar pengalaman belajar](docs/course-learning-experience.md) untuk naskah asli dan gambar, hasil di langkah terakhir, rumus sumber yang tampil di tempat, dan tur pertama semua mata kuliah. Terapkan serta uji fitur tersebut melalui komponen bersama, bukan salinan per paket.
 
 ### Bahasa dan publikasi
 

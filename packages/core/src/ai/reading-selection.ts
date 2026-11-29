@@ -5,11 +5,11 @@ export type SelectionPromptAction = 'steps' | 'visualize' | 'simplify';
 export function selectionPrompt(action: SelectionPromptAction, text: string, locale: 'id' | 'en'): string {
   const instructions = locale === 'id' ? {
     steps: 'Jelaskan bagian ini per langkah. Hubungkan tiap langkah agar saya paham alasan dan urutannya. Pertahankan makna, simbol, nilai, dan satuan.',
-    visualize: 'Buat visualisasi interaktif untuk menjelaskan bagian ini. Pilih grafik atau simulasi yang sesuai, lalu jelaskan satu hal yang bisa saya ubah untuk memahaminya. Pertahankan nilai dan satuan dari teks. Nyatakan asumsi jika Anda memakai contoh.',
+    visualize: 'Buat visualisasi interaktif untuk menjelaskan bagian ini. Pilih grafik atau simulasi yang sesuai, lalu tunjukkan satu hal yang bisa saya amati. Jelaskan cara mengubahnya hanya jika ada kontrol yang sesuai. Pertahankan nilai dan satuan dari teks. Nyatakan asumsi jika Anda memakai contoh.',
     simplify: 'Tulis ulang bagian ini dengan bahasa yang lebih mudah saya pahami. Jelaskan istilah yang perlu. Pertahankan makna, simbol, nilai, dan satuan.',
   } : {
     steps: 'Explain this excerpt step by step. Connect each step so I can follow its purpose and order. Preserve the meaning, symbols, values, and units.',
-    visualize: 'Create an interactive visualization to explain this excerpt. Choose a suitable graph or simulation, then explain one thing I can change to understand it. Preserve the values and units from the text. State any assumptions you use for an example.',
+    visualize: 'Create an interactive visualization to explain this excerpt. Choose a suitable graph or simulation, then point out one thing I can observe. Only suggest changing it if an appropriate control exists. Preserve the values and units from the text. State any assumptions you use for an example.',
     simplify: 'Rewrite this excerpt in language that is easier to understand. Explain any terms I need. Preserve the meaning, symbols, values, and units.',
   };
   return `${instructions[action]}\n\n${locale === 'id' ? 'Teks yang saya pilih:' : 'My selected text:'}\n"${text}"`;

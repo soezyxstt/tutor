@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 330" role="img" aria-label="Cylinder, spring and damper">
+ <rect width="570" height="330" fill="#fff"/>
+ <defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#202833"/></marker>
+  <pattern id="h" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#ebedf0"/><path d="M0 5L5 0" stroke="#a6adb7" stroke-width="1"/></pattern>
+ </defs>
+ <g fill="none" stroke="#293342" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+ <rect x="69" y="81" width="20" height="54" fill="url(#h)"/><rect x="489" y="241" width="20" height="53" fill="url(#h)"/>
+ <g transform="translate(89 107) rotate(0)"><path d="M0 0H78l6 -6l6 12l6 -12l6 12l6 -12l6 12l6 -6H198"/></g><g transform="translate(287 267) rotate(0)"><path d="M0 0h101m0-6v12m-7-12h14v12h-14m14-6H202"/></g><circle cx="287" cy="187" r="80" fill="none"/>
+ <path d="M287 187L361 154" marker-end="url(#a)"/><text x="324" y="159" font-family="sans-serif" font-size="15" text-anchor="start" fill="#202833" stroke="none">r</text><text x="211" y="264" font-family="sans-serif" font-size="15" text-anchor="start" fill="#202833" stroke="none">J</text>
+ <rect x="273" y="203" width="29" height="8" fill="url(#h)"/><path d="M279 203v-18q8-14 16 0v18"/><circle cx="287" cy="187" r="4" fill="#293342"/>
+ <path d="M287 187v-118m0 118 45-119m-45 9q22-1 42 7" marker-end="url(#a)"/><text x="305" y="63" font-family="sans-serif" font-size="15" text-anchor="start" fill="#202833" stroke="none">θ</text>
+ <text x="167" y="87" font-family="sans-serif" font-size="15" text-anchor="start" fill="#202833" stroke="none">k</text><text x="417" y="250" font-family="sans-serif" font-size="15" text-anchor="start" fill="#202833" stroke="none">c</text>
+
+ </g>
+</svg>

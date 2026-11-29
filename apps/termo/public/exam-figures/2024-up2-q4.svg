@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 215" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Insulated pipe with electric heater</title>
+  <desc id="desc">Two flow arrows point right through a horizontal insulated pipe. A resistance coil inside the pipe is connected to plus and minus terminals above the pipe. States 1 and 2 mark the inlet and outlet.</desc>
+  <rect width="470" height="215" fill="#fff"/>
+  <g stroke="#282526" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="16" y="13" width="438" height="189"/>
+    <path d="M77 52h313v15H77zM77 135h313v15H77z" fill="#b9b6b2" stroke="none"/>
+    <rect x="77" y="67" width="313" height="68"/>
+    <path d="M40 102h84m-13-5 13 5-13 5m242-5h80m-13-5 13 5-13 5M159 40v62h8M309 40v62h-10"/>
+    <path d="M167 102q4-17 8 0t8 0 8 0 8 0 8 0 8 0 8 0 8 0 8 0 8 0 8 0 8 0 8 0 8 0 8 0 8 0 8 0m31 48v20h14"/>
+  </g>
+  <g fill="#282526" font-family="serif" font-size="17"><text x="57" y="94">1</text><text x="402" y="94">2</text><text x="145" y="41">+</text><text x="318" y="41">−</text><text x="361" y="176">Insulation</text></g>
+</svg>

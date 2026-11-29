@@ -662,7 +662,8 @@ Its initial value and initial derivative both vanish. Substitution into the ODE 
         tex`(b) $\dot{x}+6x=5$, $x(0)=0$`,
       ],
       asked: '$X(s)$ for the piecewise signal (a) and $x(t)$ via Laplace (b).',
-      sourceNotes: ['From equivalent 2019 Curriculum course MS2102 Basic Engineering Analysis, Final 2023.'],
+      sourceNotes: [
+        'On the paper, the printed time allowance is struck out and marked 22. An initial-condition term between two equals signs in part b is also struck out; the paper still gives $x(0)=0$.','From equivalent 2019 Curriculum course MS2102 Basic Engineering Analysis, Final 2023.'],
       steps: [
         {
           id: 'ms23f2-s1',

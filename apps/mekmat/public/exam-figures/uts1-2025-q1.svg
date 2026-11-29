@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 258" role="img" aria-label="Batang aluminium A menempel ke dinding kiri, baja B ke dinding kanan; celah 0,5 mm memisahkan kedua ujung bebas. Aluminium: L = 300 mm, A = 2000 mm², E = 75 GPa, α = 23 × 10⁻⁶/°C. Baja tahan karat: L = 250 mm, A = 800 mm², E = 190 GPa, α = 17,3 × 10⁻⁶/°C."><rect width="560" height="258" fill="white"/><defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#334155"/></marker></defs>
+<rect x="53" y="86" width="19" height="72" fill="#d6d3d1" stroke="#334155" stroke-width="1.35"/>
+<rect x="72" y="101" width="206" height="42" fill="#e2e8f0" stroke="#334155" stroke-width="1.35"/>
+<rect x="292" y="111" width="171" height="22" fill="#bfdbfe" stroke="#334155" stroke-width="1.35"/>
+<rect x="463" y="86" width="19" height="72" fill="#d6d3d1" stroke="#334155" stroke-width="1.35"/>
+<text x="84" y="126" text-anchor="middle" fill="#0f172a" font-family="system-ui,sans-serif" font-size="13">A</text>
+<text x="453" y="126" text-anchor="middle" fill="#0f172a" font-family="system-ui,sans-serif" font-size="13">B</text>
+<line x1="72" y1="76" x2="278" y2="76" stroke="#334155" stroke-width="1.25" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="175" y="68" text-anchor="middle" fill="#0f172a" font-family="system-ui,sans-serif" font-size="13">300 mm</text>
+<line x1="292" y1="76" x2="463" y2="76" stroke="#334155" stroke-width="1.25" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="377.5" y="68" text-anchor="middle" fill="#0f172a" font-family="system-ui,sans-serif" font-size="13">250 mm</text>
+<line x1="285" y1="44" x2="285" y2="97" stroke="#334155" stroke-width="1.25" marker-end="url(#arrow)"/>
+<text x="285" y="34" text-anchor="middle" fill="#0f172a" font-family="system-ui,sans-serif" font-size="13">0.5 mm</text>
+<line x1="72" y1="69" x2="72" y2="98" stroke="#334155" stroke-width="1.25"/>
+<line x1="278" y1="69" x2="278" y2="98" stroke="#334155" stroke-width="1.25"/>
+<line x1="292" y1="69" x2="292" y2="98" stroke="#334155" stroke-width="1.25"/>
+<line x1="463" y1="69" x2="463" y2="98" stroke="#334155" stroke-width="1.25"/>
+<text x="72" y="177" text-anchor="start" fill="#0f172a" font-family="system-ui,sans-serif" font-size="13">Aluminum</text>
+<text x="72" y="197" text-anchor="start" fill="#0f172a" font-family="system-ui,sans-serif" font-size="13">A = 2000 mm²</text>
+<text x="72" y="217" text-anchor="start" fill="#0f172a" font-family="system-ui,sans-serif" font-size="13">E = 75 GPa</text>
+<text x="72" y="237" text-anchor="start" fill="#0f172a" font-family="system-ui,sans-serif" font-size="13">α = 23 × 10⁻⁶/°C</text>
+<text x="292" y="177" text-anchor="start" fill="#0f172a" font-family="system-ui,sans-serif" font-size="13">Stainless steel</text>
+<text x="292" y="197" text-anchor="start" fill="#0f172a" font-family="system-ui,sans-serif" font-size="13">A = 800 mm²</text>
+<text x="292" y="217" text-anchor="start" fill="#0f172a" font-family="system-ui,sans-serif" font-size="13">E = 190 GPa</text>
+<text x="292" y="237" text-anchor="start" fill="#0f172a" font-family="system-ui,sans-serif" font-size="13">α = 17.3 × 10⁻⁶/°C</text>
+</svg>

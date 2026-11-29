@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 655 286">
+  <rect width="655" height="286" rx="7" fill="#fff"/>
+  <g stroke="#45515c" stroke-width="2.4" stroke-linejoin="round">
+    <path d="M214 40Q226 28 235 41V247q0 10-10 13-12 0-12-10z" fill="#e0e4e8"/>
+    <path d="M224 51v175M219 53v179" fill="none" stroke="#9ba6af"/>
+    <path d="M113 245 208 66q6-10 13-3 6 4 2 12L129 255q-5 9-12 5-8-3-4-15z" fill="#a9b4bd"/>
+    <path d="m165 191 52-92q5-8 12-5 7 5 2 13l-52 92z" fill="#c8cfd5"/>
+    <path d="m146 188 4-14 80 57q8 6 4 13-4 8-13 4z" fill="#a9b4bd"/>
+    <path d="m381 56 242 70-5 134-229-70z" fill="#e1e4e7"/>
+    <path d="m381 56 8-9 243 71-9 8zM623 126l9-8-7 134-7 8z" fill="#bbc4cb"/>
+    <path d="m394 76 211 61-5 100-202-61z" fill="#fff"/>
+    <path d="m381 104 220 65-76 100-226-69z" fill="#e2e6e9"/>
+    <path d="m299 200 226 69-2 9-227-68zM525 269l76-100-1 10-77 99z" fill="#bcc5cd"/>
+    <path d="m387 122 186 54-57 77-193-59z" fill="#fff"/>
+    <path d="m600 169 12-10-13 30-20 9" fill="none"/>
+  </g>
+  <g fill="#edf0f2" stroke="#45515c" stroke-width="2">
+    <circle cx="209" cy="81" r="4"/><circle cx="224" cy="105" r="5"/><circle cx="149" cy="182" r="5"/>
+    <circle cx="171" cy="199" r="4"/><circle cx="226" cy="240" r="5"/>
+    <circle cx="382" cy="121" r="27" fill="none" stroke-width="1"/>
+  </g>
+  <path d="M162 41h38l19 11m-129 134h29l20 15m96-96 121 15" fill="none" stroke="#596670" stroke-width="1.35"/>
+  <g fill="#25292d" font-family="Georgia,'Times New Roman',serif" font-size="19">
+    <text x="100" y="39">Frame</text><text x="100" y="59">attachment</text>
+    <text x="29" y="183">Window</text><text x="29" y="203">support</text>
+  </g>
+</svg>

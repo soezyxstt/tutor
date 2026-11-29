@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 285" role="img"><title>Rack m₁ with two gears Jᵣₒ and radius r, vertical coordinate x, and two springs k. Pin O bisects the bar m₂ in halves ℓ.</title><rect width="490" height="285" fill="white"/><defs><marker id="a" viewBox="0 0 7 7" refX="6.5" refY="3.5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L7 3.5L0 7Z" fill="#233849"/></marker></defs><g stroke="#233849" stroke-width="1.6" font-family="system-ui,sans-serif" font-size="14" stroke-linejoin="round" fill="none">
+<path d="M132 16h38 m-33 0 -6 6m12 -6 -6 6m12 -6 -6 6m12 -6 -6 6m12 -6 -6 6m12 -6 -6 6" fill="none" />
+<path d="M151 17L151 23.3L157 29.6L145 35.9L157 42.2L145 48.5L157 54.8L145 61.1L157 67.4L151 73.7L151 80" fill="none" />
+<rect x="132" y="80" width="38" height="110" fill="#dbe7f0"/>
+<circle cx="106" cy="128" r="26" fill="#dbe7f0"/>
+<circle cx="196" cy="128" r="26" fill="#dbe7f0"/>
+<circle cx="106" cy="128" r="3" fill="#233849"/>
+<circle cx="196" cy="128" r="3" fill="#233849"/>
+<path d="M95 97A34 34 0 0 0 75 140" fill="none" marker-end="url(#a)"/>
+<line x1="118" y1="77" x2="118" y2="44" marker-end="url(#a)" />
+<line x1="151" y1="190" x2="151" y2="220"  />
+<rect x="143" y="216" width="248" height="15" fill="#dbe7f0"/>
+<path d="M253 250h38 m-33 0 -6 6m12 -6 -6 6m12 -6 -6 6m12 -6 -6 6m12 -6 -6 6m12 -6 -6 6" fill="none" />
+<path d="M265 249V225A7 7 0 0 1 279 225V249" fill="#dbe7f0" />
+<circle cx="272" cy="224" r="3" fill="#233849"/>
+<path d="M370 141h38 m-33 0 -6 6m12 -6 -6 6m12 -6 -6 6m12 -6 -6 6m12 -6 -6 6m12 -6 -6 6" fill="none" />
+<path d="M389 142L389 149.3L395 156.6L383 163.9L395 171.2L383 178.5L395 185.8L383 193.1L395 200.4L389 207.7L389 215" fill="none" />
+<line x1="151" y1="267" x2="272" y2="267" marker-end="url(#a)" marker-start="url(#a)"/><text x="211.5" y="260" text-anchor="middle" stroke="none" fill="#233849">ℓ</text>
+<line x1="272" y1="267" x2="389" y2="267" marker-end="url(#a)" marker-start="url(#a)"/><text x="330.5" y="260" text-anchor="middle" stroke="none" fill="#233849">ℓ</text>
+<text x="67" y="151" text-anchor="middle" stroke="none" fill="#233849">θ</text>
+<text x="116" y="37" text-anchor="middle" stroke="none" fill="#233849">x</text>
+<text x="173" y="54" text-anchor="middle" stroke="none" fill="#233849">k</text>
+<text x="153" y="110" text-anchor="middle" stroke="none" fill="#233849">m₁</text>
+<text x="107" y="119" text-anchor="middle" stroke="none" fill="#233849">Jᵣₒ</text>
+<text x="196" y="119" text-anchor="middle" stroke="none" fill="#233849">Jᵣₒ</text>
+<text x="99" y="148" text-anchor="middle" stroke="none" fill="#233849">r</text>
+<text x="203" y="148" text-anchor="middle" stroke="none" fill="#233849">r</text>
+<text x="255" y="225" text-anchor="middle" stroke="none" fill="#233849">O</text>
+<text x="342" y="227" text-anchor="middle" stroke="none" fill="#233849">m₂</text>
+<text x="410" y="182" text-anchor="middle" stroke="none" fill="#233849">k</text>
+<text x="290" y="73" text-anchor="middle" stroke="none" fill="#233849">Rack and gears system</text>
+<path d="M221 68Q202 80 177 99" fill="none" /></g></svg>

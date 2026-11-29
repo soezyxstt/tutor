@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 238" role="img">
+  <rect width="320" height="238" fill="#fafafa"/>
+  <g font-family="sans-serif" fill="#272727" font-size="15">
+    <path d="M78 72h118v118H78Z" fill="none" stroke="#444" stroke-width="2"/>
+    <path d="M139 63h65v65h-65Z" fill="#f7d3bd" fill-opacity=".65" stroke="#b24f43" stroke-width="2" stroke-dasharray="7 4"/>
+    <path d="M78 72h-40m40 118H38m9-118v118m31 2v28m118-28v28m-118-5h118" fill="none" stroke="#444"/>
+    <path d="m47 75-5 10h10zm0 112-5-10h10zm34 28 10-5v10zm112 0-10-5v10z"/>
+    <circle cx="78" cy="72" r="5"/><circle cx="196" cy="72" r="5"/><circle cx="196" cy="190" r="5"/>
+    <text x="40" y="58">m − 1, n</text><text x="149" y="102">m, n</text><text x="214" y="195">m, n − 1</text>
+    <text x="119" y="209">Δx</text><text x="16" y="131">Δy</text><text x="221" y="46">T∞, h</text>
+  </g>
+</svg>
