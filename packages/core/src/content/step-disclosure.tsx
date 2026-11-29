@@ -83,7 +83,7 @@ export function StepDisclosure({
   const safeIndex = Math.min(activeIndex, Math.max(0, steps.length - 1));
   const activeStep = steps[safeIndex];
 
-  if (!activeStep) return null;
+  if (!activeStep) return completion ? <section aria-label={heading ?? t('Pembahasan', 'Solution')}>{completion}</section> : null;
 
   const selectStep = (index: number) => {
     if (index < 0 || index >= steps.length || index === safeIndex) return;
