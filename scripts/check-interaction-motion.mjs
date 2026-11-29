@@ -6,12 +6,16 @@ import { chromium } from 'playwright';
 
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
 const servers = [];
-async function serve(slug) {
+async function serve(slug, handleAi) {
   const root = resolve('apps', slug, 'dist');
   await readFile(resolve(root, 'index.html'));
   const server = createServer(async (request, response) => {
     try {
       const path = new URL(request.url, 'http://localhost').pathname;
+      if (handleAi && request.method === 'POST' && path === '/api/ai') {
+        handleAi(request, response);
+        return;
+      }
       const file = resolve(root, path === '/' ? 'index.html' : '.' + path);
       assert(file.startsWith(root + sep));
       const body = await readFile(file);
@@ -75,10 +79,111 @@ async function fullscreen(page, frame, reduced, stateElement) {
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 }
 
+// Hold the mock response until the UI has painted its waiting state. Then
+// send only the first data-stream chunk so the responding state can be tested
+// separately. No model, gateway key, or timing guess is needed.
+let receiveMockAi;
+function nextMockAiResponse() {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      receiveMockAi = undefined;
+      reject(new Error('No request reached the mock Tutor AI endpoint'));
+    }, 12_000);
+    receiveMockAi = response => {
+      clearTimeout(timer);
+      receiveMockAi = undefined;
+      resolve(response);
+    };
+  });
+}
+
+async function inlineAi(page, alpd, reduced, mobile) {
+  await page.goto(alpd + '/?item=wf2102-uas-2025-no-1-tiga-metode-pdb-tunggal&lang=id');
+  const paragraph = page.locator('[data-reading-section="analysis"] .tutor-prose p')
+    .filter({ hasText: 'Faktor integrasi adalah' }).first();
+  await paragraph.scrollIntoViewIfNeeded();
+  await paragraph.evaluate(el => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    document.dispatchEvent(new Event('selectionchange'));
+  });
+  const toolbar = page.locator('[data-ai-selection-toolbar]');
+  await toolbar.waitFor();
+  if (mobile) {
+    await toolbar.locator('[data-ai-selection-preview] .katex').first().waitFor({ state: 'attached' });
+  }
+  const [response] = await Promise.all([
+    nextMockAiResponse(),
+    toolbar.getByRole('button', { name: 'Jelaskan per langkah' }).click(),
+  ]);
+  const quote = page.locator('[data-ai-quote]');
+  const thread = page.locator('[data-inline-ai]').filter({ has: quote });
+  const progress = thread.locator('[data-ai-response-progress]');
+  const annotation = quote.locator('annotation[encoding="application/x-tex"]').first();
+  await quote.locator('.katex').first().waitFor();
+  assert.match(await annotation.textContent(), /\\mu\(t\)/);
+  assert.equal(await quote.locator('.katex-error').count(), 0);
+  await progress.waitFor();
+  assert.equal(await progress.getAttribute('data-phase'), 'waiting');
+  assert.match(await progress.textContent(), /Menyusun jawaban/);
+  const skeleton = progress.locator('[data-slot="skeleton"]').first();
+  await skeleton.waitFor();
+  assert.equal(await skeleton.evaluate(el => getComputedStyle(el).animationName), reduced ? 'none' : 'pulse');
+  const spinner = progress.locator('svg');
+  assert.equal(await spinner.evaluate(el => getComputedStyle(el).animationName), reduced ? 'none' : 'spin');
+
+  response.writeHead(200, {
+    'Content-Type': 'text/plain; charset=utf-8',
+    'x-vercel-ai-data-stream': 'v1',
+    'Cache-Control': 'no-cache',
+  });
+  response.write('f:{"messageId":"mock-tutor-answer"}\n');
+  response.write('0:' + JSON.stringify('Jawaban contoh: faktor integrasi.') + '\n');
+  await thread.getByText('Jawaban contoh: faktor integrasi.', { exact: true }).waitFor();
+  await progress.and(page.locator('[data-phase="responding"]')).waitFor();
+  assert.equal(await progress.locator('[data-slot="skeleton"]').count(), 0);
+  const usage = { promptTokens: 1, completionTokens: 1 };
+  response.end('e:' + JSON.stringify({ finishReason: 'stop', usage, isContinued: false }) + '\n'
+    + 'd:' + JSON.stringify({ finishReason: 'stop', usage }) + '\n');
+  await progress.waitFor({ state: 'detached' });
+
+  // A failed request must also clear the waiting state and restore retry.
+  const composer = thread.getByRole('textbox', { name: 'Pertanyaan untuk Tutor AI' });
+  await composer.fill('Pertanyaan berikutnya');
+  const [failedResponse] = await Promise.all([
+    nextMockAiResponse(),
+    thread.getByRole('button', { name: 'Kirim pertanyaan' }).click(),
+  ]);
+  await progress.and(page.locator('[data-phase="waiting"]')).waitFor();
+  failedResponse.writeHead(503, { 'Content-Type': 'text/plain' }).end('Mock unavailable');
+  await progress.waitFor({ state: 'detached' });
+  await thread.getByRole('button', { name: 'Coba lagi' }).waitFor();
+
+  const [retryResponse] = await Promise.all([
+    nextMockAiResponse(),
+    thread.getByRole('button', { name: 'Coba lagi' }).click(),
+  ]);
+  await progress.and(page.locator('[data-phase="waiting"]')).waitFor();
+  await thread.getByRole('button', { name: 'Hentikan jawaban' }).click();
+  retryResponse.destroy();
+  await progress.waitFor({ state: 'detached' });
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+}
+
 let browser;
 try {
   const kindin = await serve('kindin');
   const demo = await serve('demo');
+  const alpd = await serve('alpd', (request, response) => {
+    request.resume();
+    request.once('end', () => {
+      if (receiveMockAi) receiveMockAi(response);
+      else response.writeHead(500).end('Unexpected test request');
+    });
+  });
   browser = await chromium.launch({
     executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE || undefined,
     args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
@@ -140,11 +245,15 @@ try {
         await toolCanvas.waitFor();
         await fullscreen(page, frame, reduced, toolCanvas);
       }
+      await inlineAi(page, alpd, reduced, viewport.width < 768);
       await page.close();
       console.log(`Shared UI browser smoke passed: ${viewport.width}px, ${reduced ? 'reduced motion' : 'full motion'}`);
     }
   }
 } finally {
   await browser?.close();
-  await Promise.all(servers.map(server => new Promise(done => server.close(done))));
+  await Promise.all(servers.map(server => new Promise(done => {
+    server.close(done);
+    server.closeAllConnections();
+  })));
 }
