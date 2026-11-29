@@ -91,6 +91,10 @@ export const course: CourseConfig = {
   subtitle: '12 bab, esai ujian 2023 sampai 2025, dan empat mock UP-1 hingga UAS.',
   domain: 'termo.tutor.adihnursyam.com', semester: 'Semester 3',
   sourceLanguage: 'id', analysisFormat: 'thermal-fluid', catalog: { status: 'published' },
+  curriculum: {
+    institution: 'ITB', year: 2024,
+    placements: [{ programCode: '131', programName: { id: 'Teknik Mesin', en: 'Mechanical Engineering' }, semester: 3, sourceUrl: 'https://six.itb.ac.id/pub/kur2024/131' }],
+  },
   modules, mockExams,
   translations: { en: {
     title: 'Engineering Thermodynamics', subtitle: '12 topics, exam essays from 2023 through 2025, and four mocks from UP-1 to the final exam.', semester: 'Semester 3',

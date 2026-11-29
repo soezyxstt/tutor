@@ -93,9 +93,14 @@ const modules = buildContent(0);
 export const course: CourseConfig = {
   slug: 'kindin', code: 'MS2105', sourceLanguage: 'id', analysisFormat: 'mechanics',
   title: 'Kinematika dan Dinamika', subtitle: 'Materi, latihan konsep, dan pembahasan MS2105 dari UTS dan UAS.',
-  semester: 'Semester 1', domain: 'kindin.tutor.adihnursyam.com', catalog: { status: 'published' }, modules,
+  semester: 'Semester 3', domain: 'kindin.tutor.adihnursyam.com', catalog: { status: 'published' },
+  curriculum: {
+    institution: 'ITB', year: 2024,
+    placements: [{ programCode: '131', programName: { id: 'Teknik Mesin', en: 'Mechanical Engineering' }, semester: 3, sourceUrl: 'https://six.itb.ac.id/pub/kur2024/131' }],
+  },
+  modules,
   translations: { en: {
-    title: 'Kinematics and Dynamics', subtitle: 'MS2105 lessons, concept practice, and worked exam problems.', semester: 'Semester 1',
+    title: 'Kinematics and Dynamics', subtitle: 'MS2105 lessons, concept practice, and worked exam problems.', semester: 'Semester 3',
     modules: Object.fromEntries(buildContent(1).map(module => [module.id, {
       title: module.title,
       items: Object.fromEntries(module.items.map(item => [item.id, item as unknown as LessonTranslation])),

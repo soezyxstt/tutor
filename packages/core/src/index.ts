@@ -1,5 +1,7 @@
 export type {
   CourseConfig,
+  CourseCurriculum,
+  CurriculumPlacement,
   CourseTranslation,
   LessonTranslation,
   TextTranslation,

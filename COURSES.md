@@ -11,6 +11,15 @@ Katalog pusat: `https://tutor.adihnursyam.com`, Worker `tutor-catalog`, workflow
 
 App `demo` merupakan referensi UI dan tidak muncul di katalog publik.
 
+Katalog memisahkan mata kuliah lewat filter mata kuliah, program studi, dan semester.
+Pemetaan berasal dari `course.curriculum` pada setiap app. Cocokkan kode mata kuliah
+dengan [kurikulum ITB 2024](https://six.itb.ac.id/pub/kur2024) sebelum publikasi.
+MS3103, MS3104, dan MS3105 berada pada **Teknik Mesin (131), semester 5** menurut
+[tabel prodi](https://six.itb.ac.id/pub/kur2024/131); MS2105, MS2103, dan WF2101 berada pada semester 3.
+WF2101 juga berada pada semester 3 [Teknik Dirgantara (136)](https://six.itb.ac.id/pub/kur2024/136) dan [Teknik Material (137)](https://six.itb.ac.id/pub/kur2024/137).
+Validasi dan build katalog
+menolak course terbit tanpa pemetaan yang lengkap. Lihat `docs/catalog-and-admin.md`.
+
 Semua mata kuliah memakai UI dan Tutor AI bersama dari `@tutor/core` dan `@tutor/ui`. Buat mata kuliah baru lewat `pnpm new-course` agar struktur pembahasan, preset pilihan teks, UI SDK, simulasi AI, dan prompt tutor ikut terpasang. Perbaikan pada paket bersama berlaku untuk semua app; workflow tiap mata kuliah membangun dan merilis ulang saat paket tersebut berubah.
 
 | Slug | Kode | Mata Kuliah | Domain | Worker Name | Workflow CI/CD | Status | Ringkasan Konten & Ujian |

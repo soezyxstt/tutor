@@ -27,10 +27,18 @@ test('a real generated course inherits the shared UI, agent tools, and central m
     await symlink(join(repositoryRoot, 'packages'), join(root, 'packages'), 'dir');
     const generated = spawnSync(process.execPath, [join(root, 'scripts/new-course.mjs'), '--slug', 'sample-course', '--name', 'Sample Course', '--code', 'SC1001'], { encoding: 'utf8' });
     assert.equal(generated.status, 0, generated.stderr);
+    assert.ok(generated.stdout.includes('https://six.itb.ac.id/pub/kur2024'), 'The generator points authors to the official classification source.');
+    assert.ok(generated.stdout.includes('course.curriculum'), 'The generator states the metadata requirement before publishing.');
     assert.deepEqual(checkCourseRuntime(app, root), []);
     const workflow = await readFile(join(root, '.github/workflows/deploy-sample-course.yml'), 'utf8');
     for (const requirement of ['packages/core/**', 'packages/ui/**', 'pnpm validate', 'pnpm test', 'CF_AIG_TOKEN']) assert.ok(workflow.includes(requirement), requirement);
     assert.deepEqual((await generateCatalog({ rootDir: root, outputPath: join(root, 'catalog.json') })).courses, [], 'The generated draft stays out of the public catalog.');
+    const courseFile = join(app, 'src/content/course.ts');
+    const draft = await readFile(courseFile, 'utf8');
+    assert.ok(!draft.includes('programCode:'), 'A generated draft never guesses a program or semester.');
+    await writeFile(courseFile, draft.replace("status: 'draft'", "status: 'published'"));
+    await assert.rejects(generateCatalog({ rootDir: root, outputPath: join(root, 'catalog.json') }), /require curriculum metadata/, 'Changing status alone cannot publish an unclassified generated course.');
+    await writeFile(courseFile, draft);
 
     // A course may alias imports and register its own lazy visual while keeping
     // the actual shared app. Public agent controls need no copied implementation.

@@ -50,11 +50,15 @@ export const course: CourseConfig = {
   analysisFormat: 'mechanics',
   sourceLanguage: 'id',
   catalog: { status: 'published' },
+  curriculum: {
+    institution: 'ITB', year: 2024,
+    placements: [{ programCode: '131', programName: { id: 'Teknik Mesin', en: 'Mechanical Engineering' }, semester: 5, sourceUrl: 'https://six.itb.ac.id/pub/kur2024/131' }],
+  },
   code: 'MS3104',
   title: 'Getaran Mekanik Dasar',
   subtitle: 'Materi, latihan konsep, dan pembahasan 25 soal dari 8 set ujian tahun 2023 sampai 2025.',
   domain: 'gmd.tutor.adihnursyam.com',
-  semester: 'Semester 1',
+  semester: 'Semester 5',
   modules,
   translations: { en: english },
 };

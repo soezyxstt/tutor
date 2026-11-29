@@ -8,6 +8,7 @@ import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkCourseRuntime } from './check-course-runtime.mjs';
 import { validateMockExamCourses } from './validate-mock-exams.mjs';
+import { validateCourseCurricula } from './validate-course-curriculum.mjs';
 
 const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const appsDir = join(rootDir, 'apps');
@@ -105,6 +106,7 @@ async function main() {
   }
 
   for (const issue of await validateMockExamCourses(rootDir)) error(issue.file, issue.message);
+  for (const issue of await validateCourseCurricula(rootDir)) error(issue.file, issue.message);
 
   console.log(
     `Validated ${checkedCount} course content file(s): ${errors} error(s), ${warnings} warning(s).`

@@ -36,6 +36,12 @@ export const course: CourseConfig = {
   subtitle: 'Materi, lab interaktif, latihan, dan pembahasan ujian Teknik Mesin ITB.',
   domain: 'mekmat.tutor.adihnursyam.com', semester: 'Semester 3',
   sourceLanguage: 'id', analysisFormat: 'mechanics', catalog: { status: 'published' },
+  curriculum: {
+    institution: 'ITB', year: 2024,
+    placements: [{ programCode: '131', programName: { id: 'Teknik Mesin', en: 'Mechanical Engineering' }, semester: 3, sourceUrl: 'https://six.itb.ac.id/pub/kur2024/131' },
+      { programCode: '136', programName: { id: 'Teknik Dirgantara', en: 'Aerospace Engineering' }, semester: 3, sourceUrl: 'https://six.itb.ac.id/pub/kur2024/136' },
+      { programCode: '137', programName: { id: 'Teknik Material', en: 'Materials Engineering' }, semester: 3, sourceUrl: 'https://six.itb.ac.id/pub/kur2024/137' }],
+  },
   modules: build(false),
   translations: { en: {
     title: 'Mechanics of Materials',
