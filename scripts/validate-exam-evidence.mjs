@@ -10,6 +10,17 @@ export function checkExamEvidence(course, appDir) {
   for (const item of course.modules.flatMap(module => module.items)) {
     if (item.kind !== 'problem') continue;
     const fail = message => issues.push(`${item.id}: ${message}`);
+    for (const step of item.steps) for (const cited of step.formulaSources ?? []) {
+      if (cited.sourceFormula === undefined) continue;
+      if (!nonempty(cited.sourceFormula) || /(?<!\\)\$/.test(cited.sourceFormula)) {
+        fail(`${step.id}: sourceFormula must contain raw TeX without unescaped dollar delimiters.`);
+      }
+      let citation;
+      try { citation = new URL(cited.url); } catch {}
+      if (citation?.protocol !== 'https:' || !nonempty(cited.label) || (cited.pages ?? []).some(page => !validPage(page))) {
+        fail(`${step.id}: an inline source formula must have a valid source reference.`);
+      }
+    }
     const source = item.sourceDetails;
     // Legacy excerpts remain readable as summaries until an audit opts in.
     if (source?.originalStatus === 'verified' || item.examFacsimiles?.length || item.examFigures?.length) {

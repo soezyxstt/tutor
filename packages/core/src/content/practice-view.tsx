@@ -125,7 +125,7 @@ export function PracticeView({
                 <Circle className="size-4" />
               )}
             </Button>
-            <Button
+            <Button data-tour-ai
               variant="ghost"
               size="sm"
               onClick={() =>

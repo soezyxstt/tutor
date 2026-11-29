@@ -8,6 +8,13 @@ const refs={
  impulse:['1uEPiTF6x8XZIZxZrjjKLBhHA0RvHbSwi','09c · Impulse and momentum',[2,3,4,5]],
  lagrange:['1iQO-_VIShh1DoQTcxXp00laKrib_7SQN','10 · Lagrangian dynamics',[11,12,21]],
 } as const;
+// Formula notation transcribed from the cited MS2105 lecture slides.
+const lectureFormula = {
+ force:{page:2,sourceFormulaLabel:'General Equations of Motion',sourceFormula:String.raw`\begin{aligned}\sum\mathbf{F}&=m\bar{\mathbf{a}}\\\sum M_G&=\bar I\alpha\end{aligned}`},
+ energy:{page:4,sourceFormulaLabel:'Kinetic Energy',sourceFormula:String.raw`\begin{gathered}T=\dfrac12mv^2\\T=\dfrac12I_O\omega^2\end{gathered}`},
+ impulse:{page:2,sourceFormulaLabel:'Momentum Linier- Definisi',sourceFormula:String.raw`\mathbf{G}=m\mathbf{v}`},
+ lagrange:{page:11,sourceFormulaLabel:'Lagrangian Mechanics: the Lagrangian',sourceFormula:String.raw`L=L\left(T,V\right)`},
+} as const;
 const exams:Record<number,string>={2024:'1cu2Eurw4EunHmQPvDipNVwi-ZRESiIYl',2025:'1XeGWyciR9bQTzezw1liSKfG2I5AtWj_3'};
 type Walk=[heading:Pair,explanation:Pair,equation?:string];
 interface Sheet { year:number;n:number; pages:number[]; method:keyof typeof refs; title:Pair;statement:Pair; given:string[]; asked:Pair; premise:Pair; walks:Walk[]; answer:Pair; takeaway:Pair; cue:Pair; distractor:Pair; why:Pair }
@@ -133,7 +140,8 @@ const excerpts:Record<number,string[]>={
 };
 function make(s:Sheet,en:boolean):ProblemItem {
  const i=en?1:0;const id='uts2-'+s.year+'-q'+s.n;const [refId,label,pp]=refs[s.method];
- const lecture:FormulaSource={label,url:url(refId),pages:[...pp]};
+ const {page,sourceFormula,sourceFormulaLabel}=lectureFormula[s.method];
+ const lecture:FormulaSource={label,url:url(refId),pages:[page,...pp.filter(p=>p!==page)],sourceFormula,sourceFormulaLabel};
  const paper:FormulaSource={label:'MS2105 · UTS 2 · '+s.year,url:url(exams[s.year]),pages:s.pages};
  const official = s.year!==2024?undefined:s.n===4?{label:'Solusi UTS2 No. 4',url:url('1t_yoh0cofQCG-7NY6T7C5zA7AOB8EFzZ'),pages:[1]}:{label:'Solusi UTS2 KinDin No 1, 2, 3',url:url('1p6Y_jFNQ2IwvYUX2iwMyHSnLWEoGBGF5'),pages:s.n===1?[1,2]:s.n===2?[3,4,5,6]:[7,8,9]};
  const steps:SolutionStep[]=s.walks.map(([title,explain,equation],k)=>({

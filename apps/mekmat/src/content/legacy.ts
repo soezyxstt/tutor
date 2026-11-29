@@ -8,9 +8,9 @@ function items(en:boolean): ProblemItem[] {
  const make=(i:number,title:string,quote:string,statement:string,steps:ProblemItem['steps'],finalAnswer:string,takeaway:string):ProblemItem=>{
   const id=ids[i]!, term=i===2?'UTS 2':'UTS 1',number=i===0?2:3;
   const sources = [
-   { label: 'Statis Tak Tentu Aksial', url: 'https://drive.google.com/file/d/1RL1nVlVlFiLMVvVfe8dBi06eA7_vVQSR/view', pages: [3, 4, 5] },
-   { label: 'Statis Tak Tentu Torsi', url: 'https://drive.google.com/file/d/1lii6IXvrhpg5dnWb8iJ3fMsR3gr2zhdX/view', pages: [2, 3] },
-   { label: 'Beban Kombinasi & Analisis Tegangan', url: 'https://drive.google.com/file/d/1bYxlV9tAjWForUrb2dhvTdCPhz9VmI7T/view', pages: [33, 36, 37, 41] },
+   { label: 'Statis Tak Tentu Aksial', url: 'https://drive.google.com/file/d/1RL1nVlVlFiLMVvVfe8dBi06eA7_vVQSR/view', pages: [3, 4, 5], sourceFormulaLabel: 'Cara Persamaan Kompatibilitas', sourceFormula: String.raw`\begin{gathered}\delta_{A/B}=0\\\dfrac{F_A L_{AC}}{AE}-\dfrac{F_B L_{CB}}{AE}=0\end{gathered}` },
+   { label: 'Statis Tak Tentu Torsi', url: 'https://drive.google.com/file/d/1lii6IXvrhpg5dnWb8iJ3fMsR3gr2zhdX/view', pages: [3, 2], sourceFormulaLabel: 'Struktur statis tak tentu beban torsi', sourceFormula: String.raw`\begin{gathered}T-T_A-T_B=0\\\phi_{A/B}=0\end{gathered}` },
+   { label: 'Beban Kombinasi & Analisis Tegangan', url: 'https://drive.google.com/file/d/1bYxlV9tAjWForUrb2dhvTdCPhz9VmI7T/view', pages: [36, 33, 37, 41], sourceFormulaLabel: 'Persamaan lingkaran Mohr', sourceFormula: String.raw`\left[\sigma_{x'}-\dfrac{\sigma_x+\sigma_y}{2}\right]^2+\tau_{x'y'}^2=\left(\dfrac{\sigma_x-\sigma_y}{2}\right)^2+\tau_{xy}^2` },
   ];
   return {id,slug:id,kind:'problem',title,source:'MS2110 · '+term+' 2023 · No. '+number,exam:{term,year:2023,number},
    sourceDetails:{file:'MS2110 Mekanika Kekuatan Material · '+term+' 2023',url:'https://drive.google.com/file/d/'+(i===2?'15UyY27ZJjRp2fe9dRPI2tNc94jzM59NF':'1qGp5WXeopuYdNLNw9HvMj3SO8BYUP5kj')+'/view',pages:[i===2?2:1],original:quote,originalLanguage:'id'},

@@ -284,58 +284,60 @@ export function StepDisclosure({
       </div>
 
       {introduction}
-      {!showAll && <>
-        <div ref={toolbarStart} aria-hidden="true" className="tutor-step-start" />
-        <nav ref={toolbar} aria-label={t('Navigasi langkah', 'Step navigation')} className="tutor-step-dock">
-          <AgentButton size="sm" variant="ghost" className="min-h-11 justify-self-start px-2"
-            aria-controls={`${itemKey}:active-step`} aria-disabled={safeIndex === 0}
-            onClick={() => selectStep(safeIndex - 1)}>
-            <ChevronLeft aria-hidden="true" className="size-4" />{t('Sebelumnya', 'Previous')}
-          </AgentButton>
-          <Select value={String(safeIndex)} onValueChange={(value) => selectStep(Number(value))}>
-            <SelectTrigger className="h-11 justify-self-center px-1 text-xs tabular-nums"
-              aria-label={t(`Pilih langkah, ${safeIndex + 1} dari ${steps.length}`, `Choose a step, ${safeIndex + 1} of ${steps.length}`)}>
-              <span>{t('Langkah', 'Step')} {safeIndex + 1}/{steps.length}</span>
-            </SelectTrigger>
-            <SelectContent className="max-w-[min(88vw,28rem)]">
-              {steps.map((step, index) => <SelectItem key={step.id} value={String(index)}>{index + 1}. {displayStepTitle(step.title, index)}</SelectItem>)}
-            </SelectContent>
-          </Select>
-          <AgentButton size="sm" variant="ghost" className="min-h-11 justify-self-end px-2 text-primary"
-            aria-controls={`${itemKey}:active-step`} aria-disabled={safeIndex === steps.length - 1}
-            onClick={() => selectStep(safeIndex + 1)}>
-            {t('Lanjut', 'Next')}<ChevronRight aria-hidden="true" className="size-4" />
-          </AgentButton>
-          <span aria-hidden="true" className="tutor-step-meter"><span style={{ width: `${100 * (safeIndex + 1) / steps.length}%` }} /></span>
-        </nav>
-      </>}
-      <span className="sr-only" role="status" aria-atomic="true">
-        {showAll ? t('Semua langkah ditampilkan', 'Showing all steps') : `${t('Langkah', 'Step')} ${safeIndex + 1} / ${steps.length}: ${displayStepTitle(activeStep.title, safeIndex)}`}
-      </span>
+      <div className={cn("min-w-0 space-y-4", !showAll && "tutor-step-track")}>
+        {!showAll && <>
+          <div ref={toolbarStart} aria-hidden="true" className="tutor-step-start" />
+          <nav ref={toolbar} aria-label={t('Navigasi langkah', 'Step navigation')} className="tutor-step-dock">
+            <AgentButton size="sm" variant="ghost" className="min-h-11 justify-self-start px-2"
+              aria-controls={`${itemKey}:active-step`} aria-disabled={safeIndex === 0}
+              onClick={() => selectStep(safeIndex - 1)}>
+              <ChevronLeft aria-hidden="true" className="size-4" />{t('Sebelumnya', 'Previous')}
+            </AgentButton>
+            <Select value={String(safeIndex)} onValueChange={(value) => selectStep(Number(value))}>
+              <SelectTrigger className="h-11 justify-self-center px-1 text-xs tabular-nums"
+                aria-label={t(`Pilih langkah, ${safeIndex + 1} dari ${steps.length}`, `Choose a step, ${safeIndex + 1} of ${steps.length}`)}>
+                <span>{t('Langkah', 'Step')} {safeIndex + 1}/{steps.length}</span>
+              </SelectTrigger>
+              <SelectContent className="max-w-[min(88vw,28rem)]">
+                {steps.map((step, index) => <SelectItem key={step.id} value={String(index)}>{index + 1}. {displayStepTitle(step.title, index)}</SelectItem>)}
+              </SelectContent>
+            </Select>
+            <AgentButton size="sm" variant="ghost" className="min-h-11 justify-self-end px-2 text-primary"
+              aria-controls={`${itemKey}:active-step`} aria-disabled={safeIndex === steps.length - 1}
+              onClick={() => selectStep(safeIndex + 1)}>
+              {t('Lanjut', 'Next')}<ChevronRight aria-hidden="true" className="size-4" />
+            </AgentButton>
+            <span aria-hidden="true" className="tutor-step-meter"><span style={{ width: `${100 * (safeIndex + 1) / steps.length}%` }} /></span>
+          </nav>
+        </>}
+        <span className="sr-only" role="status" aria-atomic="true">
+          {showAll ? t('Semua langkah ditampilkan', 'Showing all steps') : `${t('Langkah', 'Step')} ${safeIndex + 1} / ${steps.length}: ${displayStepTitle(activeStep.title, safeIndex)}`}
+        </span>
 
-      {/* Keep threads mounted when the tutor or the learner changes the visible step. */}
-      <div id={`${itemKey}:active-step`} className="min-w-0">
-        {steps.map((step, index) => {
-          const stepAnchor = `${itemKey}:step:${step.id}`;
-          const bodyVisible = showAll || index === safeIndex;
-          return <div key={`${itemKey}:${step.id}`} className="min-w-0">
-            <CollapsibleMotion open={bodyVisible}>
-              <div data-tutor-transition className={cn(showAll && index > 0 && 'mt-5 border-t border-border/80 pt-5')}>
-                {renderStepBody(step, index)}
-                {bodyVisible && index === steps.length - 1 && completion}
-              </div>
-            </CollapsibleMotion>
-            <InlineAiThread
-              anchorId={stepAnchor}
-              anchorLabel={`${t('Langkah', 'Step')} ${index + 1} · ${displayStepTitle(step.title, index)}`}
-              courseSlug={courseSlug} courseTitle={courseTitle} itemKey={itemKey} itemTitle={problemTitle}
-              contextText={[problemContext, step.title, step.content, step.rationale?.whyThisMethod, step.rationale?.commonPitfall,
-                ...(step.formulaSources ?? []).map(source => `${source.label}; ${t('halaman', 'pages')} ${(source.pages ?? []).join(', ')}; ${source.url}; ${source.note ?? ''}`),
-              ].filter(Boolean).join('\n\n')}
-              simulation={step.simulation ?? simulation} stepCount={steps.length} analysisFormat={analysisFormat} theoryOnly={theoryOnly}
-            />
-          </div>;
-        })}
+        {/* Keep threads mounted when the tutor or the learner changes the visible step. */}
+        <div id={`${itemKey}:active-step`} className="min-w-0">
+          {steps.map((step, index) => {
+            const stepAnchor = `${itemKey}:step:${step.id}`;
+            const bodyVisible = showAll || index === safeIndex;
+            return <div key={`${itemKey}:${step.id}`} className="min-w-0">
+              <CollapsibleMotion open={bodyVisible}>
+                <div data-tutor-transition className={cn(showAll && index > 0 && 'mt-5 border-t border-border/80 pt-5')}>
+                  {renderStepBody(step, index)}
+                  {bodyVisible && index === steps.length - 1 && completion}
+                </div>
+              </CollapsibleMotion>
+              <InlineAiThread
+                anchorId={stepAnchor}
+                anchorLabel={`${t('Langkah', 'Step')} ${index + 1} · ${displayStepTitle(step.title, index)}`}
+                courseSlug={courseSlug} courseTitle={courseTitle} itemKey={itemKey} itemTitle={problemTitle}
+                contextText={[problemContext, step.title, step.content, step.rationale?.whyThisMethod, step.rationale?.commonPitfall,
+                  ...(step.formulaSources ?? []).map(source => `${source.label}; ${t('halaman', 'pages')} ${(source.pages ?? []).join(', ')}; ${source.url}; ${source.note ?? ''}`),
+                ].filter(Boolean).join('\n\n')}
+                simulation={step.simulation ?? simulation} stepCount={steps.length} analysisFormat={analysisFormat} theoryOnly={theoryOnly}
+              />
+            </div>;
+          })}
+        </div>
       </div>
 
     </section>

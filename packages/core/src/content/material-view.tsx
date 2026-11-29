@@ -109,7 +109,7 @@ export function MaterialView({
               )}
             </Button>
 
-            <Button
+            <Button data-tour-ai
               variant="ghost"
               size="sm"
               onClick={() =>

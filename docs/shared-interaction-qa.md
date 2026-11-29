@@ -32,3 +32,5 @@ Workflow **Check Tutor** menjalankan smoke Chromium pada hasil build. Fixture Ki
 - Periksa materi yang memiliki dan tidak memiliki simulasi: setiap tautan daftar bagian harus menuju konten yang benar-benar ada. Judul besar, garis pemisah, dan penanda pendek memberi hierarki yang sama di materi, latihan, dan pembahasan, tanpa menambah kartu bertumpuk.
 
 Pada pembahasan bertahap, jawaban akhir dan catatan pemeriksaan hanya muncul di akhir langkah terakhir. Uji langkah awal/tengah tanpa spoiler, langkah terakhir dengan hasil, serta kembali ke langkah sebelumnya. Mode sengaja menampilkan semua langkah meletakkan hasil setelah langkah terakhir.
+
+Standar penerimaan tur dan perilaku sumber ada di [Pengalaman belajar bersama Tutor](course-learning-experience.md). Periksa preview dengan penyimpanan kosong dan buka ulang setelah dilewati. Pastikan grafik contoh tidak meminta layanan AI, draf berpindah tanpa dikirim, dan area baca boleh digunakan jika undangan tidak dipilih.

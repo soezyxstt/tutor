@@ -113,6 +113,8 @@ Sebelum menyatakan pembahasan teknik selesai, audit urutan bagian, kecocokan gam
 
 ## 4. Aturan Desain & Invarian UI (Jangan Dilanggar)
 
+Ikuti [standar pengalaman belajar](docs/course-learning-experience.md) untuk naskah asli dan gambar, hasil di langkah terakhir, rumus sumber yang tampil di tempat, dan tur pertama semua mata kuliah. Terapkan serta uji fitur tersebut melalui komponen bersama, bukan salinan per paket.
+
 ### Bahasa dan publikasi
 
 - Gunakan `sourceLanguage` dan `translations` pada `CourseConfig`. Semua teks UI bersama memakai `useLanguage()` dari `@tutor/core`; jangan menambah teks antarmuka satu bahasa saja.

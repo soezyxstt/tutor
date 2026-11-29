@@ -197,7 +197,7 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
               onClick={() => toggleComplete(itemKey)}>
               {isCompleted ? <CheckCircle2 className="size-4" /> : <Circle className="size-4" />}
             </Button>
-            <Button variant="ghost" size="sm" className="min-h-9" onClick={() => openInlineAi(statementAnchor, {
+            <Button data-tour-ai variant="ghost" size="sm" className="min-h-9" onClick={() => openInlineAi(statementAnchor, {
               draftPrompt: t(`Bantu saya memahami soal "${problem.title}" beserta simbol persamaannya.`, `Help me understand "${problem.title}" and the symbols in its equations.`),
             })}>
               <BotMessageSquare className="size-3.5 text-primary" /><span>{t('Tanya AI', 'Ask AI')}</span>

@@ -592,6 +592,9 @@
 .tutor-reading-flow { --tutor-step-top: 5.375rem; }
 @media (min-width: 40rem) { .tutor-reading-flow { --tutor-step-top: 5.625rem; } }
 .tutor-reading-nav { height: 2.625rem; }
+/* Reserve the scroll range needed to align the dock even when the selected
+   step ends near the bottom of the page. This is page space, not a nested scroller. */
+.tutor-step-track { min-block-size: calc(100svh - var(--tutor-step-top, 3rem)); }
 .tutor-step-start { height: 0; margin-block: 0; scroll-margin-top: var(--tutor-step-top); }
 .tutor-step-dock {
   position: sticky;

@@ -47,12 +47,14 @@ export function InlineAiThread({
   const thread = useTutorStore((s) => s.inlineThreads[anchorId]);
   const closeInlineAi = useTutorStore((s) => s.closeInlineAi);
   const clearInlineDraft = useTutorStore((s) => s.clearInlineDraft);
+  const clearInlineInput = useTutorStore((s) => s.clearInlineInput);
   const revealStep = useTutorStore((s) => s.revealStep);
   const isOpen = !!thread?.open;
   const quotedText = thread?.quotedText;
   const storedParams = useTutorStore((state) => simulation ? state.simParams[`${courseSlug}:${simulation.id}`] : undefined);
   const simulationContextState = useSimulationContextState(simulation ? `${courseSlug}:${simulation.id}` : undefined);
   const draftPrompt = thread?.draftPrompt;
+  const initialInput = thread?.initialInput;
   const [inputValue, setInputValue] = React.useState('');
   const [failed, setFailed] = React.useState(false);
   const turn = React.useRef(new AbortController());
@@ -152,6 +154,12 @@ export function InlineAiThread({
       void sendPrompt(draftPrompt);
     }
   }, [anchorId, clearInlineDraft, draftPrompt, isOpen, isBusy, sendPrompt]);
+
+  React.useEffect(() => {
+    if (!isOpen || !initialInput) return;
+    setInputValue(current => current.trim() ? current : initialInput);
+    clearInlineInput(anchorId);
+  }, [anchorId, clearInlineInput, initialInput, isOpen]);
 
   const quickPrompts = [
     t('Jelaskan arti simbol pada persamaannya', 'Explain the symbols in the equation'),

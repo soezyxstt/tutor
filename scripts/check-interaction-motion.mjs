@@ -1,3 +1,4 @@
+import { checkCourseTour } from './course-tour-browser.mjs';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -280,6 +281,8 @@ try {
       console.log(`Shared UI browser smoke passed: ${viewport.width}px, ${reduced ? 'reduced motion' : 'full motion'}`);
     }
   }
+  await checkCourseTour(browser, kindin, { width: 390, height: 844, reducedMotion: 'reduce' });
+  await checkCourseTour(browser, kindin, { width: 1280, height: 900, reducedMotion: 'no-preference' });
 } finally {
   await browser?.close();
   await Promise.all(servers.map(server => new Promise(done => {

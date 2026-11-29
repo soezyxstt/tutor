@@ -15,6 +15,7 @@ import { useTutorStore, type ReadingFontSize } from '../store/tutor-store';
 import { TutorSidebarContent } from './tutor-sidebar';
 import { TutorTopbar } from './tutor-topbar';
 import { QuickSearchDialog } from './quick-search-dialog';
+import { CourseTour } from './course-tour';
 import { SelectionAiPopover } from '../ai/selection-ai-popover';
 
 const fontSizeScale: Record<ReadingFontSize, string> = {
@@ -65,10 +66,28 @@ export function TutorShell({
 
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [searchOpen, setSearchOpen] = React.useState(false);
+  const [tourRequest, startTour] = React.useReducer((n: number) => n + 1, 0);
   const mainRef = React.useRef<HTMLElement | null>(null);
 
   const primaryAnchorId =
     activeView === 'lesson' ? getPrimaryAnchorId(course.slug, activeItem) : null;
+  const tourEnabled = activeView === 'lesson' && !!activeItem && course.slug !== 'demo' && course.slug !== 'starter';
+
+  const openTourComposer = (anchorId: string, text: string) => {
+    useTutorStore.getState().openInlineAi(anchorId, { initialInput: text });
+    // The real, scoped lesson composer may be mounting its disclosure.
+    let frames = 0;
+    const focusComposer = () => {
+      const section = [...(mainRef.current?.querySelectorAll<HTMLElement>('[data-inline-ai]') ?? [])]
+        .find(node => node.dataset.inlineAi === anchorId);
+      const input = section?.querySelector<HTMLTextAreaElement>('textarea');
+      if (input) {
+        input.scrollIntoView({ block: 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+        input.focus({ preventScroll: true });
+      } else if (frames++ < 30) requestAnimationFrame(focusComposer);
+    };
+    requestAnimationFrame(focusComposer);
+  };
 
   React.useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -158,6 +177,7 @@ export function TutorShell({
           sectionLabel={sectionLabel}
           onOpenMobileMenu={() => setMobileOpen(true)}
           onOpenSearch={activeView === 'mock' ? undefined : () => setSearchOpen(true)}
+          onOpenTour={tourEnabled ? startTour : undefined}
         />
 
         <main
@@ -220,6 +240,8 @@ export function TutorShell({
         containerRef={mainRef}
         fallbackAnchorId={primaryAnchorId}
       />}
+
+      <CourseTour enabled={tourEnabled} anchorId={primaryAnchorId} mainRef={mainRef} onAsk={openTourComposer} request={tourRequest} />
 
       {/* Quick Search Dialog (Ctrl+K) */}
       {activeView !== 'mock' && <QuickSearchDialog

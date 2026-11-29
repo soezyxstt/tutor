@@ -70,6 +70,10 @@ export interface FormulaSource {
   pages?: number[];
   /** State whether this is a quoted formula, a derivation, or source data. */
   note?: string;
+  /** Verbatim source equation, raw TeX without delimiters. Keep source notation. */
+  sourceFormula?: string;
+  /** Equation number or a short source label, when verified. */
+  sourceFormulaLabel?: string;
 }
 
 export interface MaterialDerivation {
@@ -294,7 +298,7 @@ export interface CourseModule {
 }
 
 /** Translation overlays only replace display text; stable IDs, answer keys and physics stay in the source. */
-type TranslationInvariant = 'id' | 'key' | 'slug' | 'kind' | 'type' | 'mode' | 'code' | 'domain' | 'difficulty' | 'correctOptionId' | 'misconceptionTag' | 'latex' | 'unit' | 'data' | 'sourceDetails' | 'examFacsimiles' | 'examFigures' | 'relatedProblemId' | 'solutionId' | 'analysisFormat' | 'theoryOnly' | 'url' | 'playback' | 'defaultPlaying';
+type TranslationInvariant = 'id' | 'key' | 'slug' | 'kind' | 'type' | 'mode' | 'code' | 'domain' | 'difficulty' | 'correctOptionId' | 'misconceptionTag' | 'latex' | 'unit' | 'data' | 'sourceDetails' | 'examFacsimiles' | 'examFigures' | 'relatedProblemId' | 'solutionId' | 'analysisFormat' | 'theoryOnly' | 'url' | 'playback' | 'defaultPlaying' | 'sourceFormula' | 'sourceFormulaLabel';
 export type TextTranslation<T> = T extends string ? string
   : T extends readonly (infer E)[] ? E extends string ? string[]
     : Array<TextTranslation<E> & (E extends { id: string } ? { id: string } : E extends { key: string } ? { key: string } : unknown)>
