@@ -8,10 +8,11 @@ Mulai dari komponen bersama di `@tutor/ui` dan `@tutor/core`, bukan dari UI satu
 pnpm exec playwright install --only-shell chromium
 pnpm --filter @tutor/app-kindin build
 pnpm --filter @tutor/app-demo build
+pnpm --filter @tutor/app-alpd build
 pnpm test:motion
 ```
 
-Workflow **Check Tutor** menjalankan smoke Chromium pada hasil build. Fixture KinDin mewakili langkah, rujukan rumus, dan simulasi yang ditulis pengajar. Halaman `?view=components&lang=en` di demo memakai komponen yang sama untuk dialog, accordion, dan visual hasil Tutor AI tanpa membutuhkan akses ke model. Jika menambah primitif, tambahkan fixture atau perluas uji; jangan bergantung pada screenshot diam atau sekadar keberadaan kelas CSS.
+Workflow **Check Tutor** menjalankan smoke Chromium pada hasil build. Fixture KinDin mewakili langkah, rujukan rumus, dan simulasi yang ditulis pengajar. Halaman `?view=components&lang=en` di demo memakai komponen yang sama untuk dialog, accordion, dan visual hasil Tutor AI tanpa membutuhkan akses ke model. Fixture ALPD memilih teks yang berisi rumus, membuka Tutor AI, menahan respons tiruan sebelum potongan pertama, lalu memeriksa aliran jawaban, kegagalan, coba lagi, dan pembatalan. Jika menambah primitif, tambahkan fixture atau perluas uji; jangan bergantung pada screenshot diam atau sekadar keberadaan kelas CSS.
 
 ### Mock-up: mode belajar dan ujian
 
@@ -35,3 +36,5 @@ Secara default skrip menyajikan `apps/heat-transfer/dist` pada port lokal. `PLAY
 - Buka visual di layar penuh. Ubah parameter, posisi waktu atau kamera, lalu keluar. Pastikan renderer tidak dipasang ulang, kontrol tetap dapat dijangkau, dan tidak ada scroll mendatar pada halaman.
 - Periksa label dan vektor pada posisi awal serta posisi ekstrem. Pastikan simbol persamaan, indeks, vektor, dan satuan dirender sebagai matematika dan tidak bertabrakan dengan panah atau gambar. Untuk persamaan yang terlalu panjang, pecah di batas operator; gunakan scroll lokal hanya untuk rumus yang tidak bisa dipisah.
 - Sertakan ukuran viewport dan fitur yang betul-betul diuji ketika melaporkan hasil. Sebutkan batas uji (misalnya fallback 2D jika WebGL tidak tersedia).
+
+- Pada kutipan Tutor AI dan pratinjau pilihan teks, gunakan `MathMarkdown` agar LaTeX hasil pemilihan tetap tampil sebagai rumus. Uji teks biasa, rumus sebaris, dan rumus blok. Selama AI menunggu jawaban pertama, tampilkan status yang jelas dan animasi lokal pada indikator; jangan redupkan bacaan atau kutipan yang sudah tampil. Ganti status saat jawaban mulai terlihat, hapus saat selesai, batal, atau gagal, dan hormati reduced motion. Semua label status tersedia dalam bahasa Indonesia dan Inggris.

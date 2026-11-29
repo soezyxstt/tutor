@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { useChat } from '@ai-sdk/react';
-import { ArrowUp, BotMessageSquare, RotateCcw, Square, X } from 'lucide-react';
-import { Button, CollapsibleMotion, Textarea, cn } from '@tutor/ui';
+import { ArrowUp, BotMessageSquare, LoaderCircle, RotateCcw, Square, X } from 'lucide-react';
+import { Button, CollapsibleMotion, Skeleton, Textarea, cn } from '@tutor/ui';
 import type { EngineeringFormat, SimulationSpec } from '../types/course';
 import { useTutorStore } from '../store/tutor-store';
 import { MathMarkdown } from '../content/math-markdown';
@@ -109,6 +109,17 @@ export function InlineAiThread({
   // Throttle presentation only. Throttling useChat's message updates can leave
   // its automatic next request with an incomplete set of tool results.
   const displayMessages = useStreamDisplay(messages, status === 'streaming');
+  // Use the displayed messages so the waiting state remains visible until an
+  // actual answer (or a visible teaching tool) is painted, not just when the
+  // server opens a stream or emits a hidden UI SDK tool call.
+  const lastMessage = displayMessages.at(-1);
+  const hasVisibleResponse = lastMessage?.role === 'assistant' && (lastMessage.parts?.length
+    ? lastMessage.parts.some((part) => {
+      if (part.type === 'text') return !!part.text.trim();
+      return part.type === 'tool-invocation' && part.toolInvocation.state !== 'partial-call'
+        && !isTutorAgentTool(part.toolInvocation.toolName);
+    })
+    : !!lastMessage.content.trim());
   const messageViews = React.useMemo(() => displayMessages.map((message) => (
     <div key={message.id} className="space-y-1">
       <div className="text-[11px] font-semibold text-muted-foreground">{message.role === 'user' ? t('Anda', 'You') : t('Tutor AI', 'AI tutor')}</div>
@@ -170,18 +181,34 @@ export function InlineAiThread({
           </div>
         </div>
         {quotedText && (
-          <blockquote className="mb-3 border-l-2 border-border pl-2.5 text-xs italic text-muted-foreground">&ldquo;{quotedText}&rdquo;</blockquote>
+          <blockquote data-ai-quote className="mb-3 min-w-0 border-l-2 border-border pl-2.5 text-muted-foreground">
+            <MathMarkdown content={quotedText} className="text-xs italic" />
+          </blockquote>
         )}
-        {displayMessages.length === 0 ? (
+        {displayMessages.length === 0 ? (!isBusy && (
           <div className="mb-3 flex flex-wrap gap-x-4 gap-y-1">
             {quickPrompts.map((prompt) => (
               <button key={prompt} type="button" onClick={() => void sendPrompt(prompt)} className="cursor-pointer py-0.5 text-left text-xs text-primary transition-colors hover:underline">{prompt}</button>
             ))}
           </div>
-        ) : (
+        )) : (
           <div className="mb-3 space-y-4" aria-live="polite">
             {messageViews}
-            {isBusy && <div role="status" className="text-xs text-muted-foreground">{t('Menyusun penjelasan…', 'Preparing an explanation…')}</div>}
+          </div>
+        )}
+        {isBusy && (
+          <div data-agent-hidden data-ai-response-progress data-phase={hasVisibleResponse ? 'responding' : 'waiting'}
+            role="status" aria-live="polite" className="mb-3 space-y-2 border-l-2 border-primary/50 bg-primary/5 px-3 py-2 text-primary">
+            <div className="flex items-center gap-2 text-xs font-medium">
+              <LoaderCircle aria-hidden="true" className="size-4 shrink-0 motion-safe:animate-spin" />
+              <span>{hasVisibleResponse ? t('Menjawab…', 'Responding…') : t('Menyusun jawaban…', 'Preparing an answer…')}</span>
+            </div>
+            {!hasVisibleResponse && (
+              <div aria-hidden="true" className="space-y-2 pb-1">
+                <Skeleton className="h-2 w-11/12 bg-primary/15 motion-reduce:animate-none" />
+                <Skeleton className="h-2 w-3/5 bg-primary/15 motion-reduce:animate-none" />
+              </div>
+            )}
           </div>
         )}
         {failed && (
