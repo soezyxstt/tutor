@@ -61,16 +61,35 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
   React.useEffect(() => {
     setActiveSection('question');
     const article = articleRef.current;
-    if (!article || typeof IntersectionObserver === 'undefined') return;
-    const observer = new IntersectionObserver((entries) => {
-      const current = entries.filter((entry) => entry.isIntersecting)
-        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-      const section = current?.target.getAttribute('data-reading-section');
-      if (section) setActiveSection(section);
-    }, { rootMargin: '-100px 0px -55% 0px', threshold: 0 });
-    article.querySelectorAll('[data-reading-section]').forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
-  }, [itemKey, analysisFormat, separateExamQuestion]);
+    if (!article) return;
+    const view = article.ownerDocument.defaultView;
+    if (!view) return;
+    const nodes = [...article.querySelectorAll<HTMLElement>('[data-reading-section]')];
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      // A section stays current while the reading position is inside it,
+      // rather than depending on which observer entry happened to change.
+      const line = Math.max(128, Math.min(192, view.innerHeight * 0.22));
+      let current = 'question';
+      for (const node of nodes) {
+        if (node.getBoundingClientRect().top > line) break;
+        current = node.dataset.readingSection ?? current;
+      }
+      setActiveSection(current);
+    };
+    const schedule = () => {
+      if (!frame) frame = view.requestAnimationFrame(update);
+    };
+    update();
+    view.addEventListener('scroll', schedule, { passive: true, capture: true });
+    view.addEventListener('resize', schedule, { passive: true });
+    return () => {
+      view.removeEventListener('scroll', schedule, true);
+      view.removeEventListener('resize', schedule);
+      if (frame) view.cancelAnimationFrame(frame);
+    };
+  }, [itemKey, analysisFormat, separateExamQuestion, hasSetup]);
 
   const isCompleted = useTutorStore((s) => !!s.completedIds[itemKey]);
   const isBookmarked = useTutorStore((s) => !!s.bookmarkedIds[itemKey]);
