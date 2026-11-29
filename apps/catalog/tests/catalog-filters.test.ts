@@ -3,10 +3,13 @@ import assert from 'node:assert/strict';
 import {
   CATALOG_FILTERS_STORAGE_KEY,
   DEFAULT_CATALOG_FILTERS,
+  catalogFilterParams,
   filterCatalogCourses,
   getCatalogOptions,
+  hasCatalogUrlFilters,
   normalizeCatalogFilters,
   readCatalogFilters,
+  readCatalogUrlFilters,
   writeCatalogFilters,
 } from '../src/catalog-filters';
 import type { CatalogCourse, CatalogFilters } from '../src/catalog-types';
@@ -147,4 +150,27 @@ test('empty catalogs and reset clear all stale selections safely', () => {
   let stored = '';
   writeCatalogFilters({ ...DEFAULT_CATALOG_FILTERS }, { setItem: (_key, value) => { stored = value; } });
   assert.deepEqual(readCatalogFilters(courses, { getItem: () => stored }), initial);
+});
+
+test('explicit shared filter links override saved choices as one self-contained selection', () => {
+  const saved: CatalogFilters = { program: '137', semester: '4', course: 'MT2205', content: 'problems', search: 'Statistika' };
+  assert.deepEqual(readCatalogUrlFilters('?lang=en', courses, saved), saved);
+  const linked = readCatalogUrlFilters('?lang=en&course=MS3103', courses, saved);
+  assert.deepEqual(linked, { ...initial, course: 'MS3103' });
+  assert.deepEqual(filterCatalogCourses(courses, linked, 'en').map((entry) => entry.code), ['MS3103']);
+  assert.equal(hasCatalogUrlFilters('?lang=id'), false);
+  assert.equal(hasCatalogUrlFilters('?course='), true);
+  assert.deepEqual(readCatalogUrlFilters('?program=131&semester=5&course=MS3103&content=mockExams', courses, saved), { ...selected, search: '' });
+});
+
+test('URL reset, empty values, repeated values and unavailable choices never restore a hidden saved filter', () => {
+  for (const search of ['?course=all', '?course=', '?course=REMOVED', '?course=MS3103&course=MT2205', '?program=%E0%A4%A', '?semester=999', '?content=unknown']) {
+    assert.deepEqual(readCatalogUrlFilters(search, courses, selected), initial, search);
+  }
+  assert.deepEqual(readCatalogUrlFilters('?program=131&semester=4&course=MT2205', courses, selected), { ...initial, program: '131' });
+  assert.deepEqual(readCatalogUrlFilters('?course=MS3103', [shared], selected), initial);
+  assert.deepEqual(catalogFilterParams(initial), { program: null, semester: null, course: 'all', content: null });
+  const params = catalogFilterParams(selected);
+  assert.deepEqual(params, { program: '131', semester: '5', course: 'MS3103', content: 'mockExams' });
+  assert.equal('search' in params, false, 'Free-text form input stays out of shareable URL state.');
 });

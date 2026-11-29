@@ -43,3 +43,27 @@ jobs:
         run: pnpm test:motion
       - name: Verify catalog filters and saved preferences in Chromium
         run: pnpm test:catalog
+      - name: Verify mock study and exam routes in Chromium
+        run: pnpm test:mock
+      - name: Verify property and constant tables in Chromium
+        run: pnpm test:tables
+      - name: Upload mock study screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mock-study-browser-review
+          path: |
+            artifacts/mock-study-*.png
+            artifacts/mock-study-report.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Upload reference table screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reference-table-browser-review
+          path: |
+            artifacts/reference-tables-*.png
+            artifacts/reference-tables-report.json
+          if-no-files-found: warn
+          retention-days: 7

@@ -5,7 +5,7 @@ import { checkMockExams } from '../../../scripts/validate-mock-exams.mjs';
 const source = {
   modules: [{ items: [{ id: 'solution', kind: 'problem' }] }],
   mockExams: [{ id: 'up4', title: 'Mock UP-4', term: 'UP-4', description: 'Practice', durationMinutes: 60, instructions: ['Try.'], questions: [
-    { id: 'q1', kind: 'choice', prompt: 'Choose.', points: 10, options: [{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }], correctOptionId: 'a', explanation: 'Reason.' },
+    { id: 'q1', kind: 'choice', prompt: 'Choose.', points: 10, options: [{ id: 'a', label: 'A', feedback: 'This model satisfies the boundary condition.' }, { id: 'b', label: 'B', feedback: 'This model neglects the imposed surface loss.' }], correctOptionId: 'a', explanation: 'Reason.' },
     { id: 'q2', kind: 'essay', prompt: 'Explain.', points: 90, solutionId: 'solution', rubric: [{ id: 'reason', label: 'Reason', weight: 100, fullCredit: 'Show reasoning.' }] },
   ] }],
 };
@@ -20,6 +20,17 @@ test('mock validation checks real answer keys, essay solution links and rubric w
   assert.ok(errors.some((error) => error.includes('answer key')));
   assert.ok(errors.some((error) => error.includes('solutionId')));
   assert.ok(errors.some((error) => error.includes('100%')));
+});
+
+test('each option needs its own rationale and review visuals need a complete spec', () => {
+  const missing = structuredClone(source);
+  delete missing.mockExams[0].questions[0].options[1].feedback;
+  assert.match(checkMockExams(missing)[0], /every option needs feedback/);
+  const visual = structuredClone(source);
+  visual.mockExams[0].questions[0].solutionSimulation = { id: 'review', type: 'diagram', title: 'Model', params: [] };
+  assert.deepEqual(checkMockExams(visual), []);
+  delete visual.mockExams[0].questions[0].solutionSimulation.title;
+  assert.match(checkMockExams(visual)[0], /solutionSimulation/);
 });
 
 test('choice worked-solution links are optional but must resolve a problem when present', () => {

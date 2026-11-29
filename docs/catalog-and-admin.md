@@ -69,11 +69,18 @@ course deployment workflow must run `pnpm validate` before deploy; never remove
 the gate to publish an unclassified course. The course config remains the source
 for catalog entries, so adding a course needs no hand-edited catalog list.
 
-The catalog saves the user's filter choices in local storage on the catalog
-origin and restores them on the next visit. The preference belongs to that browser,
-not an account. Changing language keeps the selection. Invalid or removed options
-fall back to available choices; unavailable browser storage leaves filtering usable.
-Resetting the filters also resets the saved choice.
+The catalog uses `course`, `program`, `semester`, and `content` search parameters
+for shareable filters, for example `?course=MS3103`. A link with any filter defines
+the whole selection; unspecified filters use `all` and a saved search cannot
+narrow it. Without filter parameters, the catalog restores valid browser choices
+from local storage and adds them to the URL without a new history entry. Reset
+writes `course=all` and resets the saved choice, so it works in another browser too.
+
+Changing language keeps the selection. Back, Forward, and reload restore the
+selected filters. Unknown, removed, and repeated values fall back to available
+choices; unavailable browser storage leaves filtering usable. Free-text search
+stays local. See [shared navigation state](url-state.md) for the hook, route keys,
+history rules, and fields that must never enter the URL.
 
 Same-repository pull requests also build an isolated catalog preview using
 `tutor-catalog-pr-<number>`. Preview deployments have no production domain routes

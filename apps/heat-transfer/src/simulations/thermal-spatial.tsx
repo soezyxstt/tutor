@@ -96,7 +96,7 @@ function ThermalScene({ field, frame, cutaway, wake, theme }: {
 function spatialLabels(field: ThermalField, en: boolean): SpatialLabelData[] {
   if (field.kind === 'sphere') return [
     { id: 'center', label: en ? 'Center' : 'Pusat', tex: 'r=0', position: [0, -0.22, 0] },
-    { id: 'surface', label: en ? 'Surface' : 'Permukaan', tex: 'T_s=20^\\circ\\mathrm C', position: [1.10, 0.52, 0] },
+    { id: 'surface', label: en ? 'Surface' : 'Permukaan', tex: 'T_s=' + (field.surfaceTemperature ?? 20) + '^\\circ\\mathrm C', position: [1.10, 0.52, 0] },
     { id: 'radial', label: en ? 'Radial direction' : 'Arah radial', tex: '+r', position: [1.75, 0.16, 0] },
   ];
   if (field.kind === 'wire') return [
@@ -116,8 +116,8 @@ export default function ThermalSpatial({ spec, params, playing, resetSignal, set
   const { t, locale } = useLanguage();
   const theme = useThemeRevision();
   const kind = String(spec?.data?.model ?? 'sphere') as ThermalSpatialKind;
-  const field = React.useMemo(() => createThermalField(kind, params),
-    [kind, params.generation, params.conductivity, params.thickness, params.convection]);
+  const field = React.useMemo(() => createThermalField(kind, params, spec?.data),
+    [kind, spec?.data, params.generation, params.conductivity, params.thickness, params.convection]);
   const clock = React.useRef({ time: params.time ?? 0, published: params.time ?? 0, reset: resetSignal });
   const frame = React.useRef<ThermalFieldFrame>({ ...field.sample(clock.current.time, params.probe ?? 40), version: 0 });
   const wake = React.useRef<() => void>(() => {});
@@ -254,9 +254,9 @@ export default function ThermalSpatial({ spec, params, playing, resetSignal, set
         <AgentButton variant="ghost" size="xs" onClick={() => setTime(1800)}>{t('Saat 30 menit', 'At 30 minutes')}</AgentButton>
       </>}
     </div>
-    <div className="grid items-center gap-3 xl:grid-cols-[1.05fr_1fr]">
+    <div className="grid min-w-0 items-center gap-3 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
       <SpatialViewport
-        className="relative h-[var(--simulation-viewport-height,260px)] w-full rounded-md bg-surface-subtle sm:h-[var(--simulation-viewport-height,310px)] [&:has(>[role=status])]:h-[140px]"
+        className="relative h-[var(--simulation-viewport-height,260px)] min-w-0 w-full rounded-md bg-surface-subtle sm:h-[var(--simulation-viewport-height,310px)] [&:has(>[role=status])]:h-[140px]"
         ariaLabel={t('Medan suhu 3D. Tombol panah memutar kamera; Home mengembalikan sudut pandang.', '3D temperature field. Arrow keys orbit the camera; Home restores the view.')}
         mathLayerAriaLabel={t('Label model panas 3D', '3D thermal model labels')}
         fallbackMessage={t('3D tidak tersedia pada perangkat ini. Profil, warna suhu, probe, dan angka di bawah tetap dapat digunakan.', '3D is unavailable on this device. The profile, temperature strip, probe, and values below remain available.')}

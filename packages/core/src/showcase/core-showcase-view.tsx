@@ -58,6 +58,7 @@ import {
 import { Callout } from '../content/callout';
 import { MathMarkdown } from '../content/math-markdown';
 import { AiToolInvocationView } from '../ai/ui-sdk/tool-renderers';
+import { useUrlState } from '../navigation/url-state';
 
 const paletteTokens = [
   { name: 'Background', nameId: 'Latar', varName: '--background', cls: 'bg-background border border-border' },
@@ -72,14 +73,15 @@ const paletteTokens = [
 
 export function CoreShowcaseView() {
   const { t } = useLanguage();
-  const [topic, setTopic] = React.useState('mekanika');
-  const [difficulty, setDifficulty] = React.useState('menengah');
+  const [topic, setTopic] = useUrlState('showcaseTopic', ['mekanika', 'getaran', 'termodinamika'], 'mekanika');
+  const [difficulty, setDifficulty] = useUrlState('showcaseDifficulty', ['dasar', 'menengah', 'lanjut'], 'menengah');
   const [dampingVal, setDampingVal] = React.useState(0.45);
   const [openMotion, setOpenMotion] = React.useState(true);
   const [focusToggle, setFocusToggle] = React.useState(true);
   const [checkedConcept, setCheckedConcept] = React.useState(true);
   const [radioChoice, setRadioChoice] = React.useState('underdamped');
-  const [viewMode, setViewMode] = React.useState('grafik');
+  const [viewMode, setViewMode] = useUrlState('showcaseView', ['grafik', 'fase', 'energi'], 'grafik');
+  const [componentTab, setComponentTab] = useUrlState('showcaseTab', ['accordion', 'callouts'], 'accordion');
 
   return (
     <article className="space-y-10 pb-16">
@@ -344,7 +346,7 @@ export function CoreShowcaseView() {
           </div>
         </div>
 
-        <Tabs defaultValue="accordion">
+        <Tabs value={componentTab} onValueChange={setComponentTab}>
           <TabsList>
             <TabsTrigger value="accordion">{t("Bagian lipat", "Collapsible sections")}</TabsTrigger>
             <TabsTrigger value="callouts">{t("Catatan & label", "Callouts & badges")}</TabsTrigger>

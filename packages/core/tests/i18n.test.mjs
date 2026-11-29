@@ -14,6 +14,7 @@ test('URL preference wins, then shared cookie, then local storage; invalid value
   assert.equal(resolveLanguagePreference({search:'?lang=en',cookie:'tutor_language=id',stored:'system'}), 'en');
   assert.equal(resolveLanguagePreference({search:'?lang=system',cookie:'tutor_language=id'}), 'system');
   assert.equal(resolveLanguagePreference({search:'?lang=invalid',cookie:'tutor_language=id',stored:'en'}), 'id');
+  assert.equal(resolveLanguagePreference({search:'?lang=en&lang=id',cookie:'tutor_language=id',stored:'en'}), 'id');
   assert.equal(resolveLanguagePreference({cookie:'tutor_language=invalid',stored:'en'}), 'en');
   assert.equal(resolveLanguagePreference({stored:'invalid'}), 'system');
 });

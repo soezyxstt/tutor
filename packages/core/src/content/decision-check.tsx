@@ -4,6 +4,7 @@ import type { PracticeQuestion } from '../types/course';
 import { useLanguage } from '../i18n/language-provider';
 import { useTutorStore } from '../store/tutor-store';
 import { MathMarkdown } from './math-markdown';
+import { ReferenceTableUses } from './reference-tables';
 
 /** One shared decision check for micro-theory and guided practice. */
 export function DecisionCheck({ question, answerKey }: { question: PracticeQuestion; answerKey: string }) {
@@ -32,6 +33,7 @@ export function DecisionCheck({ question, answerKey }: { question: PracticeQuest
             </p>
             {option.feedback && <MathMarkdown content={option.feedback} className="text-sm" />}
             <MathMarkdown content={question.explanation} className="text-sm text-muted-foreground" />
+            <ReferenceTableUses uses={question.referenceTables} />
           </div>
         )}
       </CollapsibleMotion>

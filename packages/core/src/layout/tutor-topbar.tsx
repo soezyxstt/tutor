@@ -19,6 +19,7 @@ import {
   ToggleGroupItem,
 } from '@tutor/ui';
 import { useTutorStore, type ReadingFontSize } from '../store/tutor-store';
+import { ReferenceTablesButton } from '../content/reference-tables';
 
 export function TutorTopbar({
   courseTitle,
@@ -86,6 +87,7 @@ export function TutorTopbar({
       </div>
 
       <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
+        <ReferenceTablesButton />
         {onOpenSearch && <Button
           variant="icon"
           size="icon"

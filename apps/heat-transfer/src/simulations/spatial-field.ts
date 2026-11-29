@@ -15,6 +15,8 @@ export interface ThermalFieldFrame {
 
 export interface ThermalField {
   kind: ThermalSpatialKind;
+  /** Fixed surface boundary for the analytic generating-sphere model. */
+  surfaceTemperature?: number;
   scale: number;
   outerRadius: number;
   innerRadius: number;
@@ -31,17 +33,35 @@ function profile(temperature: (point: Point3) => number | undefined, point: (fra
   return Float64Array.from({ length: 81 }, (_, i) => temperature(point(i / 80)) ?? Number.NaN);
 }
 
-export function createThermalField(kind: ThermalSpatialKind, params: Record<string, number>): ThermalField {
+function sourceNumber(data: Record<string, string | number | number[]>, key: string, fallback: number): number {
+  const value = data[key];
+  if (value === undefined) return fallback;
+  if (typeof value !== 'number' || !Number.isFinite(value)) throw new Error('Invalid thermal source value: ' + key);
+  return value;
+}
+
+export function createThermalField(
+  kind: ThermalSpatialKind,
+  params: Record<string, number>,
+  data: Record<string, string | number | number[]> = {},
+): ThermalField {
   if (kind === 'sphere') {
-    const radius = 0.05;
-    const generation = params.generation ?? 100000;
-    const conductivity = params.conductivity ?? 10;
-    const state = (r: number) => sphereGeneration(radius, generation, conductivity, 20, r);
+    const radius = sourceNumber(data, 'radius', 0.05);
+    const generation = params.generation ?? sourceNumber(data, 'generation', 100000);
+    const conductivity = params.conductivity ?? sourceNumber(data, 'conductivity', 10);
+    const surfaceTemperature = sourceNumber(data, 'surfaceTemperature', 20);
+    const temperatureMin = sourceNumber(data, 'temperatureMin', surfaceTemperature);
+    const temperatureMax = sourceNumber(data, 'temperatureMax', surfaceTemperature + 25);
+    if (!(radius > 0 && conductivity > 0 && generation >= 0 && temperatureMax > temperatureMin)
+      || !Number.isFinite(generation) || !Number.isFinite(conductivity)) {
+      throw new Error('Invalid generating-sphere geometry, properties, or color range');
+    }
+    const state = (r: number) => sphereGeneration(radius, generation, conductivity, surfaceTemperature, r);
     const temperature = ([x, y, z]: Point3) => state(Math.hypot(x, y, z)).temperature;
     const point = (fraction: number): Point3 => [radius * fraction, 0, 0];
     return {
-      kind, scale: 24, outerRadius: radius, innerRadius: 0, halfLengths: [radius, radius, radius],
-      temperatureRange: [20, 45], coordinateRange: [0, 50], coordinateTex: 'r\\;(\\mathrm{mm})',
+      kind, surfaceTemperature, scale: 1.2 / radius, outerRadius: radius, innerRadius: 0, halfLengths: [radius, radius, radius],
+      temperatureRange: [temperatureMin, temperatureMax], coordinateRange: [0, radius * 1000], coordinateTex: 'r\\;(\\mathrm{mm})',
       valueTex: ['T(r)', 'T_{\\max}', '\\dot Q', 'q^{\\prime\\prime}(r)'], valueUnits: ['°C', '°C', 'W', 'W/m²'],
       sample(time, probe) {
         const probePoint = point(probe / 100);

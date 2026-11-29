@@ -55,8 +55,9 @@ export function summarizeCourse(course, localize) {
     const partial = result.partiallyTranslatedItemIds?.length ?? 0;
     const mockTranslated = isSource ? mockExams.length : result.translatedMockExamIds?.length ?? 0;
     const mockPartial = result.partiallyTranslatedMockExamIds?.length ?? 0;
+    const tablesMissing = result.missingReferenceTableIds?.length ?? 0;
     const status = isSource ? 'source'
-      : result.missingItemIds.length === 0 && partial === 0 && mockTranslated === mockExams.length ? 'complete'
+      : result.missingItemIds.length === 0 && partial === 0 && mockTranslated === mockExams.length && tablesMissing === 0 ? 'complete'
       : translated > 0 || partial > 0 || mockTranslated > 0 || mockPartial > 0 ? 'partial' : 'unavailable';
     return [locale, {
       title: result.course.title,

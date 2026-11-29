@@ -13,6 +13,7 @@ import { applyLegacyHeatLink } from './legacy-links';
 registerSimulation('heat-transfer-diagram', () => import('./simulations/heat-transfer-diagram'));
 registerSimulation('heat-transfer-lab', () => import('./simulations/thermal-lab'));
 registerSimulation('heat-transfer-uas-diagram', () => import('./simulations/uas-diagram'));
+registerSimulation('heat-transfer-up12-diagram', () => import('./simulations/mock-up12-diagram'));
 registerSimulation('heat-transfer-spatial', () => import('./simulations/thermal-spatial'));
 
 if (!applyLegacyHeatLink(course)) {

@@ -81,3 +81,15 @@ test('choice solutions use the same hide, unlock and retake guard while unlinked
   ]);
   assert.deepEqual(mockSolutionAccess(shared, solution.id, (key) => records.get(key) ?? null, null, 3000), { kind: 'locked', examId: linkedExam.id });
 });
+
+test('explicit study access needs a matching exam, question and solution, without reading or writing attempts', () => {
+  const context = { examId: exam.id, mode: 'study' as const, questionId: 'essay' };
+  assert.deepEqual(mockSolutionAccess(course, 'solution', () => { throw new Error('Study does not need storage'); }, null, 3000, context), { kind: 'study', examId: exam.id });
+  const active = JSON.stringify(startMockAttempt(exam, 1000));
+  assert.deepEqual(mockSolutionAccess(course, 'solution', () => active, null, 3000, context), { kind: 'study', examId: exam.id });
+  for (const invalid of [
+    { ...context, examId: 'different-exam' }, { ...context, questionId: 'different-question' },
+    { ...context, questionId: null }, { ...context, mode: 'exam' as const },
+  ]) assert.deepEqual(mockSolutionAccess(course, 'solution', () => active, null, 3000, invalid), { kind: 'locked', examId: exam.id });
+  assert.deepEqual(mockSolutionAccess(course, 'lesson', () => active, null, 3000, context), { kind: 'lesson' });
+});

@@ -46,6 +46,12 @@ export const up4ChoiceId = (number: number) => `up4-mc${String(number).padStart(
 export const up4ChoiceSolutionId = (number: number) => `ht-${up4ChoiceId(number)}-solution`;
 export const sourceText = ({ label, note }: FormulaSource) => ({ label, ...(note ? { note } : {}) });
 
+/** Display math needs its own Markdown block, including the closing delimiter. */
+function reviewMarkdown(content: string): string {
+  return content.replace(/\$\$([\s\S]*?)\$\$/g, (_, formula: string) => `\n\n$$\n${formula.trim()}\n$$\n\n`)
+    .replace(/\n{3,}/g, '\n\n').trim();
+}
+
 export function buildUasChoice(seed: UasChoiceSeed): {
   question: MockChoiceQuestion;
   questionTranslation: NonNullable<MockExamTranslation['questions']>[number];
@@ -59,7 +65,20 @@ export function buildUasChoice(seed: UasChoiceSeed): {
     ...(optionIds[index] === seed.correct ? {} : { misconceptionTag: `${id}-${optionIds[index]}` }),
   }));
   const statement = (text: UasChoiceLanguage) => `${text.prompt}\n\n${text.options.map((option, index) => `**${optionIds[index].toUpperCase()}.** ${option.label}`).join('\n\n')}`;
-  const steps = (text: UasChoiceLanguage) => text.steps.map((step, index) => ({ ...step, id: `${solutionId}-s${index + 1}` }));
+  const steps = (text: UasChoiceLanguage) => text.steps.map((step, index) => ({
+    ...step, content: reviewMarkdown(step.content), id: `${solutionId}-s${index + 1}`,
+  }));
+  // Review uses the same worked reasoning as the full thermal solution. Keeping a
+  // second one-sentence answer here previously hid the method during mock review.
+  const explanation = (text: UasChoiceLanguage) => [
+    ...steps(text).map((step) => `### ${step.title}\n\n${step.content}`),
+    text.conclusion,
+  ].join('\n\n');
+  const optionReview = (text: UasChoiceLanguage, english = false): SolutionStep => ({
+    id: `${solutionId}-options`, title: english ? 'Check each answer choice' : 'Periksa tiap opsi',
+    content: text.options.map((option, index) => `**${optionIds[index].toUpperCase()}.** ${option.feedback}`).join('\n\n'),
+    formulaSources: text.sources.filter((source) => /PindahPanasMassa/.test(source.label)),
+  });
   const finalAnswer = (text: UasChoiceLanguage) => `**${seed.correct.toUpperCase()}.** ${text.options[optionIds.indexOf(seed.correct)].label}\n\n${text.conclusion}`;
   const simulation: SimulationSpec = {
     id: `${solutionId}-diagram`, type: 'heat-transfer-uas-diagram', title: 'Skema soal',
@@ -71,12 +90,14 @@ export function buildUasChoice(seed: UasChoiceSeed): {
       kind: 'choice', id, solutionId, title: seed.id.title, topic: seed.id.topic,
       points: seed.points, difficulty: seed.difficulty, prompt: seed.id.prompt,
       options: options(seed.id), correctOptionId: seed.correct, hint: seed.id.hint,
-      explanation: seed.id.explanation, sources: seed.id.sources,
+      explanation: explanation(seed.id), sources: seed.id.sources,
+      solutionSimulation: { ...simulation, id: `${id}-review-diagram` },
     },
     questionTranslation: {
       id, title: seed.en.title, topic: seed.en.topic, prompt: seed.en.prompt,
       options: options(seed.en).map(({ id: optionId, label, feedback }) => ({ id: optionId, label, feedback })),
-      hint: seed.en.hint, explanation: seed.en.explanation, sources: seed.en.sources.map(sourceText),
+      hint: seed.en.hint, explanation: explanation(seed.en), sources: seed.en.sources.map(sourceText),
+      solutionSimulation: { title: 'Question schematic', caption: seed.en.diagramCaption },
     },
     solution: {
       id: solutionId, kind: 'problem', slug: solutionId, title: seed.id.title,
@@ -86,7 +107,7 @@ export function buildUasChoice(seed: UasChoiceSeed): {
       estimatedMinutes: seed.points, tags: [`m${seed.module}`, 'Mock-up UP-4 / UAS'],
       statement: statement(seed.id), known: seed.id.known, asked: seed.id.asked,
       given: seed.id.given, assumptions: seed.id.assumptions, simulation,
-      steps: steps(seed.id), finalAnswer: finalAnswer(seed.id), takeaway: seed.id.takeaway,
+      steps: [...steps(seed.id), optionReview(seed.id)], finalAnswer: finalAnswer(seed.id), takeaway: seed.id.takeaway,
     },
     solutionTranslation: {
       title: seed.en.title, source: `UP-4 / UAS mock · Multiple choice ${seed.number}`,
@@ -94,7 +115,7 @@ export function buildUasChoice(seed: UasChoiceSeed): {
       tags: [`m${seed.module}`, 'UP-4 / UAS mock'], statement: statement(seed.en),
       known: seed.en.known, asked: seed.en.asked, given: seed.en.given, assumptions: seed.en.assumptions,
       simulation: { title: 'Question schematic', caption: seed.en.diagramCaption },
-      steps: steps(seed.en).map(({ formulaSources, simulation: _simulation, ...step }) => ({
+      steps: [...steps(seed.en), optionReview(seed.en, true)].map(({ formulaSources, simulation: _simulation, ...step }) => ({
         ...step, ...(formulaSources ? { formulaSources: formulaSources.map(sourceText) } : {}),
       })),
       finalAnswer: finalAnswer(seed.en), takeaway: seed.en.takeaway,

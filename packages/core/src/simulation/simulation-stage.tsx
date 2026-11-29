@@ -8,6 +8,7 @@ import { useTutorStore } from '../store/tutor-store';
 import { clearSimulationContextState, getSimulationComponent, updateSimulationContextState, useSimulationContextState } from './simulation-registry';
 import type { SimulationContextState } from './simulation-registry';
 import { InteractiveVisualFrame } from './interactive-visual-frame';
+import { MathMarkdown } from '../content/math-markdown';
 
 export function SimulationStage({
   courseSlug,
@@ -162,9 +163,7 @@ export function SimulationStage({
       </div>
 
       {spec.caption && (
-        <p className="text-xs leading-relaxed text-muted-foreground">
-          {spec.caption}
-        </p>
+        <MathMarkdown content={spec.caption} className="text-xs leading-relaxed text-muted-foreground [&>p]:my-0" />
       )}
     </figure>
     )}
