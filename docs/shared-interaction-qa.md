@@ -23,6 +23,10 @@ pnpm test:mock
 
 Uji memakai paket UP-4/UAS PG yang sebenarnya pada desktop 1280 × 900 dan ponsel 390 × 844, dengan gerak normal dan reduced motion. Satu sesi memeriksa 40 soal beserta alasan empat opsi. Setiap ukuran menguji lembar rumus lengkap, label matematika, batas lebar halaman, gambar spektrum dan profil difusi, fullscreen dan Escape, serta fokus setelah tombol Next. Soal yang sedang keluar harus inert agar tombolnya tidak menerima fokus.
 
+Pada ukuran dan setelan gerak yang sama, uji membuka skema bola berpembangkit dari esai UP-1, sirip dari PG UP-1, serta lapisan batas dengan bagian depan tanpa pemanasan dari PG UP-2. Jenis diagram dan ID soal berasal dari data paket. Gambar bukti mengambil SVG di layar penuh agar header halaman tidak menutup label; uji tetap memeriksa lebar halaman sebelum membuka layar penuh. Keterangan diagram memakai `MathMarkdown` bersama agar simbol tampil sebagai rumus.
+
+Untuk gerak normal, uji juga membuka model 3D bola pada kedua ukuran. Uji harus mendapat canvas WebGL, radius 40 mm, suhu muka 65°C, dan suhu pusat 69°C. Slider probe mencapai kedua ujung, sementara profil suhu tetap dan penanda serta angkanya berubah. Fullscreen mempertahankan canvas dan posisi probe. Gambar 3D dan profil disimpan terpisah agar keduanya terlihat utuh di ponsel.
+
 Alur uji juga membuka pembahasan lengkap, memakai Back/Forward, memuat ulang, memulai ujian, lalu beralih ke belajar dan kembali ke ujian. Mode belajar tidak boleh menulis percobaan; jawaban dan batas waktu tetap sama setelah kembali. URL harus mempertahankan mode, soal, dan parameter lain tanpa memuat jawaban.
 
 Workflow mengunggah `mock-study-browser-review`, yang berisi `artifacts/mock-study-desktop.png`, `artifacts/mock-study-mobile.png`, versi reduced motion, gambar tiap diagram, dan `mock-study-report.json`. Saat uji gagal setelah browser terbuka, skrip juga menyimpan tangkapan layar saat gagal. Hasil tipe/unit atau skrip yang belum dijalankan bukan bukti uji Chromium lulus.

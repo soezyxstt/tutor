@@ -1,6 +1,6 @@
 # Heat Transfer: UP3 and UP4 multiple-choice review audit
 
-This revision covers the existing 40 UP3 and 40 UP4/UAS multiple-choice questions in Indonesian and English. UP1 and UP2 authoring has a separate scope. The original question data, option labels, answer keys, weights, time limits, revisions, and solution links remain unchanged.
+This revision covers the existing 40 UP3 and 40 UP4/UAS multiple-choice questions in Indonesian and English. UP1 and UP2 authoring has a separate scope; its independent content review is recorded in the final section below. The original 80 question records retain their prompts, option labels, answer keys, weights, time limits, revisions, and solution links.
 
 ## What changed
 
@@ -11,7 +11,7 @@ This revision covers the existing 40 UP3 and 40 UP4/UAS multiple-choice question
 - Display equations occupy complete Markdown blocks. This prevents prose after a closing `$$` from becoming part of a math block or hiding a subsequent equation.
 - Pack instructions describe both timed practice and reading solutions directly. Direct study does not change the assessment data or claim an exam result.
 
-The existing UAS full solutions retain KNOWN, FIND, SCHEMATIC, GIVEN DATA, ENGINEERING MODELS, and ANALYSIS. Short UP3 review answers use a proportional model, derivation, and check. The eight original UP3 essay records, including their `sourceDetails`, are byte-equivalent as parsed objects to main `77bc21e`.
+The existing UAS full solutions retain KNOWN, FIND, SCHEMATIC, GIVEN DATA, ENGINEERING MODELS, and ANALYSIS. Short UP3 review answers use a proportional model, derivation, and check. The eight original UP3 essay records, including their `sourceDetails`, are identical as parsed objects to main `77bc21e`.
 
 ## Source and attempt fidelity
 
@@ -114,3 +114,44 @@ The latest `bahasa-ajar` and `instructional-language` rules were read from `soez
 `apps/heat-transfer/tests/mock-review.test.ts` checks all 80 review explanations and all option feedback in both languages with the actual `MathMarkdown` renderer. It compares the authored equations with rendered KaTeX annotations and rejects raw math or parser errors. It also renders every step in all 40 linked UAS solutions in both languages, checks option-review coverage, verifies translated review diagrams, and locks the original assessment projection.
 
 These are content, calculation, localization, and server-render checks. They do not replace an interactive browser check of the shared mock controls, diagram dimensions, fullscreen behavior, or mobile layout.
+
+## Independent review of the new UP1 and UP2 packs
+
+The review read all 80 new choice prompts, models, correct answers, distractors, and explanations in both languages. It also independently recomputed all four new essays from their supplied data before comparing the numerical solutions. New prompt and solution text is original practice. Historical references remain references for subject scope and reasoning tasks, with an explicit statement that the practice is not an official key.
+
+The final provenance pass compared every primary topic with the existing course material's title, body, and main formulas. It checked all 80 generated topic labels and solution tags, all 85 primary and supporting lecture filenames/Drive URLs, and the four essay tags. Energy balances use M1, conduction equations and boundaries M2, steady resistances M3, insulation and fins M4, and two-dimensional conduction M5. In particular, the two-plate conductivity comparison uses M3, and the roughened-channel pumping question uses internal-flow M10. Topic names now derive from the existing course catalog rather than a separate naming list.
+
+Five cross-topic references provide precise support: UP1 question 06 adds M8 for wall velocity and heat conditions; question 08 adds M14 for opacity; question 39 adds M3 for external resistance; UP2 question 11 adds M7 for the per-direction transient check; question 39 adds M1 for energy storage. Final primary-topic counts are 8/11/8/6/7 across UP1 M1–M5 and 8/5/10/5/12 across UP2 M6–M10. Essay tags are M2, M5, M6, and M10. This verifies alignment with the audited repo materials and source links, not a fresh reading of the original lecture PDFs. A before/after projection confirmed that these reference corrections changed none of the 80 new question IDs, titles, prompts, options, keys, points, durations, revisions, or solution IDs.
+
+The following model issues were resolved in the authoring source:
+
+- UP1 radial-only conduction now states that material, initial conditions, and boundary conditions are uniform in the axial and angular directions. Geometric symmetry does not silently remove time dependence.
+- UP1 calculations that require steady state now state it in the prompt, including layer reordering, critical insulation, fin efficiency, buried-pipe shape factors, and the underdetermined-center-temperature question.
+- UP1's rectangular finite-volume question uses heat rate per unit depth, `q′`. Its coefficient `k Δy/Δx` has units W/(m K), with separate x and y spacing. The two-layer distractor based on an arithmetic mean conductivity now equals 468 W/m², consistent with the explained error.
+- UP2's product solution states common, time-independent convection boundaries. The unheated plate uses constant fluid properties. The constant-flux pipe and outlet-temperature bound state steady flow. The glass-sphere diagram uses outward cooling arrows.
+- The heated-sphere essay distinguishes its supplied uniform initial temperature from the later uniform-temperature approximation justified by Biot. The pipe essay distinguishes one mean coefficient from a continuous mean law: a valid function of length may support a further local estimate through the derivative of length times mean coefficient.
+
+### Independent essay calculations
+
+| Essay | Recomputed results |
+| --- | --- |
+| UP1 generating sphere | Total power 48.25486316 W; surface flux 2400 W/m²; surface 65°C; center 69°C; minimum convection coefficient 77.41935484 W/(m² K). |
+| UP1 buried pipe | Shape factor per length 1.847949798; loss 90.08755267 W/m; total 10,810.50632 W; mass flow 13.67221123 kg/s; outlet estimate 79.62348006°C. Integrating the changing pipe-to-ground difference gives 79.62456847°C, supporting the stated near-constant-temperature approximation. |
+| UP2 heated sphere | Reynolds 1497.6; Nusselt 23.37177795; convection coefficient 70.11533384 W/(m² K); Biot 0.003116237059; time constant 106.7954696 s; target time 144.6593401 s; absorbed energy 389.5615103 J. |
+| UP2 thermal entrance region | Reynolds 101.8591636; velocity entry length 0.1273239545 m; thermal entry length 31.83098862 m; Graetz 63.66197724; mean Nusselt 6.256632143; mean coefficient 40.04244571 W/(m² K); outlet 72.50494105°C; heat rate 2600.395284 W; LMTD 82.68541165 K. The supplied properties independently give Prandtl 250. |
+
+Choice calculations were checked separately, including the 85°C heater surface, 300 W/m² composite-wall flux, 88°C interface, 0.050 mm equivalent contact layer, 3 mm insulation thickness, 60 W/(m² K) lumped coefficient bound, 2 W/(m² K) wall-gradient result, 13.3333 W/(m² K) downstream mean, 3500-diameter thermal entry length, and 70.56964471°C pipe outlet. Radius, height, time, and flow-rate scalings were compared with the stated conditions rather than inferred from answer labels.
+
+### New model diagrams
+
+The new static renderer provides 26 model kinds. All 44 new MC uses of that renderer were compared with their question context; existing shared schematics remain in use elsewhere. The review checked the shifted maximum for an asymmetric generating wall, the rectangular node and quarter-cell corner geometry, distinct starts of velocity and thermal layers on an unheated plate, gradient-only diagrams without an unstated layer-thickness ordering, and exclusion of the leading segment from downstream averaging.
+
+The symmetric-wall variant displays evenness and a zero midplane derivative. It does not infer constant conductivity from symmetry. Its parabola is labeled as an illustrative constant-conductivity, uniform-generation case. The generating-sphere schematic shows the convection boundary, and its optional 3D field uses the essay's initial-case radius, generation, conductivity, and 65°C surface. The radial probe spans the computed 65–69°C profile; changing the probe does not change the design-case convection coefficient.
+
+### Source math and actual rendering
+
+An authoring escape error can leave expressions that KaTeX accepts while displaying the wrong meaning. Examples include `T_infty`, `sigma`, and `85^circmathrm C`. A broad replacement can also insert commands into prose, as in the repaired neighbor label. The source was corrected directly; the renderer does not guess missing commands.
+
+`mock-review.test.ts` now includes persistent checks across all new choice seed text and all four bilingual essay records. These checks reject control characters, unclosed math spans, commands outside math, and expected commands with missing backslashes, including after underscores. They parse each authored equation strictly and verify that it reaches the actual `MathMarkdown` output unchanged and in order. Valid literal text inside Roman/text commands remains allowed. Regression fixtures prove that the observed malformed examples fail.
+
+The seven review tests pass. The original 80-question projection hash remains unchanged. Separate `mock-up12.test.ts` checks authoring integration, provenance, values, and the new 3D data; `mock-up12-diagram.test.ts` checks actual diagram variants, labels, mathematical curves, and boundary geometry. Browser evidence and interaction checks are recorded separately from this content audit.

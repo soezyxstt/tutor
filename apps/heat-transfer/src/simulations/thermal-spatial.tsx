@@ -96,7 +96,7 @@ function ThermalScene({ field, frame, cutaway, wake, theme }: {
 function spatialLabels(field: ThermalField, en: boolean): SpatialLabelData[] {
   if (field.kind === 'sphere') return [
     { id: 'center', label: en ? 'Center' : 'Pusat', tex: 'r=0', position: [0, -0.22, 0] },
-    { id: 'surface', label: en ? 'Surface' : 'Permukaan', tex: 'T_s=20^\\circ\\mathrm C', position: [1.10, 0.52, 0] },
+    { id: 'surface', label: en ? 'Surface' : 'Permukaan', tex: 'T_s=' + (field.surfaceTemperature ?? 20) + '^\\circ\\mathrm C', position: [1.10, 0.52, 0] },
     { id: 'radial', label: en ? 'Radial direction' : 'Arah radial', tex: '+r', position: [1.75, 0.16, 0] },
   ];
   if (field.kind === 'wire') return [
@@ -116,8 +116,8 @@ export default function ThermalSpatial({ spec, params, playing, resetSignal, set
   const { t, locale } = useLanguage();
   const theme = useThemeRevision();
   const kind = String(spec?.data?.model ?? 'sphere') as ThermalSpatialKind;
-  const field = React.useMemo(() => createThermalField(kind, params),
-    [kind, params.generation, params.conductivity, params.thickness, params.convection]);
+  const field = React.useMemo(() => createThermalField(kind, params, spec?.data),
+    [kind, spec?.data, params.generation, params.conductivity, params.thickness, params.convection]);
   const clock = React.useRef({ time: params.time ?? 0, published: params.time ?? 0, reset: resetSignal });
   const frame = React.useRef<ThermalFieldFrame>({ ...field.sample(clock.current.time, params.probe ?? 40), version: 0 });
   const wake = React.useRef<() => void>(() => {});

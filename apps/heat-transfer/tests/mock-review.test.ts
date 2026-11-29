@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import test from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import katex from 'katex';
 import type { CourseConfig, MockChoiceQuestion, MockExam } from '@tutor/core';
 import { MathMarkdown } from '../../../packages/core/src/content/math-markdown';
 import { resolveCourseLocale } from '../../../packages/core/src/i18n/course-localization';
@@ -10,6 +11,9 @@ import { mockExamSignature } from '../../../packages/core/src/mock/mock-attempt'
 import { up3MockExams } from '../src/content/mock-up3';
 import { up3MockTranslations } from '../src/content/mock-up3.en';
 import { up4ChoiceExam, up4ChoiceSolutions, up4ChoiceSolutionTranslations, up4ChoiceTranslation } from '../src/content/mock-up4-choice';
+import { up1ChoiceSeeds } from '../src/content/mock-up1-choice';
+import { up2ChoiceSeeds } from '../src/content/mock-up2-choice';
+import { buildEarlyEssays } from '../src/content/mock-up12-essays';
 
 const originals = [up3MockExams.find((exam) => exam.id === 'up3-mc')!, up4ChoiceExam];
 const reviewCourse: CourseConfig = {
@@ -109,5 +113,75 @@ test('linked UAS solutions retain worked steps and explain each option in the fu
       assert.ok(reasons.formulaSources?.length, `${source.id}: retain lecture provenance`);
       for (const step of solution.steps) checkMarkdown(step.content, `${locale}/${source.id}/${step.id}`);
     }
+  }
+});
+
+const authoredMath = /\$\$([\s\S]*?)\$\$|(?<!\\)\$([^$\n]*?)(?<!\\)\$/g;
+// KaTeX accepts these lost commands as sequences of variables. An underscore is
+// deliberately a valid prefix here: T_infty was one of the authoring regressions.
+const lostCommand = /(?<![\\A-Za-z])(?:alpha|beta|gamma|delta|epsilon|varepsilon|zeta|eta|theta|Theta|lambda|Lambda|mu|nu|xi|rho|sigma|Sigma|tau|phi|Phi|psi|omega|Omega|infty|mathrm|mathcal|mathbf|Delta|dot|bar|overline|ln|log|exp|sin|cos|tan|tanh|nabla|partial|frac|dfrac|sqrt|operatorname|circ|qquad|quad|leq|geq|neq|approx|propto|ll|gg|left|right)(?![A-Za-z])|(?<!\\)circmathrm/;
+
+function checkNewTeachingMarkdown(content: string, context: string) {
+  assert.doesNotMatch(content, /[\u0000-\u0008\u000b-\u001f\u007f]/u, `${context}: no JavaScript escape control characters`);
+  const equations = [...content.matchAll(authoredMath)].map((match) => normalize(match[1] ?? match[2]));
+  const prose = content.replace(authoredMath, ' ');
+  assert.doesNotMatch(prose, /\\[A-Za-z]/, `${context}: LaTeX commands must not be inserted into prose`);
+  assert.doesNotMatch(prose, /(?<!\\)\$/, `${context}: close every authored math span`);
+  for (const equation of equations) {
+    // Roman/text arguments may legitimately contain words such as "left".
+    const symbols = equation
+      .replace(/\\(?:text|textrm|mathrm|operatorname)\{[^{}]*\}/g, '')
+      .replace(/\{\\rm\s+[^{}]*\}/g, '');
+    assert.doesNotMatch(symbols, lostCommand, `${context}: restore the missing source backslash`);
+    assert.doesNotThrow(() => katex.renderToString(equation, { throwOnError: true, strict: 'error' }), `${context}: invalid authored equation`);
+  }
+  const html = renderToStaticMarkup(createElement(MathMarkdown, { content }));
+  assert.doesNotMatch(html, /class="katex-error"/, `${context}: real Markdown math must render`);
+  const rendered = [...html.matchAll(/<annotation encoding="application\/x-tex">([\s\S]*?)<\/annotation>/g)]
+    .map((match) => normalize(decodeHtml(match[1])));
+  // The shared formatter also renders plain Celsius text as math. Every authored
+  // equation must still appear unchanged and in order among those additions.
+  let cursor = 0;
+  for (const equation of equations) {
+    const next = rendered.indexOf(equation, cursor);
+    assert.ok(next >= 0, `${context}: authored equation missing from real Markdown output: ${equation}`);
+    cursor = next + 1;
+  }
+}
+
+function checkNewTeachingText(value: unknown, context: string): void {
+  if (typeof value === 'string') {
+    checkNewTeachingMarkdown(value, context);
+  } else if (Array.isArray(value)) {
+    value.forEach((entry, index) => checkNewTeachingText(entry, `${context}[${index}]`));
+  } else if (value && typeof value === 'object') {
+    for (const [key, entry] of Object.entries(value)) {
+      // Physics data and immutable source material are not teaching prose.
+      if (['id', 'slug', 'kind', 'type', 'url', 'data', 'diagram', 'diagramType', 'pattern', 'demand', 'sourceDetails'].includes(key)) continue;
+      checkNewTeachingText(entry, `${context}.${key}`);
+    }
+  }
+}
+
+test('new teaching math rejects lost commands and commands inserted into prose even when KaTeX would parse them', () => {
+  for (const content of [String.raw`$T_infty$`, String.raw`$q=sigma AT^4$`, String.raw`$85^circmathrm C$`, String.raw`t\etan\gga`]) {
+    assert.throws(() => checkNewTeachingMarkdown(content, 'regression fixture'));
+  }
+  assert.doesNotThrow(() => checkNewTeachingMarkdown(String.raw`Suhu tetangga ialah $T_{\mathrm{tetangga}}$; suhu fluida ialah $T_\infty$.`, 'valid fixture'));
+});
+
+test('all new UP1 and UP2 choice prose and equations preserve their source symbols through actual Markdown', () => {
+  assert.equal(up1ChoiceSeeds.length, 40);
+  assert.equal(up2ChoiceSeeds.length, 40);
+  for (const [term, seeds] of [[1, up1ChoiceSeeds], [2, up2ChoiceSeeds]] as const) {
+    for (const seed of seeds) checkNewTeachingText(seed, `UP${term}-${seed.number}`);
+  }
+});
+
+test('all four new essays preserve both languages of every prompt, model, step, rubric and answer through actual Markdown', () => {
+  for (const english of [false, true]) {
+    const content = buildEarlyEssays(english);
+    assert.equal(content.solutions.length, 4);
+    checkNewTeachingText(content, english ? 'en' : 'id');
   }
 });

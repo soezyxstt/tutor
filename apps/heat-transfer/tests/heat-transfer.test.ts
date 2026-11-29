@@ -34,9 +34,22 @@ test('all supplied historical papers survive topic grouping exactly once', () =>
   assert.equal(new Set(grouped.map(item => item.id)).size, grouped.length);
 });
 
-test('mock packs retain the imported UP3 bank and the two UAS paper patterns', () => {
+test('mock packs cover UP1 through UAS and retain the imported UP3 and UAS patterns', () => {
   const packs = course.mockExams ?? [];
-  assert.equal(packs.length, 8);
+  assert.equal(packs.length, 12);
+  for (const term of ['UP-1', 'UP-2']) {
+    const stage = packs.filter(pack => pack.term === term);
+    assert.equal(stage.length, 2, term);
+    const choice = stage.find(pack => pack.questions.every(question => question.kind === 'choice'))!;
+    const essay = stage.find(pack => pack.questions.every(question => question.kind === 'essay'))!;
+    assert.equal(choice.questions.length, 40, term);
+    assert.equal(choice.durationMinutes, 50, term);
+    assert.equal(essay.questions.length, 2, term);
+    assert.equal(essay.durationMinutes, 60, term);
+    for (const pack of stage) {
+      assert.equal(pack.questions.reduce((total, question) => total + question.points, 0), 100, pack.id);
+    }
+  }
   const up3 = packs.filter(pack => pack.term === 'UP-3');
   assert.equal(up3.length, 5);
   assert.equal(up3.flatMap(pack => pack.questions).filter(question => question.kind === 'choice').length, 40);

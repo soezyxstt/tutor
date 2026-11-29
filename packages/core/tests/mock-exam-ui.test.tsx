@@ -37,7 +37,7 @@ test('mock exam UI saves student answers, keeps solutions hidden until submissio
   const { initializeTutorAgent, runTutorAgentTool } = await import('../src/ai/agent-runtime');
   const course: CourseConfig = { slug: 'test', code: 'M1', title: 'Course', subtitle: 'Test', domain: 'test.example', modules: [], mockExams: [{
     id: 'up4', title: 'UP-4 practice', term: 'UP-4', aliases: ['UAS'], durationMinutes: 60, description: 'Try a timed exam.', instructions: ['Use the provided formulas.'], formulaSheet: 'Allowed formula: $q=hA\\Delta T$.', questions: [
-      { id: 'mc1', kind: 'choice', prompt: 'Pick the valid model.', points: 10, options: [{ id: 'a', label: 'First model', feedback: 'REVIEW_ONLY correct model reason.' }, { id: 'b', label: 'Second model', feedback: 'REVIEW_ONLY missing physical mechanism.' }], correctOptionId: 'a', explanation: 'REVIEW_ONLY explanation.', hint: 'HIDDEN_HINT', solutionSimulation: { id: 'review-diagram', type: 'test-diagram', title: 'REVIEW_ONLY diagram', params: [], playback: false }, solutionId: 'choice-solution' },
+      { id: 'mc1', kind: 'choice', prompt: 'Pick the valid model.', points: 10, options: [{ id: 'a', label: 'First model', feedback: 'REVIEW_ONLY correct model reason.' }, { id: 'b', label: 'Second model', feedback: 'REVIEW_ONLY missing physical mechanism.' }], correctOptionId: 'a', explanation: 'REVIEW_ONLY explanation.', hint: 'HIDDEN_HINT', solutionSimulation: { id: 'review-diagram', type: 'test-diagram', title: 'REVIEW_ONLY diagram', caption: 'Incident flux $G$ balances $J$ at equilibrium.', params: [], playback: false }, solutionId: 'choice-solution' },
       { id: 'essay1', kind: 'essay', title: 'Explain', prompt: 'Explain the balance.', points: 90, solutionId: 'solution', rubric: [{ id: 'balance', label: 'Energy balance', weight: 100, fullCredit: 'REVIEW_ONLY rubric.' }] },
     ],
   }] };
@@ -67,6 +67,9 @@ test('mock exam UI saves student answers, keeps solutions hidden until submissio
     assert.ok(host.textContent?.includes('REVIEW_ONLY correct model reason.'));
     assert.ok(host.textContent?.includes('REVIEW_ONLY missing physical mechanism.'));
     assert.ok(host.textContent?.includes('REVIEW_ONLY diagram'));
+    const diagram = host.querySelector('[data-simulation-id="review-diagram"]')!;
+    assert.equal(diagram.querySelectorAll('.katex').length, 2, 'Diagram captions render inline math.');
+    assert.ok(!diagram.textContent?.includes('$G$'), 'Diagram captions must not expose raw math delimiters.');
     assert.equal(host.querySelector('input[type=radio], textarea, [role=timer]'), null);
     assert.equal(browser.localStorage.getItem(storageKey), null);
     assert.ok(!host.textContent?.includes('You did not answer'));

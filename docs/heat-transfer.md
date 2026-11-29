@@ -4,7 +4,7 @@ The course lives in `apps/heat-transfer` and uses the shared Tutor app. Its prim
 
 ## Spatial additions
 
-Three lazy-loaded spatial models use `@tutor/sim-3d` with shared controls, motion, and fullscreen. They appear on three material pages and three matching historical worked problems:
+Three lazy-loaded spatial models use `@tutor/sim-3d` with shared controls, motion, and fullscreen. They appear on three material pages, three matching historical worked problems, and the new UP-1 heat-generating-sphere mock solution:
 
 - Heat-generating sphere: radial steady temperature, interior cutaway, surface heat flux, and a synchronized profile/probe. The symbolic 2025 problem uses clearly labeled exploration values.
 - Insulated wire: source-matched 2024 geometry and fixed 80 W input. Thickness controls compare the original, doubled, and critical-radius cases. Neutral metal avoids inventing an internal temperature without wire conductivity.
@@ -43,6 +43,10 @@ UP-4 and UAS are aliases for the same stage. The shared mock contract and author
 
 | Pack | Questions | Time | Basis |
 | --- | --- | ---: | --- |
+| UP-1 multiple choice | 40 | 50 min | 2024 UP-1 reasoning and difficulty; mechanisms, balances, conduction, generation, insulation, fins and 2D conduction |
+| UP-1 essays | Heat-generating sphere; buried pipe | 60 min practice target | 2024/2025 UP-1 models, with new data and complete model conditions |
+| UP-2 multiple choice | 40 | 50 min | 2024/2025 UP-2 reasoning and difficulty; transients, boundary layers, external and internal convection |
+| UP-2 essays | Heating sphere; heated internal pipe | 60 min practice target | 2024/2025 UP-2 models, with new data and complete model conditions |
 | UP-3 multiple choice | 40 | 60 min | Existing Perpan questions, answer keys and explanations |
 | UP-3 essays A | Natural convection; exchanger design | 60 min | Existing essays 01 and 07 |
 | UP-3 essays B | Boiling; film condensation | 60 min | Existing essays 03 and 05 |
@@ -56,7 +60,13 @@ Both UAS essay packs use new numerical data and explicit model conditions. Pack 
 
 The UAS choice pack adds 40 original questions and 40 full bilingual thermal solutions. Its source audit and scope are in [heat-transfer-up4-choice-audit.md](heat-transfer-up4-choice-audit.md). It preserves the source papers' emphasis on reasoning: 26 concept/application decisions, 10 model checks, and 4 numerical results. Sixteen questions adapt multi-answer source reasoning into one correct combination of statements; the other 24 use a direct single best answer. Practice time is based on the printed 50-minute labels in the 2024 UP-1 and UP-2 MC papers, not an official UAS MC duration.
 
-The formula sheet stays available throughout each attempt. The UI saves local answers and flags, uses an absolute deadline, and opens feedback after submit or expiry. Choice scoring is automatic; essay review uses the rubric without inventing a numeric grade. All 52 linked mock solutions (12 essays and 40 choices) stay out of ordinary study navigation, and their direct URLs stay guarded until an associated attempt is complete.
+The new UP-1/UP-2 packs add 80 original choices and four essays, with 84 full bilingual thermal solutions. Their 40-question choice format is a practice choice: the actual papers contain 38, 42 and 40 choices. The printed 50-minute source labels inform choice timing. The 60-minute essay duration is a practice target, not an official duration. Their blueprint, source locators and calculation checks are recorded in [heat-transfer-up12-mock-audit.md](heat-transfer-up12-mock-audit.md).
+
+The complete mock bank now contains 12 packs, 160 choices, 16 essays and 136 linked full solutions. Every choice explains the correct option and each distractor. Explanations include the model, derivation, units and checks where needed; concise concept decisions retain short explanations. Review-only diagrams support relevant geometry, balance, profile and spectrum reasoning. The audit of the original UP-3/UAS review improvements is in [heat-transfer-mock-review-audit.md](heat-transfer-mock-review-audit.md).
+
+Students choose a timed attempt or direct study. The formula sheet stays available throughout an attempt. The UI saves local answers and flags, uses an absolute deadline, and opens feedback after submit or expiry. Choice scoring is automatic; essay review uses the rubric without inventing a numeric grade. Direct study opens the prompt, all option explanations, relevant diagrams, essay rubric and linked solution without creating an attempt, score or timer. Switching into study preserves existing answers and the original deadline; an active exam clock continues. If browser storage fails, an in-memory fallback preserves the attempt while switching modes within the current page session.
+
+All 136 linked solutions stay out of ordinary study navigation. Their routes require either a completed associated attempt or an explicit matching study context. A bare locked solution offers direct study as a student choice. Mock ID, mode and question use shared URL state, so reload, Back and Forward restore the same view. Answers and essay drafts stay off the URL. See [url-state.md](url-state.md).
 
 ## Source issues retained in the teaching
 

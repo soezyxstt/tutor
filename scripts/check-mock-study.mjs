@@ -7,8 +7,14 @@ import { chromium } from 'playwright';
 
 // Read the actual question IDs and formulas, so a stale dist cannot silently
 // pass with a smaller fixture or a shortened version of the formula sheet.
-const source = await build({ entryPoints: ['apps/heat-transfer/src/content/mock-up4-choice.ts'], bundle: true, platform: 'node', format: 'esm', write: false, logLevel: 'warning' });
-const { up4ChoiceExam, up4ChoiceTranslation } = await import(`data:text/javascript;base64,${Buffer.from(source.outputFiles[0].text).toString('base64')}`);
+const source = await build({
+  stdin: {
+    contents: "export { up4ChoiceExam, up4ChoiceTranslation } from './apps/heat-transfer/src/content/mock-up4-choice';\nexport { up12MockExams, up12MockSolutions } from './apps/heat-transfer/src/content/mock-up12';",
+    resolveDir: process.cwd(), loader: 'ts',
+  },
+  bundle: true, platform: 'node', format: 'esm', write: false, logLevel: 'warning',
+});
+const { up4ChoiceExam, up4ChoiceTranslation, up12MockExams, up12MockSolutions } = await import(`data:text/javascript;base64,${Buffer.from(source.outputFiles[0].text).toString('base64')}`);
 const exam = {
   ...up4ChoiceExam,
   ...up4ChoiceTranslation,
@@ -17,6 +23,24 @@ const exam = {
 assert.equal(exam.id, 'up4-mc');
 assert.equal(exam.questions.length, 40);
 assert(exam.questions.every(question => question.kind === 'choice' && question.options.length === 4 && question.options.every(option => option.feedback?.trim())), 'Every source question must explain all four options.');
+const earlyDiagramCases = [
+  { packId: 'up1-essay', kind: 'generating-sphere', solutionId: 'ht-up1-es01', artifact: 'up1-generating-sphere' },
+  { packId: 'up1-mc', kind: 'fin', artifact: 'up1-fin' },
+  { packId: 'up2-mc', kind: 'boundary-layers', flag: 'unheated', artifact: 'up2-unheated-boundary-layers' },
+].map(item => {
+  const pack = up12MockExams.find(candidate => candidate.id === item.packId);
+  assert(pack, `Missing source pack ${item.packId}.`);
+  const question = pack.questions.find(candidate => item.solutionId
+    ? candidate.solutionId === item.solutionId
+    : candidate.solutionSimulation?.data?.kind === item.kind && (!item.flag || candidate.solutionSimulation.data[item.flag] === 1));
+  assert(question, `Missing ${item.kind} source question in ${item.packId}.`);
+  const spec = item.solutionId
+    ? up12MockSolutions.find(candidate => candidate.id === item.solutionId)?.simulation
+    : question.solutionSimulation;
+  assert.equal(spec?.type, 'heat-transfer-up12-diagram');
+  assert.equal(spec.data?.kind, item.kind);
+  return { ...item, pack, question, spec };
+});
 const storageKey = 'tutor:mock:v1:heat-transfer:up4-mc';
 const artifactDirectory = resolve(process.env.MOCK_STUDY_ARTIFACT_DIR || 'artifacts');
 await mkdir(artifactDirectory, { recursive: true });
@@ -142,24 +166,123 @@ async function checkFormulaSheet(page) {
   await panel.waitFor({ state: 'hidden' });
 }
 
-async function captureDiagram(page, index, name, kind) {
-  await chooseQuestion(page, index);
-  await studyQuestion(page, index);
-  const frame = page.locator('[data-visual-frame="lesson"]').filter({ has: page.locator(`[data-simulation-id="${questionId(index)}-review-diagram"]`) });
-  await frame.locator(`svg[data-uas-diagram="${kind}"]`).waitFor();
+async function captureFullscreenDiagram(page, frame, svgSelector, artifactName) {
+  const graphic = frame.locator(svgSelector);
+  await graphic.waitFor();
   assert(await frame.locator('[data-diagram-math="svg"] .katex').count() > 0, 'Diagram labels must use the shared math renderer.');
-  await frame.scrollIntoViewIfNeeded();
-  await frame.screenshot({ path: resolve(artifactDirectory, `mock-study-diagram-${kind}-${name}.png`), animations: 'disabled' });
-  const svg = await frame.locator('svg[data-uas-diagram]').elementHandle();
+  const svg = await graphic.elementHandle();
   await frame.locator('[data-visual-fullscreen-toggle]').click();
   const dialog = page.locator('dialog[open]');
   await dialog.waitFor();
   assert(await svg.evaluate(element => element.isConnected && !!element.closest('dialog[open]')), 'Fullscreen must keep the same diagram mounted.');
   await noOverflowOrMathErrors(page);
+  // Capture the actual SVG in the native dialog's top layer. In-page screenshots
+  // can be covered by the sticky course header and question-list bar.
+  await graphic.screenshot({ path: resolve(artifactDirectory, `mock-study-${artifactName}.png`), animations: 'disabled' });
   await page.keyboard.press('Escape');
   await dialog.waitFor({ state: 'hidden' });
   await page.waitForFunction(() => document.activeElement?.hasAttribute('data-visual-fullscreen-toggle'));
   assert(await svg.evaluate(element => element.isConnected));
+}
+
+async function captureDiagram(page, index, name, kind) {
+  await chooseQuestion(page, index);
+  await studyQuestion(page, index);
+  const frame = page.locator('[data-visual-frame="lesson"]').filter({ has: page.locator(`[data-simulation-id="${questionId(index)}-review-diagram"]`) });
+  await captureFullscreenDiagram(page, frame, `svg[data-uas-diagram="${kind}"]`, `diagram-${kind}-${name}`);
+}
+
+async function checkGeneratingSphere3d(page, name, entry) {
+  const source = up12MockSolutions.find(item => item.id === 'ht-up1-es01')?.simulations?.find(spec => spec.type === 'heat-transfer-spatial' && spec.data?.model === 'sphere');
+  assert(source, 'The generating-sphere essay must include its own 3D source model.');
+  assert.deepEqual([source.data.radius, source.data.surfaceTemperature, source.data.generation, source.data.conductivity], [0.04, 65, 180000, 12]);
+  const trigger = page.getByRole('button', { name: '3D: center-to-surface temperature', exact: true });
+  if (await trigger.getAttribute('aria-expanded') !== 'true') await trigger.click();
+  const stage = page.locator(`figure[data-simulation-id="${source.id}"]`);
+  const spatial = stage.locator('[data-thermal-spatial="sphere"]');
+  await spatial.waitFor();
+  const scene = spatial.getByRole('group', { name: /^3D temperature field\./ });
+  await scene.locator('canvas').waitFor();
+  const canvas = await scene.locator('canvas').elementHandle();
+  await page.waitForFunction(element => element.width > 0 && element.height > 0, canvas);
+  assert.equal(await scene.getByRole('status').count(), 0, 'The Chromium 3D check requires an actual canvas, not a fallback.');
+  const readout = spatial.locator('[data-probe-temperature]');
+  const readValues = () => readout.evaluate(element => ({
+    probe: Number(element.dataset.probeTemperature), center: Number(element.dataset.centerTemperature),
+    displayed: [...element.querySelectorAll('output')].map(output => Number(output.textContent.replaceAll(',', ''))),
+  }));
+  await page.waitForFunction(element => Number(element.dataset.probeTemperature) === 68.36, await readout.elementHandle());
+  const initial = await readValues();
+  assert.equal(initial.center, 69);
+  assert.deepEqual(initial.displayed, [68.36, 69, 48.25, 960]);
+  assert.equal(await spatial.locator('output').first().textContent(), '16');
+  const profile = spatial.getByRole('img', { name: /^Temperature profile and color section\./ });
+  const profilePath = await profile.locator(':scope > path').getAttribute('d');
+  assert(profilePath?.startsWith('M'), 'The physical temperature profile must be painted.');
+  assert.deepEqual(await profile.locator(':scope > text').allTextContents(), ['0', '40'], 'The source sphere radius is 40 mm.');
+  const initialProbeX = Number(await profile.locator(':scope > circle').getAttribute('cx'));
+  const slider = stage.getByRole('slider', { name: '3D: center-to-surface temperature: Probe position along the radius', exact: true });
+  await slider.press('End');
+  await page.waitForFunction(element => Number(element.dataset.probeTemperature) === 65, await readout.elementHandle());
+  const surface = await readValues();
+  assert.deepEqual(surface.displayed, [65, 69, 48.25, 2400]);
+  assert.equal(await spatial.locator('output').first().textContent(), '40');
+  assert(Number(await profile.locator(':scope > circle').getAttribute('cx')) > initialProbeX);
+  await slider.press('Home');
+  await page.waitForFunction(element => Number(element.dataset.probeTemperature) === 69, await readout.elementHandle());
+  const center = await readValues();
+  assert.deepEqual(center.displayed, [69, 69, 48.25, 0]);
+  assert.equal(await spatial.locator('output').first().textContent(), '0');
+  assert(Number(await profile.locator(':scope > circle').getAttribute('cx')) < initialProbeX);
+  assert.equal(await profile.locator(':scope > path').getAttribute('d'), profilePath, 'Moving a probe must not change the steady temperature field.');
+  const scale = spatial.locator('[aria-label="Fixed temperature color scale"]');
+  assert.match(await scale.innerText(), /25\s*°C/);
+  assert.match(await scale.innerText(), /75\s*°C/);
+  assert((await scene.locator('annotation[encoding="application/x-tex"]').allTextContents()).includes('T_s=65^\\circ\\mathrm C'), 'The 3D surface label must use the essay’s 65°C boundary.');
+  await noOverflowOrMathErrors(page);
+  await stage.locator('[data-visual-fullscreen-toggle]').click();
+  const dialog = page.locator('dialog[open]');
+  await dialog.waitFor();
+  assert(await canvas.evaluate(element => element.isConnected && !!element.closest('dialog[open]')), 'Fullscreen must preserve the same WebGL canvas.');
+  assert.equal((await readValues()).probe, 69);
+  await noOverflowOrMathErrors(page);
+  await scene.screenshot({ path: resolve(artifactDirectory, `mock-study-up1-sphere3d-${name}.png`), animations: 'disabled' });
+  await profile.locator('..').screenshot({ path: resolve(artifactDirectory, `mock-study-up1-sphere3d-profile-${name}.png`), animations: 'disabled' });
+  await page.keyboard.press('Escape');
+  await dialog.waitFor({ state: 'hidden' });
+  await page.waitForFunction(() => document.activeElement?.hasAttribute('data-visual-fullscreen-toggle'));
+  assert(await canvas.evaluate(element => element.isConnected));
+  assert.equal(await slider.getAttribute('aria-valuenow'), '0');
+  assert.equal((await readValues()).probe, 69);
+  entry.sphere3d = { initial, surface, center, radiusMm: 40, screenshot: `mock-study-up1-sphere3d-${name}.png` };
+}
+
+async function captureEarlyDiagrams(page, origin, name, entry) {
+  const keys = earlyDiagramCases.map(item => `tutor:mock:v1:heat-transfer:${item.pack.id}`);
+  const before = await page.evaluate(storageKeys => storageKeys.map(key => localStorage.getItem(key)), keys);
+  entry.earlyDiagrams = [];
+  for (const item of earlyDiagramCases) {
+    const search = new URLSearchParams({ lang: 'en', mock: item.pack.id, mode: 'study', question: item.question.id, probe: 'mock-study' });
+    if (item.solutionId) search.set('item', item.solutionId);
+    await page.goto(`${origin}/?${search}`);
+    await route(page, { mock: item.pack.id, mode: 'study', question: item.question.id, item: item.solutionId ?? null });
+    if (item.solutionId) await page.getByRole('heading', { name: 'KNOWN', exact: true }).waitFor();
+    else {
+      const section = page.locator(`[data-mock-exam="${item.pack.id}"][data-mock-mode="study"]`);
+      await section.waitFor();
+      assert.equal(await section.locator('input[type="radio"], input[type="checkbox"], textarea, [role="timer"]').count(), 0);
+      assert.equal(await section.locator('section[aria-label="Reasoning for every option"]').getByRole('listitem').count(), 4);
+    }
+    const frame = page.locator('[data-visual-frame="lesson"]').filter({ has: page.locator(`[data-simulation-id="${item.spec.id}"]`) });
+    const selector = `svg[data-up12-diagram="${item.kind}"]`;
+    await frame.locator(selector).waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    await noOverflowOrMathErrors(page);
+    await captureFullscreenDiagram(page, frame, selector, `${item.artifact}-${name}`);
+    entry.earlyDiagrams.push({ pack: item.pack.id, question: item.question.id, kind: item.kind, screenshot: `mock-study-${item.artifact}-${name}.png` });
+    if (item.kind === 'generating-sphere' && !entry.reducedMotion) await checkGeneratingSphere3d(page, name, entry);
+  }
+  assert.deepEqual(await page.evaluate(storageKeys => storageKeys.map(key => localStorage.getItem(key)), keys), before, 'Reading UP1/UP2 diagrams must not create or alter an attempt.');
 }
 
 async function runCase(browser, origin, { name, viewport, reduced }) {
@@ -205,7 +328,7 @@ async function runCase(browser, origin, { name, viewport, reduced }) {
     const selected = exam.questions[1];
     await currentMock(page).getByRole('button', { name: 'Open worked solution', exact: true }).click();
     await route(page, { item: selected.solutionId, mock: exam.id, mode: 'study', question: selected.id });
-    for (const heading of ['KNOWN', 'FIND', 'SCHEMATIC', 'GIVEN DATA', 'ENGINEERING MODELS', 'ANALYSIS']) await page.getByRole('heading', { name: heading, exact: true }).waitFor();
+    for (const heading of ['KNOWN', 'FIND', 'SCHEMATIC', 'GIVEN DATA', /^ENGINEERING MODELS(?:\s|$)/, 'ANALYSIS']) await page.getByRole('heading', { name: heading, exact: typeof heading === 'string' }).waitFor();
     await noOverflowOrMathErrors(page);
     await page.goBack();
     await studyQuestion(page, 1);
@@ -247,6 +370,9 @@ async function runCase(browser, origin, { name, viewport, reduced }) {
     await chooseQuestion(page, 0, 'exam');
     assert(await currentMock(page).locator(`input[type="radio"][value="${chosen}"]`).isChecked());
     await noOverflowOrMathErrors(page);
+    const preservedAttempt = await snapshot(page);
+    await captureEarlyDiagrams(page, origin, name, entry);
+    assert.equal(await snapshot(page), preservedAttempt, 'Opening another pack’s study diagrams must preserve the UAS attempt.');
     assert.deepEqual(entry.errors, [], 'Mock interactions must not emit browser errors.');
     entry.status = 'passed';
     console.log(`Mock study browser check passed: ${name}, ${viewport.width}×${viewport.height}, ${entry.reviewedQuestions} question reviews.`);
