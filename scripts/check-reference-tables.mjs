@@ -63,6 +63,10 @@ async function chooseTable(page, table, en) {
   const option = page.getByRole('option', { name: table.title, exact: true });
   await option.waitFor(); await option.press('Enter');
   await urlHas(page, { table: table.id }); await grid(page, table.id).waitFor();
+  // The selected value changes before the shared Select finishes its exit.
+  // Let its dismissable layer release Escape and return focus to the trigger.
+  await page.locator('[role="listbox"]').waitFor({ state: 'detached' });
+  await page.waitForFunction(element => document.activeElement === element && element.getAttribute('aria-expanded') === 'false', await trigger.elementHandle());
 }
 
 async function assertSourcesAndUnits(page, table, panel = sheet(page)) {
@@ -89,16 +93,33 @@ async function bracketRowsVisible(page, tableId, expectedCells) {
     const bounds = area.getBoundingClientRect();
     const body = table.closest('[data-reference-sheet-body]').getBoundingClientRect();
     const headerBottom = area.querySelector('thead').getBoundingClientRect().bottom;
-    return rowIds.every(id => [...area.querySelectorAll(`[data-reference-row="${id}"] [data-reference-highlight="true"]`)].some(cell => {
+    return rowIds.every(id => {
+      const row = area.querySelector(`[data-reference-row="${id}"]`);
+      const highlighted = [...row.querySelectorAll('[data-reference-highlight="true"]')];
+      const nonSticky = highlighted.find(cell => getComputedStyle(cell).position !== 'sticky');
+      const cell = nonSticky ?? highlighted[0];
+      if (!cell) return false;
       const box = cell.getBoundingClientRect();
-      return box.top >= Math.max(bounds.top, body.top, headerBottom, 0) - 1 && box.bottom <= Math.min(bounds.bottom, body.bottom, innerHeight) + 1 && box.right > bounds.left + 8 && box.left < bounds.right - 8;
-    }));
+      const rowHeader = row.querySelector('th[scope="row"]');
+      const stickyRight = nonSticky && rowHeader && getComputedStyle(rowHeader).position === 'sticky' ? rowHeader.getBoundingClientRect().right : bounds.left;
+      // A sticky T/p cell alone is not evidence that Jump revealed the property
+      // column. The first used non-sticky cell must fit beside the frozen label.
+      return box.top >= Math.max(bounds.top, body.top, headerBottom, 0) - 1
+        && box.bottom <= Math.min(bounds.bottom, body.bottom, innerHeight) + 1
+        && box.left >= Math.max(bounds.left, body.left, stickyRight, 0) - 1
+        && box.right <= Math.min(bounds.right, body.right, innerWidth) + 1;
+    });
   }, { tableId, rowIds });
 }
 
 async function inspectSheet(page, table, uses, en, artifactName, entry) {
   const area = grid(page, table.id);
   await area.waitFor();
+  await sheet(page).evaluate(async element => {
+    await document.fonts.ready;
+    await Promise.allSettled(element.getAnimations({ subtree: true }).filter(animation => (animation.playState === 'running' || animation.pending) && Number.isFinite(animation.effect?.getTiming().iterations)).map(animation => animation.finished));
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  });
   const expected = cellsFor(table.id, uses);
   assert(expected.length > 0);
   assert.deepEqual(await actualCells(area), expected, 'Highlight only the exact source cells, including both interpolation rows.');
@@ -121,6 +142,7 @@ async function inspectSheet(page, table, uses, en, artifactName, entry) {
   await scroller.evaluate(element => { element.scrollTop = element.scrollHeight; element.scrollLeft = element.scrollWidth; });
   await area.getByRole('button', { name: en ? 'Jump to highlighted cells' : 'Ke sel yang disorot', exact: true }).press('Enter');
   await bracketRowsVisible(page, table.id, expected);
+  const afterJump = await scroller.evaluate(element => ({ left: element.scrollLeft, top: element.scrollTop }));
   await healthy(page);
   await sheet(page).evaluate(async element => {
     await document.fonts.ready;
@@ -129,7 +151,7 @@ async function inspectSheet(page, table, uses, en, artifactName, entry) {
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
   });
   await page.screenshot({ path: resolve(artifactDirectory, artifactName), fullPage: false, animations: 'allow' });
-  entry.tables.push({ id: table.id, cells: expected, sourceUrls: table.sources.map(source => source.url), viewport: bounds, screenshot: artifactName });
+  entry.tables.push({ id: table.id, cells: expected, sourceUrls: table.sources.map(source => source.url), viewport: await scroller.boundingBox(), afterJump, screenshot: artifactName });
 }
 
 async function showAllSteps(page, en) {

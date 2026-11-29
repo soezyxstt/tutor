@@ -368,8 +368,13 @@ async function checkGeneratingSphere3d(page, name, entry) {
   assert(await canvas.evaluate(element => element.isConnected && !!element.closest('dialog[open]')), 'Fullscreen must preserve the same WebGL canvas.');
   assert.equal((await readValues()).probe, 69);
   await noOverflowOrMathErrors(page);
-  await scene.screenshot({ path: resolve(artifactDirectory, `mock-study-up1-sphere3d-${name}.png`), animations: 'disabled' });
-  await profile.locator('..').screenshot({ path: resolve(artifactDirectory, `mock-study-up1-sphere3d-profile-${name}.png`), animations: 'disabled' });
+  if (name === 'mobile') {
+    await captureSettledSvg(page, scene, dialog, `up1-sphere3d-${name}`);
+    await captureSettledSvg(page, profile.locator('..'), dialog, `up1-sphere3d-profile-${name}`);
+  } else {
+    await scene.screenshot({ path: resolve(artifactDirectory, `mock-study-up1-sphere3d-${name}.png`), animations: 'disabled' });
+    await profile.locator('..').screenshot({ path: resolve(artifactDirectory, `mock-study-up1-sphere3d-profile-${name}.png`), animations: 'disabled' });
+  }
   await page.keyboard.press('Escape');
   await dialog.waitFor({ state: 'hidden' });
   await page.waitForFunction(() => document.activeElement?.hasAttribute('data-visual-fullscreen-toggle'));

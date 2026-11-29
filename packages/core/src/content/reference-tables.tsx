@@ -160,9 +160,17 @@ export function ReferenceTableGrid({ table, uses = noUses }: { table: ReferenceT
     if (!area || !cell) return;
     const bounds = area.getBoundingClientRect();
     const target = cell.getBoundingClientRect();
+    // A frozen row label stays onscreen even when the property columns are far
+    // away. Use a data cell for horizontal navigation, beside the frozen label.
+    const property = area.querySelector<HTMLElement>('td[data-reference-highlight="true"]');
+    const propertyBounds = property?.getBoundingClientRect();
+    const frozenWidth = property?.closest('tr')?.querySelector('th[scope="row"]')?.getBoundingClientRect().width ?? 0;
+    const availableWidth = Math.max(0, area.clientWidth - frozenWidth);
     const position = {
       top: area.scrollTop + target.top - bounds.top - area.clientHeight / 2 + target.height / 2,
-      left: area.scrollLeft + target.left - bounds.left - area.clientWidth / 2 + target.width / 2,
+      left: propertyBounds
+        ? area.scrollLeft + propertyBounds.left - bounds.left - frozenWidth - Math.max(0, (availableWidth - propertyBounds.width) / 2)
+        : 0,
       behavior,
     };
     if (typeof area.scrollTo === 'function') area.scrollTo(position);
