@@ -13,6 +13,21 @@ pnpm test:motion
 
 Workflow **Check Tutor** menjalankan smoke Chromium pada hasil build. Fixture KinDin mewakili langkah, rujukan rumus, dan simulasi yang ditulis pengajar. Halaman `?view=components&lang=en` di demo memakai komponen yang sama untuk dialog, accordion, dan visual hasil Tutor AI tanpa membutuhkan akses ke model. Jika menambah primitif, tambahkan fixture atau perluas uji; jangan bergantung pada screenshot diam atau sekadar keberadaan kelas CSS.
 
+### Mock-up: mode belajar dan ujian
+
+```bash
+pnpm --filter @tutor/app-heat-transfer build
+pnpm test:mock
+```
+
+Uji memakai paket UP-4/UAS PG yang sebenarnya pada desktop 1280 × 900 dan ponsel 390 × 844, dengan gerak normal dan reduced motion. Satu sesi memeriksa 40 soal beserta alasan empat opsi. Setiap ukuran menguji lembar rumus lengkap, label matematika, batas lebar halaman, gambar spektrum dan profil difusi, fullscreen dan Escape, serta fokus setelah tombol Next. Soal yang sedang keluar harus inert agar tombolnya tidak menerima fokus.
+
+Alur uji juga membuka pembahasan lengkap, memakai Back/Forward, memuat ulang, memulai ujian, lalu beralih ke belajar dan kembali ke ujian. Mode belajar tidak boleh menulis percobaan; jawaban dan batas waktu tetap sama setelah kembali. URL harus mempertahankan mode, soal, dan parameter lain tanpa memuat jawaban.
+
+Workflow mengunggah `mock-study-browser-review`, yang berisi `artifacts/mock-study-desktop.png`, `artifacts/mock-study-mobile.png`, versi reduced motion, gambar tiap diagram, dan `mock-study-report.json`. Saat uji gagal setelah browser terbuka, skrip juga menyimpan tangkapan layar saat gagal. Hasil tipe/unit atau skrip yang belum dijalankan bukan bukti uji Chromium lulus.
+
+Secara default skrip menyajikan `apps/heat-transfer/dist` pada port lokal. `PLAYWRIGHT_CHROMIUM_EXECUTABLE` dapat menunjuk biner Chromium yang tersedia. `MOCK_STUDY_BASE_URL` memilih server Heat Transfer lain untuk pemeriksaan, dan `MOCK_STUDY_ARTIFACT_DIR` mengubah lokasi hasil. Jangan memakai server yang memiliki isi berbeda dari source yang sedang diuji.
+
 ## Pemeriksaan pada halaman yang berubah
 
 - Di ponsel dan desktop, uji keadaan awal, buka, tutup, dan buka lagi sebelum transisi sebelumnya selesai. Panel harus bergerak ke ukuran yang benar tanpa meloncat atau menggeser fokus secara tidak terduga. Coba navigasi dengan keyboard, terutama Escape, Tab, dan fokus setelah menutup.

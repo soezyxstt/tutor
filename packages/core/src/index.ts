@@ -42,6 +42,8 @@ export {
 } from './store/tutor-store';
 
 export { TutorApp } from './app/tutor-app';
+export { useUrlSearch, useUrlState, updateUrlSearchParams } from './navigation/url-state';
+export type { UrlParamPatch, UrlUpdateOptions } from './navigation/url-state';
 export { TutorShell } from './layout/tutor-shell';
 export {
   TutorSidebarContent,

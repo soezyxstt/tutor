@@ -239,6 +239,8 @@ export interface MockChoiceQuestion extends PracticeQuestion {
   difficulty?: DifficultyLevel;
   solutionId?: string;
   sources?: FormulaSource[];
+  /** Shown only in direct study or after submission, never during a timed attempt. */
+  solutionSimulation?: SimulationSpec;
 }
 
 export interface MockEssayQuestion {

@@ -33,6 +33,7 @@ import type {
 } from '../types/course';
 import { useTutorStore } from '../store/tutor-store';
 import { mockExamLabel } from '../mock/mock-attempt';
+import { useUrlState } from '../navigation/url-state';
 
 export type SidebarFilter = 'all' | LessonKind | 'bookmarked';
 export type SidebarGroupMode = 'chapter' | 'exam';
@@ -82,9 +83,6 @@ export function TutorSidebarContent({
   const { t, preference } = useLanguage();
   const bookmarkedIds = useTutorStore((s) => s.bookmarkedIds);
 
-  const [groupMode, setGroupMode] = React.useState<SidebarGroupMode>('chapter');
-  const [filter, setFilter] = React.useState<SidebarFilter>('all');
-  const [selectedYear, setSelectedYear] = React.useState<string>('all');
   const [openGroups, setOpenGroups] = React.useState<Record<string, boolean>>(
     () => Object.fromEntries(course.modules.map((m) => [m.id, true]))
   );
@@ -147,6 +145,9 @@ export function TutorSidebarContent({
   );
 
   const hasExams = examGroups.length > 0;
+  const [groupMode, setGroupMode] = useUrlState<SidebarGroupMode>('group', hasExams ? ['chapter', 'exam'] : ['chapter'], 'chapter');
+  const [filter, setFilter] = useUrlState<SidebarFilter>('category', ['all', 'material', 'practice', 'problem', 'bookmarked'], 'all');
+  const [selectedYear, setSelectedYear] = useUrlState('year', ['all', ...examYears.map(String)], 'all');
 
   const completedCount = React.useMemo(
     () =>

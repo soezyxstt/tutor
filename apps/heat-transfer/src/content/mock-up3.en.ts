@@ -1004,7 +1004,7 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
     "instructions": [
       "Prepare paper and a calculator. You can keep the formula sheet open.",
       "Practice time is 60 minutes. It follows the original mock and is not a claim about official UP3 duration.",
-      "Attempt every question. Solutions open after you finish the session.",
+      "Choose timed practice, or read solutions directly without answering. In practice mode, solutions open after the session ends.",
       "Choose one answer for each question. Each correct choice earns one point."
     ],
     "formulaSheet": up3FormulaSheetEn,
@@ -1059,11 +1059,11 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
           }
         ],
         "hint": "Check the physical state, quantity definitions, and the stated formula range.",
-        "explanation": "Heating usually lowers the density of air near the plate. Gravity then produces a buoyancy force, and the warm air rises. Friction resists that motion. A prescribed inlet velocity belongs to forced convection. Radiation may add heat loss, but free convection does not require radiation.",
+        "explanation": "Heating usually lowers the density of air near the plate. Gravity then produces a buoyancy force, and the warm air rises.\n\nFriction resists that motion. A prescribed inlet velocity belongs to forced convection. Radiation may add heat loss, but free convection does not require radiation.",
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC01",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
@@ -1080,30 +1080,30 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
           {
             "id": "a",
             "label": "$0{,}0250\\,\\mathrm{K^{-1}}$",
-            "feedback": "The reciprocal of 40 uses Celsius instead of absolute temperature."
+            "feedback": "The value $0.0250=1/40$ uses film temperature in Celsius. The ideal-gas relation $\\beta=1/T_f$ needs $313.15\\,\\mathrm K$."
           },
           {
             "id": "b",
             "label": "$3{,}19\\times10^{-3}\\,\\mathrm{K^{-1}}$",
-            "feedback": "Correct. Convert the film temperature to kelvin before taking its reciprocal."
+            "feedback": "The film temperature $40\\,^{\\circ}\\mathrm C$ equals $313.15\\,\\mathrm K$. Its reciprocal gives $3.19\\times10^{-3}\\,\\mathrm{K^{-1}}$."
           },
           {
             "id": "c",
             "label": "$0{,}0500\\,\\mathrm{K^{-1}}$",
-            "feedback": "Use the mean film temperature in kelvin, not the ambient Celsius temperature."
+            "feedback": "The value $0.0500=1/20$ uses air temperature instead of film temperature and also omits the Celsius-to-kelvin conversion."
           },
           {
             "id": "d",
             "label": "$1{,}67\\times10^{-2}\\,\\mathrm{K^{-1}}$",
-            "feedback": "Use the film temperature in kelvin, not the surface Celsius temperature."
+            "feedback": "This value is close to $1/60$. Surface temperature is not film temperature, and inverse Celsius temperature does not fit the ideal-gas model."
           }
         ],
         "hint": "Check the physical state, quantity definitions, and the stated formula range.",
-        "explanation": "The film temperature is $T_f=(60+20)/2=40\\,^{\\circ}\\mathrm C=313.15\\,\\mathrm K$. Use absolute temperature: $\\beta=1/313.15=3.19\\times10^{-3}\\,\\mathrm{K^{-1}}$. A temperature difference may use kelvin or Celsius degrees, but the reciprocal temperature requires kelvin.",
+        "explanation": "**Model.** Evaluate air properties at the film temperature, the mean of the surface and far-field temperatures. Ideal-gas expansion uses absolute temperature.\n\n$$\nT_f=\\frac{60+20}{2}=40\\,^{\\circ}\\mathrm C=313.15\\,\\mathrm K,\n\\qquad \\beta=\\frac{1}{313.15}=3.19\\times10^{-3}\\,\\mathrm{K^{-1}}.\n$$\n\n**Check.** Inverse temperature has units of $\\mathrm{K^{-1}}$. A temperature difference may use kelvin or Celsius, but the temperature in $1/T_f$ must use kelvin. Using $1/40$, $1/20$, or $1/60$ would make the result depend on the arbitrary Celsius zero.",
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC02",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
@@ -1120,30 +1120,30 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
           {
             "id": "a",
             "label": "$4{,}29\\times10^8$",
-            "feedback": "Multiply by Prandtl rather than dividing."
+            "feedback": "The result $3.0\\times10^8/0.70\\approx4.29\\times10^8$ divides Grashof by Prandtl. The definition requires multiplication."
           },
           {
             "id": "b",
             "label": "$3{,}70\\times10^8$",
-            "feedback": "Rayleigh is a product, not a sum."
+            "feedback": "Rayleigh is not the sum of Grashof and Prandtl. Adding $0.70$ to $3.0\\times10^8$ would not give $3.70\\times10^8$ either."
           },
           {
             "id": "c",
             "label": "$2{,}10\\times10^8$",
-            "feedback": "Correct. The product is dimensionless."
+            "feedback": "$Ra_L=Gr_LPr=(3.0\\times10^8)(0.70)=2.10\\times10^8$. Since $Pr<1$, the result is below Grashof."
           },
           {
             "id": "d",
             "label": "$2{,}10\\times10^9$",
-            "feedback": "Check the power of ten after multiplying by 0.70."
+            "feedback": "This value is ten times too large. Multiplying $3.0\\times10^8$ by $0.70$ reduces it; it cannot raise the exponent to $10^9$."
           }
         ],
         "hint": "Check the physical state, quantity definitions, and the stated formula range.",
-        "explanation": "Use $Ra_L=Gr_LPr$, so $Ra_L=(3.0\\times10^8)(0.70)=2.10\\times10^8$. All three numbers are dimensionless. The result lies below the approximate $10^9$ transition scale for a vertical plate. Other geometries have different limits.",
+        "explanation": "**Connect the definitions.** With $Pr=\\nu/\\alpha$,\n\n$$\nGr_LPr=\\frac{g\\beta\\Delta T L^3}{\\nu^2}\\frac{\\nu}{\\alpha}\n=\\frac{g\\beta\\Delta T L^3}{\\nu\\alpha}=Ra_L.\n$$\n\nThus $Ra_L=(3.0\\times10^8)(0.70)=2.10\\times10^8$.\n\n**Check.** All three numbers are dimensionless. Because $Pr<1$, the product must be smaller than $Gr_L$. This value alone does not establish a regime without the geometry and the chosen correlation range.",
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC03",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
@@ -1183,7 +1183,7 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC04",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
@@ -1200,36 +1200,40 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
           {
             "id": "a",
             "label": "$2^{-1/4}\\approx0{,}841$",
-            "feedback": "Correct. Dividing Nusselt by height leaves an exponent of minus one quarter."
+            "feedback": "The Nusselt ratio $2^{3/4}$ must still be divided by the height ratio 2. The coefficient ratio is $2^{-1/4}$."
           },
           {
             "id": "b",
             "label": "$2^{1/4}\\approx1{,}189$",
-            "feedback": "Remember the height in the denominator of the Nusselt definition."
+            "feedback": "A positive exponent predicts a rising coefficient. But $L^{3/4}/L=L^{-1/4}$, so the mean coefficient falls."
           },
           {
             "id": "c",
             "label": "$2^{3/4}\\approx1{,}682$",
-            "feedback": "That ratio compares Nusselt numbers, not heat-transfer coefficients."
+            "feedback": "$2^{3/4}$ is the Nusselt ratio. It omits the extra height division in $\\overline h=k\\overline{Nu}/L$."
           },
           {
             "id": "d",
             "label": "$2$",
-            "feedback": "Doubling area does not double the average coefficient."
+            "feedback": "At fixed width, doubling height doubles area. Area affects heat rate; it does not directly set the coefficient $\\overline h$."
           }
         ],
         "hint": "Check the physical state, quantity definitions, and the stated formula range.",
-        "explanation": "Because $Ra_L\\propto L^3$, we have $\\overline{Nu}_L\\propto L^{3/4}$. But $\\overline h=k\\overline{Nu}_L/L$, so $\\overline h\\propto L^{-1/4}$. The ratio is $2^{-1/4}=0.841$. Total heat transfer can still rise because the taller plate has more area.",
+        "explanation": "**Separate Nusselt number from the coefficient.** Fluid properties, temperature difference and correlation form are fixed. Since $Ra_L\\propto L^3$,\n\n$$\n\\frac{Ra_2}{Ra_1}=2^3,\n\\qquad\\frac{\\overline{Nu}_2}{\\overline{Nu}_1}=(2^3)^{1/4}=2^{3/4}.\n$$\n\nNow, we still need the length in $\\overline h=k\\overline{Nu}_L/L$. Divide the Nusselt ratio by the height ratio:\n\n$$\n\\frac{\\overline h_2}{\\overline h_1}=\\frac{2^{3/4}}{2}=2^{-1/4}\\approx0.841.\n$$\n\n**Check.** The mean coefficient falls as the boundary layer grows along the plate. If width is also fixed, area doubles and total heat transfer instead rises by $2(0.841)\\approx1.682$. The result requires both plates to remain within the stated laminar model.",
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC05",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
             "note": "Reference cited in the original mock: section 9.6, Eq. 9.24; 604 to 605 (printed pages)."
           }
-        ]
+        ],
+        "solutionSimulation": {
+          "title": "Analysis schematic",
+          "caption": "The boundary layer grows along vertical height $L$. Compare mean coefficients after changing height; the drawing is not to scale."
+        }
       },
       {
         "id": "up3-mc06",
@@ -1240,30 +1244,30 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
           {
             "id": "a",
             "label": "$2$",
-            "feedback": "The coefficient also changes with temperature difference."
+            "feedback": "A factor of 2 assumes constant $\\overline h$. The stated free-convection model gives $\\overline h_2/\\overline h_1=2^{1/4}$."
           },
           {
             "id": "b",
             "label": "$2^{5/4}\\approx2{,}38$",
-            "feedback": "Correct. Combine the quarter-power coefficient with the explicit temperature difference."
+            "feedback": "Heat rate includes both changes: $q_2/q_1=2^{1/4}(2)=2^{5/4}\\approx2.38$."
           },
           {
             "id": "c",
             "label": "$2^{1/4}\\approx1{,}19$",
-            "feedback": "That factor describes the coefficient alone."
+            "feedback": "The factor $2^{1/4}$ applies only to the coefficient. Heat rate includes another factor of 2 from temperature difference."
           },
           {
             "id": "d",
             "label": "$4$",
-            "feedback": "The assumed heat-transfer relation has exponent five quarters, not two."
+            "feedback": "A factor of 4 would require $q\\propto(\\Delta T)^2$. The stated model gives exponent $1+1/4=5/4$."
           }
         ],
         "hint": "Check the physical state, quantity definitions, and the stated formula range.",
-        "explanation": "For fixed geometry, $Ra_L\\propto\\Delta T$, so $\\overline h\\propto(\\Delta T)^{1/4}$. Since $q=\\overline h A\\Delta T$, we obtain $q\\propto(\\Delta T)^{5/4}$. The ratio is $2^{5/4}=2.38$. Both cases must remain in the same laminar range with fixed properties.",
+        "explanation": "**Model.** At fixed geometry and properties, $Ra_L\\propto\\Delta T$. The laminar correlation then gives $\\overline h\\propto\\overline{Nu}\\propto(\\Delta T)^{1/4}$.\n\nHeat rate contains one more temperature-difference factor:\n\n$$\nq=\\overline h A\\Delta T\\propto(\\Delta T)^{5/4},\n\\qquad \\frac{q_2}{q_1}=2^{1/4}\\times2=2^{5/4}\\approx2.38.\n$$\n\n**Check.** The result exceeds two because the larger temperature difference also strengthens buoyant motion. The factor $1.19$ applies only to $\\overline h$. Do not extend this comparison to changing properties or another flow regime.",
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC06",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
@@ -1299,11 +1303,11 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
           }
         ],
         "hint": "Check the physical state, quantity definitions, and the stated formula range.",
-        "explanation": "Warm air above a hot plate can rise away, allowing cooler air to replace it. Below a cold plate, cooled air can fall away. Both arrangements support buoyant motion. The opposite arrangements produce a more stable density distribution, so orientation must guide the correlation choice.",
+        "explanation": "Warm air above a hot plate can rise away, allowing cooler air to replace it. Below a cold plate, cooled air can fall away.\n\nBoth arrangements support buoyant motion. The opposite arrangements produce a more stable density distribution, so orientation must guide the correlation choice.",
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC07",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
@@ -1320,30 +1324,30 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
           {
             "id": "a",
             "label": "$0{,}60\\,\\mathrm m$",
-            "feedback": "The side length is not the area-to-perimeter ratio."
+            "feedback": "This value is the side length $s$. The stated definition gives $L_c=s^2/(4s)=s/4$, so the side length is four times too large."
           },
           {
             "id": "b",
             "label": "$0{,}36\\,\\mathrm m$",
-            "feedback": "The area has units of square metres. Divide it by perimeter."
+            "feedback": "The value $0.36$ comes from area $s^2$, with units of $\\mathrm{m^2}$. Divide by perimeter to obtain a length."
           },
           {
             "id": "c",
             "label": "$2{,}40\\,\\mathrm m$",
-            "feedback": "That number is the perimeter."
+            "feedback": "The value $2.40\\,\\mathrm m$ is the perimeter. In $A_s/P$, perimeter belongs in the denominator, not as the result."
           },
           {
             "id": "d",
             "label": "$0{,}15\\,\\mathrm m$",
-            "feedback": "Correct. Divide one-face area by its perimeter."
+            "feedback": "One-face area $0.36\\,\\mathrm{m^2}$ divided by perimeter $2.40\\,\\mathrm m$ gives $0.15\\,\\mathrm m$."
           }
         ],
         "hint": "Check the physical state, quantity definitions, and the stated formula range.",
-        "explanation": "One face has area $A_s=0.60^2=0.36\\,\\mathrm{m^2}$ and perimeter $P=4(0.60)=2.40\\,\\mathrm m$. Therefore $L_c=0.15\\,\\mathrm m$. Do not replace this definition with the side length; doing so changes Rayleigh and Nusselt.",
+        "explanation": "**Use the length defined by the correlation.** For one square face of side $s=0.60\\,\\mathrm m$,\n\n$$\nA_s=s^2=0.36\\,\\mathrm{m^2},\\qquad P=4s=2.40\\,\\mathrm m,\n$$\n\n$$\nL_c=\\frac{A_s}{P}=\\frac{0.36}{2.40}=0.15\\,\\mathrm m=\\frac{s}{4}.\n$$\n\n**Check.** Area divided by perimeter has units of length. Using $s$ as $L_c$ would multiply length by four and $Ra\\propto L_c^3$ by 64. Use the same characteristic length in Rayleigh, Nusselt and the calculation of $h$.",
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC08",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
@@ -1360,30 +1364,30 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
           {
             "id": "a",
             "label": "$q=\\dfrac{k\\overline{Nu}_D}{D}(\\pi D\\ell)(T_s-T_\\infty)$",
-            "feedback": "Correct. Diameter sets the coefficient and length contributes to area."
+            "feedback": "$k\\overline{Nu}_D/D$ gives the diameter-based coefficient. Multiplying it by curved area $\\pi D\\ell$ and temperature difference gives heat rate."
           },
           {
             "id": "b",
             "label": "$q=\\dfrac{k\\overline{Nu}_D}{\\ell}(\\pi D\\ell)(T_s-T_\\infty)$",
-            "feedback": "The Nusselt number is based on diameter, not pipe length."
+            "feedback": "The units may still be watts, but the model is wrong: $\\overline{Nu}_D=\\overline hD/k$, not $\\overline h\\ell/k$."
           },
           {
             "id": "c",
             "label": "$q=k\\overline{Nu}_D\\pi D^2(T_s-T_\\infty)$",
-            "feedback": "Use the curved area and include the diameter in the coefficient."
+            "feedback": "This expression drops pipe length and does not use curved area. Its units are also $\\mathrm{W\\,m}$, not $\\mathrm W$."
           },
           {
             "id": "d",
             "label": "$q=\\overline{Nu}_D\\pi D\\ell(T_s-T_\\infty)$",
-            "feedback": "Nusselt is dimensionless; convert it to a heat-transfer coefficient first."
+            "feedback": "Nusselt is dimensionless, leaving units of $\\mathrm{m^2K}$ rather than watts. The factor $k/D$ converts Nusselt into $\\overline h$."
           }
         ],
         "hint": "Check the physical state, quantity definitions, and the stated formula range.",
-        "explanation": "The correlation uses diameter, so $\\overline h=k\\overline{Nu}_D/D$. The active area is $A_s=\\pi D\\ell$. Multiply these by the temperature difference. Pipe length sets area, but it does not replace diameter in Nusselt. The units reduce to watts.",
+        "explanation": "**Model and active area.** The supplied number uses diameter: $\\overline{Nu}_D=\\overline hD/k$. Length $\\ell$ determines the curved area; neither end contributes.\n\n$$\n\\overline h=\\frac{k\\overline{Nu}_D}{D},\\qquad A_s=\\pi D\\ell,\n\\qquad q=\\frac{k\\overline{Nu}_D}{D}(\\pi D\\ell)(T_s-T_\\infty).\n$$\n\n**Check units.** $\\mathrm{W/(m^2K)}\\times\\mathrm{m^2}\\times\\mathrm K=\\mathrm W$. The explicit diameter factors cancel algebraically, but $\\overline{Nu}_D$ can still depend on diameter through Rayleigh number. The cancellation does not make heat rate independent of diameter.",
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC09",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
@@ -1419,11 +1423,11 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
           }
         ],
         "hint": "Check the physical state, quantity definitions, and the stated formula range.",
-        "explanation": "Even when buoyant motion vanishes, the fluid can conduct heat. An isolated sphere in an infinite medium has a conduction limit $\\overline{Nu}_D=2$. The coefficient therefore need not vanish with fluid velocity. The limit depends on this geometry and its surrounding-medium assumptions.",
+        "explanation": "**Take the limit without fluid motion.** A sphere of radius $R$ sits in an unbounded medium of conductivity $k$. Steady radial conduction gives $q=4\\pi kR(T_s-T_\\infty)$.\n\nMatch this to the coefficient definition using sphere area $A_s=4\\pi R^2$:\n\n$$\n\\overline h=\\frac{q}{A_s(T_s-T_\\infty)}=\\frac{k}{R},\n\\qquad \\overline{Nu}_D=\\frac{\\overline h(2R)}{k}=2.\n$$\n\nThe term 2 retains conduction when buoyant motion vanishes. It follows from spherical geometry, steady conduction and an unbounded medium; it is neither a turbulence threshold nor a radiation contribution.",
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC10",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
@@ -1459,11 +1463,11 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
           }
         ],
         "hint": "Check the physical state, quantity definitions, and the stated formula range.",
-        "explanation": "The no-slip condition makes velocity zero at the stationary wall. Buoyancy accelerates nearby air, while air far from the plate remains still. The velocity therefore peaks inside the boundary layer. Forced flow can have a nonzero free-stream velocity, but this case does not.",
+        "explanation": "The no-slip condition makes velocity zero at the stationary wall. Buoyancy accelerates nearby air, while air far from the plate remains still.\n\nThe velocity therefore peaks inside the boundary layer. Forced flow can have a nonzero free-stream velocity, but this case does not.",
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC11",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
@@ -1499,11 +1503,11 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
           }
         ],
         "hint": "Check the physical state, quantity definitions, and the stated formula range.",
-        "explanation": "The calculated $2\\times10^{10}$ exceeds the stated laminar limit. A stationary plate can still produce turbulent free convection. Use the wider-range relation, then check geometry, surface temperature, and property assumptions. Changing the dimensionless input to fit a range does not fix the model.",
+        "explanation": "The calculated $2\\times10^{10}$ exceeds the stated laminar limit. A stationary plate can still produce turbulent free convection.\n\nUse the wider-range relation, then check geometry, surface temperature, and property assumptions. Changing the dimensionless input to fit a range does not fix the model.",
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC12",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
@@ -1543,7 +1547,7 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC13",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
@@ -1560,36 +1564,40 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
           {
             "id": "a",
             "label": "Increase eightfold.",
-            "feedback": "Eightfold superheat would produce a 512-fold flux in this model."
+            "feedback": "Eight times the superheat gives $8^3=512$ times the flux under the cubic law, far above the target factor of 8."
           },
           {
             "id": "b",
             "label": "Double.",
-            "feedback": "Correct. Take the cube root of the flux ratio."
+            "feedback": "The cube root of 8 is 2. Checking back, twice the superheat gives flux ratio $2^3=8$."
           },
           {
             "id": "c",
             "label": "Increase fourfold.",
-            "feedback": "Fourfold superheat would give 64-fold flux."
+            "feedback": "Four times the superheat gives flux ratio $4^3=64$, not 8."
           },
           {
             "id": "d",
             "label": "Halve.",
-            "feedback": "Halving superheat reduces the predicted flux."
+            "feedback": "Half the superheat gives flux ratio $(1/2)^3=1/8$, a decrease instead of the required increase."
           }
         ],
         "hint": "Check the physical state, quantity definitions, and the stated formula range.",
-        "explanation": "Compare cases: $q_2^{\\prime\\prime}/q_1^{\\prime\\prime}=(\\Delta T_{e,2}/\\Delta T_{e,1})^3$. The superheat ratio is $8^{1/3}=2$. Check that the final flux remains in nucleate boiling; the cubic law cannot extend through transition and film boiling.",
+        "explanation": "**Compare within the same boiling branch.** Properties and surface condition are fixed, so the Rohsenow factors outside $\\Delta T_e$ cancel:\n\n$$\n\\frac{q_2^{\\prime\\prime}}{q_1^{\\prime\\prime}}\n=\\left(\\frac{\\Delta T_{e,2}}{\\Delta T_{e,1}}\\right)^3=8,\n\\qquad\\frac{\\Delta T_{e,2}}{\\Delta T_{e,1}}=8^{1/3}=2.\n$$\n\n**Check.** Substitution gives $2^3=8$. Superheat means $T_s-T_{sat}$, not absolute surface temperature. The final flux must also remain in nucleate boiling; the cubic law does not extend past critical heat flux into film boiling.",
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC14",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
             "note": "Reference cited in the original mock: section 10.4.1, Eq. 10.5; 660 to 662 (printed pages)."
           }
-        ]
+        ],
+        "solutionSimulation": {
+          "title": "Analysis schematic",
+          "caption": "Nucleate boiling: heat enters through the heater and bubbles leave the surface. The Rohsenow comparison stays within this branch."
+        }
       },
       {
         "id": "up3-mc15",
@@ -1619,11 +1627,11 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
           }
         ],
         "hint": "Check the physical state, quantity definitions, and the stated formula range.",
-        "explanation": "Critical heat flux marks the peak of the nucleate-boiling branch. Vapour coverage can reduce liquid contact. Under imposed heat flux, the surface may move to a much hotter state and suffer damage. More power does not guarantee a higher coefficient. A temperature-controlled transition branch need not remain stable under power control.",
+        "explanation": "Critical heat flux marks the peak of the nucleate-boiling branch. Vapour coverage can reduce liquid contact.\n\nUnder imposed heat flux, the surface may move to a much hotter state and suffer damage. More power does not guarantee a higher coefficient. A temperature-controlled transition branch need not remain stable under power control.",
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC15",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
@@ -1640,30 +1648,30 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
           {
             "id": "a",
             "label": "$1/8$",
-            "feedback": "The coefficient is in the denominator, so the direction is reversed."
+            "feedback": "The ratio $1/8$ treats $C_{s,f}^3$ as a numerator. In Rohsenow, the coefficient is in the denominator."
           },
           {
             "id": "b",
             "label": "$1/2$",
-            "feedback": "The dependence is inverse cubic, not linear."
+            "feedback": "The ratio $1/2$ assumes flux is directly proportional to the coefficient. The model gives $q^{\\prime\\prime}\\propto C_{s,f}^{-3}$."
           },
           {
             "id": "c",
             "label": "$2$",
-            "feedback": "Account for the cube as well as the reciprocal."
+            "feedback": "The ratio 2 inverts the coefficient but omits the cube: $(1/(1/2))^3=8$."
           },
           {
             "id": "d",
             "label": "$8$",
-            "feedback": "Correct. Halving the coefficient increases the model flux eightfold."
+            "feedback": "Halving the coefficient doubles the Rohsenow bracket. Cubing gives eight times the flux while nucleate boiling still holds."
           }
         ],
         "hint": "Check the physical state, quantity definitions, and the stated formula range.",
-        "explanation": "The coefficient $C_{s,f}$ sits inside a cubed denominator. Thus $q_s^{\\prime\\prime}\\propto C_{s,f}^{-3}$, and the ratio is $(1/2)^{-3}=8$. The coefficient belongs to a specific material, fluid, and surface condition. Keep checking the boiling-regime limit.",
+        "explanation": "**Isolate the surface factor.** In Rohsenow, $C_{s,f}$ is in the denominator of a cubed bracket. At the same fluid properties and superheat,\n\n$$\nq_s^{\\prime\\prime}\\propto C_{s,f}^{-3},\n\\qquad\\frac{q_2^{\\prime\\prime}}{q_1^{\\prime\\prime}}\n=\\left(\\frac{C_{s,f,1}}{C_{s,f,2}}\\right)^3\n=\\left(\\frac{1}{1/2}\\right)^3=8.\n$$\n\n**Check.** A smaller denominator must increase the result. Watch the model limit: this coefficient represents the surface-fluid pair; it is not a freely chosen design value. The factor of eight requires both states to stay in nucleate boiling as stated.",
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC16",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
@@ -1699,11 +1707,11 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
           }
         ],
         "hint": "Check the physical state, quantity definitions, and the stated formula range.",
-        "explanation": "Rohsenow uses saturation conditions. Viscosity, specific heat, and Prandtl number belong to the saturated liquid; vapour density belongs to saturated vapour. Latent heat and surface tension use the same saturation state. The film-temperature rule for single-phase free convection is a different rule.",
+        "explanation": "Rohsenow uses saturation conditions. Viscosity, specific heat, and Prandtl number belong to the saturated liquid; vapour density belongs to saturated vapour.\n\nLatent heat and surface tension use the same saturation state. The film-temperature rule for single-phase free convection is a different rule.",
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC17",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
@@ -1720,36 +1728,40 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
           {
             "id": "a",
             "label": "$0{,}886\\,\\mathrm{kg/s}$",
-            "feedback": "Check kilograms versus grams; this value is one thousand times too large."
+            "feedback": "This value is a thousand times too large. $2/2257=0.000886\\,\\mathrm{kg/s}$, not $0.886\\,\\mathrm{kg/s}$."
           },
           {
             "id": "b",
             "label": "$0{,}886\\,\\mathrm{g/s}$",
-            "feedback": "Correct. The energy balance gives 0.886 grams per second."
+            "feedback": "$2.0\\,\\mathrm{kW}=2.0\\,\\mathrm{kJ/s}$. Dividing by $2257\\,\\mathrm{kJ/kg}$ gives $0.000886\\,\\mathrm{kg/s}=0.886\\,\\mathrm{g/s}$."
           },
           {
             "id": "c",
             "label": "$1{,}129\\,\\mathrm{g/s}$",
-            "feedback": "Divide heat rate by latent heat, not the reverse."
+            "feedback": "Inverting the ratio gives $h_{fg}/q$ with units of time per mass. That ratio is not mass flow, so the number 1.129 cannot be assigned g/s."
           },
           {
             "id": "d",
             "label": "$4{,}514\\,\\mathrm{g/s}$",
-            "feedback": "Multiply neither heat rate nor latent heat to obtain mass flow."
+            "feedback": "Multiplying power and latent heat does not give mass per time. From $q=\\dot m h_{fg}$, divide power by latent heat."
           }
         ],
         "hint": "Check the physical state, quantity definitions, and the stated formula range.",
-        "explanation": "The energy balance gives $\\dot m=q/h_{fg}=2.0/2257=8.86\\times10^{-4}\\,\\mathrm{kg/s}=0.886\\,\\mathrm{g/s}$. Since kW means kJ/s, the units already match. No sensible-heating term appears because the liquid is saturated. Use net heat into the water when losses exist.",
+        "explanation": "**Energy balance.** The water is already saturated and all net heater power vaporizes it. There is no liquid-heating or heat-loss term, so $q=\\dot m h_{fg}$.\n\n$$\n\\dot m=\\frac{2.0\\,\\mathrm{kJ/s}}{2257\\,\\mathrm{kJ/kg}}\n=8.86\\times10^{-4}\\,\\mathrm{kg/s}\n=0.886\\,\\mathrm{g/s}.\n$$\n\n**Check.** $(\\mathrm{kJ/s})/(\\mathrm{kJ/kg})=\\mathrm{kg/s}$ and back-substitution gives about $2.0\\,\\mathrm{kW}$. Vaporizing $0.886\\,\\mathrm{kg/s}$ would require about $2000\\,\\mathrm{kW}$, a thousand times the available power.",
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC18",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
             "note": "Reference cited in the original mock: section 10.1 and 10.3; 654 to 660 (printed pages)."
           }
-        ]
+        ],
+        "solutionSimulation": {
+          "title": "Analysis schematic",
+          "caption": "The bulk water is already saturated. Net heater power changes liquid into vapor, so the balance uses latent heat without liquid temperature rise."
+        }
       },
       {
         "id": "up3-mc19",
@@ -1779,11 +1791,11 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
           }
         ],
         "hint": "Check the physical state, quantity definitions, and the stated formula range.",
-        "explanation": "The liquid film supports wall heat transfer and evaporation. Once it dries out, vapour and remaining droplets control heat transfer. At fixed heat flux, a lower coefficient means a hotter wall. We call this film dryout. Pool-boiling correlations cannot replace a pipe-flow model without checking the flow pattern.",
+        "explanation": "The liquid film supports wall heat transfer and evaporation. Once it dries out, vapour and remaining droplets control heat transfer.\n\nAt fixed heat flux, a lower coefficient means a hotter wall. We call this film dryout. Pool-boiling correlations cannot replace a pipe-flow model without checking the flow pattern.",
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC19",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
@@ -1819,11 +1831,11 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
           }
         ],
         "hint": "Check the physical state, quantity definitions, and the stated formula range.",
-        "explanation": "A stable vapour film separates liquid from most of the heater surface. The film adds resistance compared with the wetted nucleate-boiling branch. Heat still crosses the vapour, and radiation may matter at high surface temperature. The Leidenfrost point relates to the minimum-flux boundary of stable film boiling. Rohsenow does not describe this branch.",
+        "explanation": "A stable vapour film separates liquid from most of the heater surface. The film adds resistance compared with the wetted nucleate-boiling branch.\n\nHeat still crosses the vapour, and radiation may matter at high surface temperature. The Leidenfrost point relates to the minimum-flux boundary of stable film boiling. Rohsenow does not describe this branch.",
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC20",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
@@ -1859,17 +1871,21 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
           }
         ],
         "hint": "Check the physical state, quantity definitions, and the stated formula range.",
-        "explanation": "Heat released by condensation must cross the liquid film before reaching the wall. The film adds conduction resistance. During dropwise condensation, a continuous liquid film does not cover most of the surface. Latent heat matters in both cases.",
+        "explanation": "Heat released by condensation must cross the liquid film before reaching the wall. The film adds conduction resistance.\n\nDuring dropwise condensation, a continuous liquid film does not cover most of the surface. Latent heat matters in both cases.",
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC21",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
             "note": "Reference cited in the original mock: section 10.6; 673 to 675."
           }
-        ]
+        ],
+        "solutionSimulation": {
+          "title": "Analysis schematic",
+          "caption": "Vapor releases latent heat at the interface. Heat then crosses the liquid film to the cold wall; the film adds resistance."
+        }
       },
       {
         "id": "up3-mc22",
@@ -1880,36 +1896,40 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
           {
             "id": "a",
             "label": "$1/16$",
-            "feedback": "The position exponent is minus one quarter, not minus one."
+            "feedback": "The ratio $1/16$ assumes $h_x\\propto x^{-1}$. The stated exponent is only $-1/4$."
           },
           {
             "id": "b",
             "label": "$1/4$",
-            "feedback": "Take the fourth root of sixteen before taking the reciprocal."
+            "feedback": "The fourth root of 16 is 2 because $2^4=16$. A ratio of $1/4$ would require a position increase of $4^4=256$."
           },
           {
             "id": "c",
             "label": "$1/2$",
-            "feedback": "Correct. The thicker film halves the local coefficient."
+            "feedback": "$16^{-1/4}=1/2$. The accumulating condensate thickens the film, so the local coefficient falls."
           },
           {
             "id": "d",
             "label": "$2$",
-            "feedback": "The coefficient decreases as the film thickens downstream."
+            "feedback": "The value 2 inverts the ratio. Farther downstream, a thicker film adds resistance, so the coefficient does not rise."
           }
         ],
         "hint": "Check the physical state, quantity definitions, and the stated formula range.",
-        "explanation": "The ratio is $h_{16x}/h_x=16^{-1/4}=1/2$. Condensate accumulates as it flows down. The thicker film raises conduction resistance and lowers the local coefficient. The relation assumes a laminar film with fixed properties and wall temperature.",
+        "explanation": "**Compare local coefficients.** The laminar-film model uses the same constants, properties and wall temperature. Since $h_x\\propto x^{-1/4}$,\n\n$$\n\\frac{h_{16x}}{h_x}=\\left(\\frac{16x}{x}\\right)^{-1/4}\n=\\frac{1}{\\sqrt[4]{16}}=\\frac12.\n$$\n\n**Physical check.** Condensate accumulates as it drains, making the film thicker. With $h_x\\simeq k_l/\\delta(x)$, twice the film thickness gives half the coefficient. The comparison uses local $h_x$, not the mean coefficient from the top edge to that position.",
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC22",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
             "note": "Reference cited in the original mock: section 10.7, Eq. 10.30; 678."
           }
-        ]
+        ],
+        "solutionSimulation": {
+          "title": "Analysis schematic",
+          "caption": "Position $x$ runs downward from the top edge. The film thickens along the plate; compare local $h_x$ at $x$ and $16x$ within the same laminar model."
+        }
       },
       {
         "id": "up3-mc23",
@@ -1920,30 +1940,30 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
           {
             "id": "a",
             "label": "$Re_\\delta=30$, exactly at the waveless limit.",
-            "feedback": "Include the factor of four in the stated definition."
+            "feedback": "The value 30 appears if factor 4 is omitted: $\\dot m/(\\mu_lb)=30$. The stated definition requires four times that value."
           },
           {
             "id": "b",
             "label": "$Re_\\delta=120$, a wavy laminar film.",
-            "feedback": "Correct. The film is laminar but outside the waveless range."
+            "feedback": "$4(0.0060)/(0.00040\\times0.50)=120$. A value between 30 and 1800 lies in the wavy-laminar range."
           },
           {
             "id": "c",
             "label": "$Re_\\delta=1200$, already fully turbulent.",
-            "feedback": "Both the arithmetic and the proposed regime are wrong."
+            "feedback": "The value 1200 is ten times the correct result. Even 1200 is below 1800, so the fully turbulent label is also inconsistent."
           },
           {
             "id": "d",
             "label": "$Re_\\delta=3000$, a waveless laminar film.",
-            "feedback": "The stated value and regime do not match the calculation or the limits."
+            "feedback": "The calculation gives 120, not 3000. A value of 3000 would lie above the smooth-film range under the stated limits."
           }
         ],
         "hint": "Check the physical state, quantity definitions, and the stated formula range.",
-        "explanation": "$Re_\\delta=4(0.0060)/(0.00040\\times0.50)=120$. The value exceeds the waveless range but remains below the turbulent range. Choose a correlation that accounts for waves; do not label the film waveless.",
+        "explanation": "**Use the stated definition.** Condensate flow is the total across width $b$, so the denominator must include that width.\n\n$$\nRe_\\delta=\\frac{4\\dot m}{\\mu_lb}\n=\\frac{4(0.0060)}{(0.00040)(0.50)}\n=\\frac{0.0240}{0.00020}=120.\n$$\n\n**Select the model.** $30<120<1800$: the stated limits classify this as a wavy laminar film. The smooth-film assumption has failed, but the film is not yet fully turbulent.\n\n**Check units.** $\\mu_l$ has units of $\\mathrm{kg/(m\\,s)}$. Thus $\\mu_lb$ and $\\dot m$ both have units of $\\mathrm{kg/s}$, leaving a dimensionless Reynolds number.",
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC23",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
@@ -1960,30 +1980,30 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
           {
             "id": "a",
             "label": "$0{,}00432\\,\\mathrm{kg/s}$",
-            "feedback": "Correct. The units of kJ cancel."
+            "feedback": "Corrected latent heat is $2317.12\\,\\mathrm{kJ/kg}$. The ratio $10/2317.12$ gives $0.004316\\,\\mathrm{kg/s}$."
           },
           {
             "id": "b",
             "label": "$0{,}0442\\,\\mathrm{kg/s}$",
-            "feedback": "Check the decimal place in the mass-flow result."
+            "feedback": "Even without the correction, $10/2260=0.004425\\,\\mathrm{kg/s}$, not $0.0442$. This choice also shifts the decimal one place."
           },
           {
             "id": "c",
             "label": "$4{,}32\\,\\mathrm{kg/s}$",
-            "feedback": "Do not mix joules and kilojoules."
+            "feedback": "This value results from using 10000 W while leaving the denominator in kJ/kg. Convert both to joules or both to kilojoules."
           },
           {
             "id": "d",
             "label": "$0{,}2317\\,\\mathrm{kg/s}$",
-            "feedback": "Divide heat rate by energy per mass."
+            "feedback": "The ratio $h_{fg}^{\\prime}/q$ has units of s/kg, not kg/s. Energy per mass belongs in the denominator when finding mass flow."
           }
         ],
         "hint": "Check the physical state, quantity definitions, and the stated formula range.",
-        "explanation": "$h_{fg}^{\\prime}=2260+0.68(4.20)(20)=2317.12\\,\\mathrm{kJ/kg}$. With kW equal to kJ/s, $\\dot m=10/2317.12=0.004316\\,\\mathrm{kg/s}$. The correction accounts for condensate cooling in this film model. Use the same definition in the coefficient and condensate-rate calculation.",
+        "explanation": "**Apply the correction consistently.** The stated model uses corrected latent heat as the energy per unit mass:\n\n$$\nh_{fg}^{\\prime}=2260+0.68(4.20)(20)\n=2317.12\\,\\mathrm{kJ/kg}.\n$$\n\nThe balance with the same definition gives\n\n$$\n\\dot m=\\frac{q}{h_{fg}^{\\prime}}\n=\\frac{10.0\\,\\mathrm{kJ/s}}{2317.12\\,\\mathrm{kJ/kg}}\n=0.004316\\,\\mathrm{kg/s}\\approx0.00432\\,\\mathrm{kg/s}.\n$$\n\n**Check.** The added $57.12\\,\\mathrm{kJ/kg}$ makes the result slightly smaller than $q/h_{fg}=0.004425\\,\\mathrm{kg/s}$. This accounts for condensate cooling in the specified film approximation; it does not change the tabulated saturation latent heat.",
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC24",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
@@ -2000,36 +2020,40 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
           {
             "id": "a",
             "label": "$500\\,\\mathrm{W/(m^2K)}$",
-            "feedback": "The model uses the fourth root of tube count, not tube count itself."
+            "feedback": "$8000/16=500$ uses $N^{-1}$. The question asks for $N^{-1/4}$, so the divisor is only $\\sqrt[4]{16}=2$."
           },
           {
             "id": "b",
             "label": "$2000\\,\\mathrm{W/(m^2K)}$",
-            "feedback": "The fourth root of sixteen is two, not four."
+            "feedback": "$8000/4=2000$ uses the square root of 16. The model requires its fourth root, which is 2."
           },
           {
             "id": "c",
             "label": "$4000\\,\\mathrm{W/(m^2K)}$",
-            "feedback": "Correct. Use the exponent stated in this question."
+            "feedback": "The column mean is $8000/\\sqrt[4]{16}=4000\\,\\mathrm{W/(m^2K)}$, using the exponent specified in this question."
           },
           {
             "id": "d",
             "label": "$16000\\,\\mathrm{W/(m^2K)}$",
-            "feedback": "Condensate drainage lowers the mean rather than doubling it."
+            "feedback": "$8000(16)^{1/4}=16000$ reverses the exponent sign. Draining condensate adds resistance, lowering the mean coefficient."
           }
         ],
         "hint": "Check the physical state, quantity definitions, and the stated formula range.",
-        "explanation": "$\\bar h_N=8000(16)^{-1/4}=4000\\,\\mathrm{W/(m^2K)}$. The value is a whole-column mean, not the coefficient on the lowest tube. Drainage from upper tubes thickens the film below. The problem explicitly chooses exponent $-1/4$; another empirical model uses $-1/6$.",
+        "explanation": "**Use the exponent in the question.** This column model uses $N^{-1/4}$, so\n\n$$\n\\overline h_N=8000(16)^{-1/4}\n=\\frac{8000}{\\sqrt[4]{16}}\n=\\frac{8000}{2}=4000\\,\\mathrm{W/(m^2K)}.\n$$\n\n**Check the model.** At $N=1$, the expression returns the single-tube coefficient. More tubes receive draining condensate, which thickens the film and lowers the mean coefficient. The column mean differs from the bottom-tube coefficient. The formula sheet also contains an empirical $N^{-1/6}$ relation for a different model; retain the exponent specified here.",
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC25",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
             "note": "Reference cited in the original mock: section 10.9, Eq. 10.49; 685 to 686."
           }
-        ]
+        ],
+        "solutionSimulation": {
+          "title": "Analysis schematic",
+          "caption": "The schematic shows condensate drainage, not the literal tube count. The problem still uses $N=16$; the column-mean correction uses the minus-one-quarter exponent."
+        }
       },
       {
         "id": "up3-mc26",
@@ -2059,11 +2083,11 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
           }
         ],
         "hint": "Check the physical state, quantity definitions, and the stated formula range.",
-        "explanation": "Noncondensable gas can accumulate near the interface. Vapour must pass through that gas mixture to condense. The added resistance makes a pure-vapour model tend to overpredict performance. Quantifying the reduction needs mixture and flow data, not temperature alone.",
+        "explanation": "Noncondensable gas can accumulate near the interface. Vapour must pass through that gas mixture to condense.\n\nThe added resistance makes a pure-vapour model tend to overpredict performance. Quantifying the reduction needs mixture and flow data, not temperature alone.",
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC26",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
@@ -2103,7 +2127,7 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC27",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
@@ -2143,7 +2167,7 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC28",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
@@ -2160,30 +2184,30 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
           {
             "id": "a",
             "label": "$0.40\\,\\mathrm{kg/s}$, on the cold side.",
-            "feedback": "Mass flow alone is not heat-capacity rate."
+            "feedback": "$0.40\\,\\mathrm{kg/s}$ is only the cold mass flow. Heat-capacity rate requires multiplication by $c_p$ and has units of W/K."
           },
           {
             "id": "b",
             "label": "$1200\\,\\mathrm{W/K}$, on the hot side.",
-            "feedback": "Correct. Compare the products of mass flow and specific heat."
+            "feedback": "The hot side gives $0.60(2000)=1200\\,\\mathrm{W/K}$, below the cold-side value $1680\\,\\mathrm{W/K}$."
           },
           {
             "id": "c",
             "label": "$1680\\,\\mathrm{W/K}$, on the cold side.",
-            "feedback": "That value belongs to the cold side, but it is larger."
+            "feedback": "$1680\\,\\mathrm{W/K}$ is the correct $C_c$, but it is the larger of the two rates, not the minimum."
           },
           {
             "id": "d",
             "label": "$2880\\,\\mathrm{W/K}$, the sum of both.",
-            "feedback": "The definition asks for the smaller stream value, not their sum."
+            "feedback": "$2880=1200+1680\\,\\mathrm{W/K}$ adds the capacities. The definition of $C_{min}$ selects the smaller one."
           }
         ],
         "hint": "Check the physical state, quantity definitions, and the stated formula range.",
-        "explanation": "Use $C=\\dot m c_p$. We get $C_h=1200\\,\\mathrm{W/K}$ and $C_c=1680\\,\\mathrm{W/K}$. The hot side has the smaller heat-capacity rate even though its mass flow is larger.",
+        "explanation": "**Find heat-capacity rate, not minimum mass flow.** For a single-phase stream, $C=\\dot m c_p$, giving\n\n$$\nC_h=(0.60)(2000)=1200\\,\\mathrm{W/K},\n\\qquad C_c=(0.40)(4200)=1680\\,\\mathrm{W/K}.\n$$\n\nThus $C_{min}=1200\\,\\mathrm{W/K}$ on the hot side.\n\n**Check.** The units are $(\\mathrm{kg/s})(\\mathrm{J/(kg\\,K)})=\\mathrm{W/K}$. At the same heat rate, $|\\Delta T|=q/C$, so the smaller-capacity stream undergoes the larger temperature change. The cold stream has lower mass flow but enough specific heat to have the larger capacity rate.",
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC29",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
@@ -2200,30 +2224,30 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
           {
             "id": "a",
             "label": "$24\\,\\mathrm{kW}$",
-            "feedback": "Use the inlet temperature difference, not one inlet temperature."
+            "feedback": "$1200(20)=24\\,\\mathrm{kW}$ uses only the cold inlet temperature. The heat limit uses inlet difference $100-20=80\\,\\mathrm K$."
           },
           {
             "id": "b",
             "label": "$80\\,\\mathrm{kW}$",
-            "feedback": "Include the heat-capacity rate as well as the temperature difference."
+            "feedback": "The number 80 is a temperature difference in kelvin, not power. Multiply by $1200\\,\\mathrm{W/K}$ to obtain $96000\\,\\mathrm W$."
           },
           {
             "id": "c",
             "label": "$96\\,\\mathrm{kW}$",
-            "feedback": "Correct. The unit product is watts."
+            "feedback": "$1200(100-20)=96000\\,\\mathrm W=96\\,\\mathrm{kW}$. It is the effectiveness reference limit, not an already known actual heat rate."
           },
           {
             "id": "d",
             "label": "$120\\,\\mathrm{kW}$",
-            "feedback": "Subtract the cold inlet temperature first."
+            "feedback": "$1200(100)=120\\,\\mathrm{kW}$ treats the cold reference as $0\\,^{\\circ}\\mathrm C$. The actual cold inlet is $20\\,^{\\circ}\\mathrm C$."
           }
         ],
         "hint": "Check the physical state, quantity definitions, and the stated formula range.",
-        "explanation": "$q_{max}=C_{min}(T_{h,i}-T_{c,i})=1200(100-20)=96000\\,\\mathrm W=96\\,\\mathrm{kW}$. The inlet temperatures and smaller heat-capacity rate set this theoretical bound. Actual transfer is $q=\\varepsilon q_{max}$ and cannot exceed it.",
+        "explanation": "**Set the limit from inlet temperatures.** In the effectiveness definition, the minimum-capacity stream can at most change temperature by the difference between the two inlet temperatures.\n\n$$\nq_{max}=C_{min}(T_{h,i}-T_{c,i})\n=(1200\\,\\mathrm{W/K})(100-20)\\,\\mathrm K\n=96000\\,\\mathrm W=96\\,\\mathrm{kW}.\n$$\n\n**Check.** Subtracting Celsius temperatures is valid because a difference of $80\\,^{\\circ}\\mathrm C$ equals $80\\,\\mathrm K$. This value is the theoretical limit in the effectiveness definition. Actual heat rate still requires $\\varepsilon$: $q=\\varepsilon q_{max}\\le q_{max}$.",
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC30",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
@@ -2240,30 +2264,30 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
           {
             "id": "a",
             "label": "$0\\,\\mathrm K$",
-            "feedback": "An indeterminate algebraic form does not mean zero driving difference."
+            "feedback": "The zero numerator comes with a zero denominator. The form $0/0$ needs a limit; the driving temperature difference remains 40 K."
           },
           {
             "id": "b",
             "label": "$20\\,\\mathrm K$",
-            "feedback": "The mean of a constant difference is not half that difference."
+            "feedback": "The average of equal temperature differences is not half their value. Even the arithmetic average of 40 and 40 is 40."
           },
           {
             "id": "c",
             "label": "$80\\,\\mathrm K$",
-            "feedback": "The two endpoint values are not added."
+            "feedback": "The number 80 adds the terminal differences. LMTD is a mean, so it cannot exceed both values."
           },
           {
             "id": "d",
             "label": "$40\\,\\mathrm K$",
-            "feedback": "Correct. Use the equal-difference limit."
+            "feedback": "The equal-difference limit gives the common value, 40 K, matching a constant driving difference along the exchanger."
           }
         ],
         "hint": "Check the physical state, quantity definitions, and the stated formula range.",
-        "explanation": "Direct substitution gives the indeterminate form $0/0$. Taking the limit as $\\Delta T_2\\to\\Delta T_1$ gives $\\Delta T_{lm}=40\\,\\mathrm K$. A constant temperature difference has the same value as its mean.",
+        "explanation": "**Resolve the indeterminate form.** Write $\\Delta T_1=a$ and $\\Delta T_2=a+\\delta$. Then\n\n$$\n\\Delta T_{lm}=\\frac{\\delta}{\\ln(1+\\delta/a)}.\n$$\n\nAs $\\delta\\to0$, $\\ln(1+\\delta/a)\\sim\\delta/a$, so $\\Delta T_{lm}\\to a=40\\,\\mathrm K$.\n\n**Physical check.** A temperature difference that stays constant along the exchanger has that same average. The form $0/0$ calls for a limit; it does not mean zero heat transfer. More generally, LMTD lies between the two positive terminal differences.",
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC31",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
@@ -2280,36 +2304,40 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
           {
             "id": "a",
             "label": "$40$ and $50\\,\\mathrm K$; LMTD $44.81\\,\\mathrm K$.",
-            "feedback": "Correct. Pair temperatures at the same physical end."
+            "feedback": "Counterflow terminal pairs are $100-60=40$ and $70-20=50$ K. Their LMTD, $44.81$ K, lies between them."
           },
           {
             "id": "b",
             "label": "$80$ and $10\\,\\mathrm K$; LMTD $33.66\\,\\mathrm K$.",
-            "feedback": "Those endpoint pairings describe parallel flow."
+            "feedback": "$100-20$ and $70-60$ pair the two inlets and the two outlets. Those pairs apply to parallel flow, not the specified counterflow."
           },
           {
             "id": "c",
             "label": "$30$ and $40\\,\\mathrm K$; LMTD $34.76\\,\\mathrm K$.",
-            "feedback": "A temperature change within one stream is not a local driving difference."
+            "feedback": "$100-70$ and $60-20$ are each stream's temperature changes. They are not local differences between the two fluids."
           },
           {
             "id": "d",
             "label": "$100$ and $70\\,\\mathrm K$; LMTD $84.11\\,\\mathrm K$.",
-            "feedback": "Both streams contribute to each terminal difference."
+            "feedback": "The numbers 100 and 70 are hot-stream temperatures, not differences. Each terminal pair must include a cold-stream temperature."
           }
         ],
         "hint": "Check the physical state, quantity definitions, and the stated formula range.",
-        "explanation": "The hot inlet shares an end with the cold outlet: $\\Delta T_1=100-60=40\\,\\mathrm K$. At the other end, $\\Delta T_2=70-20=50\\,\\mathrm K$. Thus $\\Delta T_{lm}=(40-50)/\\ln(40/50)=44.81\\,\\mathrm K$.",
+        "explanation": "**Pair temperatures at the same physical end.** In counterflow, the hot inlet meets the cold outlet, while the hot outlet meets the cold inlet:\n\n$$\n\\Delta T_1=100-60=40\\,\\mathrm K,\n\\qquad\\Delta T_2=70-20=50\\,\\mathrm K.\n$$\n\nThen\n\n$$\n\\Delta T_{lm}=\\frac{40-50}{\\ln(40/50)}=44.81\\,\\mathrm K.\n$$\n\n**Check.** Numerator and denominator are both negative, producing a positive result between 40 and 50 K. Swapping terminal indices leaves the answer unchanged. A temperature change within one stream belongs in its energy balance, not in the local temperature difference between streams.",
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC32",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
             "note": "Reference cited in the original mock: section 11.3.2; 714 to 715."
           }
-        ]
+        ],
+        "solutionSimulation": {
+          "title": "Analysis schematic",
+          "caption": "The hot stream enters from the left and the cold stream from the right. Pair temperatures at the same physical end before calculating LMTD."
+        }
       },
       {
         "id": "up3-mc33",
@@ -2320,36 +2348,40 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
           {
             "id": "a",
             "label": "$0{,}500$",
-            "feedback": "Use the exponential phase-change relation given."
+            "feedback": "$0.500$ does not satisfy the relation: $e^{-2}\\approx0.1353$, so $1-e^{-2}\\approx0.8647$."
           },
           {
             "id": "b",
             "label": "$0{,}667$",
-            "feedback": "The ratio NTU/(1+NTU) applies to equal-capacity counterflow."
+            "feedback": "$0.667=2/(1+2)$ uses the counterflow limit $C_r=1$. The phase-changing stream in this question instead gives $C_r\\to0$."
           },
           {
             "id": "c",
             "label": "$0{,}865$",
-            "feedback": "Correct. The value is below one."
+            "feedback": "$1-e^{-2}=0.8647\\approx0.865$, which lies between zero and one as effectiveness requires."
           },
           {
             "id": "d",
             "label": "$1{,}135$",
-            "feedback": "Effectiveness cannot exceed one in this model."
+            "feedback": "The value $1.135$ resembles $1+e^{-2}$. The relation uses subtraction; addition would also exceed the effectiveness bound of one."
           }
         ],
         "hint": "Check the physical state, quantity definitions, and the stated formula range.",
-        "explanation": "$\\varepsilon=1-e^{-2}=0.8647$. The phase-changing side has a very large effective heat-capacity rate because it transfers heat with almost no temperature change. The water side sets $C_{min}$. The approximation does not mean the material specific heat is literally infinite.",
+        "explanation": "**Choose the phase-change limit.** The condensing stream transfers heat at nearly fixed temperature. Its effective heat-capacity rate is very large in the effectiveness model, so the water side sets $C_{min}$ and $C_r\\to0$.\n\n$$\n\\varepsilon=1-e^{-NTU}=1-e^{-2}=1-0.1353=0.8647\\approx0.865.\n$$\n\n**Check.** $0<\\varepsilon<1$ for $NTU>0$; as $NTU\\to0$, $\\varepsilon\\to0$, and as $NTU\\to\\infty$, $\\varepsilon\\to1$. A very large effective capacity rate does not mean the material specific heat is literally infinite.",
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC33",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
             "note": "Reference cited in the original mock: section 11.3.3 and 11.4.2; 715 to 717, 725."
           }
-        ]
+        ],
+        "solutionSimulation": {
+          "title": "Analysis schematic",
+          "caption": "The vapor stays at saturation temperature during phase change. Coolant temperature rises; the water side sets the minimum heat-capacity rate."
+        }
       },
       {
         "id": "up3-mc34",
@@ -2360,30 +2392,30 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
           {
             "id": "a",
             "label": "$1300\\,\\mathrm{W/(m^2K)}$",
-            "feedback": "Fouling adds resistance, so it cannot raise the coefficient here."
+            "feedback": "Fouling adds resistance, so $U$ must fall from 800. The value 1300 contradicts the physical direction of the change."
           },
           {
             "id": "b",
             "label": "$571{,}4\\,\\mathrm{W/(m^2K)}$",
-            "feedback": "Correct. Add inverse coefficients and fouling resistance."
+            "feedback": "Total resistance is $1/800+0.00050=0.00175\\,\\mathrm{m^2K/W}$. Its reciprocal is $571.4\\,\\mathrm{W/(m^2K)}$."
           },
           {
             "id": "c",
             "label": "$799{,}9995\\,\\mathrm{W/(m^2K)}$",
-            "feedback": "The coefficient and area-specific resistance have different units."
+            "feedback": "Subtracting $800-0.00050$ mixes W/(m²K) with m²K/W. Add $R_f^{\\prime\\prime}$ to $1/U$, not to $U$."
           },
           {
             "id": "d",
             "label": "$400\\,\\mathrm{W/(m^2K)}$",
-            "feedback": "Use the actual added resistance, not an assumed halving."
+            "feedback": "$U$ would halve if added resistance equalled the clean resistance $0.00125\\,\\mathrm{m^2K/W}$. The stated addition is only $0.00050$."
           }
         ],
         "hint": "Check the physical state, quantity definitions, and the stated formula range.",
-        "explanation": "Add resistances: $1/U_{kotor}=1/800+0.00050=0.00175\\,\\mathrm{m^2K/W}$. Therefore $U_{kotor}=571.4\\,\\mathrm{W/(m^2K)}$. The source uses the subscripts bersih for clean and kotor for fouled. Adding resistance lowers the coefficient.",
+        "explanation": "**Add resistances on the same area basis.** Clean resistance per area is $1/U_{clean}$. Fouling adds to it in series:\n\n$$\n\\frac1{U_{fouled}}=\\frac1{800}+0.00050\n=0.00125+0.00050=0.00175\\,\\mathrm{m^2K/W},\n$$\n\n$$\nU_{fouled}=\\frac1{0.00175}=571.4\\,\\mathrm{W/(m^2K)}.\n$$\n\n**Check.** Resistance rises by 40%, so $U$ becomes $1/1.40=0.714$ of its clean value. The result must be below 800, but need not be half. Subtracting $R_f^{\\prime\\prime}$ from $U$ would mix unlike units.",
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC34",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
@@ -2400,30 +2432,30 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
           {
             "id": "a",
             "label": "$U_i=U_o$ untuk semua ketebalan.",
-            "feedback": "The numerical coefficients differ when the reference areas differ."
+            "feedback": "$U_i=U_o$ is exact only at equal reference areas, or an approximation when their difference is negligible. The question states different areas."
           },
           {
             "id": "b",
             "label": "$U_i/A_i=U_o/A_o$.",
-            "feedback": "Conductance is a coefficient-area product, not a quotient."
+            "feedback": "Total conductance is $UA$, with units of W/K. The quantity $U/A$ is not the reciprocal of total resistance."
           },
           {
             "id": "c",
             "label": "$U_iA_o=U_oA_i$.",
-            "feedback": "Match inside coefficient with inside area."
+            "feedback": "The crossed products reverse the area relationship. Pair the inner-area coefficient with inner area and the outer-area coefficient with outer area."
           },
           {
             "id": "d",
             "label": "$U_iA_i=U_oA_o$.",
-            "feedback": "Correct. Both products represent the same total conductance."
+            "feedback": "Both products represent the same conductance: $U_iA_i=U_oA_o=1/R_{total}$. Changing reference area does not change heat rate."
           }
         ],
         "hint": "Check the physical state, quantity definitions, and the stated formula range.",
-        "explanation": "Total conductance is independent of the reference area: $U_iA_i=U_oA_o=1/R_{total}$. The numerical value of $U$ changes with the area basis. Pair every coefficient with the area used to define it.",
+        "explanation": "**Keep the same heat rate.** Changing reference area does not alter the exchanger, its total resistance or its driving temperature difference. Since\n\n$$\nq=U_iA_i\\Delta T=U_oA_o\\Delta T=\\frac{\\Delta T}{R_{total}},\n$$\n\nwe obtain $U_iA_i=U_oA_o=1/R_{total}$.\n\n**Check.** The product $UA$ has units of $\\mathrm{W/K}$, matching total conductance. For a tube with $A_o>A_i$, the relation gives $U_i/U_o=A_o/A_i>1$. Different numerical values of $U$ can therefore describe the same heat rate.",
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC35",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
@@ -2440,36 +2472,40 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
           {
             "id": "a",
             "label": "Yes. Both balances give 60 kW, and both terminal differences stay positive.",
-            "feedback": "Correct. Energy balances and local driving differences both agree."
+            "feedback": "Both balances give 60 kW. The terminal differences stay at 20 and 40 K, consistent with heat flowing from hot to cold."
           },
           {
             "id": "b",
             "label": "No. The cold outlet must always be cooler than the hot outlet.",
-            "feedback": "Counterflow outlets lie at different ends, so their temperatures may cross."
+            "feedback": "Counterflow outlets occupy different ends. The required positive difference is between the streams at the same location, not between their outlets."
           },
           {
             "id": "c",
             "label": "Yes, but only with heat flowing from cold to hot.",
-            "feedback": "Both local temperature differences preserve hot-to-cold transfer."
+            "feedback": "At each end, the hot stream is still hotter than the cold stream. Positive local differences do not require heat to flow from cold to hot."
           },
           {
             "id": "d",
             "label": "No. The effectiveness exceeds one.",
-            "feedback": "The effectiveness is 0.75, below one."
+            "feedback": "$q_{max}=1000(100-20)=80$ kW and $q=60$ kW, so $\\varepsilon=0.75$, not above one."
           }
         ],
         "hint": "Check the physical state, quantity definitions, and the stated formula range.",
-        "explanation": "The hot side releases $1500(100-60)=60\\,\\mathrm{kW}$, matching the cold-side gain $1000(80-20)=60\\,\\mathrm{kW}$. Terminal differences are $100-80=20\\,\\mathrm K$ and $60-20=40\\,\\mathrm K$. Effectiveness is $60/80=0.75$. The outlets lie at different physical ends.",
+        "explanation": "**1. Check the energy balance.** For a loss-free exchanger,\n\n$$\nq_h=1500(100-60)=60000\\,\\mathrm W,\n\\qquad q_c=1000(80-20)=60000\\,\\mathrm W.\n$$\n\n**2. Check the local heat-flow direction.** Counterflow terminal differences are $100-80=20\\,\\mathrm K$ and $60-20=40\\,\\mathrm K$. Both are positive, so heat still flows from the hot stream to the cold stream.\n\n**3. Check the limit.** $q_{max}=1000(100-20)=80000\\,\\mathrm W$, so $\\varepsilon=60000/80000=0.75<1$. The data pass all three checks. The cold outlet may be hotter than the hot outlet because the outlets occupy opposite physical ends.",
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC36",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
             "note": "Reference cited in the original mock: section 11.3.2 and 11.4.1; 714 to 715, 722 to 723."
           }
-        ]
+        ],
+        "solutionSimulation": {
+          "title": "Analysis schematic",
+          "caption": "The two outlets occupy opposite ends. Compare hot and cold temperatures at the same end to check heat-flow direction."
+        }
       },
       {
         "id": "up3-mc37",
@@ -2503,7 +2539,7 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC37",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
@@ -2520,30 +2556,30 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
           {
             "id": "a",
             "label": "$1/3$",
-            "feedback": "The numerator is NTU, which equals two."
+            "feedback": "The value $1/3$ uses numerator 1. The numerator in the relation is $NTU=2$."
           },
           {
             "id": "b",
             "label": "$1/2$",
-            "feedback": "Use the stated limiting relation."
+            "feedback": "At $NTU=2$, the denominator is $1+2=3$, not 4. The result is $2/3$, not $1/2$."
           },
           {
             "id": "c",
             "label": "$2/3$",
-            "feedback": "Correct. The limit removes the indeterminate form."
+            "feedback": "Insert $NTU=2$ into the $C_r=1$ limit: $\\varepsilon=2/(1+2)=2/3$."
           },
           {
             "id": "d",
             "label": "$1$",
-            "feedback": "Finite NTU does not give perfect effectiveness here."
+            "feedback": "The value 1 is approached only as $NTU\\to\\infty$ in this model. Finite $NTU=2$ still gives effectiveness below one."
           }
         ],
         "hint": "Check the physical state, quantity definitions, and the stated formula range.",
-        "explanation": "$\\varepsilon=2/(1+2)=2/3\\approx0.667$. Directly inserting $C_r=1$ into the general counterflow formula produces $0/0$, so use the limiting relation. Equal heat-capacity rates also give equal-magnitude temperature changes.",
+        "explanation": "**Use the equal-capacity limit.** The general counterflow expression gives $0/0$ at $C_r=1$. The supplied limiting relation gives\n\n$$\n\\varepsilon=\\frac{NTU}{1+NTU}=\\frac2{1+2}=\\frac23\\approx0.667.\n$$\n\n**Check.** Effectiveness remains below one at finite $NTU$. With $C_h=C_c$, the balance $C_h|\\Delta T_h|=C_c\\Delta T_c$ also gives equal stream temperature-change magnitudes. Equal capacities do not imply perfect heat transfer.",
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC38",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
@@ -2560,30 +2596,30 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
           {
             "id": "a",
             "label": "$6{,}4\\,\\mathrm{m^2}$",
-            "feedback": "A correction below one requires more area, not less."
+            "feedback": "$6.4=8(0.80)$ multiplies ideal area by $F$. Because $F$ reduces effective temperature difference, divide area by $F$ instead."
           },
           {
             "id": "b",
             "label": "$8{,}0\\,\\mathrm{m^2}$",
-            "feedback": "That area omits the correction factor."
+            "feedback": "The value 8 m² comes from $q/(U\\Delta T_{lm})$. It omits $F=0.80$ and would transfer only 80 kW in the stated model."
           },
           {
             "id": "c",
             "label": "$12{,}5\\,\\mathrm{m^2}$",
-            "feedback": "Check the full denominator, including F."
+            "feedback": "An area of 12.5 m² would give $500(12.5)(0.80)(25)=125$ kW, not the 100 kW target. The denominator needs only one factor of $F$."
           },
           {
             "id": "d",
             "label": "$10{,}0\\,\\mathrm{m^2}$",
-            "feedback": "Correct. Include F and convert kilowatts to watts."
+            "feedback": "$100000/(500\\times0.80\\times25)=10$ m². Back-substitution gives 100 kW at an effective difference of 20 K."
           }
         ],
         "hint": "Check the physical state, quantity definitions, and the stated formula range.",
-        "explanation": "$A=100000/(500\\times0.80\\times25)=10.0\\,\\mathrm{m^2}$. Ignoring $F$ would give only $8\\,\\mathrm{m^2}$. The correction factor must fit the arrangement and temperatures; this question supplies it directly.",
+        "explanation": "**Find area from the target heat rate.** The multipass arrangement has an effective temperature difference $F\\Delta T_{lm}=0.80(25)=20\\,\\mathrm K$.\n\n$$\nA=\\frac{q}{UF\\Delta T_{lm}}\n=\\frac{100000\\,\\mathrm W}{(500\\,\\mathrm{W/(m^2K)})(0.80)(25\\,\\mathrm K)}\n=10.0\\,\\mathrm{m^2}.\n$$\n\n**Check.** At $F=1$, the area would be $8\\,\\mathrm{m^2}$. A correction below one reduces the effective temperature difference, so required area becomes $8/0.80=10\\,\\mathrm{m^2}$. Back-substitution returns $q=100\\,\\mathrm{kW}$.",
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC39",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
@@ -2600,30 +2636,30 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
           {
             "id": "a",
             "label": "$2/3$",
-            "feedback": "Correct. The denominator remains 1+Cr as the exponential vanishes."
+            "feedback": "The exponential term tends to zero. The denominator stays at $1+C_r=1.50$, giving limit $1/1.50=2/3$."
           },
           {
             "id": "b",
             "label": "$1/2$",
-            "feedback": "Keep the one in the denominator."
+            "feedback": "The value $1/2$ is the parallel-flow limit at $C_r=1$. The stated $C_r=0.50$ gives a limit above one-half."
           },
           {
             "id": "c",
             "label": "$1$",
-            "feedback": "This arrangement has a limit below one at the given capacity ratio."
+            "feedback": "At $C_r>0$, parallel streams reach a common outlet temperature before achieving $q_{max}$. For $C_r=0.50$, the limit is $2/3$."
           },
           {
             "id": "d",
             "label": "$3/2$",
-            "feedback": "Effectiveness cannot exceed one."
+            "feedback": "The number $3/2=1+C_r$ is the denominator, not the result. It also exceeds one and violates the effectiveness bound."
           }
         ],
         "hint": "Check the physical state, quantity definitions, and the stated formula range.",
-        "explanation": "The exponential term tends to zero, so $\\varepsilon_{max}=1/(1+0.50)=2/3$. The two parallel streams approach a common temperature. Extra area cannot remove the limit imposed by this flow arrangement.",
+        "explanation": "**Take the infinite-area limit.** Since $1+C_r=1.50>0$, the term $e^{-NTU(1+C_r)}\\to0$ as $NTU\\to\\infty$. Thus,\n\n$$\n\\varepsilon_{max}=\\frac1{1+C_r}=\\frac1{1.50}=\\frac23.\n$$\n\n**Check using outlet temperatures.** In the parallel-flow limit, both outlet temperatures approach the same value, $T_*$. The energy balance gives\n\n$$\nq=C_h(T_{h,i}-T_*)=C_c(T_*-T_{c,i})\n=\\frac{C_hC_c}{C_h+C_c}(T_{h,i}-T_{c,i}).\n$$\n\nDividing by $q_{max}=C_{min}(T_{h,i}-T_{c,i})$ again gives $1/(1+C_r)$. Increasing area cannot remove the limit imposed by parallel flow.",
         "sources": [
           {
             "label": "Original Perpan UP3 mock · MC40",
-            "note": "Original practice data and model; question and supplied correlations."
+            "note": "Original practice data and model. Tutor expands the reasoning and option feedback; these are not an official exam key."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
@@ -2644,7 +2680,7 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
     "instructions": [
       "Prepare paper and a calculator. You can keep the formula sheet open.",
       "Practice time is 60 minutes. It follows the original mock and is not a claim about official UP3 duration.",
-      "Attempt every question. Solutions open after you finish the session.",
+      "Choose timed practice or read solutions without answering. In practice mode, solutions open after the session ends.",
       "Allow about 30 minutes per essay. Explain the model, steps, units, and result limits. Use the rubric for self-assessment."
     ],
     "formulaSheet": up3FormulaSheetEn,
@@ -2768,7 +2804,7 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
     "instructions": [
       "Prepare paper and a calculator. You can keep the formula sheet open.",
       "Practice time is 60 minutes. It follows the original mock and is not a claim about official UP3 duration.",
-      "Attempt every question. Solutions open after you finish the session.",
+      "Choose timed practice or read solutions without answering. In practice mode, solutions open after the session ends.",
       "Allow about 30 minutes per essay. Explain the model, steps, units, and result limits. Use the rubric for self-assessment."
     ],
     "formulaSheet": up3FormulaSheetEn,
@@ -2892,7 +2928,7 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
     "instructions": [
       "Prepare paper and a calculator. You can keep the formula sheet open.",
       "Practice time is 60 minutes. It follows the original mock and is not a claim about official UP3 duration.",
-      "Attempt every question. Solutions open after you finish the session.",
+      "Choose timed practice or read solutions without answering. In practice mode, solutions open after the session ends.",
       "Allow about 30 minutes per essay. Explain the model, steps, units, and result limits. Use the rubric for self-assessment."
     ],
     "formulaSheet": up3FormulaSheetEn,
@@ -3016,7 +3052,7 @@ export const up3MockTranslations: Record<string, MockExamTranslation> = {
     "instructions": [
       "Prepare paper and a calculator. You can keep the formula sheet open.",
       "Practice time is 60 minutes. It follows the original mock and is not a claim about official UP3 duration.",
-      "Attempt every question. Solutions open after you finish the session.",
+      "Choose timed practice or read solutions without answering. In practice mode, solutions open after the session ends.",
       "Allow about 30 minutes per essay. Explain the model, steps, units, and result limits. Use the rubric for self-assessment."
     ],
     "formulaSheet": up3FormulaSheetEn,

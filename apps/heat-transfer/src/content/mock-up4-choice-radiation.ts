@@ -1058,19 +1058,19 @@ export const radiationChoiceSeeds: UasChoiceSeed[] = [
       "options": [
         {
           "label": "$317.5\\,\\mathrm{W}$",
-          "feedback": "Selisih fraksi adalah 0.35, lalu dikalikan daya emisi total permukaan abu-abu."
+          "feedback": "Fraksi pita adalah $0.60-0.25=0.35$. Daya total $907.2\\,\\mathrm W$ dikali fraksi itu memberi $317.52\\,\\mathrm W$."
         },
         {
           "label": "$907.2\\,\\mathrm{W}$",
-          "feedback": "Nilai ini adalah daya emisi seluruh spektrum; pembatasan pita belum diterapkan."
+          "feedback": "$\\varepsilon A\\sigma T^4=907.2\\,\\mathrm W$ menghitung seluruh panjang gelombang. Opsi ini belum membatasi emisi pada pita yang diminta."
         },
         {
           "label": "$544.3\\,\\mathrm{W}$",
-          "feedback": "Nilai ini memakai fraksi kumulatif 0.60 dan masih memasukkan radiasi di bawah batas pertama."
+          "feedback": "$0.60(907.2)=544.32\\,\\mathrm W$ memuat emisi dari nol sampai $\\lambda_2$. Kurangi bagian dari nol sampai $\\lambda_1$."
         },
         {
           "label": "$771.1\\,\\mathrm{W}$",
-          "feedback": "Dua fraksi kumulatif harus dikurangkan, bukan dijumlahkan."
+          "feedback": "Angka ini memakai $(0.60+0.25)(907.2)=771.12\\,\\mathrm W$. Dua fraksi kumulatif saling tumpang tindih, jadi pita memerlukan selisihnya."
         }
       ],
       "hint": "Fraksi dari nol sampai batas atas masih memuat bagian di bawah batas bawah.",
@@ -1157,19 +1157,19 @@ export const radiationChoiceSeeds: UasChoiceSeed[] = [
       "options": [
         {
           "label": "$317.5\\,\\mathrm{W}$",
-          "feedback": "Subtract the cumulative fractions to obtain 0.35, then multiply by the total gray-surface emission."
+          "feedback": "The band fraction is $0.60-0.25=0.35$. Multiplying total power $907.2\\,\\mathrm W$ by this fraction gives $317.52\\,\\mathrm W$."
         },
         {
           "label": "$907.2\\,\\mathrm{W}$",
-          "feedback": "This value is the emitted power over the full spectrum; the band restriction has not been applied."
+          "feedback": "$\\varepsilon A\\sigma T^4=907.2\\,\\mathrm W$ includes every wavelength. It has not restricted emission to the requested band."
         },
         {
           "label": "$544.3\\,\\mathrm{W}$",
-          "feedback": "This uses the cumulative fraction 0.60 and still includes radiation below the lower limit."
+          "feedback": "$0.60(907.2)=544.32\\,\\mathrm W$ includes emission from zero to $\\lambda_2$. Subtract the portion from zero to $\\lambda_1$."
         },
         {
           "label": "$771.1\\,\\mathrm{W}$",
-          "feedback": "Subtract the cumulative fractions instead of adding them."
+          "feedback": "This value uses $(0.60+0.25)(907.2)=771.12\\,\\mathrm W$. The cumulative intervals overlap, so the required band is their difference."
         }
       ],
       "hint": "The fraction from zero to the upper limit still contains the range below the lower limit.",
@@ -4028,19 +4028,19 @@ export const radiationChoiceSeeds: UasChoiceSeed[] = [
       "options": [
         {
           "label": "$0.60$",
-          "feedback": "Nilai ini menyamakan kedua faktor dan mengabaikan perbedaan luas."
+          "feedback": "$F_{21}=F_{12}$ hanya mengikuti resiprositas jika kedua luas sama. Di sini luas 2 empat kali luas 1, sehingga faktor balik hanya seperempatnya."
         },
         {
           "label": "$2.40$",
-          "feedback": "Rasio luas terbalik menghasilkan faktor lebih dari satu, yang tidak sah sebagai fraksi radiasi."
+          "feedback": "Rasio luas terbalik memberi $(2.0/0.50)(0.60)=2.40$. Faktor pandang merupakan fraksi, sehingga nilai di atas satu tidak sah."
         },
         {
           "label": "$0.15$",
-          "feedback": "Hasil kali luas dan faktor harus sama: luas asal yang lebih besar memberi faktor balik lebih kecil."
+          "feedback": "$F_{21}=(0.50/2.0)(0.60)=0.15$. Cek kedua arah: $A_1F_{12}=A_2F_{21}=0.30\\,\\mathrm{m^2}$."
         },
         {
           "label": "$1.00$",
-          "feedback": "Aturan jumlah melibatkan semua tujuan radiasi, bukan memaksa satu faktor menuju satu permukaan bernilai satu."
+          "feedback": "Aturan jumlah menetapkan jumlah seluruh tujuan radiasi dari permukaan 2 sama dengan satu. Aturan itu tidak memaksa satu faktor $F_{21}$ bernilai satu."
         }
       ],
       "hint": "Pertahankan luas pada kedua sisi persamaan resiprositas.",
@@ -4124,19 +4124,19 @@ export const radiationChoiceSeeds: UasChoiceSeed[] = [
       "options": [
         {
           "label": "$0.60$",
-          "feedback": "This equates the two factors and ignores the different areas."
+          "feedback": "$F_{21}=F_{12}$ follows from reciprocity only when the areas match. Here area 2 is four times area 1, so the reverse factor is one-quarter as large."
         },
         {
           "label": "$2.40$",
-          "feedback": "Reversing the area ratio gives a factor above one, which is invalid as a radiation fraction."
+          "feedback": "The inverted area ratio gives $(2.0/0.50)(0.60)=2.40$. A view factor is a fraction, so a value above one is invalid."
         },
         {
           "label": "$0.15$",
-          "feedback": "The area-factor products must match: the larger source area gives the smaller reverse factor."
+          "feedback": "$F_{21}=(0.50/2.0)(0.60)=0.15$. Check both directions: $A_1F_{12}=A_2F_{21}=0.30\\,\\mathrm{m^2}$."
         },
         {
           "label": "$1.00$",
-          "feedback": "The summation rule includes every radiation destination; it does not force one factor toward one surface to equal one."
+          "feedback": "The summation rule makes all destination factors from surface 2 add to one. It does not force the individual factor $F_{21}$ to equal one."
         }
       ],
       "hint": "Keep the areas on both sides of the reciprocity equation.",
@@ -5320,19 +5320,19 @@ export const radiationChoiceSeeds: UasChoiceSeed[] = [
       "options": [
         {
           "label": "$6.89\\,\\mathrm{kW}$",
-          "feedback": "Nilai ini memakai benda hitam pada kedua sisi dan mengabaikan tahanan permukaan abu-abu."
+          "feedback": "Nilai ini adalah $A\\sigma(T_1^4-T_2^4)=6889.05\\,\\mathrm W$, hasil untuk dua permukaan hitam. Kedua emisivitas soal di bawah satu, sehingga pantulan menurunkan laju neto."
         },
         {
           "label": "$2.36\\,\\mathrm{kW}$",
-          "feedback": "Nilai ini memakai penyebut jumlah kebalikan emisivitas tanpa mengurangkan satu; tahanan ruang terhitung berlebih."
+          "feedback": "Membagi $6889.05$ dengan $1/0.80+1/0.60$ memberi sekitar $2361.96\\,\\mathrm W$. Penyebut yang benar mengurangkan satu agar tahanan ruang tidak terhitung berlebih."
         },
         {
           "label": "$5.51\\,\\mathrm{kW}$",
-          "feedback": "Nilai ini hanya mengalikan hasil benda hitam dengan emisivitas pelat 1, sehingga pengaruh pantulan pelat 2 hilang."
+          "feedback": "$0.80(6889.05)=5511.24\\,\\mathrm W$ hanya memasukkan emisivitas pelat 1. Pelat 2 juga memantulkan radiasi karena $\\varepsilon_2=0.60$."
         },
         {
           "label": "$3.59\\,\\mathrm{kW}$",
-          "feedback": "Penjumlahan dua tahanan permukaan dan satu tahanan ruang memberi penyebut 1.9167; laju tetap positif dari pelat panas ke pelat dingin."
+          "feedback": "Dua tahanan permukaan dan satu tahanan ruang memberi penyebut $1/0.80+1/0.60-1=1.9167$. Hasil $3594.29\\,\\mathrm W$ positif dari pelat panas ke dingin dan di bawah batas benda hitam."
         }
       ],
       "hint": "Jumlahkan dua tahanan permukaan dan satu tahanan ruang sebelum memasukkan suhu.",
@@ -5445,19 +5445,19 @@ export const radiationChoiceSeeds: UasChoiceSeed[] = [
       "options": [
         {
           "label": "$6.89\\,\\mathrm{kW}$",
-          "feedback": "This treats both sides as blackbodies and omits the gray-surface resistances."
+          "feedback": "This power is $A\\sigma(T_1^4-T_2^4)=6889.05\\,\\mathrm W$, the result for two black surfaces. Both given emissivities are below one, so reflection lowers net transfer."
         },
         {
           "label": "$2.36\\,\\mathrm{kW}$",
-          "feedback": "This adds the reciprocal emissivities without subtracting one, counting too much space resistance."
+          "feedback": "Dividing $6889.05$ by $1/0.80+1/0.60$ gives about $2361.96\\,\\mathrm W$. The correct denominator subtracts one to avoid overcounting space resistance."
         },
         {
           "label": "$5.51\\,\\mathrm{kW}$",
-          "feedback": "This multiplies the blackbody result only by plate 1 emissivity and loses the effect of reflection from plate 2."
+          "feedback": "$0.80(6889.05)=5511.24\\,\\mathrm W$ includes only plate 1 emissivity. Plate 2 also reflects radiation because $\\varepsilon_2=0.60$."
         },
         {
           "label": "$3.59\\,\\mathrm{kW}$",
-          "feedback": "Adding both surface resistances and one space resistance gives a denominator of 1.9167; heat remains positive from the hot plate to the cold plate."
+          "feedback": "Two surface resistances and one space resistance give denominator $1/0.80+1/0.60-1=1.9167$. The result $3594.29\\,\\mathrm W$ flows from hot to cold and stays below the black-surface limit."
         }
       ],
       "hint": "Add two surface resistances and one space resistance before substituting temperatures.",

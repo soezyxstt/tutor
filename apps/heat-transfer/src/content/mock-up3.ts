@@ -1279,7 +1279,7 @@ export const up3MockExams: MockExam[] = [
     "instructions": [
       "Siapkan kertas dan kalkulator. Lembar rumus tetap bisa kamu buka.",
       "Waktu latihan 60 menit. Waktu ini mengikuti mock-up awal, bukan klaim durasi resmi UP-3.",
-      "Kerjakan semua soal. Pembahasan terbuka setelah kamu menyelesaikan sesi.",
+      "Pilih mode mengerjakan untuk latihan berwaktu, atau langsung baca pembahasan tanpa menjawab. Pada mode mengerjakan, pembahasan terbuka setelah sesi selesai.",
       "Pilih satu jawaban per soal. Setiap jawaban benar bernilai satu poin."
     ],
     "formulaSheet": up3FormulaSheet,
@@ -1346,12 +1346,12 @@ export const up3MockExams: MockExam[] = [
         ],
         "correctOptionId": "a",
         "hint": "Periksa keadaan fisik, definisi besaran, dan rentang rumus yang soal berikan.",
-        "explanation": "Pemanasan umumnya menurunkan massa jenis udara dekat pelat. Dalam medan gravitasi, beda massa jenis menimbulkan gaya apung sehingga udara panas naik. Gesekan menahan gerak; gesekan tidak menjadi sumber aliran ini. Kecepatan masuk yang ditetapkan merupakan ciri konveksi paksa. Radiasi dapat menambah pelepasan kalor, tetapi bukan syarat munculnya konveksi bebas.",
+        "explanation": "Pemanasan umumnya menurunkan massa jenis udara dekat pelat. Dalam medan gravitasi, beda massa jenis menimbulkan gaya apung sehingga udara panas naik.\n\nGesekan menahan gerak; gesekan tidak menjadi sumber aliran ini. Kecepatan masuk yang ditetapkan merupakan ciri konveksi paksa. Radiasi dapat menambah pelepasan kalor, tetapi bukan syarat munculnya konveksi bebas.",
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC01",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
@@ -1372,35 +1372,35 @@ export const up3MockExams: MockExam[] = [
           {
             "id": "a",
             "label": "$0{,}0250\\,\\mathrm{K^{-1}}$",
-            "feedback": "Angka ini memakai 40 °C, padahal kebalikan suhu memerlukan kelvin.",
+            "feedback": "Nilai $0{,}0250=1/40$ memakai suhu film dalam Celsius. Hubungan gas ideal $\\beta=1/T_f$ memerlukan $313{,}15\\,\\mathrm K$.",
             "misconceptionTag": "up3-mc02-a"
           },
           {
             "id": "b",
             "label": "$3{,}19\\times10^{-3}\\,\\mathrm{K^{-1}}$",
-            "feedback": "Betul. Ubah suhu film ke kelvin sebelum mengambil kebalikannya."
+            "feedback": "Suhu film $40\\,^{\\circ}\\mathrm C$ sama dengan $313{,}15\\,\\mathrm K$. Kebalikannya memberi $3{,}19\\times10^{-3}\\,\\mathrm{K^{-1}}$."
           },
           {
             "id": "c",
             "label": "$0{,}0500\\,\\mathrm{K^{-1}}$",
-            "feedback": "Gunakan suhu film dalam kelvin, bukan suhu udara dalam Celsius.",
+            "feedback": "Nilai $0{,}0500=1/20$ memakai suhu udara, bukan suhu film, dan belum mengubah Celsius menjadi kelvin.",
             "misconceptionTag": "up3-mc02-c"
           },
           {
             "id": "d",
             "label": "$1{,}67\\times10^{-2}\\,\\mathrm{K^{-1}}$",
-            "feedback": "Gunakan suhu film dalam kelvin, bukan suhu permukaan dalam Celsius.",
+            "feedback": "Nilai ini mendekati $1/60$. Suhu permukaan bukan suhu film, dan kebalikan suhu Celsius tidak cocok dengan model gas ideal.",
             "misconceptionTag": "up3-mc02-d"
           }
         ],
         "correctOptionId": "b",
         "hint": "Periksa keadaan fisik, definisi besaran, dan rentang rumus yang soal berikan.",
-        "explanation": "Suhu film adalah $T_f=(60+20)/2=40\\,^{\\circ}\\mathrm C=313{,}15\\,\\mathrm K$. Karena $\\beta$ memakai suhu mutlak, hasilnya $1/313{,}15=3{,}19\\times10^{-3}\\,\\mathrm{K^{-1}}$. Memakai 40 atau 60 langsung pada penyebut mencampur suhu Celsius dengan suhu mutlak. Beda suhu boleh dalam kelvin atau derajat Celsius, tetapi kebalikan suhu ini harus memakai kelvin.",
+        "explanation": "**Model.** Sifat udara memakai suhu film, yaitu rata-rata suhu permukaan dan udara jauh. Untuk gas ideal, koefisien muai memakai suhu mutlak.\n\n$$\nT_f=\\frac{60+20}{2}=40\\,^{\\circ}\\mathrm C=313{,}15\\,\\mathrm K,\n\\qquad \\beta=\\frac{1}{313{,}15}=3{,}19\\times10^{-3}\\,\\mathrm{K^{-1}}.\n$$\n\n**Cek.** Kebalikan suhu memiliki satuan $\\mathrm{K^{-1}}$. Beda suhu dapat memakai kelvin atau Celsius, tetapi nilai suhu pada penyebut $1/T_f$ harus memakai kelvin. Memakai $1/40$, $1/20$, atau $1/60$ akan bergantung pada titik nol skala Celsius.",
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC02",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
@@ -1421,35 +1421,35 @@ export const up3MockExams: MockExam[] = [
           {
             "id": "a",
             "label": "$4{,}29\\times10^8$",
-            "feedback": "Kalikan dengan Prandtl, bukan membaginya.",
+            "feedback": "Hasil $3{,}0\\times10^8/0{,}70\\approx4{,}29\\times10^8$ membagi Grashof dengan Prandtl. Definisinya memakai perkalian.",
             "misconceptionTag": "up3-mc03-a"
           },
           {
             "id": "b",
             "label": "$3{,}70\\times10^8$",
-            "feedback": "Rayleigh memakai hasil kali, bukan penjumlahan.",
+            "feedback": "Rayleigh bukan jumlah Grashof dan Prandtl. Menambah $0{,}70$ pada $3{,}0\\times10^8$ juga tidak menghasilkan $3{,}70\\times10^8$.",
             "misconceptionTag": "up3-mc03-b"
           },
           {
             "id": "c",
             "label": "$2{,}10\\times10^8$",
-            "feedback": "Betul. Hasil kali Grashof dan Prandtl tidak bersatuan."
+            "feedback": "$Ra_L=Gr_LPr=(3{,}0\\times10^8)(0{,}70)=2{,}10\\times10^8$. Karena $Pr<1$, hasilnya lebih kecil dari Grashof."
           },
           {
             "id": "d",
             "label": "$2{,}10\\times10^9$",
-            "feedback": "Periksa pangkat sepuluh setelah dikalikan 0,70.",
+            "feedback": "Nilai ini sepuluh kali terlalu besar. Faktor $0{,}70$ mengurangi $3{,}0\\times10^8$; faktor itu tidak menaikkan pangkat menjadi $10^9$.",
             "misconceptionTag": "up3-mc03-d"
           }
         ],
         "correctOptionId": "c",
         "hint": "Periksa keadaan fisik, definisi besaran, dan rentang rumus yang soal berikan.",
-        "explanation": "Definisi Rayleigh adalah $Ra_L=Gr_LPr$. Maka $Ra_L=(3{,}0\\times10^8)(0{,}70)=2{,}10\\times10^8$. Ketiga bilangan ini tidak bersatuan. Nilai ini berada di bawah acuan transisi sekitar $10^9$ untuk lapisan batas konveksi bebas pada pelat vertikal. Batas tersebut bukan batas yang berlaku sama untuk setiap bentuk benda.",
+        "explanation": "**Hubungkan definisinya.** Dengan $Pr=\\nu/\\alpha$,\n\n$$\nGr_LPr=\\frac{g\\beta\\Delta T L^3}{\\nu^2}\\frac{\\nu}{\\alpha}\n=\\frac{g\\beta\\Delta T L^3}{\\nu\\alpha}=Ra_L.\n$$\n\nMaka $Ra_L=(3{,}0\\times10^8)(0{,}70)=2{,}10\\times10^8$.\n\n**Cek.** Semua bilangan ini tak berdimensi. Karena $Pr<1$, hasil kali harus lebih kecil daripada $Gr_L$. Nilai ini belum menentukan rezim tanpa mengetahui geometri dan rentang korelasi yang dipakai.",
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC03",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
@@ -1493,12 +1493,12 @@ export const up3MockExams: MockExam[] = [
         ],
         "correctOptionId": "d",
         "hint": "Periksa keadaan fisik, definisi besaran, dan rentang rumus yang soal berikan.",
-        "explanation": "Dari $Ra_L=g\\beta\\Delta T L^3/(\\nu\\alpha)$, tinggi masuk sebagai pangkat tiga. Jadi, $Ra_{2L}/Ra_L=(2L/L)^3=8$. Perubahan ini dapat membawa bagian atas pelat ke daerah transisi atau turbulen. Kita perlu memeriksa rentang korelasi sebelum memakai hubungan Nusselt yang sama.",
+        "explanation": "Dari $Ra_L=g\\beta\\Delta T L^3/(\\nu\\alpha)$, tinggi masuk sebagai pangkat tiga. Jadi, $Ra_{2L}/Ra_L=(2L/L)^3=8$.\n\nPerubahan ini dapat membawa bagian atas pelat ke daerah transisi atau turbulen. Kita perlu memeriksa rentang korelasi sebelum memakai hubungan Nusselt yang sama.",
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC04",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
@@ -1519,42 +1519,54 @@ export const up3MockExams: MockExam[] = [
           {
             "id": "a",
             "label": "$2^{-1/4}\\approx0{,}841$",
-            "feedback": "Betul. Pembagian Nusselt dengan tinggi menyisakan pangkat minus seperempat."
+            "feedback": "Rasio Nusselt $2^{3/4}$ masih harus dibagi rasio tinggi 2. Hasil koefisiennya $2^{-1/4}$."
           },
           {
             "id": "b",
             "label": "$2^{1/4}\\approx1{,}189$",
-            "feedback": "Perhatikan tinggi di penyebut definisi koefisien.",
+            "feedback": "Pangkat positif memberi koefisien yang naik. Padahal $L^{3/4}/L=L^{-1/4}$, sehingga koefisien rata-rata turun.",
             "misconceptionTag": "up3-mc05-b"
           },
           {
             "id": "c",
             "label": "$2^{3/4}\\approx1{,}682$",
-            "feedback": "Rasio itu membandingkan Nusselt, bukan koefisien perpindahan panas.",
+            "feedback": "$2^{3/4}$ adalah rasio Nusselt. Opsi ini belum membagi dengan kenaikan tinggi dalam $\\overline h=k\\overline{Nu}/L$.",
             "misconceptionTag": "up3-mc05-c"
           },
           {
             "id": "d",
             "label": "$2$",
-            "feedback": "Luas yang berlipat tidak membuat koefisien ikut berlipat.",
+            "feedback": "Jika lebar tetap, tinggi dua kali menggandakan luas. Luas menentukan laju kalor, bukan langsung menentukan koefisien $\\overline h$.",
             "misconceptionTag": "up3-mc05-d"
           }
         ],
         "correctOptionId": "a",
         "hint": "Periksa keadaan fisik, definisi besaran, dan rentang rumus yang soal berikan.",
-        "explanation": "Karena $Ra_L\\propto L^3$, maka $\\overline{Nu}_L\\propto L^{3/4}$. Namun $\\overline h=k\\overline{Nu}_L/L$, sehingga $\\overline h\\propto L^{-1/4}$. Jadi rasio koefisiennya $2^{-1/4}=0{,}841$. Pelat yang lebih tinggi tetap dapat melepas kalor total lebih besar karena luasnya bertambah. Soal menanyakan koefisien, bukan kalor total.",
+        "explanation": "**Pisahkan Nusselt dan koefisien.** Sifat fluida, beda suhu, dan bentuk korelasi tetap. Karena $Ra_L\\propto L^3$,\n\n$$\n\\frac{Ra_2}{Ra_1}=2^3,\n\\qquad\\frac{\\overline{Nu}_2}{\\overline{Nu}_1}=(2^3)^{1/4}=2^{3/4}.\n$$\n\nDefinisi $\\overline h=k\\overline{Nu}_L/L$ masih memuat panjang pada penyebut. Jadi,\n\n$$\n\\frac{\\overline h_2}{\\overline h_1}=\\frac{2^{3/4}}{2}=2^{-1/4}\\approx0{,}841.\n$$\n\n**Cek.** Koefisien rata-rata turun karena lapisan batas tumbuh sepanjang pelat. Jika lebar juga tetap, luas naik dua kali dan kalor total justru naik $2(0{,}841)\\approx1{,}682$ kali. Hasil hanya berlaku selama kedua pelat tetap pada model laminar yang diberikan.",
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC05",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
             "url": "https://drive.google.com/file/d/10-OLP5SNf4Lv32YZLL8rs3QK_CDYubKX/view",
             "note": "Rujukan yang mock-up awal cantumkan: bagian 9.6, Pers. 9.24; 604 sampai 605 (halaman cetak)."
           }
-        ]
+        ],
+        "solutionSimulation": {
+          "title": "Skema untuk analisis",
+          "caption": "Lapisan batas pada pelat vertikal tumbuh sepanjang tinggi $L$. Bandingkan koefisien rata-rata setelah mengubah tinggi; gambar tidak menyatakan skala.",
+          "id": "up3-mc05-review-diagram",
+          "type": "heat-transfer-diagram",
+          "params": [],
+          "playback": false,
+          "data": {
+            "model": "natural",
+            "variant": "vertical"
+          }
+        }
       },
       {
         "kind": "choice",
@@ -1568,35 +1580,35 @@ export const up3MockExams: MockExam[] = [
           {
             "id": "a",
             "label": "$2$",
-            "feedback": "Koefisien juga berubah saat beda suhu berubah.",
+            "feedback": "Faktor 2 menganggap $\\overline h$ tetap. Konveksi bebas pada model ini memberi $\\overline h_2/\\overline h_1=2^{1/4}$.",
             "misconceptionTag": "up3-mc06-a"
           },
           {
             "id": "b",
             "label": "$2^{5/4}\\approx2{,}38$",
-            "feedback": "Betul. Gabungkan pangkat seperempat pada koefisien dengan beda suhu pada neraca kalor."
+            "feedback": "Kalor memuat perubahan koefisien dan beda suhu: $q_2/q_1=2^{1/4}(2)=2^{5/4}\\approx2{,}38$."
           },
           {
             "id": "c",
             "label": "$2^{1/4}\\approx1{,}19$",
-            "feedback": "Faktor itu hanya menyatakan perubahan koefisien.",
+            "feedback": "Faktor $2^{1/4}$ hanya untuk koefisien. Laju kalor masih memuat kenaikan beda suhu sebesar 2.",
             "misconceptionTag": "up3-mc06-c"
           },
           {
             "id": "d",
             "label": "$4$",
-            "feedback": "Pangkat hubungan kalor adalah lima perempat, bukan dua.",
+            "feedback": "Faktor 4 memerlukan $q\\propto(\\Delta T)^2$. Pangkat model soal hanya $1+1/4=5/4$.",
             "misconceptionTag": "up3-mc06-d"
           }
         ],
         "correctOptionId": "b",
         "hint": "Periksa keadaan fisik, definisi besaran, dan rentang rumus yang soal berikan.",
-        "explanation": "Dengan geometri tetap, $Ra_L\\propto\\Delta T$ dan $\\overline h\\propto(\\Delta T)^{1/4}$. Hukum pendinginan memberi $q=\\overline h A\\Delta T$, sehingga $q\\propto(\\Delta T)^{5/4}$. Rasio kalor adalah $2^{5/4}=2{,}38$. Hasil ini hanya membandingkan kondisi dengan sifat fluida tetap dan rezim laminar yang sama; bukan aturan untuk seluruh rentang suhu.",
+        "explanation": "**Model.** Dengan geometri dan sifat tetap, $Ra_L\\propto\\Delta T$. Korelasi laminar lalu memberi $\\overline h\\propto\\overline{Nu}\\propto(\\Delta T)^{1/4}$.\n\nLaju kalor memuat satu faktor beda suhu lagi:\n\n$$\nq=\\overline h A\\Delta T\\propto(\\Delta T)^{5/4},\n\\qquad \\frac{q_2}{q_1}=2^{1/4}\\times2=2^{5/4}\\approx2{,}38.\n$$\n\n**Cek.** Hasil lebih besar dari dua karena kenaikan beda suhu juga memperkuat aliran apung. Faktor $1{,}19$ hanya untuk $\\overline h$. Jangan meneruskan perbandingan ini jika sifat atau rezim aliran berubah.",
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC06",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
@@ -1640,12 +1652,12 @@ export const up3MockExams: MockExam[] = [
         ],
         "correctOptionId": "c",
         "hint": "Periksa keadaan fisik, definisi besaran, dan rentang rumus yang soal berikan.",
-        "explanation": "Udara panas di atas pelat panas dapat naik menjauhi permukaan, lalu udara yang lebih dingin menggantikannya. Pada muka bawah pelat dingin, udara yang mendingin dapat turun. Kedua susunan itu memudahkan gerak akibat gaya apung. Pada pasangan arah sebaliknya, susunan massa jenis lebih stabil dan gerak fluida lebih terbatas. Karena itu, pemilihan korelasi harus mengikuti suhu serta orientasi muka.",
+        "explanation": "Udara panas di atas pelat panas dapat naik menjauhi permukaan, lalu udara yang lebih dingin menggantikannya. Pada muka bawah pelat dingin, udara yang mendingin dapat turun.\n\nKedua susunan itu memudahkan gerak akibat gaya apung. Pada pasangan arah sebaliknya, susunan massa jenis lebih stabil dan gerak fluida lebih terbatas. Karena itu, pemilihan korelasi harus mengikuti suhu serta orientasi muka.",
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC07",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
@@ -1666,35 +1678,35 @@ export const up3MockExams: MockExam[] = [
           {
             "id": "a",
             "label": "$0{,}60\\,\\mathrm m$",
-            "feedback": "Panjang sisi belum sama dengan rasio luas terhadap keliling.",
+            "feedback": "Angka ini panjang sisi $s$. Definisi soal memberi $L_c=s^2/(4s)=s/4$, jadi panjang sisi empat kali terlalu besar.",
             "misconceptionTag": "up3-mc08-a"
           },
           {
             "id": "b",
             "label": "$0{,}36\\,\\mathrm m$",
-            "feedback": "Luas masih bersatuan meter persegi; bagi dengan keliling.",
+            "feedback": "Angka $0{,}36$ berasal dari luas $s^2$ dan bersatuan $\\mathrm{m^2}$. Luas harus dibagi keliling untuk menghasilkan panjang.",
             "misconceptionTag": "up3-mc08-b"
           },
           {
             "id": "c",
             "label": "$2{,}40\\,\\mathrm m$",
-            "feedback": "Nilai itu merupakan keliling pelat.",
+            "feedback": "Angka $2{,}40\\,\\mathrm m$ adalah keliling. Pada $A_s/P$, keliling berada di penyebut, bukan menjadi hasil.",
             "misconceptionTag": "up3-mc08-c"
           },
           {
             "id": "d",
             "label": "$0{,}15\\,\\mathrm m$",
-            "feedback": "Betul. Bagi luas satu muka dengan kelilingnya."
+            "feedback": "Luas satu muka $0{,}36\\,\\mathrm{m^2}$ dibagi keliling $2{,}40\\,\\mathrm m$ memberi $0{,}15\\,\\mathrm m$."
           }
         ],
         "correctOptionId": "d",
         "hint": "Periksa keadaan fisik, definisi besaran, dan rentang rumus yang soal berikan.",
-        "explanation": "Luas satu muka adalah $A_s=0{,}60^2=0{,}36\\,\\mathrm{m^2}$. Kelilingnya $P=4(0{,}60)=2{,}40\\,\\mathrm m$, sehingga $L_c=A_s/P=0{,}15\\,\\mathrm m$. Tinggi pelat vertikal dan diameter silinder memakai definisi panjang yang berbeda. Mengganti $L_c$ dengan panjang sisi akan mengubah Rayleigh serta Nusselt secara keliru.",
+        "explanation": "**Gunakan panjang yang korelasi tetapkan.** Untuk satu muka persegi bersisi $s=0{,}60\\,\\mathrm m$,\n\n$$\nA_s=s^2=0{,}36\\,\\mathrm{m^2},\\qquad P=4s=2{,}40\\,\\mathrm m,\n$$\n\n$$\nL_c=\\frac{A_s}{P}=\\frac{0{,}36}{2{,}40}=0{,}15\\,\\mathrm m=\\frac{s}{4}.\n$$\n\n**Cek.** Luas dibagi keliling memberi satuan panjang. Memakai $s$ sebagai $L_c$ akan memperbesar panjang empat kali dan $Ra\\propto L_c^3$ sebesar 64 kali. Karena itu, panjang karakteristik harus sama pada Rayleigh, Nusselt, dan perhitungan $h$.",
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC08",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
@@ -1715,35 +1727,35 @@ export const up3MockExams: MockExam[] = [
           {
             "id": "a",
             "label": "$q=\\dfrac{k\\overline{Nu}_D}{D}(\\pi D\\ell)(T_s-T_\\infty)$",
-            "feedback": "Betul. Diameter menentukan koefisien dan panjang menentukan luas selimut."
+            "feedback": "$k\\overline{Nu}_D/D$ memberi koefisien berdasarkan diameter. Mengalikannya dengan luas selimut $\\pi D\\ell$ dan beda suhu memberi laju kalor."
           },
           {
             "id": "b",
             "label": "$q=\\dfrac{k\\overline{Nu}_D}{\\ell}(\\pi D\\ell)(T_s-T_\\infty)$",
-            "feedback": "Bilangan Nusselt ini memakai diameter, bukan panjang pipa.",
+            "feedback": "Satuan rumus ini masih dapat berupa watt, tetapi modelnya keliru: $\\overline{Nu}_D=\\overline hD/k$, bukan $\\overline h\\ell/k$.",
             "misconceptionTag": "up3-mc09-b"
           },
           {
             "id": "c",
             "label": "$q=k\\overline{Nu}_D\\pi D^2(T_s-T_\\infty)$",
-            "feedback": "Gunakan luas selimut serta diameter dalam definisi koefisien.",
+            "feedback": "Rumus ini menghilangkan panjang pipa dan tidak memakai luas selimut. Satuannya juga $\\mathrm{W\\,m}$, bukan $\\mathrm W$.",
             "misconceptionTag": "up3-mc09-c"
           },
           {
             "id": "d",
             "label": "$q=\\overline{Nu}_D\\pi D\\ell(T_s-T_\\infty)$",
-            "feedback": "Nusselt tidak bersatuan; ubah dulu menjadi koefisien perpindahan panas.",
+            "feedback": "Nusselt tak berdimensi, jadi hasil ini bersatuan $\\mathrm{m^2K}$, bukan watt. Faktor $k/D$ diperlukan untuk mengubah Nusselt menjadi $\\overline h$.",
             "misconceptionTag": "up3-mc09-d"
           }
         ],
         "correctOptionId": "a",
         "hint": "Periksa keadaan fisik, definisi besaran, dan rentang rumus yang soal berikan.",
-        "explanation": "Korelasi silinder horizontal memakai diameter: $\\overline h=k\\overline{Nu}_D/D$. Luas yang melepas kalor adalah selimut $A_s=\\pi D\\ell$, sehingga kita mengalikan kedua besaran itu dengan beda suhu. Panjang pipa menentukan luas, tetapi tidak menggantikan diameter pada definisi Nusselt. Pemeriksaan satuan memberi $\\mathrm{W/(m^2K)}\\times\\mathrm{m^2}\\times\\mathrm K=\\mathrm W$.",
+        "explanation": "**Model dan luas aktif.** Bilangan yang tersedia memakai diameter: $\\overline{Nu}_D=\\overline hD/k$. Panjang $\\ell$ menentukan luas selimut; kedua ujung tidak aktif.\n\n$$\n\\overline h=\\frac{k\\overline{Nu}_D}{D},\\qquad A_s=\\pi D\\ell,\n\\qquad q=\\frac{k\\overline{Nu}_D}{D}(\\pi D\\ell)(T_s-T_\\infty).\n$$\n\n**Cek satuan.** $\\mathrm{W/(m^2K)}\\times\\mathrm{m^2}\\times\\mathrm K=\\mathrm W$. Secara aljabar, $D$ dapat saling menghapus di luar Nusselt, tetapi $\\overline{Nu}_D$ sendiri masih dapat bergantung pada diameter melalui Rayleigh. Jadi, jangan menyimpulkan bahwa diameter tidak berpengaruh.",
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC09",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
@@ -1787,12 +1799,12 @@ export const up3MockExams: MockExam[] = [
         ],
         "correctOptionId": "b",
         "hint": "Periksa keadaan fisik, definisi besaran, dan rentang rumus yang soal berikan.",
-        "explanation": "Saat pengaruh gaya apung mengecil, fluida masih dapat menghantar kalor. Untuk bola terisolasi dalam medium tak terbatas, batas konduksi memberi $\\overline{Nu}_D=2$. Jadi koefisien perpindahan kalor tidak harus nol ketika gerak fluida menghilang. Suku ini bukan radiasi dan bukan angka transisi. Penafsiran batas perlu mengikuti geometri bola serta asumsi medium sekitarnya.",
+        "explanation": "**Ambil batas fluida tanpa gerak.** Bola berjari-jari $R$ berada dalam medium tak terbatas dengan konduktivitas $k$. Konduksi radial tunak memberi $q=4\\pi kR(T_s-T_\\infty)$.\n\nSamakan dengan definisi koefisien pada luas bola $A_s=4\\pi R^2$:\n\n$$\n\\overline h=\\frac{q}{A_s(T_s-T_\\infty)}=\\frac{k}{R},\n\\qquad \\overline{Nu}_D=\\frac{\\overline h(2R)}{k}=2.\n$$\n\nSuku 2 mempertahankan kalor lewat konduksi ketika kontribusi gerak apung hilang. Hasil ini mengikuti bentuk bola, konduksi tunak, dan medium tak terbatas; angka itu bukan batas turbulensi atau sumbangan radiasi.",
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC10",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
@@ -1836,12 +1848,12 @@ export const up3MockExams: MockExam[] = [
         ],
         "correctOptionId": "c",
         "hint": "Periksa keadaan fisik, definisi besaran, dan rentang rumus yang soal berikan.",
-        "explanation": "Syarat tanpa selip membuat kecepatan fluida nol pada dinding diam. Gaya apung mempercepat fluida di dekat dinding, tetapi udara jauh dari pelat tetap diam. Akibatnya, profil kecepatan mempunyai puncak di antara dinding dan tepi lapisan batas. Profil ini berbeda dari gambaran aliran paksa dengan kecepatan bebas yang tidak nol. Profil suhu turun dari suhu pelat menuju suhu lingkungan.",
+        "explanation": "Syarat tanpa selip membuat kecepatan fluida nol pada dinding diam. Gaya apung mempercepat fluida di dekat dinding, tetapi udara jauh dari pelat tetap diam.\n\nAkibatnya, profil kecepatan mempunyai puncak di antara dinding dan tepi lapisan batas. Profil ini berbeda dari gambaran aliran paksa dengan kecepatan bebas yang tidak nol. Profil suhu turun dari suhu pelat menuju suhu lingkungan.",
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC11",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
@@ -1885,12 +1897,12 @@ export const up3MockExams: MockExam[] = [
         ],
         "correctOptionId": "d",
         "hint": "Periksa keadaan fisik, definisi besaran, dan rentang rumus yang soal berikan.",
-        "explanation": "Nilai $2\\times10^{10}$ berada di luar batas korelasi laminar yang diberikan. Pelat yang diam tetap dapat membentuk lapisan batas turbulen. Gunakan Pers. 9.26 yang mencakup transisi dan turbulensi, lalu tetap periksa suhu permukaan seragam, sifat fluida, serta geometri. Mengubah atau memotong bilangan Rayleigh agar masuk rentang tidak memperbaiki model.",
+        "explanation": "Nilai $2\\times10^{10}$ berada di luar batas korelasi laminar yang diberikan. Pelat yang diam tetap dapat membentuk lapisan batas turbulen.\n\nGunakan Pers. 9.26 yang mencakup transisi dan turbulensi, lalu tetap periksa suhu permukaan seragam, sifat fluida, serta geometri. Mengubah atau memotong bilangan Rayleigh agar masuk rentang tidak memperbaiki model.",
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC12",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
@@ -1934,12 +1946,12 @@ export const up3MockExams: MockExam[] = [
         ],
         "correctOptionId": "a",
         "hint": "Periksa keadaan fisik, definisi besaran, dan rentang rumus yang soal berikan.",
-        "explanation": "Suhu lebih permukaan didefinisikan sebagai $\\Delta T_e=T_s-T_{sat}$, sehingga nilainya $112-100=12\\,\\mathrm K$. Beda $T_s-T_\\infty=22\\,\\mathrm K$ bukan suhu lebih pada kurva pendidihan. Fluida ruah masih berada di bawah suhu jenuh, jadi ini dapat melibatkan pendidihan subdingin. Kita tidak boleh langsung memakai korelasi pool boiling jenuh untuk menghitung kalor total hanya dari tiga suhu ini.",
+        "explanation": "Suhu lebih permukaan didefinisikan sebagai $\\Delta T_e=T_s-T_{sat}$, sehingga nilainya $112-100=12\\,\\mathrm K$. Beda $T_s-T_\\infty=22\\,\\mathrm K$ bukan suhu lebih pada kurva pendidihan.\n\nFluida ruah masih berada di bawah suhu jenuh, jadi ini dapat melibatkan pendidihan subdingin. Kita tidak boleh langsung memakai korelasi pool boiling jenuh untuk menghitung kalor total hanya dari tiga suhu ini.",
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC13",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
@@ -1960,42 +1972,53 @@ export const up3MockExams: MockExam[] = [
           {
             "id": "a",
             "label": "Delapan kali.",
-            "feedback": "Suhu lebih delapan kali memberi fluks 512 kali dalam model ini.",
+            "feedback": "Jika suhu lebih naik 8 kali, hukum kubik memberi fluks $8^3=512$ kali, jauh di atas target 8 kali.",
             "misconceptionTag": "up3-mc14-a"
           },
           {
             "id": "b",
             "label": "Dua kali.",
-            "feedback": "Betul. Ambil akar pangkat tiga dari rasio fluks."
+            "feedback": "Akar pangkat tiga dari 8 adalah 2. Cek balik: suhu lebih dua kali memberi rasio fluks $2^3=8$."
           },
           {
             "id": "c",
             "label": "Empat kali.",
-            "feedback": "Suhu lebih empat kali memberi fluks 64 kali.",
+            "feedback": "Suhu lebih empat kali memberi rasio fluks $4^3=64$, bukan 8.",
             "misconceptionTag": "up3-mc14-c"
           },
           {
             "id": "d",
             "label": "Setengah kali.",
-            "feedback": "Suhu lebih setengah justru menurunkan fluks.",
+            "feedback": "Suhu lebih setengah memberi rasio fluks $(1/2)^3=1/8$. Arah perubahan berlawanan dengan kenaikan yang diminta.",
             "misconceptionTag": "up3-mc14-d"
           }
         ],
         "correctOptionId": "b",
         "hint": "Periksa keadaan fisik, definisi besaran, dan rentang rumus yang soal berikan.",
-        "explanation": "Bandingkan kedua kondisi: $q_2^{\\prime\\prime}/q_1^{\\prime\\prime}=(\\Delta T_{e,2}/\\Delta T_{e,1})^3$. Maka $\\Delta T_{e,2}/\\Delta T_{e,1}=8^{1/3}=2$. Hubungan ini berlaku pada pendidihan nukleat dengan kondisi yang sama. Kita tetap harus memeriksa apakah fluks akhir mendekati fluks kalor kritis; pangkat tiga tidak boleh diteruskan ke daerah transisi atau film.",
+        "explanation": "**Bandingkan pada cabang yang sama.** Sifat dan permukaan tetap, sehingga faktor di luar $\\Delta T_e$ pada Rohsenow saling menghapus:\n\n$$\n\\frac{q_2^{\\prime\\prime}}{q_1^{\\prime\\prime}}\n=\\left(\\frac{\\Delta T_{e,2}}{\\Delta T_{e,1}}\\right)^3=8,\n\\qquad\\frac{\\Delta T_{e,2}}{\\Delta T_{e,1}}=8^{1/3}=2.\n$$\n\n**Cek.** Masukkan kembali: $2^3=8$. Suhu lebih berarti $T_s-T_{sat}$, bukan suhu permukaan mutlak. Fluks akhir juga harus tetap berada pada pendidihan nukleat; hukum kubik tidak memberi izin melewati fluks kritis menuju cabang film.",
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC14",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
             "url": "https://drive.google.com/file/d/10-OLP5SNf4Lv32YZLL8rs3QK_CDYubKX/view",
             "note": "Rujukan yang mock-up awal cantumkan: bagian 10.4.1, Pers. 10.5; 660 sampai 662 (halaman cetak)."
           }
-        ]
+        ],
+        "solutionSimulation": {
+          "title": "Skema untuk analisis",
+          "caption": "Pendidihan nukleat: kalor masuk lewat pemanas dan gelembung meninggalkan permukaan. Perbandingan Rohsenow tetap pada cabang ini.",
+          "id": "up3-mc14-review-diagram",
+          "type": "heat-transfer-diagram",
+          "params": [],
+          "playback": false,
+          "data": {
+            "model": "boiling"
+          }
+        }
       },
       {
         "kind": "choice",
@@ -2032,12 +2055,12 @@ export const up3MockExams: MockExam[] = [
         ],
         "correctOptionId": "c",
         "hint": "Periksa keadaan fisik, definisi besaran, dan rentang rumus yang soal berikan.",
-        "explanation": "Fluks kalor kritis menandai puncak cabang pendidihan nukleat. Saat uap semakin menutup permukaan, kontak cairan yang efektif berkurang. Pada pemanasan dengan fluks yang dikendalikan, permukaan dapat berpindah menuju kondisi bersuhu jauh lebih tinggi dan mengalami kerusakan. Menambah daya tidak menjamin koefisien perpindahan kalor terus naik. Kurva transisi yang dapat ditelusuri dengan kendali suhu tidak selalu menjadi keadaan tunak yang stabil saat daya dikendalikan.",
+        "explanation": "Fluks kalor kritis menandai puncak cabang pendidihan nukleat. Saat uap semakin menutup permukaan, kontak cairan yang efektif berkurang.\n\nPada pemanasan dengan fluks yang dikendalikan, permukaan dapat berpindah menuju kondisi bersuhu jauh lebih tinggi dan mengalami kerusakan. Menambah daya tidak menjamin koefisien perpindahan kalor terus naik. Kurva transisi yang dapat ditelusuri dengan kendali suhu tidak selalu menjadi keadaan tunak yang stabil saat daya dikendalikan.",
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC15",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
@@ -2058,35 +2081,35 @@ export const up3MockExams: MockExam[] = [
           {
             "id": "a",
             "label": "$1/8$",
-            "feedback": "Koefisien ada di penyebut, sehingga arah perubahan terbalik.",
+            "feedback": "Rasio $1/8$ memakai $C_{s,f}^3$ pada pembilang. Pada Rohsenow, koefisien ini justru berada di penyebut.",
             "misconceptionTag": "up3-mc16-a"
           },
           {
             "id": "b",
             "label": "$1/2$",
-            "feedback": "Ketergantungannya berbanding terbalik dengan pangkat tiga.",
+            "feedback": "Rasio $1/2$ menganggap fluks sebanding langsung dengan koefisien. Model memberi $q^{\\prime\\prime}\\propto C_{s,f}^{-3}$.",
             "misconceptionTag": "up3-mc16-b"
           },
           {
             "id": "c",
             "label": "$2$",
-            "feedback": "Perhitungkan pangkat tiga setelah mengambil kebalikan.",
+            "feedback": "Rasio 2 sudah mengambil kebalikan, tetapi belum memangkatkannya tiga: $(1/(1/2))^3=8$.",
             "misconceptionTag": "up3-mc16-c"
           },
           {
             "id": "d",
             "label": "$8$",
-            "feedback": "Betul. Koefisien setengah membuat fluks model delapan kali."
+            "feedback": "Koefisien setengah memperbesar kurung Rohsenow dua kali. Pangkat tiga lalu memberi fluks delapan kali, selama rezim tetap nukleat."
           }
         ],
         "correctOptionId": "d",
         "hint": "Periksa keadaan fisik, definisi besaran, dan rentang rumus yang soal berikan.",
-        "explanation": "Pada Pers. 10.5, $C_{s,f}$ berada di penyebut kurung yang berpangkat tiga. Maka $q_s^{\\prime\\prime}\\propto C_{s,f}^{-3}$ dan $q_2^{\\prime\\prime}/q_1^{\\prime\\prime}=(1/2)^{-3}=8$. Nilai $C_{s,f}$ mewakili pasangan bahan, cairan, serta keadaan permukaan. Kita tidak bebas memilih koefisien paling kecil tanpa permukaan yang sesuai. Hasil akhir juga harus berada di bawah batas rezimnya.",
+        "explanation": "**Pisahkan faktor permukaan.** Dalam Rohsenow, $C_{s,f}$ berada di penyebut kurung berpangkat tiga. Dengan cairan, sifat, dan suhu lebih sama,\n\n$$\nq_s^{\\prime\\prime}\\propto C_{s,f}^{-3},\n\\qquad\\frac{q_2^{\\prime\\prime}}{q_1^{\\prime\\prime}}\n=\\left(\\frac{C_{s,f,1}}{C_{s,f,2}}\\right)^3\n=\\left(\\frac{1}{1/2}\\right)^3=8.\n$$\n\n**Cek.** Penyebut lebih kecil harus menaikkan hasil, bukan menurunkannya. Koefisien ini mewakili pasangan permukaan dan cairan; jangan memilih nilainya secara bebas. Rasio delapan hanya sah jika kedua kondisi tetap pada cabang nukleat seperti soal.",
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC16",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
@@ -2130,12 +2153,12 @@ export const up3MockExams: MockExam[] = [
         ],
         "correctOptionId": "a",
         "hint": "Periksa keadaan fisik, definisi besaran, dan rentang rumus yang soal berikan.",
-        "explanation": "Rohsenow memakai sifat pada suhu jenuh. Viskositas, kalor jenis, dan Prandtl menggunakan nilai cairan jenuh; massa jenis uap memakai nilai uap jenuh. Kalor laten serta tegangan permukaan juga mengikuti kondisi jenuh yang sama. Aturan ini berbeda dari evaluasi sifat pada suhu film untuk konveksi bebas satu fase. Menukar aturan evaluasi sifat dapat memberi hasil yang berbeda jauh.",
+        "explanation": "Rohsenow memakai sifat pada suhu jenuh. Viskositas, kalor jenis, dan Prandtl menggunakan nilai cairan jenuh; massa jenis uap memakai nilai uap jenuh.\n\nKalor laten serta tegangan permukaan juga mengikuti kondisi jenuh yang sama. Aturan ini berbeda dari evaluasi sifat pada suhu film untuk konveksi bebas satu fase. Menukar aturan evaluasi sifat dapat memberi hasil yang berbeda jauh.",
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC17",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
@@ -2156,42 +2179,53 @@ export const up3MockExams: MockExam[] = [
           {
             "id": "a",
             "label": "$0{,}886\\,\\mathrm{kg/s}$",
-            "feedback": "Periksa kilogram dan gram; nilai ini seribu kali terlalu besar.",
+            "feedback": "Nilai ini seribu kali terlalu besar. $2/2257=0{,}000886\\,\\mathrm{kg/s}$, bukan $0{,}886\\,\\mathrm{kg/s}$.",
             "misconceptionTag": "up3-mc18-a"
           },
           {
             "id": "b",
             "label": "$0{,}886\\,\\mathrm{g/s}$",
-            "feedback": "Betul. Neraca energi memberi 0,886 gram per detik."
+            "feedback": "$2{,}0\\,\\mathrm{kW}=2{,}0\\,\\mathrm{kJ/s}$. Membagi dengan $2257\\,\\mathrm{kJ/kg}$ memberi $0{,}000886\\,\\mathrm{kg/s}=0{,}886\\,\\mathrm{g/s}$."
           },
           {
             "id": "c",
             "label": "$1{,}129\\,\\mathrm{g/s}$",
-            "feedback": "Bagi laju kalor dengan kalor laten, bukan sebaliknya.",
+            "feedback": "Membalik rasio memberi $h_{fg}/q$ dengan satuan waktu per massa. Rasio itu bukan laju massa, sehingga angka 1,129 tidak sah diberi satuan g/s.",
             "misconceptionTag": "up3-mc18-c"
           },
           {
             "id": "d",
             "label": "$4{,}514\\,\\mathrm{g/s}$",
-            "feedback": "Hasil kali daya dan kalor laten tidak memberi laju massa.",
+            "feedback": "Mengalikan daya dan kalor laten tidak memberi massa per waktu. Dari $q=\\dot m h_{fg}$, kita harus membagi daya dengan kalor laten.",
             "misconceptionTag": "up3-mc18-d"
           }
         ],
         "correctOptionId": "b",
         "hint": "Periksa keadaan fisik, definisi besaran, dan rentang rumus yang soal berikan.",
-        "explanation": "Neraca energi memberi $\\dot m=q/h_{fg}=2{,}0/2257=8{,}86\\times10^{-4}\\,\\mathrm{kg/s}=0{,}886\\,\\mathrm{g/s}$. Satuan kW sama dengan kJ/s, sehingga faktor seribu sudah saling meniadakan saat memakai kJ/kg. Kalor untuk menaikkan suhu tidak masuk karena cairan sudah jenuh dan tidak mengalami kenaikan suhu. Jika ada kehilangan kalor, pakai daya bersih yang benar-benar masuk ke air.",
+        "explanation": "**Neraca energi.** Air sudah jenuh dan seluruh daya bersih menguapkannya. Tidak ada suku pemanasan cairan atau kehilangan kalor, sehingga $q=\\dot m h_{fg}$.\n\n$$\n\\dot m=\\frac{2{,}0\\,\\mathrm{kJ/s}}{2257\\,\\mathrm{kJ/kg}}\n=8{,}86\\times10^{-4}\\,\\mathrm{kg/s}\n=0{,}886\\,\\mathrm{g/s}.\n$$\n\n**Cek.** $(\\mathrm{kJ/s})/(\\mathrm{kJ/kg})=\\mathrm{kg/s}$ dan hasil kali balik memberi sekitar $2{,}0\\,\\mathrm{kW}$. Menguapkan $0{,}886\\,\\mathrm{kg/s}$ justru perlu sekitar $2000\\,\\mathrm{kW}$, seribu kali daya yang tersedia.",
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC18",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
             "url": "https://drive.google.com/file/d/10-OLP5SNf4Lv32YZLL8rs3QK_CDYubKX/view",
             "note": "Rujukan yang mock-up awal cantumkan: bagian 10.1 dan 10.3; 654 sampai 660 (halaman cetak)."
           }
-        ]
+        ],
+        "solutionSimulation": {
+          "title": "Skema untuk analisis",
+          "caption": "Air ruah sudah jenuh. Daya bersih mengubah cairan menjadi uap, sehingga neraca memakai kalor laten tanpa kenaikan suhu cairan.",
+          "id": "up3-mc18-review-diagram",
+          "type": "heat-transfer-diagram",
+          "params": [],
+          "playback": false,
+          "data": {
+            "model": "boiling"
+          }
+        }
       },
       {
         "kind": "choice",
@@ -2228,12 +2262,12 @@ export const up3MockExams: MockExam[] = [
         ],
         "correctOptionId": "c",
         "hint": "Periksa keadaan fisik, definisi besaran, dan rentang rumus yang soal berikan.",
-        "explanation": "Film cair memberi jalur perpindahan kalor dan penguapan pada dinding. Ketika film itu habis, dinding kehilangan pembasahan cairan yang efektif. Perpindahan kalor kemudian bergantung pada uap serta tetesan yang tersisa, sehingga koefisiennya dapat turun dan suhu dinding meningkat pada fluks tetap. Peristiwa ini disebut pengeringan film atau dryout. Kita tidak dapat memindahkan korelasi pool boiling ke aliran dalam pipa tanpa memeriksa pola alirannya.",
+        "explanation": "Film cair memberi jalur perpindahan kalor dan penguapan pada dinding. Ketika film itu habis, dinding kehilangan pembasahan cairan yang efektif.\n\nPerpindahan kalor kemudian bergantung pada uap serta tetesan yang tersisa, sehingga koefisiennya dapat turun dan suhu dinding meningkat pada fluks tetap. Peristiwa ini disebut pengeringan film atau dryout. Kita tidak dapat memindahkan korelasi pool boiling ke aliran dalam pipa tanpa memeriksa pola alirannya.",
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC19",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
@@ -2277,12 +2311,12 @@ export const up3MockExams: MockExam[] = [
         ],
         "correctOptionId": "d",
         "hint": "Periksa keadaan fisik, definisi besaran, dan rentang rumus yang soal berikan.",
-        "explanation": "Pada pendidihan film stabil, lapisan uap memisahkan cairan dari sebagian besar permukaan pemanas. Lapisan itu menambah hambatan terhadap perpindahan kalor dibanding pembasahan cairan pada cabang nukleat. Kalor tetap dapat melewati film uap, dan radiasi dapat menjadi berarti pada suhu permukaan tinggi. Titik Leidenfrost berkaitan dengan batas fluks minimum menuju film stabil. Korelasi Rohsenow tidak berlaku untuk cabang ini karena mekanismenya berbeda.",
+        "explanation": "Pada pendidihan film stabil, lapisan uap memisahkan cairan dari sebagian besar permukaan pemanas. Lapisan itu menambah hambatan terhadap perpindahan kalor dibanding pembasahan cairan pada cabang nukleat.\n\nKalor tetap dapat melewati film uap, dan radiasi dapat menjadi berarti pada suhu permukaan tinggi. Titik Leidenfrost berkaitan dengan batas fluks minimum menuju film stabil. Korelasi Rohsenow tidak berlaku untuk cabang ini karena mekanismenya berbeda.",
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC20",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Fundamentals of Heat and Mass Transfer, 7e",
@@ -2326,19 +2360,30 @@ export const up3MockExams: MockExam[] = [
         ],
         "correctOptionId": "a",
         "hint": "Periksa keadaan fisik, definisi besaran, dan rentang rumus yang soal berikan.",
-        "explanation": "Kalor yang lepas saat uap mengembun harus melewati lapisan cair sebelum mencapai dinding. Lapisan ini menambah tahanan konduksi. Pada kondensasi tetes, sebagian besar permukaan tidak tertutup film cair yang menyatu. Kalor laten tetap berperan pada kedua mekanisme.",
+        "explanation": "Kalor yang lepas saat uap mengembun harus melewati lapisan cair sebelum mencapai dinding. Lapisan ini menambah tahanan konduksi.\n\nPada kondensasi tetes, sebagian besar permukaan tidak tertutup film cair yang menyatu. Kalor laten tetap berperan pada kedua mekanisme.",
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC21",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
             "url": "https://drive.google.com/file/d/10-OLP5SNf4Lv32YZLL8rs3QK_CDYubKX/view",
             "note": "Rujukan yang mock-up awal cantumkan: bagian 10.6; 673 sampai 675."
           }
-        ]
+        ],
+        "solutionSimulation": {
+          "title": "Skema untuk analisis",
+          "caption": "Uap melepas kalor laten pada antarmuka. Kalor lalu melewati film cair menuju dinding dingin; film menambah tahanan.",
+          "id": "up3-mc21-review-diagram",
+          "type": "heat-transfer-diagram",
+          "params": [],
+          "playback": false,
+          "data": {
+            "model": "condensation"
+          }
+        }
       },
       {
         "kind": "choice",
@@ -2352,42 +2397,53 @@ export const up3MockExams: MockExam[] = [
           {
             "id": "a",
             "label": "$1/16$",
-            "feedback": "Pangkat posisi adalah minus seperempat, bukan minus satu.",
+            "feedback": "Rasio $1/16$ memakai hukum $h_x\\propto x^{-1}$. Eksponen soal hanya $-1/4$.",
             "misconceptionTag": "up3-mc22-a"
           },
           {
             "id": "b",
             "label": "$1/4$",
-            "feedback": "Akar pangkat empat dari enam belas adalah dua.",
+            "feedback": "Akar pangkat empat dari 16 adalah 2, sebab $2^4=16$. Rasio $1/4$ akan sesuai kenaikan posisi $4^4=256$ kali.",
             "misconceptionTag": "up3-mc22-b"
           },
           {
             "id": "c",
             "label": "$1/2$",
-            "feedback": "Betul. Film yang menebal membuat koefisien lokal setengah."
+            "feedback": "$16^{-1/4}=1/2$. Film menebal ketika kondensat bertambah, sehingga koefisien lokal turun."
           },
           {
             "id": "d",
             "label": "$2$",
-            "feedback": "Koefisien turun saat film menebal sepanjang pelat.",
+            "feedback": "Nilai 2 membalik rasio. Posisi yang lebih jauh memberi film lebih tebal dan tahanan lebih besar, jadi koefisien tidak naik.",
             "misconceptionTag": "up3-mc22-d"
           }
         ],
         "correctOptionId": "c",
         "hint": "Periksa keadaan fisik, definisi besaran, dan rentang rumus yang soal berikan.",
-        "explanation": "Rasionya $h_{16x}/h_x=16^{-1/4}=1/2$. Kondensat terus bertambah sepanjang arah turun. Film menebal, sehingga tahanan konduksi naik dan koefisien lokal turun. Hubungan ini memakai model film laminar dengan sifat dan suhu dinding tetap.",
+        "explanation": "**Bandingkan koefisien lokal.** Pada model film laminar, konstanta, sifat, dan suhu dinding sama. Karena $h_x\\propto x^{-1/4}$,\n\n$$\n\\frac{h_{16x}}{h_x}=\\left(\\frac{16x}{x}\\right)^{-1/4}\n=\\frac{1}{\\sqrt[4]{16}}=\\frac12.\n$$\n\n**Makna fisik.** Kondensat bertambah saat turun, sehingga film menebal. Dengan $h_x\\simeq k_l/\\delta(x)$, film yang dua kali lebih tebal memberi koefisien setengah. Perbandingan ini memakai $h_x$ lokal, bukan koefisien rata-rata dari tepi atas sampai posisi tersebut.",
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC22",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
             "url": "https://drive.google.com/file/d/10-OLP5SNf4Lv32YZLL8rs3QK_CDYubKX/view",
             "note": "Rujukan yang mock-up awal cantumkan: bagian 10.7, Pers. 10.30; 678."
           }
-        ]
+        ],
+        "solutionSimulation": {
+          "title": "Skema untuk analisis",
+          "caption": "Posisi $x$ diukur ke bawah dari tepi atas. Film bertambah tebal sepanjang pelat; perbandingan $h_x$ memakai posisi $x$ dan $16x$ dalam model laminar yang sama.",
+          "id": "up3-mc22-review-diagram",
+          "type": "heat-transfer-diagram",
+          "params": [],
+          "playback": false,
+          "data": {
+            "model": "condensation"
+          }
+        }
       },
       {
         "kind": "choice",
@@ -2401,35 +2457,35 @@ export const up3MockExams: MockExam[] = [
           {
             "id": "a",
             "label": "$Re_\\delta=30$, tepat di batas film tanpa gelombang.",
-            "feedback": "Sertakan faktor empat dalam definisi yang diberikan.",
+            "feedback": "Nilai 30 muncul jika faktor 4 hilang: $\\dot m/(\\mu_lb)=30$. Definisi soal memerlukan empat kali nilai itu.",
             "misconceptionTag": "up3-mc23-a"
           },
           {
             "id": "b",
             "label": "$Re_\\delta=120$, film laminar bergelombang.",
-            "feedback": "Betul. Film masih laminar, tetapi melewati batas tanpa gelombang."
+            "feedback": "$4(0{,}0060)/(0{,}00040\\times0{,}50)=120$. Nilai di antara 30 dan 1800 masuk rentang laminar bergelombang."
           },
           {
             "id": "c",
             "label": "$Re_\\delta=1200$, film sudah sepenuhnya turbulen.",
-            "feedback": "Hitungan dan pilihan rezim ini tidak sesuai.",
+            "feedback": "Nilai 1200 sepuluh kali hasil yang benar. Bahkan 1200 masih di bawah 1800, sehingga label sepenuhnya turbulen juga tidak sesuai.",
             "misconceptionTag": "up3-mc23-c"
           },
           {
             "id": "d",
             "label": "$Re_\\delta=3000$, film laminar tanpa gelombang.",
-            "feedback": "Nilai dan rezim ini tidak cocok dengan data maupun batasnya.",
+            "feedback": "Hitungan memberi 120, bukan 3000. Jika nilainya 3000 pun, batas soal menempatkannya di atas rentang film halus, bukan di dalamnya.",
             "misconceptionTag": "up3-mc23-d"
           }
         ],
         "correctOptionId": "b",
         "hint": "Periksa keadaan fisik, definisi besaran, dan rentang rumus yang soal berikan.",
-        "explanation": "$Re_\\delta=4(0{,}0060)/(0{,}00040\\times0{,}50)=120$. Nilai ini melebihi batas tanpa gelombang, tetapi masih di bawah batas turbulen. Karena itu, kita tidak boleh menyebut film ini tanpa gelombang. Korelasi harus mengikuti rentang aliran tersebut.",
+        "explanation": "**Hitung dengan definisi yang soal beri.** Laju kondensat merupakan jumlah pada lebar $b$, sehingga penyebut harus memuat lebar itu.\n\n$$\nRe_\\delta=\\frac{4\\dot m}{\\mu_lb}\n=\\frac{4(0{,}0060)}{(0{,}00040)(0{,}50)}\n=\\frac{0{,}0240}{0{,}00020}=120.\n$$\n\n**Pilih model.** $30<120<1800$: film laminar bergelombang menurut batas soal. Model film halus tidak lagi memenuhi syarat; film ini juga belum sepenuhnya turbulen.\n\n**Cek satuan.** $\\mu_l$ bersatuan $\\mathrm{kg/(m\\,s)}$. Maka $\\mu_lb$ dan $\\dot m$ sama-sama bersatuan $\\mathrm{kg/s}$, jadi Reynolds tak berdimensi.",
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC23",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
@@ -2450,35 +2506,35 @@ export const up3MockExams: MockExam[] = [
           {
             "id": "a",
             "label": "$0{,}00432\\,\\mathrm{kg/s}$",
-            "feedback": "Betul. Satuan kilojoule saling menghapus."
+            "feedback": "Kalor laten terkoreksi adalah $2317{,}12\\,\\mathrm{kJ/kg}$. Rasio $10/2317{,}12$ memberi $0{,}004316\\,\\mathrm{kg/s}$."
           },
           {
             "id": "b",
             "label": "$0{,}0442\\,\\mathrm{kg/s}$",
-            "feedback": "Periksa letak desimal hasil laju massa.",
+            "feedback": "Bahkan tanpa koreksi, $10/2260=0{,}004425\\,\\mathrm{kg/s}$, bukan $0{,}0442$. Opsi ini juga salah satu tempat desimal.",
             "misconceptionTag": "up3-mc24-b"
           },
           {
             "id": "c",
             "label": "$4{,}32\\,\\mathrm{kg/s}$",
-            "feedback": "Jangan mencampur joule dengan kilojoule.",
+            "feedback": "Nilai ini muncul jika memakai daya 10000 W dengan penyebut tetap dalam kJ/kg. Ubah keduanya ke joule atau keduanya ke kilojoule.",
             "misconceptionTag": "up3-mc24-c"
           },
           {
             "id": "d",
             "label": "$0{,}2317\\,\\mathrm{kg/s}$",
-            "feedback": "Bagi daya dengan energi per massa.",
+            "feedback": "Rasio $h_{fg}^{\\prime}/q$ memiliki satuan s/kg, bukan kg/s. Energi per massa berada di penyebut saat mencari laju massa.",
             "misconceptionTag": "up3-mc24-d"
           }
         ],
         "correctOptionId": "a",
         "hint": "Periksa keadaan fisik, definisi besaran, dan rentang rumus yang soal berikan.",
-        "explanation": "$h_{fg}^{\\prime}=2260+0{,}68(4{,}20)(20)=2317{,}12\\,\\mathrm{kJ/kg}$. Karena $1\\,\\mathrm{kW}=1\\,\\mathrm{kJ/s}$, $\\dot m=10/2317{,}12=0{,}004316\\,\\mathrm{kg/s}$. Koreksi ini memperhitungkan pendinginan kondensat dalam model film; gunakan definisi yang sama untuk koefisien dan neraca laju kondensat.",
+        "explanation": "**Gunakan koreksi secara konsisten.** Model soal menghitung energi per massa dengan kalor laten terkoreksi:\n\n$$\nh_{fg}^{\\prime}=2260+0{,}68(4{,}20)(20)\n=2317{,}12\\,\\mathrm{kJ/kg}.\n$$\n\nNeraca dengan definisi yang sama memberi\n\n$$\n\\dot m=\\frac{q}{h_{fg}^{\\prime}}\n=\\frac{10{,}0\\,\\mathrm{kJ/s}}{2317{,}12\\,\\mathrm{kJ/kg}}\n=0{,}004316\\,\\mathrm{kg/s}\\approx0{,}00432\\,\\mathrm{kg/s}.\n$$\n\n**Cek.** Tambahan energi $57{,}12\\,\\mathrm{kJ/kg}$ membuat hasil sedikit lebih kecil dari $q/h_{fg}=0{,}004425\\,\\mathrm{kg/s}$. Koreksi ini menghitung pendinginan kondensat dalam pendekatan film yang soal tetapkan, bukan mengubah nilai kalor laten jenuh tabel.",
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC24",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
@@ -2499,42 +2555,54 @@ export const up3MockExams: MockExam[] = [
           {
             "id": "a",
             "label": "$500\\,\\mathrm{W/(m^2K)}$",
-            "feedback": "Model memakai akar pangkat empat jumlah pipa, bukan jumlahnya langsung.",
+            "feedback": "$8000/16=500$ memakai $N^{-1}$. Soal meminta $N^{-1/4}$, sehingga pembaginya hanya $\\sqrt[4]{16}=2$.",
             "misconceptionTag": "up3-mc25-a"
           },
           {
             "id": "b",
             "label": "$2000\\,\\mathrm{W/(m^2K)}$",
-            "feedback": "Akar pangkat empat dari enam belas adalah dua, bukan empat.",
+            "feedback": "$8000/4=2000$ memakai akar kuadrat 16. Model meminta akar pangkat empat, yaitu 2.",
             "misconceptionTag": "up3-mc25-b"
           },
           {
             "id": "c",
             "label": "$4000\\,\\mathrm{W/(m^2K)}$",
-            "feedback": "Betul. Gunakan eksponen yang soal tetapkan."
+            "feedback": "Rata-rata kolom adalah $8000/\\sqrt[4]{16}=4000\\,\\mathrm{W/(m^2K)}$. Eksponen mengikuti model yang soal tetapkan."
           },
           {
             "id": "d",
             "label": "$16000\\,\\mathrm{W/(m^2K)}$",
-            "feedback": "Limpahan kondensat menurunkan koefisien rata-rata.",
+            "feedback": "$8000(16)^{1/4}=16000$ membalik tanda eksponen. Limpahan kondensat menambah tahanan, sehingga rata-rata koefisien turun.",
             "misconceptionTag": "up3-mc25-d"
           }
         ],
         "correctOptionId": "c",
         "hint": "Periksa keadaan fisik, definisi besaran, dan rentang rumus yang soal berikan.",
-        "explanation": "$\\bar h_N=8000(16)^{-1/4}=8000/2=4000\\,\\mathrm{W/(m^2K)}$. Nilai ini merupakan rata-rata pada seluruh kolom, bukan koefisien pipa paling bawah. Pipa bawah menerima kondensat dari atas sehingga filmnya menebal. Pangkat $-1/4$ dipilih secara eksplisit; korelasi empiris lain memakai $-1/6$.",
+        "explanation": "**Ikuti eksponen dalam soal.** Model kolom ini memakai $N^{-1/4}$, sehingga\n\n$$\n\\overline h_N=8000(16)^{-1/4}\n=\\frac{8000}{\\sqrt[4]{16}}\n=\\frac{8000}{2}=4000\\,\\mathrm{W/(m^2K)}.\n$$\n\n**Cek model.** Untuk $N=1$, persamaan kembali memberi koefisien satu pipa. Ketika jumlah pipa naik, limpahan kondensat mempertebal film dan menurunkan koefisien rata-rata. Nilai ini bukan koefisien pipa terbawah. Lembar rumus juga memuat korelasi empiris $N^{-1/6}$ untuk model lain; jangan mengganti eksponen yang soal tetapkan.",
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC25",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
             "url": "https://drive.google.com/file/d/10-OLP5SNf4Lv32YZLL8rs3QK_CDYubKX/view",
             "note": "Rujukan yang mock-up awal cantumkan: bagian 10.9, Pers. 10.49; 685 sampai 686."
           }
-        ]
+        ],
+        "solutionSimulation": {
+          "title": "Skema untuk analisis",
+          "caption": "Skema menunjukkan arah limpahan kondensat, bukan jumlah pipa secara harfiah. Data soal tetap $N=16$; koreksi rata-rata kolom memakai pangkat minus seperempat.",
+          "id": "up3-mc25-review-diagram",
+          "type": "heat-transfer-diagram",
+          "params": [],
+          "playback": false,
+          "data": {
+            "model": "condensation",
+            "variant": "tube-bank"
+          }
+        }
       },
       {
         "kind": "choice",
@@ -2571,12 +2639,12 @@ export const up3MockExams: MockExam[] = [
         ],
         "correctOptionId": "d",
         "hint": "Periksa keadaan fisik, definisi besaran, dan rentang rumus yang soal berikan.",
-        "explanation": "Gas yang tidak mengembun dapat berkumpul di dekat antarmuka. Uap harus melewati campuran gas tersebut sebelum mengembun. Hambatan tambahan ini membuat model uap murni cenderung melebihkan koefisien yang nyata. Besar penurunannya memerlukan informasi campuran dan aliran, sehingga tidak bisa ditetapkan dari suhu saja.",
+        "explanation": "Gas yang tidak mengembun dapat berkumpul di dekat antarmuka. Uap harus melewati campuran gas tersebut sebelum mengembun.\n\nHambatan tambahan ini membuat model uap murni cenderung melebihkan koefisien yang nyata. Besar penurunannya memerlukan informasi campuran dan aliran, sehingga tidak bisa ditetapkan dari suhu saja.",
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC26",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
@@ -2625,7 +2693,7 @@ export const up3MockExams: MockExam[] = [
           {
             "label": "Mock-up UP3 Perpan awal · MC27",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
@@ -2674,7 +2742,7 @@ export const up3MockExams: MockExam[] = [
           {
             "label": "Mock-up UP3 Perpan awal · MC28",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
@@ -2695,35 +2763,35 @@ export const up3MockExams: MockExam[] = [
           {
             "id": "a",
             "label": "$0{,}40\\,\\mathrm{kg/s}$, pada aliran dingin.",
-            "feedback": "Laju massa saja belum merupakan kapasitas panas aliran.",
+            "feedback": "$0{,}40\\,\\mathrm{kg/s}$ hanya laju massa dingin. Kapasitas panas aliran memerlukan hasil kali dengan $c_p$ dan satuan W/K.",
             "misconceptionTag": "up3-mc29-a"
           },
           {
             "id": "b",
             "label": "$1200\\,\\mathrm{W/K}$, pada aliran panas.",
-            "feedback": "Betul. Bandingkan hasil kali laju massa dan kalor jenis."
+            "feedback": "Sisi panas memberi $0{,}60(2000)=1200\\,\\mathrm{W/K}$, lebih kecil dari sisi dingin $1680\\,\\mathrm{W/K}$."
           },
           {
             "id": "c",
             "label": "$1680\\,\\mathrm{W/K}$, pada aliran dingin.",
-            "feedback": "Nilai itu kapasitas sisi dingin, tetapi nilainya lebih besar.",
+            "feedback": "$1680\\,\\mathrm{W/K}$ benar untuk $C_c$, tetapi itu nilai maksimum dari dua kapasitas, bukan minimum.",
             "misconceptionTag": "up3-mc29-c"
           },
           {
             "id": "d",
             "label": "$2880\\,\\mathrm{W/K}$, dari jumlah keduanya.",
-            "feedback": "Ambil nilai minimum, bukan jumlah kedua kapasitas.",
+            "feedback": "$2880=1200+1680\\,\\mathrm{W/K}$ menjumlahkan kapasitas. Definisi $C_{min}$ memilih yang lebih kecil, tidak menjumlahkannya.",
             "misconceptionTag": "up3-mc29-d"
           }
         ],
         "correctOptionId": "b",
         "hint": "Periksa keadaan fisik, definisi besaran, dan rentang rumus yang soal berikan.",
-        "explanation": "Kapasitas panas aliran adalah $C=\\dot m c_p$. Maka $C_h=0{,}60(2000)=1200\\,\\mathrm{W/K}$, sedangkan $C_c=0{,}40(4200)=1680\\,\\mathrm{W/K}$. Nilai minimum berasal dari aliran panas, walaupun laju massanya lebih besar.",
+        "explanation": "**Cari kapasitas panas aliran, bukan laju massa minimum.** Untuk aliran satu fase, $C=\\dot m c_p$, sehingga\n\n$$\nC_h=(0{,}60)(2000)=1200\\,\\mathrm{W/K},\n\\qquad C_c=(0{,}40)(4200)=1680\\,\\mathrm{W/K}.\n$$\n\nJadi $C_{min}=1200\\,\\mathrm{W/K}$ pada aliran panas.\n\n**Cek.** Satuan $(\\mathrm{kg/s})(\\mathrm{J/(kg\\,K)})=\\mathrm{W/K}$. Untuk kalor yang sama, $|\\Delta T|=q/C$; aliran dengan $C$ lebih kecil berubah suhu lebih besar. Laju massa dingin lebih kecil, tetapi kalor jenisnya cukup besar sehingga kapasitasnya justru lebih tinggi.",
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC29",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
@@ -2744,35 +2812,35 @@ export const up3MockExams: MockExam[] = [
           {
             "id": "a",
             "label": "$24\\,\\mathrm{kW}$",
-            "feedback": "Gunakan selisih kedua suhu masuk, bukan satu suhu masuk.",
+            "feedback": "$1200(20)=24\\,\\mathrm{kW}$ memakai suhu masuk dingin saja. Batas kalor memakai beda suhu masuk $100-20=80\\,\\mathrm K$.",
             "misconceptionTag": "up3-mc30-a"
           },
           {
             "id": "b",
             "label": "$80\\,\\mathrm{kW}$",
-            "feedback": "Sertakan kapasitas panas aliran dalam hitungan.",
+            "feedback": "Angka 80 adalah beda suhu dalam kelvin, bukan daya. Kalikan dengan $1200\\,\\mathrm{W/K}$ untuk memperoleh $96000\\,\\mathrm W$.",
             "misconceptionTag": "up3-mc30-b"
           },
           {
             "id": "c",
             "label": "$96\\,\\mathrm{kW}$",
-            "feedback": "Betul. Hasil kali satuannya adalah watt."
+            "feedback": "$1200(100-20)=96000\\,\\mathrm W=96\\,\\mathrm{kW}$. Ini batas definisi efektivitas, bukan kalor aktual yang sudah diketahui."
           },
           {
             "id": "d",
             "label": "$120\\,\\mathrm{kW}$",
-            "feedback": "Kurangi suhu masuk dingin terlebih dahulu.",
+            "feedback": "$1200(100)=120\\,\\mathrm{kW}$ menganggap acuan dingin $0\\,^{\\circ}\\mathrm C$. Suhu masuk dingin yang benar adalah $20\\,^{\\circ}\\mathrm C$.",
             "misconceptionTag": "up3-mc30-d"
           }
         ],
         "correctOptionId": "c",
         "hint": "Periksa keadaan fisik, definisi besaran, dan rentang rumus yang soal berikan.",
-        "explanation": "$q_{max}=C_{min}(T_{h,i}-T_{c,i})=1200(100-20)=96000\\,\\mathrm W=96\\,\\mathrm{kW}$. Nilai ini batas teoretis dari suhu masuk dan kapasitas minimum. Laju aktual adalah $q=\\varepsilon q_{max}$ dan tidak melebihi batas tersebut.",
+        "explanation": "**Tentukan batas dari suhu masuk.** Dalam definisi efektivitas, aliran berkapasitas minimum paling jauh dapat berubah suhu sebesar beda kedua suhu masuk.\n\n$$\nq_{max}=C_{min}(T_{h,i}-T_{c,i})\n=(1200\\,\\mathrm{W/K})(100-20)\\,\\mathrm K\n=96000\\,\\mathrm W=96\\,\\mathrm{kW}.\n$$\n\n**Cek.** Suhu Celsius boleh dikurangkan karena selisih $80\\,^{\\circ}\\mathrm C$ sama dengan $80\\,\\mathrm K$. Hasil ini batas teoretis untuk definisi efektivitas. Kalor aktual masih memerlukan $\\varepsilon$: $q=\\varepsilon q_{max}\\le q_{max}$.",
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC30",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
@@ -2793,35 +2861,35 @@ export const up3MockExams: MockExam[] = [
           {
             "id": "a",
             "label": "$0\\,\\mathrm K$",
-            "feedback": "Bentuk tak tentu tidak berarti beda suhu penggerak nol.",
+            "feedback": "Pembilang nol datang bersama penyebut nol. Bentuk $0/0$ perlu limit; beda suhu penggeraknya tetap 40 K.",
             "misconceptionTag": "up3-mc31-a"
           },
           {
             "id": "b",
             "label": "$20\\,\\mathrm K$",
-            "feedback": "Rata-rata beda suhu yang tetap bukan setengah nilainya.",
+            "feedback": "Rata-rata dari beda suhu yang sama bukan setengah nilainya. Bahkan rata-rata aritmetika dua nilai 40 tetap 40.",
             "misconceptionTag": "up3-mc31-b"
           },
           {
             "id": "c",
             "label": "$80\\,\\mathrm K$",
-            "feedback": "Kedua beda suhu ujung tidak dijumlahkan.",
+            "feedback": "Angka 80 menjumlahkan dua beda suhu ujung. LMTD merupakan rata-rata, sehingga tidak dapat melampaui keduanya.",
             "misconceptionTag": "up3-mc31-c"
           },
           {
             "id": "d",
             "label": "$40\\,\\mathrm K$",
-            "feedback": "Betul. Gunakan limit untuk dua beda suhu yang sama."
+            "feedback": "Limit LMTD saat kedua beda suhu sama memberi nilai bersama, yaitu 40 K. Hasil sesuai beda suhu yang konstan sepanjang alat."
           }
         ],
         "correctOptionId": "d",
         "hint": "Periksa keadaan fisik, definisi besaran, dan rentang rumus yang soal berikan.",
-        "explanation": "Bentuk langsung rumus memberi $0/0$, tetapi itu bukan nilai akhirnya. Dengan limit $\\Delta T_2\\to\\Delta T_1$, $\\Delta T_{lm}\\to\\Delta T_1=40\\,\\mathrm K$. Jika beda suhu konstan sepanjang alat, rata-ratanya memang sama dengan beda suhu itu.",
+        "explanation": "**Tangani bentuk tak tentu.** Tulis $\\Delta T_1=a$ dan $\\Delta T_2=a+\\delta$. Maka\n\n$$\n\\Delta T_{lm}=\\frac{\\delta}{\\ln(1+\\delta/a)}.\n$$\n\nSaat $\\delta\\to0$, $\\ln(1+\\delta/a)\\sim\\delta/a$, sehingga $\\Delta T_{lm}\\to a=40\\,\\mathrm K$.\n\n**Cek fisik.** Jika beda suhu tidak berubah sepanjang alat, rata-ratanya sama dengan beda itu. Bentuk $0/0$ menandai perlunya limit, bukan kalor nol. Secara umum, LMTD berada di antara kedua beda suhu ujung yang positif.",
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC31",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
@@ -2842,42 +2910,53 @@ export const up3MockExams: MockExam[] = [
           {
             "id": "a",
             "label": "$40$ dan $50\\,\\mathrm K$; LMTD $44{,}81\\,\\mathrm K$.",
-            "feedback": "Betul. Pasangkan suhu yang berada pada ujung fisik yang sama."
+            "feedback": "Pasangan ujung counterflow adalah $100-60=40$ dan $70-20=50$ K. LMTD $44{,}81$ K berada di antara keduanya."
           },
           {
             "id": "b",
             "label": "$80$ dan $10\\,\\mathrm K$; LMTD $33{,}66\\,\\mathrm K$.",
-            "feedback": "Pasangan itu sesuai aliran searah.",
+            "feedback": "$100-20$ dan $70-60$ memasangkan kedua inlet serta kedua outlet. Itu susunan searah, bukan susunan berlawanan pada soal.",
             "misconceptionTag": "up3-mc32-b"
           },
           {
             "id": "c",
             "label": "$30$ dan $40\\,\\mathrm K$; LMTD $34{,}76\\,\\mathrm K$.",
-            "feedback": "Perubahan suhu dalam satu aliran bukan beda suhu penggerak lokal.",
+            "feedback": "$100-70$ dan $60-20$ adalah perubahan suhu masing-masing aliran. Keduanya bukan beda suhu antardua fluida pada lokasi yang sama.",
             "misconceptionTag": "up3-mc32-c"
           },
           {
             "id": "d",
             "label": "$100$ dan $70\\,\\mathrm K$; LMTD $84{,}11\\,\\mathrm K$.",
-            "feedback": "Kedua fluida masuk ke tiap beda suhu ujung.",
+            "feedback": "Angka 100 dan 70 adalah suhu aliran panas, bukan beda suhu. Suhu dingin harus masuk pada kedua pasangan ujung.",
             "misconceptionTag": "up3-mc32-d"
           }
         ],
         "correctOptionId": "a",
         "hint": "Periksa keadaan fisik, definisi besaran, dan rentang rumus yang soal berikan.",
-        "explanation": "Di ujung tempat aliran panas masuk, aliran dingin justru keluar: $\\Delta T_1=100-60=40\\,\\mathrm K$. Di ujung lainnya, $\\Delta T_2=70-20=50\\,\\mathrm K$. Jadi $\\Delta T_{lm}=(40-50)/\\ln(40/50)=44{,}81\\,\\mathrm K$.",
+        "explanation": "**Pasangkan dua suhu pada ujung fisik yang sama.** Pada aliran berlawanan, masuk panas bertemu keluar dingin, sedangkan keluar panas bertemu masuk dingin:\n\n$$\n\\Delta T_1=100-60=40\\,\\mathrm K,\n\\qquad\\Delta T_2=70-20=50\\,\\mathrm K.\n$$\n\nLalu\n\n$$\n\\Delta T_{lm}=\\frac{40-50}{\\ln(40/50)}=44{,}81\\,\\mathrm K.\n$$\n\n**Cek.** Pembilang dan penyebut sama-sama negatif, sehingga hasil positif. Nilai $44{,}81\\,\\mathrm K$ berada di antara 40 dan 50 K. Menukar indeks 1 dan 2 memberi hasil yang sama. Perubahan suhu dalam satu aliran berguna untuk neraca energi, bukan untuk beda suhu penggerak antardua aliran.",
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC32",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
             "url": "https://drive.google.com/file/d/10-OLP5SNf4Lv32YZLL8rs3QK_CDYubKX/view",
             "note": "Rujukan yang mock-up awal cantumkan: bagian 11.3.2; 714 sampai 715."
           }
-        ]
+        ],
+        "solutionSimulation": {
+          "title": "Skema untuk analisis",
+          "caption": "Aliran panas masuk dari kiri, sedangkan aliran dingin masuk dari kanan. Pasangkan dua suhu pada ujung fisik yang sama sebelum menghitung LMTD.",
+          "id": "up3-mc32-review-diagram",
+          "type": "heat-transfer-diagram",
+          "params": [],
+          "playback": false,
+          "data": {
+            "model": "exchanger"
+          }
+        }
       },
       {
         "kind": "choice",
@@ -2891,42 +2970,53 @@ export const up3MockExams: MockExam[] = [
           {
             "id": "a",
             "label": "$0{,}500$",
-            "feedback": "Gunakan hubungan eksponensial perubahan fase yang diberikan.",
+            "feedback": "$0{,}500$ tidak memenuhi persamaan: $e^{-2}\\approx0{,}1353$, jadi $1-e^{-2}\\approx0{,}8647$.",
             "misconceptionTag": "up3-mc33-a"
           },
           {
             "id": "b",
             "label": "$0{,}667$",
-            "feedback": "NTU/(1+NTU) berlaku untuk counterflow dengan kapasitas sama.",
+            "feedback": "$0{,}667=2/(1+2)$ memakai limit counterflow $C_r=1$. Sisi perubahan fase pada soal justru memberi $C_r\\to0$.",
             "misconceptionTag": "up3-mc33-b"
           },
           {
             "id": "c",
             "label": "$0{,}865$",
-            "feedback": "Betul. Nilainya tetap di bawah satu."
+            "feedback": "$1-e^{-2}=0{,}8647\\approx0{,}865$. Nilainya di antara nol dan satu, sesuai batas efektivitas."
           },
           {
             "id": "d",
             "label": "$1{,}135$",
-            "feedback": "Efektivitas tidak boleh melebihi satu pada model ini.",
+            "feedback": "Angka $1{,}135$ menyerupai $1+e^{-2}$. Persamaan memakai tanda minus; tanda plus juga memberi efektivitas di atas satu.",
             "misconceptionTag": "up3-mc33-d"
           }
         ],
         "correctOptionId": "c",
         "hint": "Periksa keadaan fisik, definisi besaran, dan rentang rumus yang soal berikan.",
-        "explanation": "$\\varepsilon=1-e^{-2}=0{,}8647$. Untuk perubahan fase pada suhu hampir tetap, kapasitas panas efektif sisi itu sangat besar, sehingga $C_{min}$ berasal dari sisi air. Hal ini pendekatan penukar kalor, bukan pernyataan bahwa kalor jenis bahan secara harfiah tak hingga.",
+        "explanation": "**Pilih batas perubahan fase.** Sisi yang mengembun memindahkan kalor pada suhu hampir tetap. Dalam model efektivitas, kapasitas panas aliran efektifnya sangat besar, sehingga $C_{min}$ berasal dari air dan $C_r\\to0$.\n\n$$\n\\varepsilon=1-e^{-NTU}=1-e^{-2}=1-0{,}1353=0{,}8647\\approx0{,}865.\n$$\n\n**Cek.** $0<\\varepsilon<1$ untuk $NTU>0$; saat $NTU\\to0$, $\\varepsilon\\to0$, dan saat $NTU\\to\\infty$, $\\varepsilon\\to1$. Kapasitas efektif yang sangat besar bukan berarti kalor jenis bahan secara harfiah tak hingga.",
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC33",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
             "url": "https://drive.google.com/file/d/10-OLP5SNf4Lv32YZLL8rs3QK_CDYubKX/view",
             "note": "Rujukan yang mock-up awal cantumkan: bagian 11.3.3 dan 11.4.2; 715 sampai 717, 725."
           }
-        ]
+        ],
+        "solutionSimulation": {
+          "title": "Skema untuk analisis",
+          "caption": "Sisi uap tetap pada suhu jenuh selama perubahan fase. Suhu air pendingin naik; sisi air menentukan kapasitas panas aliran minimum.",
+          "id": "up3-mc33-review-diagram",
+          "type": "heat-transfer-diagram",
+          "params": [],
+          "playback": false,
+          "data": {
+            "model": "condenser"
+          }
+        }
       },
       {
         "kind": "choice",
@@ -2940,35 +3030,35 @@ export const up3MockExams: MockExam[] = [
           {
             "id": "a",
             "label": "$1300\\,\\mathrm{W/(m^2K)}$",
-            "feedback": "Kerak menambah tahanan, sehingga koefisien tidak meningkat di sini.",
+            "feedback": "Kerak menambah tahanan, jadi $U$ harus turun dari 800. Nilai 1300 berlawanan dengan arah pengaruh fisiknya.",
             "misconceptionTag": "up3-mc34-a"
           },
           {
             "id": "b",
             "label": "$571{,}4\\,\\mathrm{W/(m^2K)}$",
-            "feedback": "Betul. Jumlahkan tahanan, lalu ambil kebalikannya."
+            "feedback": "Tahanan total $1/800+0{,}00050=0{,}00175\\,\\mathrm{m^2K/W}$. Kebalikannya adalah $571{,}4\\,\\mathrm{W/(m^2K)}$."
           },
           {
             "id": "c",
             "label": "$799{,}9995\\,\\mathrm{W/(m^2K)}$",
-            "feedback": "Koefisien dan tahanan per luas memiliki satuan berbeda.",
+            "feedback": "Pengurangan $800-0{,}00050$ mencampur koefisien W/(m²K) dengan tahanan m²K/W. Jumlahkan $R_f^{\\prime\\prime}$ dengan $1/U$, bukan dengan $U$.",
             "misconceptionTag": "up3-mc34-c"
           },
           {
             "id": "d",
             "label": "$400\\,\\mathrm{W/(m^2K)}$",
-            "feedback": "Gunakan nilai tahanan tambahan, bukan menganggap koefisien langsung setengah.",
+            "feedback": "$U$ akan setengah jika tahanan baru sama dengan tahanan bersih $0{,}00125\\,\\mathrm{m^2K/W}$. Tambahan soal hanya $0{,}00050$.",
             "misconceptionTag": "up3-mc34-d"
           }
         ],
         "correctOptionId": "b",
         "hint": "Periksa keadaan fisik, definisi besaran, dan rentang rumus yang soal berikan.",
-        "explanation": "Tahanan dijumlahkan: $1/U_{kotor}=1/800+0{,}00050=0{,}00175\\,\\mathrm{m^2K/W}$. Maka $U_{kotor}=571{,}4\\,\\mathrm{W/(m^2K)}$. Kita menambah tahanan, bukan menjumlahkan atau mengurangi koefisien $U$ secara langsung.",
+        "explanation": "**Jumlahkan tahanan pada basis luas yang sama.** Tahanan bersih per luas adalah $1/U_{bersih}$. Kerak menambahnya secara seri:\n\n$$\n\\frac1{U_{kotor}}=\\frac1{800}+0{,}00050\n=0{,}00125+0{,}00050=0{,}00175\\,\\mathrm{m^2K/W},\n$$\n\n$$\nU_{kotor}=\\frac1{0{,}00175}=571{,}4\\,\\mathrm{W/(m^2K)}.\n$$\n\n**Cek.** Tahanan naik 40%, sehingga $U$ menjadi $1/1{,}40=0{,}714$ kali nilai bersih. Hasil harus lebih kecil dari 800, tetapi tidak otomatis setengah. Jangan mengurangi $U$ dengan $R_f^{\\prime\\prime}$ karena satuannya berbeda.",
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC34",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
@@ -2989,35 +3079,35 @@ export const up3MockExams: MockExam[] = [
           {
             "id": "a",
             "label": "$U_i=U_o$ untuk semua ketebalan.",
-            "feedback": "Koefisien angkanya berbeda jika basis luas berbeda.",
+            "feedback": "$U_i=U_o$ hanya tepat jika luas acuannya sama, atau menjadi pendekatan saat beda luas dapat diabaikan. Soal menyatakan luas berbeda.",
             "misconceptionTag": "up3-mc35-a"
           },
           {
             "id": "b",
             "label": "$U_i/A_i=U_o/A_o$.",
-            "feedback": "Konduktansi merupakan hasil kali koefisien dengan luas.",
+            "feedback": "Konduktansi total adalah $UA$ dengan satuan W/K. Besaran $U/A$ tidak mewakili kebalikan tahanan total.",
             "misconceptionTag": "up3-mc35-b"
           },
           {
             "id": "c",
             "label": "$U_iA_o=U_oA_i$.",
-            "feedback": "Pasangkan koefisien dalam dengan luas dalam.",
+            "feedback": "Pasangan silang membalik hubungan luas. Koefisien berdasarkan luas dalam harus dikalikan luas dalam, begitu pula sisi luar.",
             "misconceptionTag": "up3-mc35-c"
           },
           {
             "id": "d",
             "label": "$U_iA_i=U_oA_o$.",
-            "feedback": "Betul. Kedua hasil kali mewakili konduktansi total yang sama."
+            "feedback": "Kedua hasil kali mewakili konduktansi alat yang sama: $U_iA_i=U_oA_o=1/R_{total}$. Mengganti basis luas tidak mengubah kalor."
           }
         ],
         "correctOptionId": "d",
         "hint": "Periksa keadaan fisik, definisi besaran, dan rentang rumus yang soal berikan.",
-        "explanation": "Konduktansi total alat harus sama apa pun basis luasnya, sehingga $U_iA_i=U_oA_o=1/R_{total}$. Nilai $U$ sendiri bergantung pada luas acuan. Saat menggunakan data atau korelasi, kita harus memasangkan koefisien dan luas yang sesuai.",
+        "explanation": "**Pertahankan laju kalor yang sama.** Mengganti luas acuan tidak mengubah alat, tahanan total, atau beda suhu penggeraknya. Untuk kedua basis luas, kita dapat menulis\n\n$$\nq=U_iA_i\\Delta T=U_oA_o\\Delta T=\\frac{\\Delta T}{R_{total}},\n$$\n\nmaka $U_iA_i=U_oA_o=1/R_{total}$.\n\n**Cek.** Hasil kali $UA$ bersatuan $\\mathrm{W/K}$, sama dengan konduktansi total. Untuk pipa dengan $A_o>A_i$, hubungan ini memberi $U_i/U_o=A_o/A_i>1$. Jadi nilai $U$ dapat berbeda walau menggambarkan laju kalor yang sama.",
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC35",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
@@ -3038,42 +3128,53 @@ export const up3MockExams: MockExam[] = [
           {
             "id": "a",
             "label": "Ya; kedua neraca memberi 60 kW dan beda suhu pada kedua ujung tetap positif.",
-            "feedback": "Betul. Neraca energi dan kedua beda suhu lokal sama-sama sesuai."
+            "feedback": "Kedua neraca memberi 60 kW. Beda suhu ujung tetap 20 dan 40 K, sehingga data cocok dengan kalor dari panas ke dingin."
           },
           {
             "id": "b",
             "label": "Tidak; suhu keluar dingin selalu harus lebih kecil dari suhu keluar panas.",
-            "feedback": "Kedua keluaran counterflow berada pada ujung yang berbeda.",
+            "feedback": "Dua keluaran counterflow berada pada ujung berbeda. Beda suhu dua aliran pada lokasi yang sama harus positif. Kedua keluaran berada pada lokasi berbeda.",
             "misconceptionTag": "up3-mc36-b"
           },
           {
             "id": "c",
             "label": "Ya, tetapi hanya jika kalor mengalir dari dingin ke panas.",
-            "feedback": "Kedua beda suhu lokal tetap memberi arah panas ke dingin.",
+            "feedback": "Pada setiap ujung, aliran panas masih lebih panas dari aliran dingin. Kedua beda suhu positif tidak memerlukan kalor dari dingin ke panas.",
             "misconceptionTag": "up3-mc36-c"
           },
           {
             "id": "d",
             "label": "Tidak; efektivitasnya melebihi satu.",
-            "feedback": "Efektivitasnya 0,75, masih di bawah satu.",
+            "feedback": "$q_{max}=1000(100-20)=80$ kW dan $q=60$ kW, sehingga $\\varepsilon=0{,}75$, bukan lebih dari satu.",
             "misconceptionTag": "up3-mc36-d"
           }
         ],
         "correctOptionId": "a",
         "hint": "Periksa keadaan fisik, definisi besaran, dan rentang rumus yang soal berikan.",
-        "explanation": "Sisi panas melepas $1500(100-60)=60\\,\\mathrm{kW}$, sama dengan $1000(80-20)=60\\,\\mathrm{kW}$ yang diterima sisi dingin. Beda suhu ujungnya $100-80=20\\,\\mathrm K$ dan $60-20=40\\,\\mathrm K$, keduanya positif. Efektivitas $60/80=0{,}75$. Dua suhu keluar berada di ujung fisik yang berbeda.",
+        "explanation": "**1. Cek neraca energi.** Pada alat tanpa rugi panas,\n\n$$\nq_h=1500(100-60)=60000\\,\\mathrm W,\n\\qquad q_c=1000(80-20)=60000\\,\\mathrm W.\n$$\n\n**2. Cek arah kalor lokal.** Untuk aliran berlawanan, beda suhu pada kedua ujung adalah $100-80=20\\,\\mathrm K$ dan $60-20=40\\,\\mathrm K$. Keduanya positif, jadi kalor tetap mengalir dari panas ke dingin.\n\n**3. Cek batas.** $q_{max}=1000(100-20)=80000\\,\\mathrm W$, sehingga $\\varepsilon=60000/80000=0{,}75<1$. Data memenuhi ketiga cek. Suhu keluar dingin boleh lebih tinggi dari suhu keluar panas karena kedua keluaran berada pada ujung alat yang berbeda.",
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC36",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
             "url": "https://drive.google.com/file/d/10-OLP5SNf4Lv32YZLL8rs3QK_CDYubKX/view",
             "note": "Rujukan yang mock-up awal cantumkan: bagian 11.3.2 dan 11.4.1; 714 sampai 715, 722 sampai 723."
           }
-        ]
+        ],
+        "solutionSimulation": {
+          "title": "Skema untuk analisis",
+          "caption": "Kedua keluaran berada pada ujung berbeda. Bandingkan suhu panas dan dingin pada ujung yang sama untuk memeriksa arah kalor.",
+          "id": "up3-mc36-review-diagram",
+          "type": "heat-transfer-diagram",
+          "params": [],
+          "playback": false,
+          "data": {
+            "model": "exchanger"
+          }
+        }
       },
       {
         "kind": "choice",
@@ -3115,7 +3216,7 @@ export const up3MockExams: MockExam[] = [
           {
             "label": "Mock-up UP3 Perpan awal · MC37",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
@@ -3136,35 +3237,35 @@ export const up3MockExams: MockExam[] = [
           {
             "id": "a",
             "label": "$1/3$",
-            "feedback": "Pembilangnya adalah NTU, yang bernilai dua.",
+            "feedback": "Nilai $1/3$ memakai pembilang 1. Pembilang persamaan adalah $NTU=2$.",
             "misconceptionTag": "up3-mc38-a"
           },
           {
             "id": "b",
             "label": "$1/2$",
-            "feedback": "Gunakan persamaan limit yang sudah diberikan.",
+            "feedback": "Pada $NTU=2$, penyebutnya $1+2=3$, bukan 4. Hasilnya $2/3$, bukan $1/2$.",
             "misconceptionTag": "up3-mc38-b"
           },
           {
             "id": "c",
             "label": "$2/3$",
-            "feedback": "Betul. Limit ini mengatasi bentuk tak tentu."
+            "feedback": "Masukkan $NTU=2$ ke limit $C_r=1$: $\\varepsilon=2/(1+2)=2/3$."
           },
           {
             "id": "d",
             "label": "$1$",
-            "feedback": "NTU berhingga tidak memberi efektivitas sempurna di sini.",
+            "feedback": "Nilai 1 baru tercapai sebagai limit $NTU\\to\\infty$ pada model ini. Luas hingga dengan $NTU=2$ masih memberi efektivitas di bawah satu.",
             "misconceptionTag": "up3-mc38-d"
           }
         ],
         "correctOptionId": "c",
         "hint": "Periksa keadaan fisik, definisi besaran, dan rentang rumus yang soal berikan.",
-        "explanation": "$\\varepsilon=2/(1+2)=2/3\\approx0{,}667$. Persamaan umum counterflow berbentuk $0/0$ jika $C_r=1$ langsung dimasukkan. Hubungan batas ini mengatasi bentuk tersebut. Kapasitas yang sama juga membuat perubahan suhu kedua aliran sama besar.",
+        "explanation": "**Pakai limit untuk kapasitas sama.** Persamaan umum aliran berlawanan memberi bentuk $0/0$ saat $C_r=1$. Hubungan batas yang soal sediakan memberi\n\n$$\n\\varepsilon=\\frac{NTU}{1+NTU}=\\frac2{1+2}=\\frac23\\approx0{,}667.\n$$\n\n**Cek.** Efektivitas tetap di bawah satu pada $NTU$ berhingga. Dengan $C_h=C_c$, neraca $C_h|\\Delta T_h|=C_c\\Delta T_c$ juga memberi perubahan suhu kedua aliran yang sama besar. Kapasitas sama tidak berarti perpindahan kalor sempurna.",
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC38",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
@@ -3185,35 +3286,35 @@ export const up3MockExams: MockExam[] = [
           {
             "id": "a",
             "label": "$6{,}4\\,\\mathrm{m^2}$",
-            "feedback": "Faktor koreksi di bawah satu membuat luas bertambah.",
+            "feedback": "$6{,}4=8(0{,}80)$ mengalikan luas ideal dengan $F$. Karena $F$ mengurangi beda suhu efektif, luas harus dibagi $F$.",
             "misconceptionTag": "up3-mc39-a"
           },
           {
             "id": "b",
             "label": "$8{,}0\\,\\mathrm{m^2}$",
-            "feedback": "Luas itu mengabaikan faktor koreksi.",
+            "feedback": "Nilai 8 m² berasal dari $q/(U\\Delta T_{lm})$. Opsi ini mengabaikan $F=0{,}80$ dan hanya memberi 80 kW pada model soal.",
             "misconceptionTag": "up3-mc39-b"
           },
           {
             "id": "c",
             "label": "$12{,}5\\,\\mathrm{m^2}$",
-            "feedback": "Periksa seluruh penyebut, termasuk faktor F.",
+            "feedback": "Nilai 12,5 m² akan memberi $500(12{,}5)(0{,}80)(25)=125$ kW, bukan target 100 kW. Satu faktor $F$ sudah cukup dalam penyebut.",
             "misconceptionTag": "up3-mc39-c"
           },
           {
             "id": "d",
             "label": "$10{,}0\\,\\mathrm{m^2}$",
-            "feedback": "Betul. Sertakan F dan ubah kilowatt menjadi watt."
+            "feedback": "$100000/(500\\times0{,}80\\times25)=10$ m². Cek balik memberi 100 kW pada beda suhu efektif 20 K."
           }
         ],
         "correctOptionId": "d",
         "hint": "Periksa keadaan fisik, definisi besaran, dan rentang rumus yang soal berikan.",
-        "explanation": "$A=100000/(500\\times0{,}80\\times25)=10{,}0\\,\\mathrm{m^2}$. Jika $F$ diabaikan, hasil menjadi $8\\,\\mathrm{m^2}$, terlalu kecil untuk target yang sama. Nilai $F$ harus sesuai susunan alat dan suhu operasinya; soal ini memberikannya langsung.",
+        "explanation": "**Cari luas dari laju kalor target.** Susunan lintasan majemuk memakai beda suhu efektif $F\\Delta T_{lm}=0{,}80(25)=20\\,\\mathrm K$.\n\n$$\nA=\\frac{q}{UF\\Delta T_{lm}}\n=\\frac{100000\\,\\mathrm W}{(500\\,\\mathrm{W/(m^2K)})(0{,}80)(25\\,\\mathrm K)}\n=10{,}0\\,\\mathrm{m^2}.\n$$\n\n**Cek.** Jika $F=1$, luasnya $8\\,\\mathrm{m^2}$. Koreksi di bawah satu mengurangi beda suhu efektif, sehingga luas yang perlu menjadi $8/0{,}80=10\\,\\mathrm{m^2}$. Memasukkan hasil kembali memberi $q=100\\,\\mathrm{kW}$.",
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC39",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
@@ -3234,35 +3335,35 @@ export const up3MockExams: MockExam[] = [
           {
             "id": "a",
             "label": "$2/3$",
-            "feedback": "Betul. Penyebut tetap 1+Cr saat suku eksponensial mendekati nol."
+            "feedback": "Suku eksponensial menuju nol. Penyebut tetap $1+C_r=1{,}50$, sehingga limitnya $1/1{,}50=2/3$."
           },
           {
             "id": "b",
             "label": "$1/2$",
-            "feedback": "Pertahankan angka satu dalam penyebut.",
+            "feedback": "Nilai $1/2$ adalah batas searah untuk $C_r=1$. Soal memberi $C_r=0{,}50$, sehingga batasnya lebih besar dari setengah.",
             "misconceptionTag": "up3-mc40-b"
           },
           {
             "id": "c",
             "label": "$1$",
-            "feedback": "Susunan ini memiliki batas di bawah satu untuk rasio kapasitas tersebut.",
+            "feedback": "Untuk $C_r>0$, aliran searah mencapai suhu keluar bersama sebelum mencapai batas $q_{max}$. Pada $C_r=0{,}50$, limitnya $2/3$.",
             "misconceptionTag": "up3-mc40-c"
           },
           {
             "id": "d",
             "label": "$3/2$",
-            "feedback": "Efektivitas tidak dapat melebihi satu.",
+            "feedback": "Angka $3/2=1+C_r$ adalah penyebut, bukan hasil. Nilai itu juga melampaui satu, sehingga melanggar batas efektivitas.",
             "misconceptionTag": "up3-mc40-d"
           }
         ],
         "correctOptionId": "a",
         "hint": "Periksa keadaan fisik, definisi besaran, dan rentang rumus yang soal berikan.",
-        "explanation": "Suku eksponensial mendekati nol, sehingga $\\varepsilon_{maks}=1/(1+0{,}50)=2/3$. Pada aliran searah, suhu kedua fluida mendekat menuju nilai yang sama. Menambah luas terus-menerus tidak menghilangkan batas yang muncul dari susunan aliran tersebut.",
+        "explanation": "**Ambil limit luas tak terbatas.** Karena $1+C_r=1{,}50>0$, suku $e^{-NTU(1+C_r)}\\to0$ saat $NTU\\to\\infty$. Jadi,\n\n$$\n\\varepsilon_{max}=\\frac1{1+C_r}=\\frac1{1{,}50}=\\frac23.\n$$\n\n**Periksa lewat suhu keluar.** Pada batas aliran searah, kedua suhu keluar mendekati suhu yang sama, $T_*$. Neraca energi memberi\n\n$$\nq=C_h(T_{h,i}-T_*)=C_c(T_*-T_{c,i})\n=\\frac{C_hC_c}{C_h+C_c}(T_{h,i}-T_{c,i}).\n$$\n\nMembaginya dengan $q_{max}=C_{min}(T_{h,i}-T_{c,i})$ kembali memberi $1/(1+C_r)$. Jadi tambahan luas tidak meniadakan batas akibat susunan searah.",
         "sources": [
           {
             "label": "Mock-up UP3 Perpan awal · MC40",
             "url": "https://perpan.pages.dev/mock-up3",
-            "note": "Data dan model latihan awal; naskah dan korelasi yang diberikan."
+            "note": "Data dan model latihan awal. Tutor memperluas analisis dan alasan tiap opsi; pembahasan ini bukan kunci ujian resmi."
           },
           {
             "label": "Bergman, Lavine, Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, 7e",
@@ -3287,7 +3388,7 @@ export const up3MockExams: MockExam[] = [
     "instructions": [
       "Siapkan kertas dan kalkulator. Lembar rumus tetap bisa kamu buka.",
       "Waktu latihan 60 menit. Waktu ini mengikuti mock-up awal, bukan klaim durasi resmi UP-3.",
-      "Kerjakan semua soal. Pembahasan terbuka setelah kamu menyelesaikan sesi.",
+      "Pilih latihan berwaktu atau baca pembahasan tanpa menjawab. Pada mode latihan, pembahasan terbuka setelah sesi selesai.",
       "Alokasikan sekitar 30 menit per esai. Jelaskan model, langkah, satuan, dan batas hasil. Esai memakai rubrik untuk cek mandiri."
     ],
     "formulaSheet": up3FormulaSheet,
@@ -3439,7 +3540,7 @@ export const up3MockExams: MockExam[] = [
     "instructions": [
       "Siapkan kertas dan kalkulator. Lembar rumus tetap bisa kamu buka.",
       "Waktu latihan 60 menit. Waktu ini mengikuti mock-up awal, bukan klaim durasi resmi UP-3.",
-      "Kerjakan semua soal. Pembahasan terbuka setelah kamu menyelesaikan sesi.",
+      "Pilih latihan berwaktu atau baca pembahasan tanpa menjawab. Pada mode latihan, pembahasan terbuka setelah sesi selesai.",
       "Alokasikan sekitar 30 menit per esai. Jelaskan model, langkah, satuan, dan batas hasil. Esai memakai rubrik untuk cek mandiri."
     ],
     "formulaSheet": up3FormulaSheet,
@@ -3591,7 +3692,7 @@ export const up3MockExams: MockExam[] = [
     "instructions": [
       "Siapkan kertas dan kalkulator. Lembar rumus tetap bisa kamu buka.",
       "Waktu latihan 60 menit. Waktu ini mengikuti mock-up awal, bukan klaim durasi resmi UP-3.",
-      "Kerjakan semua soal. Pembahasan terbuka setelah kamu menyelesaikan sesi.",
+      "Pilih latihan berwaktu atau baca pembahasan tanpa menjawab. Pada mode latihan, pembahasan terbuka setelah sesi selesai.",
       "Alokasikan sekitar 30 menit per esai. Jelaskan model, langkah, satuan, dan batas hasil. Esai memakai rubrik untuk cek mandiri."
     ],
     "formulaSheet": up3FormulaSheet,
@@ -3743,7 +3844,7 @@ export const up3MockExams: MockExam[] = [
     "instructions": [
       "Siapkan kertas dan kalkulator. Lembar rumus tetap bisa kamu buka.",
       "Waktu latihan 60 menit. Waktu ini mengikuti mock-up awal, bukan klaim durasi resmi UP-3.",
-      "Kerjakan semua soal. Pembahasan terbuka setelah kamu menyelesaikan sesi.",
+      "Pilih latihan berwaktu atau baca pembahasan tanpa menjawab. Pada mode latihan, pembahasan terbuka setelah sesi selesai.",
       "Alokasikan sekitar 30 menit per esai. Jelaskan model, langkah, satuan, dan batas hasil. Esai memakai rubrik untuk cek mandiri."
     ],
     "formulaSheet": up3FormulaSheet,

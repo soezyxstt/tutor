@@ -56,7 +56,7 @@ async function storedFilters(page, filters) {
   }, { key: storageKey, expected: filters });
 }
 
-async function selectedControls(page, locale) {
+async function selectedControls(page, locale, search = selected.search) {
   const labels = locale === 'id'
     ? { program: 'Program studi', name: 'Teknik Mesin', course: 'Mata kuliah', content: 'Jenis isi', contentValue: 'Pembahasan soal' }
     : { program: 'Study program', name: 'Mechanical Engineering', course: 'Course', content: 'Content type', contentValue: 'Worked solutions' };
@@ -64,7 +64,7 @@ async function selectedControls(page, locale) {
   for (const [label, text] of [[labels.program, labels.name], ['Semester', 'Semester 5'], [labels.course, `MS3105 · ${ipe.locales[locale].title}`], [labels.content, labels.contentValue]]) {
     assert.equal((await page.getByRole('combobox', { name: label, exact: true }).textContent()).trim(), text);
   }
-  assert.equal(await page.locator('#course-search').inputValue(), selected.search);
+  assert.equal(await page.locator('#course-search').inputValue(), search);
   await resultCount(page, 1);
   assert.equal(new URL(await page.locator('a.catalog-course').getAttribute('href')).origin, ipe.url);
 }
@@ -93,11 +93,13 @@ try {
   await selectedControls(page, 'id');
 
   await page.reload();
-  await selectedControls(page, 'id');
-  await storedFilters(page, selected);
+  // Explicit filter links restore the linked selection without a hidden saved
+  // free-text search. Search stays local and is never part of the shared URL.
+  await selectedControls(page, 'id', '');
+  await storedFilters(page, { ...selected, search: '' });
   await page.goto(origin + '/?lang=en');
-  await selectedControls(page, 'en');
-  await storedFilters(page, selected);
+  await selectedControls(page, 'en', '');
+  await storedFilters(page, { ...selected, search: '' });
   console.log('Catalog filters: selection, combined search, reload, and English restore passed.');
 
   for (const width of [390, 320]) {

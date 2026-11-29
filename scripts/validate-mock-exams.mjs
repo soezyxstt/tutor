@@ -29,6 +29,11 @@ export function checkMockExams(course) {
         const optionIds = question.options.map((option) => option.id);
         if (new Set(optionIds).size !== optionIds.length || !optionIds.every(validId) || !question.options.every((option) => nonempty(option.label))) fail(`${question.id}: choices must have distinct IDs and labels.`);
         if (!optionIds.includes(question.correctOptionId) || !nonempty(question.explanation)) fail(`${question.id}: a valid answer key and explanation are required.`);
+        if (!question.options.every((option) => nonempty(option.feedback))) fail(`${question.id}: every option needs feedback explaining why it is correct or incorrect.`);
+        if (question.solutionSimulation !== undefined) {
+          const visual = question.solutionSimulation;
+          if (!visual || !validId(visual.id) || !nonempty(visual.type) || !nonempty(visual.title) || !Array.isArray(visual.params)) fail(`${question.id}: solutionSimulation needs an ID, type, title and parameter list.`);
+        }
       } else if (question.kind === 'essay') {
         if (!Array.isArray(question.rubric) || !question.rubric.length || Math.abs(question.rubric.reduce((sum, criterion) => sum + criterion.weight, 0) - 100) > 0.001
           || !question.rubric.every((criterion) => validId(criterion.id) && nonempty(criterion.label) && nonempty(criterion.fullCredit) && Number.isFinite(criterion.weight) && criterion.weight > 0)

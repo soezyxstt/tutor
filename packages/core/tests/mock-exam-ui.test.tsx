@@ -37,7 +37,7 @@ test('mock exam UI saves student answers, keeps solutions hidden until submissio
   const { initializeTutorAgent, runTutorAgentTool } = await import('../src/ai/agent-runtime');
   const course: CourseConfig = { slug: 'test', code: 'M1', title: 'Course', subtitle: 'Test', domain: 'test.example', modules: [], mockExams: [{
     id: 'up4', title: 'UP-4 practice', term: 'UP-4', aliases: ['UAS'], durationMinutes: 60, description: 'Try a timed exam.', instructions: ['Use the provided formulas.'], formulaSheet: 'Allowed formula: $q=hA\\Delta T$.', questions: [
-      { id: 'mc1', kind: 'choice', prompt: 'Pick the valid model.', points: 10, options: [{ id: 'a', label: 'First model' }, { id: 'b', label: 'Second model' }], correctOptionId: 'a', explanation: 'REVIEW_ONLY explanation.', hint: 'HIDDEN_HINT', solutionId: 'choice-solution' },
+      { id: 'mc1', kind: 'choice', prompt: 'Pick the valid model.', points: 10, options: [{ id: 'a', label: 'First model', feedback: 'REVIEW_ONLY correct model reason.' }, { id: 'b', label: 'Second model', feedback: 'REVIEW_ONLY missing physical mechanism.' }], correctOptionId: 'a', explanation: 'REVIEW_ONLY explanation.', hint: 'HIDDEN_HINT', solutionSimulation: { id: 'review-diagram', type: 'test-diagram', title: 'REVIEW_ONLY diagram', params: [], playback: false }, solutionId: 'choice-solution' },
       { id: 'essay1', kind: 'essay', title: 'Explain', prompt: 'Explain the balance.', points: 90, solutionId: 'solution', rubric: [{ id: 'balance', label: 'Energy balance', weight: 100, fullCredit: 'REVIEW_ONLY rubric.' }] },
     ],
   }] };
@@ -45,7 +45,12 @@ test('mock exam UI saves student answers, keeps solutions hidden until submissio
   let root = createRoot(host);
   let revision = 0;
   const openedSolutions: Array<{ id: string; finishedAt?: number }> = [];
-  const render = async () => { await React.act(async () => { root.render(<LanguageProvider><MotionConfig reducedMotion="always"><MockExamView key={revision} course={course} examId="up4" onSelectExam={() => {}} onOpenSolution={(id, attempt) => { openedSolutions.push({ id, finishedAt: attempt.finishedAt }); }} /></MotionConfig></LanguageProvider>); }); };
+  function Harness() {
+    const [mode, setMode] = React.useState<'exam' | 'study' | null>(null);
+    const [questionId, setQuestionId] = React.useState<string | null>(null);
+    return <MockExamView course={course} examId="up4" mode={mode} questionId={questionId} onModeChange={setMode} onQuestionChange={setQuestionId} onSelectExam={() => {}} onOpenSolution={(id, attempt) => { openedSolutions.push({ id, finishedAt: attempt?.finishedAt }); }} />;
+  }
+  const render = async () => { await React.act(async () => { root.render(<LanguageProvider><MotionConfig reducedMotion="always"><Harness key={revision} /></MotionConfig></LanguageProvider>); }); };
   const click = async (label: string) => {
     const control = Array.from(browser.document.querySelectorAll('button')).find((button) => button.textContent?.trim() === label);
     assert.ok(control, `Missing button: ${label}`);
@@ -55,17 +60,49 @@ test('mock exam UI saves student answers, keeps solutions hidden until submissio
   try {
     await render();
     assert.ok(host.textContent?.includes('UP-4 / UAS'));
+    const storageKey = mockStorageKey(course.slug, 'up4');
+    await click('Read solutions without answering');
+    assert.ok(host.textContent?.includes('Study mode'));
+    assert.ok(host.textContent?.includes('REVIEW_ONLY explanation.'));
+    assert.ok(host.textContent?.includes('REVIEW_ONLY correct model reason.'));
+    assert.ok(host.textContent?.includes('REVIEW_ONLY missing physical mechanism.'));
+    assert.ok(host.textContent?.includes('REVIEW_ONLY diagram'));
+    assert.equal(host.querySelector('input[type=radio], textarea, [role=timer]'), null);
+    assert.equal(browser.localStorage.getItem(storageKey), null);
+    assert.ok(!host.textContent?.includes('You did not answer'));
+    await click('Next');
+    assert.ok(host.textContent?.includes('REVIEW_ONLY rubric.'));
+    assert.equal(host.querySelector('input[type=checkbox], textarea'), null);
+    await click('Open worked solution');
+    assert.deepEqual(openedSolutions.pop(), { id: 'solution', finishedAt: undefined });
+    await click('Take exam');
     await click('Start exam');
     assert.ok(host.querySelector('[role="timer"]'));
     assert.ok(!host.textContent?.includes('REVIEW_ONLY'));
     assert.ok(!host.textContent?.includes('HIDDEN_HINT'));
     assert.ok(!host.textContent?.includes('Open worked solution'));
-    const storageKey = mockStorageKey(course.slug, 'up4');
     const started = JSON.parse(browser.localStorage.getItem(storageKey)!);
     await React.act(async () => { (host.querySelector('input[value="a"]') as HTMLInputElement).click(); });
     assert.equal(JSON.parse(browser.localStorage.getItem(storageKey)!).answers.mc1, 'a');
     await click('Flag question');
     assert.deepEqual(JSON.parse(browser.localStorage.getItem(storageKey)!).flagged, ['mc1']);
+    const originalSetItem = browser.Storage.prototype.setItem;
+    browser.Storage.prototype.setItem = function (key, value) { if (key === storageKey) throw new Error('Quota exceeded'); originalSetItem.call(this, key, value); };
+    t.after(() => { browser.Storage.prototype.setItem = originalSetItem; });
+    await React.act(async () => { (host.querySelector('input[value=b]') as HTMLInputElement).click(); });
+    const beforeStudy = browser.localStorage.getItem(storageKey);
+    await click('Read solutions without answering');
+    assert.ok(host.textContent?.includes('Your exam attempt is still running'));
+    assert.equal(browser.localStorage.getItem(storageKey), beforeStudy);
+    assert.equal(host.querySelector('[role=timer]'), null);
+    await click('Next');
+    assert.equal(browser.localStorage.getItem(storageKey), beforeStudy, 'Reading other solutions cannot change the saved exam position or answers.');
+    await click('Resume exam');
+    await click('Previous');
+    assert.equal(JSON.parse(browser.localStorage.getItem(storageKey)!).deadlineAt, started.deadlineAt);
+    assert.equal((host.querySelector('input[value=b]') as HTMLInputElement).checked, true, 'Unsaved in-memory answers survive mode changes.');
+    browser.Storage.prototype.setItem = originalSetItem;
+    await React.act(async () => { (host.querySelector('input[value=a]') as HTMLInputElement).click(); });
     await click('Formula sheet');
     assert.ok(host.textContent?.includes('Allowed formula'));
     assert.equal(host.querySelector('.katex-error'), null);

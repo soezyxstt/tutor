@@ -26,7 +26,8 @@ export function resolveLanguagePreference({ search = '', cookie = '', stored }: 
   cookie?: string;
   stored?: string | null;
 }): LanguagePreference {
-  const query = new URLSearchParams(search).get('lang');
+  const choices = new URLSearchParams(search).getAll('lang');
+  const query = choices.length === 1 ? choices[0] : null;
   if (isLanguagePreference(query)) return query;
   const shared = readLanguageCookie(cookie);
   if (shared) return shared;

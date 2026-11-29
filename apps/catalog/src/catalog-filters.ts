@@ -11,6 +11,7 @@ export const DEFAULT_CATALOG_FILTERS: Readonly<CatalogFilters> = Object.freeze({
 });
 
 const contentFilters = new Set<CatalogFilter>(['all', 'materials', 'practices', 'problems', 'mockExams']);
+const urlFilterKeys = ['program', 'semester', 'course', 'content'] as const;
 
 export interface CatalogOption {
   value: string;
@@ -81,6 +82,30 @@ export function readCatalogFilters(
     // Browsers may deny storage, and old or edited values may not be valid JSON.
     return { ...DEFAULT_CATALOG_FILTERS };
   }
+}
+
+export function hasCatalogUrlFilters(search: string): boolean {
+  const params = new URLSearchParams(search);
+  return urlFilterKeys.some((key) => params.has(key));
+}
+
+/** A shared filter link is self-contained: saved filters/search cannot narrow it. */
+export function readCatalogUrlFilters(search: string, courses: CatalogCourse[], saved: CatalogFilters = { ...DEFAULT_CATALOG_FILTERS }): CatalogFilters {
+  if (!hasCatalogUrlFilters(search)) return normalizeCatalogFilters(saved, courses);
+  const params = new URLSearchParams(search);
+  const candidate: Record<string, unknown> = {};
+  for (const key of urlFilterKeys) {
+    const values = params.getAll(key);
+    if (values.length === 1) candidate[key] = values[0];
+  }
+  return normalizeCatalogFilters(candidate, courses);
+}
+
+/** Explicit `course=all` makes a reset shareable even with saved browser filters. */
+export function catalogFilterParams(filters: CatalogFilters): Record<typeof urlFilterKeys[number], string | null> {
+  const params = Object.fromEntries(urlFilterKeys.map((key) => [key, filters[key] === 'all' ? null : filters[key]])) as Record<typeof urlFilterKeys[number], string | null>;
+  if (urlFilterKeys.every((key) => params[key] === null)) params.course = 'all';
+  return params;
 }
 
 export function writeCatalogFilters(
