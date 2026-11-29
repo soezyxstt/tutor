@@ -12,6 +12,10 @@
   },
   "routes": [
     {
+      "pattern": "perpan.tutor.adihnursyam.com",
+      "custom_domain": true
+    },
+    {
       "pattern": "heat-transfer.tutor.adihnursyam.com",
       "custom_domain": true
     }

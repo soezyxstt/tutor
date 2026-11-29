@@ -4,7 +4,7 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const thermalCourseSlugs = new Set(['heat-transfer']);
+const thermalCourseSlugs = new Set(['heat-transfer', 'termo']);
 const ts = createRequire(join(repositoryRoot, 'packages/core/package.json'))('typescript');
 
 function contains(node, predicate) {
