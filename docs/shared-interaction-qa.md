@@ -30,3 +30,5 @@ Workflow **Check Tutor** menjalankan smoke Chromium pada hasil build. Fixture Ki
 - Buka pembahasan dengan langkah pendek dan panjang. Setelah **Lanjut** atau **Sebelumnya**, tombol harus tetap di posisi yang sama; rumus, petunjuk dan visual di bawahnya boleh bertambah tinggi tanpa scrollbar vertikal kedua.
 - Saat membaca langkah panjang, gunakan navigasi yang menempel di bawah daftar bagian. Langkah baru harus dapat dibaca dari awal. Uji juga pemilih langkah lewat keyboard, mode semua langkah, dan gerak dikurangi.
 - Periksa materi yang memiliki dan tidak memiliki simulasi: setiap tautan daftar bagian harus menuju konten yang benar-benar ada. Judul besar, garis pemisah, dan penanda pendek memberi hierarki yang sama di materi, latihan, dan pembahasan, tanpa menambah kartu bertumpuk.
+
+Pada pembahasan bertahap, jawaban akhir dan catatan pemeriksaan hanya muncul di akhir langkah terakhir. Uji langkah awal/tengah tanpa spoiler, langkah terakhir dengan hasil, serta kembali ke langkah sebelumnya. Mode sengaja menampilkan semua langkah meletakkan hasil setelah langkah terakhir.

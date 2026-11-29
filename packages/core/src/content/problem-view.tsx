@@ -56,7 +56,6 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
       { id: 'models', label: 'ENGINEERING MODELS' },
     ] : !mathematics && hasSetup ? [{ id: 'setup', label: setupLabel }] : []),
     { id: 'analysis', label: thermalFluid ? 'ANALYSIS' : mathematics ? t('Pembahasan', 'Solution') : t('Analisis', 'Analysis') },
-    { id: 'result', label: mathematics ? t('Jawaban', 'Answer') : t('Hasil', 'Result') },
   ];
 
   React.useEffect(() => {
@@ -132,6 +131,26 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
   const setupAi = <InlineAiThread anchorId={setupAnchor} anchorLabel={mathematics ? t('Catatan penyelesaian', 'Solution notes') : t('Data dan model', 'Data and model')}
     courseSlug={courseSlug} courseTitle={courseTitle} itemKey={itemKey} itemTitle={problem.title}
     contextText={problemContext} simulation={simulations[0]} stepCount={problem.steps.length} analysisFormat={analysisFormat} theoryOnly={problem.theoryOnly} />;
+
+  const result = (
+    <section id={sectionId('result')} data-problem-review aria-labelledby={sectionId('result-heading')}
+      data-ai-anchor={resultAnchor} className="mt-6 scroll-mt-28 space-y-4 border-t border-border pt-5">
+      <h4 id={sectionId('result-heading')} className="tutor-reading-title">{mathematics ? t('Jawaban dan pemeriksaan', 'Answer and checks') : t('Hasil dan pemeriksaan', 'Result and review')}</h4>
+      <Callout tone="answer" label={t('Jawaban akhir', 'Final answer')}><MathMarkdown content={problem.finalAnswer} /></Callout>
+      {problem.takeaway && <Callout tone="tip" label={t('Yang perlu diingat', 'What to remember')}>
+        <MathMarkdown content={problem.takeaway} className="text-sm" />
+      </Callout>}
+      <InlineAiThread anchorId={resultAnchor} anchorLabel={mathematics ? t('Jawaban dan pemeriksaan', 'Answer and checks') : t('Hasil dan pemeriksaan', 'Result and review')}
+        courseSlug={courseSlug} courseTitle={courseTitle} itemKey={itemKey} itemTitle={problem.title}
+        contextText={[problemContext, problem.finalAnswer, problem.takeaway].filter(Boolean).join('\n\n')}
+        simulation={simulations[0]} stepCount={problem.steps.length} analysisFormat={analysisFormat} theoryOnly={problem.theoryOnly} />
+      <div className="flex items-center justify-end border-t border-border pt-3">
+        <Button size="sm" variant={isCompleted ? 'secondary' : 'default'} className="min-h-9" onClick={() => toggleComplete(itemKey)}>
+          <CheckCircle2 className="size-3.5" /><span>{isCompleted ? t('Sudah dipahami', 'Understood') : t('Tandai selesai', 'Mark complete')}</span>
+        </Button>
+      </div>
+    </section>
+  );
 
   return (
     <article ref={articleRef} className="tutor-reading-flow min-w-0 pb-6">
@@ -270,7 +289,7 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
 
       <div id={sectionId('analysis')} data-reading-section="analysis" className="scroll-mt-28">
         <StepDisclosure courseSlug={courseSlug} courseTitle={courseTitle} itemKey={itemKey} steps={problem.steps}
-          problemTitle={problem.title} problemContext={problemContext} simulation={simulations[0]}
+          problemTitle={problem.title} problemContext={problemContext} simulation={simulations[0]} completion={result}
           introduction={mathematics ? <>
             {!!problem.assumptions?.length && <div data-ai-anchor={setupAnchor} className="space-y-2 border-l-2 border-primary/50 pl-3.5">
               <h3 className="text-sm font-semibold">{t('Catatan penyelesaian', 'Solution notes')}</h3>
@@ -281,24 +300,6 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
           </> : undefined}
           heading={thermalFluid ? 'ANALYSIS' : mathematics ? t('Pembahasan', 'Solution') : t('Analisis', 'Analysis')} analysisFormat={analysisFormat} theoryOnly={problem.theoryOnly} />
       </div>
-
-      <section id={sectionId('result')} data-reading-section="result" aria-labelledby={sectionId('result-heading')}
-        data-ai-anchor={resultAnchor} className="mt-6 scroll-mt-28 space-y-4 border-t border-border pt-5">
-        <h2 id={sectionId('result-heading')} className="text-base font-semibold">{mathematics ? t('Jawaban dan pemeriksaan', 'Answer and checks') : t('Hasil dan pemeriksaan', 'Result and review')}</h2>
-        <Callout tone="answer" label={t('Jawaban akhir', 'Final answer')}><MathMarkdown content={problem.finalAnswer} /></Callout>
-        {problem.takeaway && <Callout tone="tip" label={t('Yang perlu diingat', 'What to remember')}>
-          <MathMarkdown content={problem.takeaway} className="text-sm" />
-        </Callout>}
-        <InlineAiThread anchorId={resultAnchor} anchorLabel={mathematics ? t('Jawaban dan pemeriksaan', 'Answer and checks') : t('Hasil dan pemeriksaan', 'Result and review')}
-          courseSlug={courseSlug} courseTitle={courseTitle} itemKey={itemKey} itemTitle={problem.title}
-          contextText={[problemContext, problem.finalAnswer, problem.takeaway].filter(Boolean).join('\n\n')}
-          simulation={simulations[0]} stepCount={problem.steps.length} analysisFormat={analysisFormat} theoryOnly={problem.theoryOnly} />
-        <div className="flex items-center justify-end border-t border-border pt-3">
-          <Button size="sm" variant={isCompleted ? 'secondary' : 'default'} className="min-h-9" onClick={() => toggleComplete(itemKey)}>
-            <CheckCircle2 className="size-3.5" /><span>{isCompleted ? t('Sudah dipahami', 'Understood') : t('Tandai selesai', 'Mark complete')}</span>
-          </Button>
-        </div>
-      </section>
     </article>
   );
 }

@@ -31,6 +31,7 @@ export function StepDisclosure({
   simulation,
   heading,
   introduction,
+  completion,
   analysisFormat,
   theoryOnly,
 }: {
@@ -43,6 +44,8 @@ export function StepDisclosure({
   simulation?: SimulationSpec;
   heading?: string;
   introduction?: React.ReactNode;
+  /** Shown at the end of the last analysis step, never in an earlier step. */
+  completion?: React.ReactNode;
   analysisFormat?: EngineeringFormat;
   theoryOnly?: boolean;
 }) {
@@ -319,6 +322,7 @@ export function StepDisclosure({
             <CollapsibleMotion open={bodyVisible}>
               <div data-tutor-transition className={cn(showAll && index > 0 && 'mt-5 border-t border-border/80 pt-5')}>
                 {renderStepBody(step, index)}
+                {bodyVisible && index === steps.length - 1 && completion}
               </div>
             </CollapsibleMotion>
             <InlineAiThread

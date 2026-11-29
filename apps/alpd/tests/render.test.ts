@@ -100,15 +100,15 @@ for (const locale of ['id', 'en'] as const) {
   test(`ALPD ${locale} teaches a mathematical solution flow on every exam and practice page`, () => {
     assert.equal(localized.analysisFormat, 'mathematics');
     const expectedHeadings = locale === 'id'
-      ? ['Soal', 'Pembahasan', 'Jawaban dan pemeriksaan']
-      : ['Problem', 'Solution', 'Answer and checks'];
+      ? ['Soal', 'Pembahasan']
+      : ['Problem', 'Solution'];
     for (const item of lessons) {
       if (item.kind === 'problem') {
         const html = renderLocalized(locale, createElement(ProblemView, {
           courseSlug: course.slug, courseAnalysisFormat: localized.analysisFormat, problem: item,
         }));
         assert.deepEqual([...html.matchAll(/<h2\b[^>]*>(.*?)<\/h2>/g)].map(match => match[1]), expectedHeadings, item.id);
-        assert.deepEqual([...html.matchAll(/data-reading-section="([^"]+)"/g)].map(match => match[1]), ['question', 'analysis', 'result'], item.id);
+        assert.deepEqual([...html.matchAll(/data-reading-section="([^"]+)"/g)].map(match => match[1]), ['question', 'analysis'], item.id);
         if (item.assumptions?.length) assert.ok(html.includes(`data-ai-anchor="${course.slug}:${item.id}:setup"`), `${item.id}: highlighted solution notes keep their own discussion anchor`);
         assert.match(html, /data-question-copy="verbatim"/, item.id);
         assert.doesNotMatch(html, /Redaksi lengkap belum diverifikasi|The full wording has not been verified/, item.id);

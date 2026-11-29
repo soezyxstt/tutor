@@ -201,6 +201,9 @@ try {
       });
       const dock = analysis.getByRole('navigation', { name: 'Step navigation' });
       const next = dock.getByRole('button', { name: 'Next' });
+      const review = analysis.locator('[data-problem-review]');
+      assert.equal(await review.count(), 0, 'The first step cannot reveal the final answer.');
+
       await analysis.locator('.tutor-step-start').evaluate(el => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
       const nextBefore = await next.boundingBox();
       const beforeHeight = await analysis.locator('[data-tutor-transition]').first().evaluate(el => el.clientHeight);
@@ -215,6 +218,13 @@ try {
       const secondHeight = await analysis.locator('[data-tutor-transition]').first().evaluate(el => el.clientHeight);
       assert.notEqual(beforeHeight, secondHeight);
       assert.equal(await next.evaluate(el => el === document.activeElement), true);
+      assert.equal(await review.count(), 0, 'An intermediate step cannot reveal the final answer.');
+      await next.press('Enter');
+      await review.waitFor();
+      assert.equal(await review.locator('xpath=ancestor::*[@data-tutor-transition]').count(), 1, 'The review belongs to the final step.');
+      await dock.getByRole('button', { name: 'Previous' }).press('Enter');
+      await review.waitFor({ state: 'detached' });
+
       const jump = dock.getByRole('combobox');
       await jump.press('Enter');
       await page.getByRole('option').first().press('Enter');
