@@ -22,6 +22,11 @@ export const MathMarkdown = memo(function MathMarkdown({
       <ReactMarkdown
         remarkPlugins={[remarkGfm, remarkMath, remarkLatexDelimiters, remarkDollarDisplay, remarkTemperatureUnits]}
         rehypePlugins={[[rehypeKatex, { strict: false }]]}
+        components={{
+          table: ({ children }) => (
+            <div className="tutor-table-scroll"><table>{children}</table></div>
+          ),
+        }}
       >
         {content}
       </ReactMarkdown>

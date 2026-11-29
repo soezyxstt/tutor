@@ -11,7 +11,7 @@ import {
   Separator,
   cn,
 } from '@tutor/ui';
-import type { MaterialItem } from '../types/course';
+import type { EngineeringFormat, MaterialItem } from '../types/course';
 import { useTutorStore } from '../store/tutor-store';
 import { MathMarkdown } from './math-markdown';
 import { Callout } from './callout';
@@ -22,10 +22,12 @@ import { DecisionCheck } from './decision-check';
 export function MaterialView({
   courseSlug,
   courseTitle,
+  courseAnalysisFormat,
   material,
 }: {
   courseSlug: string;
   courseTitle?: string;
+  courseAnalysisFormat?: EngineeringFormat;
   material: MaterialItem;
 }) {
   const itemKey = `${courseSlug}:${material.id}`;
@@ -143,9 +145,7 @@ export function MaterialView({
           >
             <MathMarkdown content={`$$\n${material.keyFormula.latex}\n$$`} />
             {material.keyFormula.note && (
-              <p className="mt-1 text-xs text-muted-foreground">
-                {material.keyFormula.note}
-              </p>
+              <MathMarkdown content={material.keyFormula.note} className="mt-1 text-xs text-muted-foreground" />
             )}
           </Callout>
         )}
@@ -159,6 +159,7 @@ export function MaterialView({
           itemTitle={material.title}
           contextText={materialContext}
           simulation={material.simulation}
+          analysisFormat={courseAnalysisFormat}
         />
       </div>
 
@@ -182,6 +183,7 @@ export function MaterialView({
             itemTitle={material.title}
             contextText={materialContext}
             simulation={material.simulation}
+            analysisFormat={courseAnalysisFormat}
           />
         </section>
       )}

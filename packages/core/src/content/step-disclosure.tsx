@@ -31,6 +31,7 @@ export function StepDisclosure({
   problemContext,
   simulation,
   heading,
+  introduction,
   analysisFormat,
   theoryOnly,
 }: {
@@ -42,6 +43,7 @@ export function StepDisclosure({
   problemContext?: string;
   simulation?: SimulationSpec;
   heading?: string;
+  introduction?: React.ReactNode;
   analysisFormat?: EngineeringFormat;
   theoryOnly?: boolean;
 }) {
@@ -339,6 +341,8 @@ export function StepDisclosure({
           </div>
         </CollapsibleMotion>
       </div>
+
+      {introduction}
 
       {/* Keep threads mounted when the tutor or the learner changes the visible step. */}
       <div id={`${itemKey}:active-step`} className="min-w-0">

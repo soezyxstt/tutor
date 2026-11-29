@@ -18,7 +18,7 @@ import {
   Separator,
   cn,
 } from '@tutor/ui';
-import type { PracticeItem } from '../types/course';
+import type { EngineeringFormat, PracticeItem } from '../types/course';
 import { useTutorStore } from '../store/tutor-store';
 import { MathMarkdown } from './math-markdown';
 import { SimulationStage } from '../simulation/simulation-stage';
@@ -38,10 +38,12 @@ const difficultyLabel: Record<
 export function PracticeView({
   courseSlug,
   courseTitle,
+  courseAnalysisFormat,
   practice,
 }: {
   courseSlug: string;
   courseTitle?: string;
+  courseAnalysisFormat?: EngineeringFormat;
   practice: PracticeItem;
 }) {
   const itemKey = `${courseSlug}:${practice.id}`;
@@ -311,13 +313,14 @@ export function PracticeView({
                 itemTitle={practice.title}
                 contextText={[q.prompt, ...q.options.map((option) => option.label)].join('\n\n')}
                 simulation={practice.simulation}
+                analysisFormat={courseAnalysisFormat}
               />
             </li>
           );
         })}
       </ol>
 
-      <FadedPractice courseSlug={courseSlug} courseTitle={courseTitle} practice={practice} />
+      <FadedPractice courseSlug={courseSlug} courseTitle={courseTitle} courseAnalysisFormat={courseAnalysisFormat} practice={practice} />
 
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
         <span className="font-mono text-xs text-muted-foreground">

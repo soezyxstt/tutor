@@ -92,6 +92,7 @@ Standar ini berlaku untuk course baru dan pembahasan yang diperbarui. Pilih susu
 
 | Mata kuliah atau kebutuhan analisis | Bagian wajib |
 | --- | --- |
+| Matematika, termasuk Aljabar Linear dan Persamaan Diferensial | Gunakan `analysisFormat: 'mathematics'`: **Soal → Pembahasan → Jawaban dan pemeriksaan**. Ikuti subsoal, pilih metode hitung atau bukti, nyatakan syarat yang perlu, dan periksa hasil. Visual hanya mendukung konsep. Jangan memakai bagian Known, Find, Schematic, atau model teknik sebagai format jawaban matematika. Arahan Tutor AI, materi, dan latihan harus mengikuti alur ini. |
 | Mata kuliah termodinamika, mekanika fluida, dan perpindahan panas | **KNOWN → FIND → SCHEMATIC → GIVEN DATA → ENGINEERING MODELS → ANALYSIS**. Pisahkan cerita/kondisi awal, target, gambar sistem atau volume kendali, data beserta satuan dan sumber, asumsi model, lalu penurunan dan hasil. |
 | IPE: Instrumentasi, Pengukuran & Eksperimen | Alur pengukuran: data dan target ukur, alat atau model, skema/rangkaian, asumsi, analisis bertahap, serta hasil dan batasnya. Gunakan format umum; sertakan FBD saat gaya atau gerak masuk analisis. Soal ukur aliran dan suhu tetap memakai alur IPE ini. |
 | Kinematika, dinamika, getaran, dan mekanika terkait | Data dan target, **FBD/diagram benda bebas** untuk benda yang dianalisis, hubungan gerak, asumsi, analisis bertahap, dan rujukan rumus. Teori murni tanpa benda atau sistem fisik boleh tanpa FBD; jelaskan pengecualian tersebut. |

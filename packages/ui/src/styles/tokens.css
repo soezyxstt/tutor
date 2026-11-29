@@ -390,21 +390,20 @@
   color: var(--muted-foreground);
 }
 
-.tutor-prose table {
-  display: block;
-  width: 100%;
+.tutor-prose .tutor-table-scroll {
+  min-width: 0;
   max-width: 100%;
   overflow-x: auto;
-  border-collapse: collapse;
-  font-size: 0.875rem;
   margin: 1.25rem 0;
   -webkit-overflow-scrolling: touch;
 }
 
-.tutor-prose thead,
-.tutor-prose tbody {
-  display: table;
+/* Keep one table layout so headings and body cells share column widths.
+   Only the wrapper scrolls when a formula makes a column wider than the page. */
+.tutor-prose table {
   width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
 }
 
 .tutor-prose th,

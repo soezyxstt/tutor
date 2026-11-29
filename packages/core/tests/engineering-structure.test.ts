@@ -6,7 +6,7 @@ import { JSDOM } from 'jsdom';
 import { LanguageProvider } from '../src/i18n/language-provider';
 import { localizeLesson } from '../src/i18n/course-localization';
 import { ProblemView } from '../src/content/problem-view';
-import type { ProblemItem } from '../src/types/course';
+import type { EngineeringFormat, ProblemItem } from '../src/types/course';
 
 const problem: ProblemItem = {
   id: 'pipe', slug: 'pipe', kind: 'problem', title: 'Flow through a horizontal pipe',
@@ -22,7 +22,7 @@ const problem: ProblemItem = {
   finalAnswer: String.raw`$$p_2=p_1+\frac12\rho(v_1^2-v_2^2)$$`,
 };
 
-function render(value: ProblemItem, format: 'thermal-fluid' | 'mechanics' | 'general') {
+function render(value: ProblemItem, format: EngineeringFormat) {
   const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
   try {
     Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { languages: ['en'], language: 'en' } });
@@ -66,6 +66,18 @@ test('mechanics names its free-body diagram, with explicit theory-only and per-p
     assert.ok(!theory.window.document.body.textContent?.includes('Schematic and free-body diagram'));
     assert.equal(mixed.window.document.querySelector('h2')?.textContent, 'Problem');
   } finally { mechanics.window.close(); theory.window.close(); mixed.window.close(); }
+});
+
+test('a mathematics course keeps its solution flow even when an item requests the energy template', () => {
+  const dom = render({ ...problem, analysisFormat: 'thermal-fluid' }, 'mathematics');
+  try {
+    const doc = dom.window.document;
+    assert.deepEqual([...doc.querySelectorAll('h2')].map(node => node.textContent), ['Problem', 'Solution', 'Answer and checks']);
+    assert.deepEqual([...doc.querySelectorAll('[data-reading-section]')].map(node => node.getAttribute('data-reading-section')), ['question', 'analysis', 'result']);
+    assert.equal(doc.querySelectorAll('dt').length, 0, 'Mathematics does not prescribe separate Known or Find blocks.');
+    assert.ok(doc.querySelector('[data-reading-section="analysis"]')?.textContent?.includes('Solution notes'));
+    assert.ok(doc.querySelector('[data-reading-section="analysis"]')?.textContent?.includes('Supporting visual'));
+  } finally { dom.window.close(); }
 });
 
 test('translation cannot replace the engineering format or formula source URL and page numbers', () => {

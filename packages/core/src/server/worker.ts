@@ -153,7 +153,7 @@ export function createTutorWorker(options: { admin?: boolean } = {}) {
       messages?: Message[];
     }>().catch(() => null);
     if (!body || (body.uiContext !== undefined && typeof body.uiContext !== 'string') ||
-      (body.analysisFormat !== undefined && !['thermal-fluid', 'mechanics', 'general'].includes(body.analysisFormat)) ||
+      (body.analysisFormat !== undefined && !['thermal-fluid', 'mechanics', 'general', 'mathematics'].includes(body.analysisFormat)) ||
       (body.theoryOnly !== undefined && typeof body.theoryOnly !== 'boolean') ||
       !Array.isArray(body.messages) || body.messages.length > 100 || body.messages.some((message) => !message || !['user', 'assistant'].includes(message.role))) {
       return c.json({ error: 'Invalid conversation.' }, 400);
@@ -227,7 +227,7 @@ export function createTutorWorker(options: { admin?: boolean } = {}) {
         parameters: renderInteractive3DSchema,
       }),
       renderInteractiveSimulation: tool({
-        description: 'Create a live 2D simulation on the page, with time, play/pause/reset, parameter sliders, trajectories, vectors, and numeric readouts. Use for animation, motion, time response, or parameter experiments. Supply explicit math expressions, units, and assumptions; no HTML or JavaScript.',
+        description: 'Create a live 2D simulation on the page, with time, play/pause/reset, parameter sliders, trajectories, vectors, and numeric readouts. Use for animation, motion, time response, or parameter experiments. Supply explicit math expressions, domains, and relevant conditions. Include physical units and assumptions when modeling a physical application; no HTML or JavaScript.',
         parameters: renderInteractiveSimulationSchema,
       }),
     };

@@ -349,6 +349,29 @@ test('the tutor keeps IPE measurement structure and reserves thermal headings fo
   }
 });
 
+test('mathematics prompts use proof and computation without an engineering workflow in either language', () => {
+  for (const language of ['id', 'en'] as const) {
+    for (const theoryOnly of [false, true]) {
+      const prompt = buildTutorSystemPrompt({ language, analysisFormat: 'mathematics', theoryOnly, courseTitle: 'Linear Algebra' });
+      assert.doesNotMatch(prompt, /KNOWN|FIND|SCHEMATIC|ENGINEERING MODELS|FBD|free-body|benda bebas|D’Alembert|Instrumentasi|Instrumentation|thermal|termal|theory-only exception|pengecualian teori/);
+      assert.match(prompt, language === 'en' ? /Problem, Solution, Answer and check/ : /Soal, Pembahasan, Jawaban dan cek/);
+      assert.match(prompt, language === 'en' ? /learning aid, not an exam requirement/ : /membantu belajar, bukan aturan ujian/);
+      assert.match(prompt, language === 'en' ? /explicit instructions on the paper or from the lecturer/ : /arahan yang tertulis pada naskah atau dari dosen/);
+      assert.match(prompt, language === 'en' ? /mandatory unless the supplied source says so/ : /wajib kecuali sumber menyatakannya/);
+      assert.match(prompt, language === 'en' ? /every requested subpart/ : /setiap subsoal/);
+      assert.match(prompt, language === 'en' ? /proof, algebraic step, or computation/ : /bukti, aljabar, atau hitungan/);
+      assert.match(prompt, language === 'en' ? /domain and conditions/ : /domain dan syarat/);
+      assert.match(prompt, language === 'en' ? /substitution in the original equation/ : /substitusi ke persamaan awal/);
+      assert.match(prompt, language === 'en' ? /initial conditions/ : /kondisi awal/);
+      assert.match(prompt, language === 'en' ? /Physical units and physical assumptions apply only to a physical application/ : /Satuan dan asumsi fisik hanya berlaku pada soal terapan/);
+      assert.match(prompt, language === 'en' ? /Never invent a citation/ : /Jangan mengarang rujukan/);
+      assert.match(prompt, /Socratic Guardrail/);
+      assert.match(prompt, /Rubric-Grounded Grading/);
+      assert.doesNotMatch(prompt, /[\u2013\u2014]/);
+    }
+  }
+});
+
 test('failed discovery uses last good catalog with an explicit stale status', async () => {
   const { env, storage } = fixture();
   await storage.put('model-catalog', { updatedAt: new Date(0).toISOString(), providers: [{ id: 'custom-muse', status: 'live', checkedAt: new Date().toISOString(), count: 1 }], models: [normalizeModel('custom-muse', { id: 'gpt-4o' })] });
