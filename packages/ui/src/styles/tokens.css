@@ -620,3 +620,10 @@
 @media (prefers-reduced-motion: no-preference) {
   .tutor-step-meter > span { transition: width .2s ease-out; }
 }
+
+/* The real reading surface remains interactive during guided selection. */
+[data-course-tour-target] { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: .25rem; }
+[data-course-tour-target]::selection, [data-course-tour-target] *::selection {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}

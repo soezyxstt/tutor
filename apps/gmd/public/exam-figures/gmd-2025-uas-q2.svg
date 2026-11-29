@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 526 294" role="img"><title>Figure 2. The pulley at O has radii r and 2r, inertia J₀, k₂ at the inner radius, and mass m at the outer radius. Force and x(t) point down; k₁ and c connect the mass to the floor.</title><rect width="526" height="294" fill="white"/><defs><marker id="a" viewBox="0 0 7 7" refX="6.5" refY="3.5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L7 3.5L0 7Z" fill="#233849"/></marker></defs><g stroke="#233849" stroke-width="1.6" font-family="system-ui,sans-serif" font-size="14" stroke-linejoin="round" fill="none">
+<path d="M45 47v48 m0 -42 -6 6m6 -1 -6 6m6 -1 -6 6m6 -1 -6 6m6 -1 -6 6m6 -1 -6 6m6 -1 -6 6" fill="none" />
+<path d="M45 71L58 71L71 65L84 77L97 65L110 77L123 65L136 77L149 65L162 71L175 71" fill="none" />
+<circle cx="251" cy="100" r="60" fill="#dbe7f0"/>
+<circle cx="251" cy="100" r="29" fill="#fff"/>
+<line x1="175" y1="71" x2="251" y2="71"  />
+<line x1="251" y1="100" x2="269" y2="78" marker-end="url(#a)" />
+<line x1="251" y1="100" x2="311" y2="100" marker-end="url(#a)" />
+<circle cx="251" cy="100" r="4" fill="#233849"/>
+<line x1="311" y1="100" x2="311" y2="171"  />
+<rect x="281" y="171" width="60" height="27" fill="#dbe7f0"/>
+<path d="M299 198L299 203.3L305 208.6L293 213.9L305 219.2L293 224.5L305 229.8L293 235.1L305 240.4L299 245.7L299 251" fill="none" />
+<path d="M323 198V218.67000000000002m-7 0h14m-9 -6v20h18v-20M323 232.67000000000002V251" fill="none" />
+<path d="M291 251h38 m-33 0 -6 6m12 -6 -6 6m12 -6 -6 6m12 -6 -6 6m12 -6 -6 6m12 -6 -6 6" fill="none" />
+<line x1="358" y1="131" x2="358" y2="171" marker-end="url(#a)" />
+<line x1="385" y1="186" x2="385" y2="218" marker-end="url(#a)" />
+<path d="M366 184h38 m-33 0 -6 6m12 -6 -6 6m12 -6 -6 6m12 -6 -6 6m12 -6 -6 6m12 -6 -6 6" fill="none" />
+<line x1="204" y1="29" x2="231" y2="44" marker-end="url(#a)" />
+<text x="115" y="58" text-anchor="middle" stroke="none" fill="#233849">k₂</text>
+<text x="311" y="190" text-anchor="middle" stroke="none" fill="#233849">m</text>
+<text x="235" y="106" text-anchor="middle" stroke="none" fill="#233849">O</text>
+<text x="276" y="77" text-anchor="middle" stroke="none" fill="#233849">r</text>
+<text x="294" y="113" text-anchor="middle" stroke="none" fill="#233849">2r</text>
+<text x="386" y="128" text-anchor="middle" stroke="none" fill="#233849">F₀ sin ωt</text>
+<text x="385" y="235" text-anchor="middle" stroke="none" fill="#233849">x(t)</text>
+<text x="282" y="229" text-anchor="middle" stroke="none" fill="#233849">k₁</text>
+<text x="342" y="230" text-anchor="middle" stroke="none" fill="#233849">c</text>
+<text x="211" y="24" text-anchor="middle" stroke="none" fill="#233849">Pulley, mass moment of inertia J₀</text>
+<text x="263" y="281" text-anchor="middle" stroke="none" fill="#233849">Figure 2 Forced vibration</text></g></svg>

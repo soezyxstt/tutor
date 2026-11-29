@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 340" role="img" aria-labelledby="title description">
+  <title id="title">Resolver rotor and stators</title><desc id="description">RH and RL feed the rotor reference. A coupling transformer is identified as used in brushless resolvers only. The rotor shaft is at angle Ø; cosine stator terminals are S2 and S4, sine stator terminals S3 and S1.</desc>
+  <rect width="620" height="340" fill="#fff"/>
+  <g fill="none" stroke="#222" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M68 102h113q18 0 7 11 10 7 0 14 10 7 0 14 10 7 0 14 11 12-7 12H68M203 103v64m7-64v64M353 169H233q-17 0-7-11-10-7 0-14-10-7 0-14-10-7 0-14-10-14 7-14h37v18h39"/>
+    <path d="M309 120q11-17 20-4 4 7-3 11 15-9 16 1 2 7-4 11 13-7 16 5 1 8-6 12 11-2 14 7 0 9-9 6"/>
+    <path d="M373 67v103m-88-104 42 48" stroke-dasharray="5 4"/><path d="M372 67q-31 1-63 30m11-2-12 3 4-11"/>
+    <path d="M516 106H421q-16 0-6 10-11 7 0 14-11 7 0 14-11 7 0 14-11 13 6 13h95"/>
+    <path d="M516 242H373v-26q0-18-11-8-7-11-14 0-7-11-14 0-7-11-14 0-14-10-14 8v91h210"/>
+    <path d="M167 212l31-38m-9 3 9-3-1 9"/>
+  </g>
+  <g fill="#222"><circle cx="68" cy="102" r="4"/><circle cx="68" cy="167" r="4"/><circle cx="516" cy="106" r="4"/><circle cx="516" cy="171" r="4"/><circle cx="516" cy="242" r="4"/><circle cx="516" cy="307" r="4"/></g>
+  <g fill="#222" font-family="sans-serif" font-size="17"><text x="30" y="108">RH</text><text x="30" y="173">RL</text><text x="65" y="141">Rotor (Ref)</text><text x="197" y="49">Rotor Shaft<tspan x="197" dy="20">Angle (Ø)</tspan></text><text x="345" y="92">Ø</text><text x="83" y="239">Used in Brushless<tspan x="83" dy="20">Resolvers Only</tspan></text><text x="434" y="132">Stator<tspan x="434" dy="21">(K Ref Cos Ø)</tspan></text><text x="434" y="267">Stator<tspan x="434" dy="21">(K Ref Sin Ø)</tspan></text><text x="535" y="111">S2</text><text x="535" y="176">S4</text><text x="535" y="247">S3</text><text x="535" y="312">S1</text></g>
+</svg>

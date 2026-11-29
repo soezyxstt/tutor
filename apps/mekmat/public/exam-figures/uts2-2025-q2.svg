@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 370">
+  <rect width="450" height="370" fill="#fff"/>
+  <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.2" orient="auto"><path d="M0 0 6 3.2 0 6.4z" fill="#334155"/></marker></defs>
+  <path d="M40 272 176 222h173l-143 78H40z" fill="#edf3f8" stroke="#94a3b8"/>
+  <path d="M124 261V101q0-10 14-10h101l72-42" fill="none" stroke="#334155" stroke-width="16" stroke-linejoin="round"/>
+  <path d="M124 258V101q0-10 14-10h101l72-42" fill="none" stroke="#b6c6d7" stroke-width="10" stroke-linejoin="round"/>
+  <g stroke="#334155" stroke-width="1.5" fill="none">
+    <path d="M124 262h241M124 262l-71 33m71-33V30" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+    <path d="M239 91v171m72-213v171m-72 42 72-42" stroke-dasharray="5 4"/>
+    <path d="M306 62 240 252" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+    <path d="M124 70h115m5-2 65-37M96 100v161" />
+    <path d="M125 63v16m114-16v20m2-18 6 11m60-53 5 13M88 100h17m-17 161h17"/>
+    <circle cx="338" cy="320" r="32" fill="#eef4fa"/><circle cx="338" cy="320" r="25" fill="white"/>
+    <path d="M338 320h47m-47 0v39" marker-end="url(#arrow)"/><circle cx="370" cy="320" r="3" fill="#334155"/>
+    <path d="M108 262h31m-25 5 27 14"/>
+  </g>
+  <g font-family="system-ui,sans-serif" font-size="15" fill="#172334">
+    <text x="136" y="258">A</text><text x="109" y="91">B</text><text x="240" y="111">C</text><text x="319" y="51">D</text><text x="228" y="282">H</text>
+    <text x="278" y="143">P</text><text x="80" y="184">L</text><text x="175" y="63">b₁</text><text x="264" y="43">b₂</text>
+    <text x="370" y="267">x₀</text><text x="35" y="306">z₀</text><text x="131" y="36">y₀</text>
+    <text x="266" y="280">potongan (section) a–a</text><text x="367" y="309">S</text><text x="390" y="325">x₀</text><text x="342" y="357">z₀</text>
+  </g>
+</svg>

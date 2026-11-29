@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 405" role="img" aria-label="Vertical beam with springs and damper">
+ <rect width="510" height="405" fill="#fff"/>
+ <defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#202833"/></marker>
+  <pattern id="h" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#ebedf0"/><path d="M0 5L5 0" stroke="#a6adb7" stroke-width="1"/></pattern>
+ </defs>
+ <g fill="none" stroke="#293342" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+ <rect x="52" y="30" width="16" height="39" fill="url(#h)"/><rect x="448" y="30" width="16" height="39" fill="url(#h)"/><rect x="448" y="344" width="16" height="39" fill="url(#h)"/>
+ <rect x="275" y="42" width="20" height="332" fill="#f2f4f7"/><g transform="translate(68 51) rotate(0)"><path d="M0 0h109m0-6v12m-7-12h14v12h-14m14-6H218"/></g><g transform="translate(286 51) rotate(0)"><path d="M0 0H60l6 -6l6 12l6 -12l6 12l6 -12l6 12l6 -6H162"/></g><g transform="translate(286 364) rotate(0)"><path d="M0 0H60l6 -6l6 12l6 -12l6 12l6 -12l6 12l6 -6H162"/></g>
+ <rect x="246" y="263" width="11" height="26" fill="url(#h)"/><path d="M257 270h27v14h-27"/><circle cx="285" cy="277" r="7" fill="white"/><circle cx="285" cy="197" r="5" fill="white"/>
+ <circle cx="285" cy="51" r="3" fill="#293342"/><circle cx="285" cy="364" r="3" fill="#293342"/><path d="M280 197h10m-5-5v10"/>
+ <path d="M285 316l20-114m-20-11v139m0-100q12 0 21 7" stroke-dasharray="5 4"/>
+ <text x="118" y="35" font-family="sans-serif" font-size="15" text-anchor="start" fill="#202833" stroke="none">c</text><text x="367" y="35" font-family="sans-serif" font-size="15" text-anchor="start" fill="#202833" stroke="none">k</text><text x="367" y="344" font-family="sans-serif" font-size="15" text-anchor="start" fill="#202833" stroke="none">2k</text>
+ <text x="302" y="196" font-family="sans-serif" font-size="15" text-anchor="start" fill="#202833" stroke="none">G</text><text x="332" y="196" font-family="sans-serif" font-size="15" text-anchor="start" fill="#202833" stroke="none">m, Jɢ</text><text x="302" y="285" font-family="sans-serif" font-size="15" text-anchor="start" fill="#202833" stroke="none">O</text><text x="316" y="235" font-family="sans-serif" font-size="15" text-anchor="start" fill="#202833" stroke="none">θ, θ̇, θ̈</text>
+ <path d="M174 51h87m-87 146h87m-87 80h66m-66 87h87"/>
+ <path d="M183 51L183 197" marker-end="url(#a)" marker-start="url(#a)"/><text x="158.0" y="129.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#202833" stroke="none">L/2</text><path d="M183 197L183 277" marker-end="url(#a)" marker-start="url(#a)"/><text x="158.0" y="242.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#202833" stroke="none">L/4</text><path d="M183 277L183 364" marker-end="url(#a)" marker-start="url(#a)"/><text x="158.0" y="325.5" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#202833" stroke="none">L/4</text>
+
+ </g>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 335">
+ <defs>
+  <marker id="arr" viewBox="0 0 9 8" markerWidth="7" markerHeight="7" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0 9 4 0 8z" fill="#28333b"/></marker>
+  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v6" stroke="#76838e" stroke-width="2"/></pattern>
+ </defs>
+ <rect width="760" height="335" rx="8" fill="#fff"/>
+ <g fill="none" stroke="#37444f" stroke-width="2">
+ <rect x="76" y="145" width="417" height="24" fill="#a9b8c3" rx="2"/>
+ <path d="M79 170 59 193h40z" stroke-width="2" fill="#c0c9d1"/>
+ <circle cx="489" cy="179" r="7" fill="#fff"/>
+ <path d="M477 189L504 189" stroke-width="2" />
+ <rect x="276" y="169" width="15" height="61" fill="#a9b8c3" rx="0"/>
+ <rect x="253" y="230" width="61" height="12" fill="url(#hatch)" rx="0"/>
+ <rect x="57" y="193" width="46" height="8" fill="url(#hatch)" rx="0"/>
+ <path d="M76 92h417" stroke-width="1.5" />
+ <path d="M76 92v49" stroke-width="1.7" marker-end="url(#arr)"/>
+ <path d="M102 92v49" stroke-width="1.7" marker-end="url(#arr)"/>
+ <path d="M128 92v49" stroke-width="1.7" marker-end="url(#arr)"/>
+ <path d="M154 92v49" stroke-width="1.7" marker-end="url(#arr)"/>
+ <path d="M180 92v49" stroke-width="1.7" marker-end="url(#arr)"/>
+ <path d="M206 92v49" stroke-width="1.7" marker-end="url(#arr)"/>
+ <path d="M232 92v49" stroke-width="1.7" marker-end="url(#arr)"/>
+ <path d="M258 92v49" stroke-width="1.7" marker-end="url(#arr)"/>
+ <path d="M284 92v49" stroke-width="1.7" marker-end="url(#arr)"/>
+ <path d="M310 92v49" stroke-width="1.7" marker-end="url(#arr)"/>
+ <path d="M336 92v49" stroke-width="1.7" marker-end="url(#arr)"/>
+ <path d="M362 92v49" stroke-width="1.7" marker-end="url(#arr)"/>
+ <path d="M388 92v49" stroke-width="1.7" marker-end="url(#arr)"/>
+ <path d="M414 92v49" stroke-width="1.7" marker-end="url(#arr)"/>
+ <path d="M440 92v49" stroke-width="1.7" marker-end="url(#arr)"/>
+ <path d="M466 92v49" stroke-width="1.7" marker-end="url(#arr)"/>
+ <path d="M492 92v49" stroke-width="1.7" marker-end="url(#arr)"/>
+ <text x="282" y="78" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#202b34" stroke="none">15 kN/m</text>
+ <text x="55" y="171" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#202b34" stroke="none">A</text>
+ <text x="514" y="174" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#202b34" stroke="none">B</text>
+ <text x="306" y="185" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#202b34" stroke="none">C</text>
+ <path d="M114 158h39" stroke-width="1.2" marker-end="url(#arr)"/>
+ <text x="163" y="159" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#202b34" stroke="none">x</text>
+ <path d="M76 204v76m207-32v34m210-79v76" stroke-width="1" />
+ <path d="M77 271h205" stroke-width="1.2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+ <path d="M285 271h207" stroke-width="1.2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+ <text x="178" y="266" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#202b34" stroke="none">6 m</text>
+ <text x="383" y="266" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#202b34" stroke="none">6 m</text>
+ <path d="M249 170v59" stroke-width="1.2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+ <text x="227" y="205" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#202b34" stroke="none">1 m</text>
+ <path d="M609 127h76v12h-32v94h32v12h-76v-12h32v-94h-32z" stroke-width="2" fill="#a9b8c3"/>
+ <path d="M609 102h76" stroke-width="1.2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+ <path d="M608 267h76" stroke-width="1.2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+ <path d="M708 140v92" stroke-width="1.2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+ <path d="M609 104v21m76-21v22m-76 120v22m76-22v22m0-138h40m-40 103h40m-73-47h-72" stroke-width="1" />
+ <text x="647" y="96" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#202b34" stroke="none">100 mm</text>
+ <text x="648" y="287" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#202b34" stroke="none">100 mm</text>
+ <text x="722" y="190" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#202b34" stroke="none">150 mm</text>
+ <text x="704" y="117" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#202b34" stroke="none">18 mm</text>
+ <text x="704" y="258" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#202b34" stroke="none">18 mm</text>
+ <text x="592" y="180" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#202b34" stroke="none">12 mm</text>
+ </g>
+</svg>

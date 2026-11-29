@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 257" role="img" aria-label="Sumbu y positif menunjuk ke atas, sumbu x positif ke kanan. Bola digambar pada titik asal dan pada posisi lebih rendah berjarak −y, dengan panah gerak vertikal ke bawah.">
+<rect width="310" height="257" fill="#fff"/><defs><marker id="arr" viewBox="0 0 7 7" refX="6" refY="3.5" orient="auto-start-reverse" markerWidth="6" markerHeight="6"><path fill="#1f2937" d="M0 0L7 3.5L0 7Z"/></marker></defs>
+<g stroke="#1f2937" stroke-width="1.6" stroke-linejoin="round" fill="none">
+<line x1="141" y1="45" x2="141" y2="16" marker-end="url(#arr)"/>
+<line x1="142" y1="44" x2="197" y2="44" marker-end="url(#arr)"/>
+<circle cx="141" cy="44" r="14" fill="#cbd5e1"/>
+<circle cx="141" cy="152" r="14" fill="#cbd5e1"/>
+<line x1="141" y1="58" x2="141" y2="103" marker-end="url(#arr)"/>
+<line x1="141" y1="166" x2="141" y2="203" marker-end="url(#arr)"/>
+<line x1="100" y1="44" x2="126" y2="44"/>
+<line x1="100" y1="152" x2="126" y2="152"/>
+<line x1="112" y1="44" x2="112" y2="152" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<rect x="76" y="228" width="130" height="10" fill="#cbd5e1"/></g>
+<g font-family="system-ui,sans-serif" font-size="15" fill="#1f2937">
+<text x="154" y="22" text-anchor="middle">y</text>
+<text x="197" y="34" text-anchor="middle">x</text>
+<text x="102" y="105" text-anchor="middle">−y</text></g>
+</svg>

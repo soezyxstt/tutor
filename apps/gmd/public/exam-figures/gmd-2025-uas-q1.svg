@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 458 234" role="img"><title>Figure 1. A rigid bar has damper c on the left, a pin at 0.25L, center Jɢ at 0.50L, and spring k at the right. θ(t) is clockwise.</title><rect width="458" height="234" fill="white"/><defs><marker id="a" viewBox="0 0 7 7" refX="6.5" refY="3.5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L7 3.5L0 7Z" fill="#233849"/></marker></defs><g stroke="#233849" stroke-width="1.6" font-family="system-ui,sans-serif" font-size="14" stroke-linejoin="round" fill="none">
+<rect x="60" y="84" width="336" height="11" fill="#dbe7f0"/>
+<path d="M60 95V129.32m-7 0h14m-9 -6v20h18v-20M60 143.32V183" fill="none" />
+<path d="M41 183h38 m-33 0 -6 6m12 -6 -6 6m12 -6 -6 6m12 -6 -6 6m12 -6 -6 6m12 -6 -6 6" fill="none" />
+<path d="M396 95L396 103.8L402 112.6L390 121.4L402 130.2L390 139L402 147.8L390 156.6L402 165.4L396 174.2L396 183" fill="none" />
+<path d="M377 183h38 m-33 0 -6 6m12 -6 -6 6m12 -6 -6 6m12 -6 -6 6m12 -6 -6 6m12 -6 -6 6" fill="none" />
+<path d="M136 111V90A8 8 0 0 1 152 90V111" fill="#dbe7f0" />
+<circle cx="144" cy="88" r="4" fill="#233849"/>
+<path d="M125 111h38 m-33 0 -6 6m12 -6 -6 6m12 -6 -6 6m12 -6 -6 6m12 -6 -6 6m12 -6 -6 6" fill="none" />
+<line x1="144" y1="88" x2="334" y2="147"  />
+<path d="M312 92Q314 119 304 136" fill="none" marker-end="url(#a)"/>
+<line x1="60" y1="53" x2="144" y2="53" marker-end="url(#a)" marker-start="url(#a)"/><text x="102" y="46" text-anchor="middle" stroke="none" fill="#233849">0.25L</text>
+<line x1="144" y1="53" x2="228" y2="53" marker-end="url(#a)" marker-start="url(#a)"/><text x="186" y="46" text-anchor="middle" stroke="none" fill="#233849">0.25L</text>
+<line x1="228" y1="53" x2="396" y2="53" marker-end="url(#a)" marker-start="url(#a)"/><text x="312" y="46" text-anchor="middle" stroke="none" fill="#233849">0.50L</text>
+<line x1="60" y1="37" x2="60" y2="85"  />
+<line x1="144" y1="37" x2="144" y2="85"  />
+<line x1="228" y1="37" x2="228" y2="85"  />
+<line x1="396" y1="37" x2="396" y2="85"  />
+<text x="238" y="79" text-anchor="middle" stroke="none" fill="#233849">Jɢ</text>
+<text x="331" y="123" text-anchor="middle" stroke="none" fill="#233849">θ(t)</text>
+<text x="39" y="142" text-anchor="middle" stroke="none" fill="#233849">c</text>
+<text x="417" y="142" text-anchor="middle" stroke="none" fill="#233849">k</text>
+<text x="230" y="217" text-anchor="middle" stroke="none" fill="#233849">Figure 1 Damped free vibration system</text></g></svg>

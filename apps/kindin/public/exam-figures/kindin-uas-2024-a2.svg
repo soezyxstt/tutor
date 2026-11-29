@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 475 258">
+  <defs><marker id="tip" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 8 4 0 8z" fill="#28323b"/></marker></defs>
+  <rect width="475" height="258" rx="8" fill="#fff"/>
+  <g stroke="#48555f" stroke-width="1.6" fill="none">
+    <path d="M92 210H253M172 210a80 80 0 0 0-10.718-40"/>
+    <path d="m86 205-32-55m286-91-35-60"/>
+    <path d="M60 160 310 16" marker-start="url(#tip)" marker-end="url(#tip)"/>
+  </g>
+  <path d="M91 210 342 65" stroke="#28323b" stroke-width="16" stroke-linecap="round"/>
+  <path d="M91 210 342 65" stroke="#7e8a94" stroke-width="11" stroke-linecap="round"/>
+  <g stroke="#28323b" stroke-width="2.1" marker-end="url(#tip)" fill="none">
+    <path d="M91 210 142 124"/><path d="M342 65 410 113"/>
+  </g>
+  <circle cx="91" cy="210" r="3" fill="#fff"/><circle cx="342" cy="65" r="3" fill="#fff"/>
+  <g fill="#273039" font-family="Georgia,serif" font-size="20">
+    <text x="66" y="230" font-style="italic">A</text><text x="343" y="51" font-style="italic">B</text>
+    <text x="190" y="203" font-style="italic">α</text>
+    <text x="149" y="126" font-style="italic">V<tspan baseline-shift="sub" font-size="13">A</tspan></text>
+    <text x="413" y="132" font-style="italic">V<tspan baseline-shift="sub" font-size="13">B</tspan></text>
+    <text x="154" y="98" transform="rotate(-30 154 98)">100 mm</text>
+  </g>
+</svg>

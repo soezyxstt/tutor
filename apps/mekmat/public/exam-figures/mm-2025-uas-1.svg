@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 665 355">
+ <defs>
+  <marker id="arr" viewBox="0 0 9 8" markerWidth="7" markerHeight="7" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0 9 4 0 8z" fill="#28333b"/></marker>
+  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v6" stroke="#76838e" stroke-width="2"/></pattern>
+ </defs>
+ <rect width="665" height="355" rx="8" fill="#fff"/>
+ <g fill="none" stroke="#37444f" stroke-width="2">
+ <path d="M504 150 550 117 601 145v100l-45 26-52-25z" stroke-width="2" fill="url(#hatch)"/>
+ <path d="M295 269 537 173" stroke-width="43" />
+ <path d="M295 269 537 173" stroke-width="38" stroke="#a9b8c3"/>
+ <path d="M295 269 390 231" stroke-width="30" />
+ <path d="M295 269 390 231" stroke-width="25" stroke="#c1cbd3"/>
+ <ellipse cx="299" cy="269" rx="14" ry="18" fill="#c6d0d8"/>
+ <path d="M299 269 152 186" stroke-width="19" />
+ <path d="M299 269 152 186" stroke-width="14" stroke="#a7b6c1"/>
+ <path d="M151 116v68" stroke-width="3" marker-end="url(#arr)"/>
+ <path d="M390 152v74" stroke-width="3" marker-end="url(#arr)"/>
+ <path d="M536 172V90" stroke-width="1.5" marker-end="url(#arr)"/>
+ <path d="M536 172l57 30" stroke-width="1.5" marker-end="url(#arr)"/>
+ <path d="M536 172l-52 32" stroke-width="1.5" marker-end="url(#arr)"/>
+ <path d="M151 110v-51m146 194v-119m97 83v-119m142 67V45" stroke-width="1" />
+ <path d="M153 72l143 76" stroke-width="1.2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+ <path d="M301 145l91-42" stroke-width="1.2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+ <path d="M397 103l133-57" stroke-width="1.2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+ <text x="212" y="91" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#202b34" stroke="none">180 mm</text>
+ <text x="343" y="113" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#202b34" stroke="none">160 mm</text>
+ <text x="460" y="60" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#202b34" stroke="none">200 mm</text>
+ <text x="117" y="138" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#202b34" stroke="none">500 N</text>
+ <text x="408" y="171" text-anchor="start" font-family="Arial,sans-serif" font-size="18" fill="#202b34" stroke="none">1250 N</text>
+ <text x="141" y="190" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#202b34" stroke="none">A</text>
+ <text x="293" y="301" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#202b34" stroke="none">B</text>
+ <text x="399" y="262" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#202b34" stroke="none">C</text>
+ <text x="562" y="223" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#202b34" stroke="none">D</text>
+ <text x="551" y="96" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#202b34" stroke="none">y</text>
+ <text x="606" y="214" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#202b34" stroke="none">x</text>
+ <text x="476" y="220" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#202b34" stroke="none">z</text>
+ <circle cx="532" cy="291" r="36" fill="#a9b8c3"/>
+ <path d="M532 291v-48" stroke-width="1.55" marker-end="url(#arr)"/>
+ <path d="M532 291h52" stroke-width="1.55" marker-end="url(#arr)"/>
+ <circle cx="532" cy="291" r="4" fill="#fff"/>
+ <text x="596" y="295" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#202b34" stroke="none">x</text>
+ <text x="544" y="244" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#202b34" stroke="none">y</text>
+ <text x="520" y="311" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#202b34" stroke="none">z</text>
+ <text x="602" y="263" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#202b34" stroke="none">Cross-section &#x27;D&#x27;</text>
+ </g>
+</svg>

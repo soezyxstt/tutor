@@ -1,3 +1,4 @@
+import { uts2OriginalText } from './uts2-originals';
 import type { FormulaSource, ProblemItem, SolutionStep } from '@tutor/core';
 
 type Pair = [string,string];
@@ -134,10 +135,7 @@ const sheets:Sheet[]=[
 },
 ];
 // Short evidence excerpts identify the original task without republishing the paper.
-const excerpts:Record<number,string[]>={
-  2024:['Batang ramping seragam memiliki massa 9 kg.', 'Kecepatan silinder A saat mencapai tanah', 'silinder menggelinding tanpa tergelincir di atas gerobak', 'katrol bergerak memiliki massa 2m'],
-  2025:['Sistem berada dalam keadaan diam ketika gaya konstan 150 N diberikan pada collar B.', 'Batang seragam AB bermassa m dan panjang 2L', 'Panel pintu berbentuk persegi panjang dengan massa 50 kg', 'Disk A dan B dipasang menjadi satu'],
-};
+
 function make(s:Sheet,en:boolean):ProblemItem {
  const i=en?1:0;const id='uts2-'+s.year+'-q'+s.n;const [refId,label,pp]=refs[s.method];
  const {page,sourceFormula,sourceFormulaLabel}=lectureFormula[s.method];
@@ -150,8 +148,9 @@ function make(s:Sheet,en:boolean):ProblemItem {
    ...(k===0?{rationale:{whyThisMethod:s.why[i]},hint:s.cue[i],checkpoint:{prompt:en?'Which choice preserves the model?':'Pilihan mana yang sesuai model?',options:[{id:'valid',label:s.cue[i],feedback:s.why[i]},{id:'other',label:s.distractor[i],feedback:s.why[i],misconceptionTag:id+'-constraint'}],correctOptionId:'valid'}}:{}),
  }));
  const rolling=s.year===2024&&s.n===3;
- return {id,kind:'problem',slug:id,title:s.title[i],source:'MS2105 · UTS 2 · '+s.year+' · '+(en?'Q':'No. ')+s.n,exam:{term:'UTS 2',year:s.year,number:s.n},sourceDetails:{url:paper.url,file:'MS2105 · UTS 2 · '+s.year,pages:s.pages,original:excerpts[s.year][s.n-1],originalLanguage:'id',references:[{url:lecture.url,title:lecture.label,pages:[...pp]}]},analysisFormat:'mechanics',difficulty:'lanjut',estimatedMinutes:20,statement:s.statement[i],given:s.given,asked:s.asked[i],assumptions:[s.premise[i]],steps,finalAnswer:s.answer[i],takeaway:s.takeaway[i],
-   examFigures:rolling?[{src:'/exam-figures/uts2-2024-q3.svg',page:2,alt:en?'Cylinder A rests on carriage B; force P acts horizontally to the right at the centre of the cylinder.':'Silinder A berada di atas gerobak B; gaya P bekerja mendatar ke kanan pada pusat silinder.'}]:undefined,
+ return {id,kind:'problem',slug:id,title:s.title[i],source:'MS2105 · UTS 2 · '+s.year+' · '+(en?'Q':'No. ')+s.n,exam:{term:'UTS 2',year:s.year,number:s.n},sourceDetails:{url:paper.url,file:'MS2105 · UTS 2 · '+s.year,pages:s.pages,original:uts2OriginalText[s.year]![s.n-1]!,originalLanguage:'id',originalStatus:'verified',originalFormat:'markdown',references:[{url:lecture.url,title:lecture.label,pages:[...pp]}]},analysisFormat:'mechanics',difficulty:'lanjut',estimatedMinutes:20,statement:s.statement[i],given:s.given,asked:s.asked[i],assumptions:[s.premise[i]],steps,finalAnswer:s.answer[i],takeaway:s.takeaway[i],
+   examFigures:[{src:'/exam-figures/'+id+'.svg',page:s.pages[0]!,alt:(en?'Exam diagram: ':'Gambar soal: ')+s.title[i]}],
+   ...(s.year===2024&&s.n===4?{sourceNotes:[en?'The Indonesian paper prints “mmm”; the English version in the same paper gives m for the fixed pulley. The solution uses m.':'Naskah bahasa Indonesia mencetak “mmm”; versi Inggris pada naskah yang sama menyebut m untuk katrol tetap. Pembahasan memakai m.']}:{}),
    simulation:rolling?{id:'uts224-q3-roll',type:'kindin-rolling-carriage',title:en?'Rolling on a moving carriage':'Gelinding di atas gerobak',params:[],playback:true,defaultPlaying:false}:{id:id+'-fbd',type:'kindin-uts2-fbd',title:en?'Free-body diagram':'Diagram benda bebas',params:[],playback:false,data:{scene:s.year+'-'+s.n}},
  };
 }

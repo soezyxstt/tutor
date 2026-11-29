@@ -1,4 +1,5 @@
 import type { ProblemItem } from '@tutor/core';
+import { finals2024Originals } from './finals-2024-originals';
 
 type Pair = readonly [string, string];
 type Step = { heading: Pair; body: Pair };
@@ -84,10 +85,21 @@ $$\sigma_1^2-\sigma_1\sigma_2+\sigma_2^2=\sigma_Y^2$$
 };
 function build(v:Case,l:0|1):ProblemItem {
  const id=token(v),url='https://drive.google.com/file/d/'+v.file+'/view',chap='Hibbeler · Mechanics of Materials, 9e · '+(l?'Ch. ':'Bab ')+v.chap;
+ const original=v.year===2025?originals2025[v.n]:finals2024Originals[id];
+ const alt=l?{
+   '2024-uas-1':'Shaft A–D, pulley B diameter 120 mm with 300 N and 2,100 N tensions, pulley C diameter 240 mm with 1,100 N and 200 N tensions; journal bearings at A and D.',
+   '2025-uas-1':'Lever AB and stepped BC/CD shaft, 500 N and 1250 N forces, 180/160/200 mm dimensions and section D inset.',
+   '2025-uas-2':'Beam A–B with 15 kN/m, midspan post C, 6 m plus 6 m, 1 m post, and I-section with 100 by 18 mm flanges and a 12 by 150 mm web.',
+ }:{
+   '2024-uas-1':'Poros A–D dengan puli B berdiameter 120 mm (300 dan 2.100 N), puli C 240 mm (1.100 dan 200 N), serta bantalan jurnal di A dan D.',
+   '2025-uas-1':'Tuas AB dan poros BC/CD bertingkat, gaya 500 dan 1.250 N, dimensi 180/160/200 mm, serta inset penampang D.',
+   '2025-uas-2':'Balok A–B dengan beban merata 15 kN/m, tiang C di tengah, bentang 6 m + 6 m, tiang 1 m, dan penampang I dengan sayap 100 × 18 mm dan badan 12 × 150 mm.',
+ };
+ const figureAlt=alt[id as keyof typeof alt];
  const src='WF2101 · UAS '+v.year+'/'+String(v.year+1).slice(2)+' · '+v.n;
  return {id,slug:id,kind:'problem',analysisFormat:'mechanics',title:v.title[l],source:src,
- sourceDetails:{url,file:src,pages:v.year===2025&&v.n===2?[1,2]:[1],original:v.year===2025?(originals2025[v.n]??''):'',originalLanguage:'id',originalStatus:v.year===2025?'verified':undefined,originalFormat:v.year===2025?'markdown':undefined,references:[{url:textbook,title:chap,pages:[]}]},
- examFigures:v.year===2024&&v.n===2?[{src:'/exam-figures/2024-uas-2.svg',page:1,alt:l===1?'Beam ABC, pinned at A and on a roller at C. Uniform load w on AB, span AB = 6L, span BC = 7L; steel post (1) of length 5L beneath B.':'Balok ABC bersendi di A dan berrol di C. Beban merata w pada AB, bentang AB = 6L dan BC = 7L; tiang baja (1) sepanjang 5L di bawah B.'}]:undefined,
+ sourceDetails:{url,file:src,pages:v.year===2025&&v.n===2?[1,2]:[1],original:original??'',originalLanguage:'id',originalStatus:original?'verified':undefined,originalFormat:original?'markdown':undefined,references:[{url:textbook,title:chap,pages:[]}]},
+ examFigures:v.year===2024&&v.n===2?[{src:'/exam-figures/2024-uas-2.svg',page:1,alt:l===1?'Beam ABC, pinned at A and on a roller at C. Uniform load w on AB, span AB = 6L, span BC = 7L; steel post (1) of length 5L beneath B.':'Balok ABC bersendi di A dan berrol di C. Beban merata w pada AB, bentang AB = 6L dan BC = 7L; tiang baja (1) sepanjang 5L di bawah B.'}]:figureAlt?[{src:'/exam-figures/mm-'+id+'.svg',alt:figureAlt,page:1}]:undefined,
  exam:{year:v.year,term:'UAS',number:v.n},difficulty:'lanjut',estimatedMinutes:v.n===1?28:35,
  statement:v.question[l],asked:v.question[l],assumptions:[v.model[l]],
  simulation:{id:id+'-visual',type:'mekmat-final-diagram',data:{year:v.year,n:v.n},title:l?'Free-body diagram and section response':'Diagram benda bebas dan respons penampang',caption:v.model[l],params:[{key:'station',label:l?'Section position':'Posisi penampang',unit:'%',min:0,max:100,step:1,defaultValue:v.year===2024?(v.n===1?25:46):v.n===1?100:50}],playback:false},

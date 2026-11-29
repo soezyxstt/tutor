@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 280">
+  <defs><marker id="tip" viewBox="0 0 9 8" markerWidth="7" markerHeight="7" refX="8" refY="4" orient="auto"><path d="M0 0 9 4 0 8z" fill="#253039"/></marker></defs>
+  <rect width="440" height="280" rx="8" fill="#fff"/>
+  <path d="M151 204c-14-35 4-67 37-97 29-26 55-37 77-63 23-27 55-22 64 2 16 40-21 80-45 124-28 52-54 84-91 86-18 1-34-23-42-52z" fill="#aab4bd" stroke="#37424c" stroke-width="2.3"/>
+  <path d="M295 76 181 220" stroke="#586773" stroke-width="2" stroke-dasharray="8 6"/>
+  <path d="M295 76 104 55M181 220 95 237" stroke="#253039" stroke-width="2.5" marker-end="url(#tip)"/>
+  <g fill="#253039"><circle cx="295" cy="76" r="3.6"/><circle cx="181" cy="220" r="3.6"/></g>
+  <g fill="#253039" font-family="Georgia,serif" font-size="23" font-style="italic">
+    <text x="302" y="84">A</text><text x="187" y="235">B</text>
+    <text x="244" y="157">r</text>
+    <text x="112" y="46">a<tspan baseline-shift="sub" font-size="14">A</tspan></text>
+    <text x="100" y="264">a<tspan baseline-shift="sub" font-size="14">B</tspan></text>
+  </g>
+</svg>

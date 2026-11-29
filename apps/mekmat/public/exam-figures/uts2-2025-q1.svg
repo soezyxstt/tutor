@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 220">
+  <rect width="460" height="220" fill="#fff"/>
+  <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.2" orient="auto"><path d="M0 0 6 3.2 0 6.4z" fill="#334155"/></marker></defs>
+  <g stroke="#334155" stroke-width="1.6" fill="none">
+    <path d="M114 74h227c29 0 29 76 0 76H114" fill="#dbe6ef"/>
+    <ellipse cx="114" cy="112" rx="19" ry="38" fill="#eef4fa"/>
+    <path d="M342 74c-24 0-24 76 0 76" stroke-dasharray="4 3"/>
+    <path d="M114 111H421M114 110V30m0 81-63 51" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+    <path d="M79 147C37 125 55 85 80 74M370 145c49-20 36-58 7-69M138 122c-5-63 13-70 28-53m167 2c-18-22-29 20-30 44" stroke-width="2" marker-end="url(#arrow)"/>
+  </g>
+  <g font-family="system-ui,sans-serif" font-size="16" fill="#172334">
+    <text x="64" y="68">M</text><text x="389" y="74">M</text>
+    <text x="156" y="52">T</text><text x="291" y="112">T</text>
+    <text x="426" y="114">x₀</text><text x="121" y="33">y₀</text><text x="36" y="169">z₀</text>
+  </g>
+</svg>

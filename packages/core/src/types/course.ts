@@ -215,6 +215,10 @@ export interface ProblemItem {
     originalStatus?: 'verified' | 'unverified';
     /** Use Markdown only for faithful treatment of source layout and mathematics. */
     originalFormat?: 'markdown';
+    /** Flag an audited missing or source-only figure independently from exact wording. */
+    figureAvailability?: 'missing' | 'source-only';
+    /** A localized note about the source copy, never part of the transcription. */
+    originalCopyNote?: { id: string; en: string };
     originalLanguage?: Locale;
     /** Prefer plural references when a solution draws on several course sources. */
     references?: Array<{ url: string; title: string; pages: number[] }>;

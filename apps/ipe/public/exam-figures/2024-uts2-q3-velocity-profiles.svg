@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 208" role="img" aria-labelledby="title description">
+  <title id="title">Laminar and turbulent velocity profiles</title><desc id="description">Laminar flow has a parabolic profile and maximum velocity twice the average. Turbulent flow has a fuller profile and maximum velocity 1.23 times the average.</desc>
+  <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1l6 3-6 3" fill="none" stroke="#222" stroke-width="1.2"/></marker></defs>
+  <rect width="650" height="208" fill="#fff"/>
+  <g stroke="#222" fill="none" stroke-width="2.1">
+    <path d="M15 62h181M15 171h181M52 62v109q134-54 0-109m284 0h181m-181 109h181m-145-109v109h99q30-55 0-109z"/>
+    <g marker-end="url(#a)" stroke-width="1.6"><path d="M52 69h16m-16 11h45m-45 11h62m-62 11h71m-71 12h74m-74 12h70m-70 11h64m-64 11h52m-52 11h32m-32 9h10"/><path d="M372 69h101m-101 11h109m-109 11h116m-116 11h119m-119 12h121m-121 12h120m-120 11h119m-119 11h116m-116 11h110m-110 9h100"/></g>
+  </g>
+  <g font-family="serif" fill="#222" font-size="20"><text x="70" y="39" text-decoration="underline">Laminar</text><text x="385" y="39" text-decoration="underline">Turbulent</text><text x="148" y="122" font-style="italic">v<tspan baseline-shift="sub" font-size="14">max</tspan> = 2v<tspan baseline-shift="sub" font-size="14">avg</tspan></text><text x="505" y="122" font-style="italic">v<tspan baseline-shift="sub" font-size="14">max</tspan> = 1.23v<tspan baseline-shift="sub" font-size="14">avg</tspan></text></g>
+</svg>

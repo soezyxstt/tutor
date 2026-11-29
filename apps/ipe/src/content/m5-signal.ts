@@ -337,7 +337,9 @@ export const module: CourseModule = {
           2,
           3
         ],
-        "original": "5. [15%] Signal Conditioning\nA force sensor produces a change in resistance as its output. The sensor forms one leg (R1) of a basic Wheatstone bridge. The sensor resistance with no force load is 500 Ω, and its static sensitivity is 0.5 Ω/N. Each arm of the bridge is initially 500 Ω.\na. [5%] Determine the bridge output for applied loads of 350 N. The bridge is operated as a deflection bridge, with an input voltage of 10 V.\nb. [5%] Determine the current flow through the sensor.\nc. [5%] Determine the power dissipated by the sensor (assume temperature sensitivity is negligible).\nAppendix, Possible Useful Formulas [as printed]: \\(P=V\\cdot I=V^2R=I^2/R\\).",
+        "original": "5. [15%] Signal Conditioning\nA force sensor produces a change in resistance as its output. The sensor forms one leg (R1) of a basic Wheatstone bridge. The sensor resistance with no force load is 500 Ω, and its static sensitivity is 0.5 Ω/N. Each arm of the bridge is initially 500 Ω.\n\na. [5%] Determine the bridge output for applied loads of 350 N. The bridge is operated as a deflection bridge, with an input voltage of 10 V.\n\nb. [5%] Determine the current flow through the sensor.\n\nc. [5%] Determine the power dissipated by the sensor (assume temperature sensitivity is negligible).",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {

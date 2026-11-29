@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 321" role="img"><title>Figure 3. Cylinder m₁ with radius R rests on a floor and a rigid bar hangs from its center. x(t) points right and θ(t) from vertical toward the bar.</title><rect width="420" height="321" fill="white"/><defs><marker id="a" viewBox="0 0 7 7" refX="6.5" refY="3.5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L7 3.5L0 7Z" fill="#233849"/></marker></defs><g stroke="#233849" stroke-width="1.6" font-family="system-ui,sans-serif" font-size="14" stroke-linejoin="round" fill="none">
+<circle cx="212" cy="125" r="53" fill="#dbe7f0"/>
+<rect x="138" y="178" width="147" height="12" fill="#dbe7f0"/>
+<path d="M206 124L150 270L161 274L218 128Z" fill="#dbe7f0" />
+<circle cx="212" cy="125" r="4" fill="#233849"/>
+<line x1="212" y1="125" x2="212" y2="42"  />
+<line x1="212" y1="47" x2="307" y2="47" marker-end="url(#a)" />
+<line x1="214" y1="199" x2="220" y2="265"  />
+<path d="M217 234Q193 237 171 226" fill="none" marker-end="url(#a)"/>
+<text x="324" y="50" text-anchor="middle" stroke="none" fill="#233849">x(t)</text>
+<text x="286" y="98" text-anchor="middle" stroke="none" fill="#233849">m₁, R</text>
+<text x="194" y="255" text-anchor="middle" stroke="none" fill="#233849">θ(t)</text>
+<text x="209" y="308" text-anchor="middle" stroke="none" fill="#233849">Figure 3 Two–d.o.f. vibration system</text></g></svg>

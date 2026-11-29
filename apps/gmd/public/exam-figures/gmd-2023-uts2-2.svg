@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 330" role="img" aria-label="Figure 2 Two DOF vibration system">
+ <rect width="600" height="330" fill="#fff"/>
+ <defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#202833"/></marker>
+  <pattern id="h" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#ebedf0"/><path d="M0 5L5 0" stroke="#a6adb7" stroke-width="1"/></pattern>
+ </defs>
+ <g fill="none" stroke="#293342" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+ <circle cx="178" cy="201" r="69" fill="#f5f6f7"/><rect x="151" y="219" width="53" height="11" fill="url(#h)"/>
+ <path d="M178 217c-22-5-23-31-7-38 18-8 33 19 16 28-11 6-18-6-12-12 5-5 11 0 8 4"/>
+ <path d="M179 199L222 249" marker-end="url(#a)"/><text x="221" y="223" font-family="sans-serif" font-size="15" text-anchor="start" fill="#202833" stroke="none">R</text><text x="142" y="194" font-family="sans-serif" font-size="15" text-anchor="start" fill="#202833" stroke="none">kₜ</text><text x="178" y="289" font-family="sans-serif" font-size="15" text-anchor="middle" fill="#202833" stroke="none">Jɢ</text>
+ <g transform="translate(178 132) rotate(0)"><path d="M0 0H61l6 -6l6 12l6 -12l6 12l6 -12l6 12l6 -6H164"/></g><rect x="342" y="109" width="74" height="70" fill="#f2f4f6"/><text x="380" y="150" font-family="sans-serif" font-size="15" text-anchor="middle" fill="#202833" stroke="none">m</text>
+ <g transform="translate(416 145) rotate(0)"><path d="M0 0H49l6 -6l6 12l6 -12l6 12l6 -12l6 12l6 -6H140"/></g><rect x="556" y="109" width="15" height="69" fill="url(#h)"/><rect x="330" y="201" width="100" height="11" fill="url(#h)"/>
+ <circle cx="357" cy="192" r="9" fill="white"/><circle cx="400" cy="192" r="9" fill="white"/>
+ <text x="265" y="116" font-family="sans-serif" font-size="15" text-anchor="middle" fill="#202833" stroke="none">2k</text><text x="487" y="126" font-family="sans-serif" font-size="15" text-anchor="middle" fill="#202833" stroke="none">k</text>
+ <path d="M178 87v45m0 0 26-80m-26 22q13 0 23 6" marker-end="url(#a)"/><text x="145" y="52" font-family="sans-serif" font-size="15" text-anchor="start" fill="#202833" stroke="none">θ = Θ sin(ωₙt)</text>
+ <path d="M342 71v38"/><path d="M342 81L433 81" marker-end="url(#a)"/><text x="357" y="65" font-family="sans-serif" font-size="15" text-anchor="start" fill="#202833" stroke="none">x(t) = X sin(ωₙt)</text>
+ <text x="302" y="313" font-family="sans-serif" font-size="16" text-anchor="middle" fill="#202833" stroke="none">Figure 2 Two DOF vibration system</text>
+
+ </g>
+</svg>

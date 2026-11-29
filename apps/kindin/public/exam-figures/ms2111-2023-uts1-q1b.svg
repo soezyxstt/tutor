@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 365 600" role="img" aria-labelledby="wear-caption">
+  <rect width="365" height="600" fill="#fff"/>
+  <defs>
+    <pattern id="wear-hatch" width="5" height="5" patternUnits="userSpaceOnUse">
+      <rect width="5" height="5" fill="#e4e7eb"/>
+      <path d="m0 5 5-5" stroke="#b7bdc6" stroke-width=".65"/>
+    </pattern>
+  </defs>
+  <g fill="url(#wear-hatch)" stroke="#293342" stroke-width="2.4" stroke-linejoin="round">
+    <path d="M164 28h136v518h-26V297h-78q-13 0-15 10v7h-24v-75h24v11q0 15 18 15h22V74h-57z"/>
+    <path d="M157 37h7v37h-7V59h-10V47h10zM230 132h-14v137h14zM266 416h8v88h-8z"/>
+    <path d="M156 53 110 151l-9-4 46-99z"/>
+    <path d="M102 140q15-11 27 2l43 28 16-20q31 25 20 50-15 40-58 17l12-23-51-33q-14-8-9-21z"/>
+    <path d="M168 185h12v170h-10z"/>
+    <path d="M157 238h24v75h-24z" fill="#e6e9ed" fill-opacity=".72"/>
+    <circle cx="232" cy="477" r="39"/><circle cx="232" cy="477" r="32" fill="#f7f8fa"/>
+    <path d="M228 466q11-6 16 6t-8 15l-19 8-6-11z"/>
+    <path d="M178 354l40 142-10 3-42-143z"/>
+    <g fill="#f9fafb">
+      <circle cx="149" cy="50" r="7"/><circle cx="110" cy="151" r="8"/>
+      <circle cx="175" cy="184" r="9"/><circle cx="174" cy="356" r="9"/>
+      <circle cx="213" cy="496" r="8"/><circle cx="232" cy="477" r="4"/>
+    </g>
+    <path d="m224 175 86-45" fill="none" stroke-width="1.4"/>
+  </g>
+  <g fill="#293342" font-family="serif">
+    <text x="313" y="127" font-size="12">Test</text><text x="313" y="142" font-size="12">specimen</text>
+    <text id="wear-caption" x="182" y="581" text-anchor="middle" font-size="20">Gambar 1b Wear testing apparatus</text>
+  </g>
+</svg>

@@ -1,4 +1,6 @@
 import type { ProblemItem } from '@tutor/core';
+import { midterms2024Originals } from './midterms-2024-originals';
+import { uts2Originals2025, uts2Figures2025 } from './uts2-2025-exam';
 import { uts1_2025 } from './uts1-2025-exam';
 const archive = ['1fYbP6IBTrX8eZhY9kTwvXltpTAAofw7z','1xSgwSQm-c25HPc-pAtzH4B19pomSl2b0','13CnOtE_Bd_3TFV17aPoNRY2zDRHChDxt','1VdMckMifFpUz7Lbf22-5fMWwwDYQXGoR','1M2ZsSK8I-jrPm6Jr6DXSC37Vn7s5DjCg','1pOWuVJgqn8aaZfKBsCxNeSGnF5d7_hsM'];
 const drive=(id:string)=>'https://drive.google.com/file/d/'+id+'/view';
@@ -131,7 +133,10 @@ Tegangan utama sebidang +6,06 dan −57,10 MPa. Geser maksimum 31,58 MPa pada no
 function parse(row:typeof rows[number],en:boolean):ProblemItem {
  const {year,term,n,src,topic,body,quote}=row;
  const originalUts1 = year===2025 && term===1 ? uts1_2025[n-1] : undefined;
+ const originalUts2 = year===2025 && term===2 && (n===1 || n===2) ? { original: uts2Originals2025[n], figure: uts2Figures2025[n] } : undefined;
+ const originalExam = originalUts1 ?? originalUts2;
  const id='mm-uts'+term+'-'+year+'-'+n, url=drive(archive[src]!);
+ const original2024 = midterms2024Originals[id];
  const parts=body.trim().split('\n'), l=(s:string)=>s.split('||')[en?1:0]??s;
  const title=l(parts.shift()!), statement=l(parts.shift()!), finalAnswer=l(parts.pop()!);
  const steps:ProblemItem['steps']=[];
@@ -141,7 +146,7 @@ function parse(row:typeof rows[number],en:boolean):ProblemItem {
  }
  const page2=year===2024&&term===2&&n===2;
  const file=year===2025?'UTS'+term+'_WF2101_Sem_1_20252026.pdf':'UTS'+term+' ('+(src===1?2:1)+')_Mekmat_2024.jpg';
- return {id,slug:id,title,kind:'problem',exam:{year,term:'UTS '+term,number:n},difficulty:'lanjut',estimatedMinutes:15,analysisFormat:'mechanics',source:'FTMD ITB · UTS '+term+' · '+year,examFigures:originalUts1?[originalUts1.figure]:undefined,sourceDetails:{original:originalUts1?.original??quote,originalStatus:originalUts1?'verified':undefined,originalLanguage:originalUts1?'id':'en',file,url,pages:[1],additionalPapers:page2?[{url:drive(archive[3]!),file:'UTS2 (2)_Mekmat_2024.jpg',pages:[1]}]:undefined},statement,steps,finalAnswer,simulation:{id:id+'-fbd',type:'mekmat-midterm-fbd',title:en?'Free-body diagram':'Diagram benda bebas',playback:false,params:[],data:{scene:id}}}
+ return {id,slug:id,title,kind:'problem',exam:{year,term:'UTS '+term,number:n},difficulty:'lanjut',estimatedMinutes:15,analysisFormat:'mechanics',source:'FTMD ITB · UTS '+term+' · '+year,examFigures:original2024?.figures??(originalExam?[originalExam.figure]:undefined),sourceDetails:{original:original2024?.original??originalExam?.original??quote,originalStatus:original2024||originalExam?'verified':undefined,originalFormat:original2024||originalUts2?'markdown':undefined,originalLanguage:original2024||originalExam?'id':'en',file,url,pages:[1],additionalPapers:page2?[{url:drive(archive[3]!),file:'UTS2 (2)_Mekmat_2024.jpg',pages:[1]}]:undefined},statement,steps,finalAnswer,simulation:{id:id+'-fbd',type:'mekmat-midterm-fbd',title:en?'Free-body diagram':'Diagram benda bebas',playback:false,params:[],data:{scene:id}}}
 }
 export const midtermsId=rows.map(r=>parse(r,false));
 export const midtermsEn=rows.map(r=>parse(r,true));

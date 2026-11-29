@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 508 255" role="img"><title>Figure 3. Two disks with inertias J₁ and J₂ are linked by a shaft and central bearing. Both angular coordinates are marked.</title><rect width="508" height="255" fill="white"/><defs><marker id="a" viewBox="0 0 7 7" refX="6.5" refY="3.5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L7 3.5L0 7Z" fill="#233849"/></marker></defs><g stroke="#233849" stroke-width="1.6" font-family="system-ui,sans-serif" font-size="14" stroke-linejoin="round" fill="none">
+<ellipse cx="115" cy="97" rx="31" ry="63" transform="rotate(16 115 97)" fill="#dbe7f0"/>
+<path d="M120 91L398 149V161L117 104Z" fill="#dbe7f0" />
+<path d="M203 151Q196 140 205 122Q210 104 222 109L303 126Q319 130 319 156V175L298 192L189 171V157Z" fill="#dbe7f0" />
+<ellipse cx="393" cy="152" rx="31" ry="63" transform="rotate(16 393 152)" fill="#dbe7f0"/>
+<line x1="115" y1="97" x2="115" y2="15"  />
+<line x1="393" y1="152" x2="393" y2="68"  />
+<line x1="115" y1="97" x2="152" y2="34"  />
+<line x1="393" y1="152" x2="437" y2="99"  />
+<path d="M115 28Q137 28 146 43" fill="none" marker-end="url(#a)"/>
+<path d="M393 81Q418 83 431 104" fill="none" marker-end="url(#a)"/>
+<text x="138" y="22" text-anchor="middle" stroke="none" fill="#233849">θ₁</text>
+<text x="417" y="71" text-anchor="middle" stroke="none" fill="#233849">θ₂</text>
+<text x="108" y="173" text-anchor="middle" stroke="none" fill="#233849">J₁</text>
+<text x="389" y="225" text-anchor="middle" stroke="none" fill="#233849">J₂</text>
+<text x="247" y="247" text-anchor="middle" stroke="none" fill="#233849">Figure 3 Another two degree of freedom vibration system</text></g></svg>

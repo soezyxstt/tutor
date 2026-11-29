@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 382" role="img" aria-labelledby="title description">
+  <title id="title">Orifice flow measurement with a U-tube manometer</title><desc id="description">An orifice plate narrows the stream through pipe diameter D to vena contracta diameter d. Arrow v1 points right. The upstream tap is attached to the manometer's left arm with lower fluid level, and the downstream tap to the right arm with higher fluid level, separated by distance h.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1l8 4-8 4" fill="none" stroke="#222" stroke-width="1.25"/></marker></defs>
+  <rect width="560" height="382" fill="#fff"/>
+  <g fill="none" stroke="#222" stroke-width="2.2">
+    <path fill="#ddd" d="M35 61h240V25h50v36h201v17H35zm0 176h240v35h50v-35h201v-17H35z"/>
+    <path fill="#333" d="M292 26h17v82l-17 9zm0 170 17 13v63h-17z"/>
+    <path d="M35 78v142m491-142v142"/>
+    <path d="M194 221v70a98 70 0 0 0 196 0v-70m-176 0v70a78 52 0 0 0 156 0v-70"/>
+    <path fill="#292929" d="M194 296a98 65 0 0 0 196-5v-25h-20v25a78 52 0 0 1-156 0v5z"/>
+    <path d="M75 267h113m-113 29h113"/>
+    <g marker-end="url(#a)">
+      <path d="M47 84h157c57 0 83 51 154 51 62 0 114-31 159-42"/><path d="M47 214h157c57 0 83-51 154-51 62 0 114 31 159 42"/><path d="M58 149h451"/><path d="M185 159h50"/><path d="M95 243v24M95 319v-23"/>
+    </g>
+    <g marker-start="url(#a)" marker-end="url(#a)"><path d="M149 86v125"/><path d="M375 137v24"/></g>
+  </g>
+  <g fill="#222" font-family="serif" font-style="italic" font-size="24"><text x="158" y="127">D</text><text x="385" y="157">d</text><text x="192" y="183">v₁</text><text x="79" y="326">h</text></g>
+</svg>

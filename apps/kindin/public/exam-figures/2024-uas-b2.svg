@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 425 340" role="img" aria-label="Drum berporos O mempunyai radius tali 0,15 m dan radius luar 0,25 m. Beban B tergantung pada sisi kiri, dan rem menekan tepi kanan drum di C. Tinggi C dari engsel A adalah 0,5 m. Gaya P mengarah ke kiri pada D, 0,75 m di atas C.">
+<rect width="425" height="340" fill="#fff"/><defs><marker id="arr" viewBox="0 0 7 7" refX="6" refY="3.5" orient="auto-start-reverse" markerWidth="6" markerHeight="6"><path fill="#1f2937" d="M0 0L7 3.5L0 7Z"/></marker></defs>
+<g stroke="#1f2937" stroke-width="1.6" stroke-linejoin="round" fill="none">
+<circle cx="162" cy="155" r="62" fill="#e2e8f0"/>
+<circle cx="162" cy="155" r="37" fill="none"/>
+<circle cx="162" cy="155" r="5" fill="#ffffff"/>
+<path d="M143 175 L162 153 L182 175 Z" fill="#cbd5e1" />
+<line x1="125" y1="155" x2="125" y2="266"/>
+<rect x="110" y="266" width="30" height="46" fill="#cbd5e1"/>
+<rect x="226" y="52" width="12" height="237" fill="#cbd5e1"/>
+<path d="M226 286L216 306H250L238 286Z" fill="#cbd5e1" />
+<rect x="211" y="306" width="44" height="7" fill="#e2e8f0"/>
+<circle cx="232" cy="292" r="4" fill="#ffffff"/>
+<rect x="222" y="143" width="6" height="24" fill="#cbd5e1"/>
+<circle cx="232" cy="55" r="5" fill="#ffffff"/>
+<line x1="329" y1="55" x2="239" y2="55" marker-end="url(#arr)"/>
+<line x1="239" y1="55" x2="296" y2="55"/>
+<line x1="239" y1="155" x2="296" y2="155"/>
+<line x1="239" y1="292" x2="296" y2="292"/>
+<line x1="278" y1="55" x2="278" y2="155" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<line x1="278" y1="155" x2="278" y2="292" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<line x1="162" y1="155" x2="136" y2="129" marker-end="url(#arr)"/>
+<line x1="162" y1="155" x2="203" y2="109" marker-end="url(#arr)"/></g>
+<g font-family="system-ui,sans-serif" font-size="15" fill="#1f2937">
+<text x="145" y="150" text-anchor="middle">O</text>
+<text x="202" y="58" text-anchor="middle">D</text>
+<text x="250" y="150" text-anchor="middle">C</text>
+<text x="206" y="296" text-anchor="middle">A</text>
+<text x="147" y="292" text-anchor="middle">B</text>
+<text x="334" y="60" text-anchor="middle">P</text>
+<text x="310" y="109" text-anchor="middle">0.75 m</text>
+<text x="305" y="231" text-anchor="middle">0.5 m</text>
+<text x="101" y="94" text-anchor="middle">0.15 m</text>
+<text x="204" y="98" text-anchor="middle">0.25 m</text></g>
+</svg>

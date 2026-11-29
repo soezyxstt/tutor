@@ -2,6 +2,7 @@ import * as React from 'react';
 import { useChat } from '@ai-sdk/react';
 import { ArrowUp, BotMessageSquare, LoaderCircle, RotateCcw, Square, X } from 'lucide-react';
 import { Button, CollapsibleMotion, Skeleton, Textarea, cn } from '@tutor/ui';
+import { selectionPrompt } from './reading-selection';
 import type { EngineeringFormat, SimulationSpec } from '../types/course';
 import { useTutorStore } from '../store/tutor-store';
 import { MathMarkdown } from '../content/math-markdown';
@@ -47,14 +48,12 @@ export function InlineAiThread({
   const thread = useTutorStore((s) => s.inlineThreads[anchorId]);
   const closeInlineAi = useTutorStore((s) => s.closeInlineAi);
   const clearInlineDraft = useTutorStore((s) => s.clearInlineDraft);
-  const clearInlineInput = useTutorStore((s) => s.clearInlineInput);
   const revealStep = useTutorStore((s) => s.revealStep);
   const isOpen = !!thread?.open;
   const quotedText = thread?.quotedText;
   const storedParams = useTutorStore((state) => simulation ? state.simParams[`${courseSlug}:${simulation.id}`] : undefined);
   const simulationContextState = useSimulationContextState(simulation ? `${courseSlug}:${simulation.id}` : undefined);
   const draftPrompt = thread?.draftPrompt;
-  const initialInput = thread?.initialInput;
   const [inputValue, setInputValue] = React.useState('');
   const [failed, setFailed] = React.useState(false);
   const turn = React.useRef(new AbortController());
@@ -155,16 +154,9 @@ export function InlineAiThread({
     }
   }, [anchorId, clearInlineDraft, draftPrompt, isOpen, isBusy, sendPrompt]);
 
-  React.useEffect(() => {
-    if (!isOpen || !initialInput) return;
-    setInputValue(current => current.trim() ? current : initialInput);
-    clearInlineInput(anchorId);
-  }, [anchorId, clearInlineInput, initialInput, isOpen]);
-
   const quickPrompts = [
     t('Jelaskan arti simbol pada persamaannya', 'Explain the symbols in the equation'),
     t('Mengapa cara ini sesuai untuk soal ini?', 'Why does this method apply here?'),
-    t('Tunjukkan lewat grafik atau simulasi interaktif', 'Show this with an interactive graph or simulation'),
     t('Beri satu pertanyaan cek pemahaman', 'Give me one question to check my understanding'),
     ...(simulation ? [t('Bantu saya menguji pengaruh satu parameter', 'Help me test how one parameter changes the result')] : []),
   ];
@@ -193,6 +185,14 @@ export function InlineAiThread({
             <MathMarkdown content={quotedText} className="text-xs italic" />
           </blockquote>
         )}
+        <div data-agent-hidden className="mb-2">
+          <Button type="button" variant="secondary" size="sm" data-tour-visualize disabled={isBusy}
+            onClick={() => void sendPrompt(quotedText
+              ? selectionPrompt('visualize', quotedText, locale)
+              : t('Buat visualisasi interaktif untuk bagian ini.', 'Create an interactive visual for this part.'))}>
+            {t('Buat visualisasi', 'Create a visual')}
+          </Button>
+        </div>
         {displayMessages.length === 0 ? (!isBusy && (
           <div className="mb-3 flex flex-wrap gap-x-4 gap-y-1">
             {quickPrompts.map((prompt) => (

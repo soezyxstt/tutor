@@ -1,23 +1,23 @@
 # Audit naskah ujian historis Tutor
 
-Status batch ini dihitung dari item soal historis pada tujuh paket, bukan jumlah berkas, langkah jawaban, atau set mock-up. Teks terverifikasi sudah dibandingkan dengan naskah, tetapi tidak otomatis berarti setiap foto dan gambar pada halaman yang sama telah direplikasi. Semua angka di bawah adalah jumlah soal, kecuali kolom visual yang menghitung aset.
+Angka berikut menghitung soal historis, bukan jumlah berkas, langkah jawaban, atau set mock-up. Redaksi terverifikasi dibandingkan langsung dengan naskah. Kolom visual menghitung aset gambar sumber yang ditampilkan sebagai gambar ulang, bukan diagram analisis atau foto naskah.
 
-| Paket | Soal historis ditinjau | Tertaut naskah | Redaksi terverifikasi | Gambar sumber digambar ulang |
+| Paket | Soal historis | Tertaut naskah | Redaksi terverifikasi | Aset visual sumber |
 | --- | ---: | ---: | ---: | ---: |
 | ALPD | 15 | 15 | 15 | 1 |
-| GMD | 25 | 25 | 1 | 0 |
-| IPE | 47 | 47 | 9 | 1 |
-| KinDin | 30 | 30 | 8 | 9 |
-| Mekanika Material | 17 | 17 | 5 | 4 |
-| Perpindahan Panas dan Massa | 136 | 136 | 119 | 2 |
-| Termodinamika | 41 | 41 | 23 | 6 |
-| **Total** | **311** | **311** | **180** | **23** |
+| GMD | 25 | 25 | 25 | 24 |
+| IPE | 47 | 47 | 46 | 18 |
+| KinDin | 30 | 30 | 30 | 30 |
+| Mekanika Material | 17 | 17 | 17 | 17 |
+| Perpindahan Panas dan Massa | 136 | 136 | 136 | 9 |
+| Termodinamika | 41 | 41 | 41 | 12 |
+| **Total** | **311** | **311** | **310** | **111** |
 
-Tiga soal demo dan satu contoh starter bukan soal historis. Soal pada mock-up Perpan dan Termodinamika juga tetap berstatus latihan, tidak diklaim sebagai kutipan ujian. Katalog tidak memuat soal tersendiri.
+Soal demo, starter, dan mock-up buatan Tutor bukan soal historis. Katalog tidak memuat soal tersendiri. Teks, opsi, subsoal, tabel di dalam soal, dan notasi matematis dipertahankan sebagaimana tercetak. Catat coretan koreksi dan perbedaan satuan di bagian penjelasan agar tidak mengubah redaksi utamanya. Foto asli dan pindaian privat tidak disalin ke repo.
 
-## Yang belum lengkap
+## Kekurangan yang tidak boleh ditebak
 
-- 131 soal tetap tampil sebagai ringkasan bertaut naskah. Kutipan lama bukan verifikasi redaksi, termasuk sebagian besar paket berbasis foto dan OCR.
-- GMD tidak memiliki naskah UAS 2023 pada sumber yang ditinjau. KinDin UTS 2 2023 soal 2 merujuk gambar yang tidak ada dalam berkas sumber. Termodinamika UAS 2024 soal 3 membutuhkan grafik psikrometrik yang dirujuk naskah. Beberapa foto KinDin memuat coretan.
-- Pada Perpan, 17 soal belum siap: 10 esai dari berkas gambar perlu pencocokan notasi dan gambar, 7 soal pilihan ganda memerlukan pemulihan opsi atau ilustrasi. Halaman pertama UP-2 pilihan ganda 2025 mengandung tumpang tindih pada sumber.
-- Gambar penyelesaian dan simulasi tetap terpisah dari reproduksi gambar soal. Foto asli dan pindaian privat tidak disalin ke repo.
+- IPE UTS 1 2024 nomor 5 masih berlabel ringkasan. Satu digit nilai offset akhir tertutup tulisan tangan pada salinan yang tersedia. Perlu foto atau PDF bersih untuk memverifikasi redaksi lengkapnya. Pada IPE UTS 2 2024 nomor 3(c), tanda pena kecil berada dekat satuan; gunakan m³/s yang cocok dengan lembar jawaban terpisah dan jangan menganggap goresan itu sebagai simbol tercetak.
+- KinDin MS2111 UTS 2 2023 nomor 2 sudah memuat teks asli, tetapi Gambar 2 tidak ada pada berkas. Diagram analisis yang menjelaskan interpretasi bukan pengganti gambar asli.
+- Tiga soal Termodinamika merujuk grafik psikrometrik yang tidak ada di salinan: UAS 2024 nomor 3 dan UAS 2025 nomor 1–2. Grafik yang digunakan dalam pembahasan tidak diklaim sebagai grafik asli.
+- Beberapa lampiran tabel umum di luar badan soal tetap tertaut ke halaman naskah. GMD UAS 2023 tidak dibuat karena naskahnya tidak tersedia.

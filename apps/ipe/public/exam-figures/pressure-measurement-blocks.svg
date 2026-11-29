@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 120" role="img" aria-labelledby="title description">
+  <title id="title">Pressure measurement system</title>
+  <desc id="description">The input goes through the pressure sensor, deflection bridge, amplifier and recorder, then to the output. All arrows point to the right.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1l6 3-6 3" fill="none" stroke="#222" stroke-width="1.2"/></marker>
+  </defs>
+  <rect width="760" height="120" fill="#fff"/>
+  <g fill="none" stroke="#222" stroke-width="2"><path d="M69 32h114v58H69zm159 0h114v58H228zm159 0h114v58H387zm159 0h114v58H546z"/></g>
+  <g fill="none" stroke="#222" stroke-width="2" marker-end="url(#arrow)"><path d="M15 61H69"/><path d="M183 61h45"/><path d="M342 61h45"/><path d="M501 61h45"/><path d="M660 61h60"/></g>
+  <g fill="#222" font-family="sans-serif" font-size="18" text-anchor="middle"><text x="39" y="45" font-style="italic">Input</text><text x="126" y="55">Pressure<tspan x="126" dy="21">Sensor</tspan></text><text x="285" y="55">Deflection<tspan x="285" dy="21">Bridge</tspan></text><text x="444" y="67">Amplifier</text><text x="603" y="67">Recorder</text><text x="706" y="45" font-style="italic">Output</text></g>
+</svg>

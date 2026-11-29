@@ -316,13 +316,22 @@ export const module: CourseModule = {
       "slug": "2024-uts1-q3",
       "title": "Transduser gaya dengan umpan balik negatif",
       "source": "UTS 1 2024 · Soal 3",
+      "examFigures": [
+        {
+          "src": "/exam-figures/2024-uts1-q3-force-transducer.svg",
+          "alt": "Input force F enters the positive summing input. The forward path leads through the elastic force sensor with gain 10⁻⁴, the displacement sensor with gain 100 × Vₛ, and amplifier with gain 10³, to output Vₒ. The output branches through the coil and magnet with gain 10 and returns to the negative summing input as balancing force.",
+          "page": 1
+        }
+      ],
       "sourceDetails": {
         "url": "https://drive.google.com/file/d/1pk9fnP4PEFeyhe6XWGgcr4KcEgtoKHz_/view",
         "file": "2024-uts1.pdf",
         "pages": [
           1
         ],
-        "original": "3. [20%] Figure below shows a block diagram of a force transducer using negative feedback. The elastic sensor gives a displacement output for a force input; the displacement sensor gives a voltage output for a displacement input. \\(V_s\\) is the supply voltage for the displacement sensor. (a) Calculate the output voltage \\(V_o\\) when (i) \\(V_s=1.0\\ \\mathrm V,F=50\\ \\mathrm N\\), (ii) \\(V_s=1.5\\ \\mathrm V,F=50\\ \\mathrm N\\). (b) Comment on the practical significance of the variation of the supply voltage \\(V_s\\). Figure: input force F enters the positive summing input; balancing force enters the negative input. Forward blocks: elastic force sensor \\(10^{-4}\\), displacement sensor \\(100\\times V_s\\), amplifier \\(10^3\\). Output \\(V_o\\) returns through coil-and-magnet block 10 to the negative summing input.",
+        "original": "**3. [20%]** Figure below shows a block diagram of a force transducer using negative feedback. The elastic sensor gives a displacement output for a force input; the displacement sensor gives a voltage output for a displacement input. $V_s$ is the supply voltage for the displacement sensor.\n\na. Calculate the output voltage $V_o$ when\n\n   (i) $V_s = 1.0\\ \\mathrm{V}, F = 50\\ \\mathrm{N}$\n\n   (ii) $V_s = 1.5\\ \\mathrm{V}, F = 50\\ \\mathrm{N}$\n\nb. Comment on the practical significance of the variation of the supply voltage $V_s$.",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {
@@ -464,6 +473,13 @@ export const module: CourseModule = {
       "slug": "2024-uts2-q2",
       "title": "Flowmeter, resolver, dan detektor jarak",
       "source": "UTS 2 2024 · Soal 2",
+      "examFigures": [
+        {
+          "src": "/exam-figures/resolver-rotor-stators.svg",
+          "alt": "Resolver diagram. RH and RL connect to the rotor reference and a transformer marked Used in Brushless Resolvers Only. The rotor shaft is at angle Ø. The cosine stator output is across S2 and S4; the sine stator output is across S3 and S1.",
+          "page": 1
+        }
+      ],
       "sourceDetails": {
         "url": "https://drive.google.com/file/d/1sB0GcdD36cf5MQ-G5BtzZUJSWgA4Zsv3/view",
         "file": "2024-uts2.pdf",
@@ -471,7 +487,9 @@ export const module: CourseModule = {
           1,
           2
         ],
-        "original": "2. Conceptual Questions: Flowmeter, Resolver, Inductive and Optical Proximity\n(a) [5%] In a differential pressure flowmeter, why is the discharge coefficient (\\(C_d\\)) needed to determine the fluid flow?\n(b) [5%] There are three types of differential pressure flowmeters: orifice, nozzle, and venturi. Why is the orifice meter the most widely used in industry? Does the orifice have the highest discharge coefficient (\\(C_d\\))?\n(c) [5%] Please explain briefly the working principle of the following resolver.\n(d) [5%] Explain briefly how an inductive proximity works.\n(e) [5%] Explain briefly how an optical proximity works.",
+        "original": "**2. Conceptual Questions: Flowmeter, Resolver, Inductive and Optical Proximity**\n\na. [5%] In a differential pressure flowmeter, why is the discharge coefficient ($C_d$) needed to determine the fluid flow?\n\nb. [5%] There are three types of differential pressure flowmeters: orifice, nozzle, and venturi. Why is the orifice meter the most widely used in industry? Does the orifice have the highest discharge coefficient ($C_d$)?\n\nc. [5%] Please explain briefly the working principle of the following resolver.\n\nd. [5%] Explain briefly how an inductive proximity works.\n\ne. [5%] Explain briefly how an optical proximity works.",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {
@@ -805,13 +823,22 @@ export const module: CourseModule = {
       "slug": "2024-uas-q5",
       "title": "Galat rata-rata dan sebaran galat sistem",
       "source": "UAS 2024 · Soal 5",
+      "examFigures": [
+        {
+          "src": "/exam-figures/pressure-measurement-blocks.svg",
+          "alt": "Exam block diagram with rightward arrows: Input, Pressure Sensor, Deflection Bridge, Amplifier, Recorder, Output.",
+          "page": 2
+        }
+      ],
       "sourceDetails": {
         "url": "https://drive.google.com/file/d/1Je4tNBBjAyJ5AefzK95kFZW5Bb0wweCX/view",
         "file": "2024-uas.pdf",
         "pages": [
           2
         ],
-        "original": "5. [20%] Accuracy of Measurement System\nA pressure measurement system consists of a pressure sensor, deflection bridge, amplifier, and recorder, as shown in the following figure: Input → Pressure Sensor → Deflection Bridge → Amplifier → Recorder → Output.\nThe table gives linear sensitivities K and error bandwidths ±h:\nPressure sensor: \\(10^{-4}\\ \\Omega\\,\\mathrm{Pa}^{-1}\\), ±0.005 Ω.\nDeflection bridge: \\(4\\times10^{-2}\\ \\mathrm{mV}\\,\\Omega^{-1}\\), \\(\\pm5\\times10^{-4}\\ \\mathrm{mV}\\).\nAmplifier: \\(10^3\\ \\mathrm{mV}\\,\\mathrm{mV}^{-1}\\), ±0.5 mV.\nRecorder: \\(250\\ \\mathrm{Pa}\\,\\mathrm{mV}^{-1}\\), ±100 Pa.\n(a) [10%] Given that the recorder is incorrectly adjusted so that its sensitivity is 225 Pa mV⁻¹, calculate the mean error \\(\\bar E\\) for an input pressure of \\(5\\times10^3\\) Pa.\n(b) [10%] Calculate the standard deviation \\(\\sigma_E\\) of the error distribution function.\nSupplied relations: \\(\\bar O_i=K_i\\bar I_i\\), \\(\\sigma_{I_{i+1}}^2=\\sigma_{O_i}^2=K_i^2\\sigma_{I_i}^2+h_i^2/3\\).",
+        "original": "**5. [20%] Accuracy of Measurement System**\n\nA pressure measurement system consists of a pressure sensor, deflection bridge, amplifier, and recorder, as shown in the following figure.\n\nThe table below gives the linear sensitivities and error bandwidths for each element in the system.\n\n| Element | Linear Sensitivity, $K$ | Error Bandwidth, $\\pm h$ |\n| --- | --- | --- |\n| Pressure sensor | $10^{-4}\\ \\Omega\\,\\mathrm{Pa}^{-1}$ | $\\pm0.005\\ \\Omega$ |\n| Deflection bridge | $4\\times10^{-2}\\ \\mathrm{mV}\\,\\Omega^{-1}$ | $\\pm5\\times10^{-4}\\ \\mathrm{mV}$ |\n| Amplifier | $10^3\\ \\mathrm{mV}\\,\\mathrm{mV}^{-1}$ | $\\pm0.5\\ \\mathrm{mV}$ |\n| Recorder | $250\\ \\mathrm{Pa}\\,\\mathrm{mV}^{-1}$ | $\\pm100\\ \\mathrm{Pa}$ |\n\na. [10%] Given that the recorder is incorrectly adjusted so that its sensitivity is $225\\ \\mathrm{Pa}\\,\\mathrm{mV}^{-1}$, calculate the mean error $\\bar E$ for an input pressure of $5\\times10^3\\ \\mathrm{Pa}$.\n\nb. [10%] Calculate the standard deviation $\\sigma_E$ of the error distribution function.\n\n$$\\bar O_i = K_i \\bar I_i$$\n\n$$\\sigma_{I_{i+1}}^2 = \\sigma_{O_i}^2 = K_i^2 \\sigma_{I_i}^2 + \\frac{h_i^2}{3}$$",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {
@@ -984,8 +1011,9 @@ export const module: CourseModule = {
         "pages": [
           1
         ],
-        "original": "1. [10%] Elements of Measurement System\nClassify the following elements as sensing elements, signal conditioning elements, signal processing elements, or data presentation elements.\na. Strain gauge\nb. Thermocouple\nc. Wheatstone bridge\nd. Low Pass Filter\ne. Operational amplifier\nf. Current to voltage converter\ng. Frequency to voltage converter\nh. Accelerometer\ni. Microcontroller\nj. LCD",
+        "original": "1. [10%] Elements of Measurement System\nClassify the following elements as sensing elements, signal conditioning elements, signal processing elements, or data presentation elements.\n\na. Strain gauge\n\nb. Thermocouple\n\nc. Wheatstone bridge\n\nd. Low Pass Filter\n\ne. Operational amplifier\n\nf. Current to voltage converter\n\ng. Frequency to voltage converter\n\nh. Accelerometer\n\ni. Microcontroller\n\nj. LCD",
         "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 545 355" role="img" aria-labelledby="title description">
+  <title id="title">Four strain gauges on a cantilever beam</title><desc id="description">A1 and D1 are on top of the cantilever near its support base; A2 and D2 are shown directly beneath them with upward position arrows. A force acts downwards near the right free edge.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0l10 5-10 5z" fill="#222"/></marker></defs>
+  <rect width="545" height="355" fill="#fff"/>
+  <path d="M30 319V108L221 19v211z" fill="#efefef" stroke="#222" stroke-width="2.3"/>
+  <path d="M97 165l71-42c132 7 255 57 341 104l-79 45c-90-44-200-81-333-97z" fill="#e1e1e1" stroke="#222" stroke-width="2.3"/>
+  <path d="M97 165c132 15 244 51 333 99l79-43m-79 43v8" fill="none" stroke="#222" stroke-width="2"/>
+  <g fill="#555" stroke="#222" stroke-width="2">
+    <path d="m143 147 32-18 50 14-31 18z M203 165l46-26 26 7-46 27z M139 224l32-18 50 14-31 18z M197 244l46-27 25 8-46 28z"/>
+    <path d="m153 146 24-12 37 10-24 12zm62 18 36-20 14 4-36 21zm-66 59 24-12 37 10-24 12zm60 20 36-21 14 5-36 21z" fill="none" stroke="#ddd" stroke-width="1.5"/>
+  </g>
+  <g stroke="#222" stroke-width="2.8" marker-end="url(#a)"><path d="M181 211v-24"/><path d="M237 224v-24"/><path d="M458 153v74"/></g>
+  <g font-family="sans-serif" font-size="17" fill="#222"><text x="123" y="129">A₁</text><text x="265" y="175">D₁</text><text x="118" y="247">A₂</text><text x="261" y="255">D₂</text><text x="52" y="223">Support<tspan x="65" dy="20">base</tspan></text><text x="436" y="144">Force</text><text x="380" y="303">Cantilever beam</text></g>
+</svg>

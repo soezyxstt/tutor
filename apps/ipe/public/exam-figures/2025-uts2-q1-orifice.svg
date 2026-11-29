@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 370" role="img" aria-labelledby="title description">
+  <title id="title">Orifice flowmeter</title><desc id="description">Rightward flow with diameter D in the main pipe and diameter d at the vena contracta, with a differential pressure gauge connected to the bottom of the pipe on either side of the plate.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1l7 4-7 4" fill="none" stroke="#222" stroke-width="1.4"/></marker></defs>
+  <rect width="620" height="370" fill="#fff"/>
+  <g stroke="#222" stroke-width="2.2">
+    <path fill="#ddd" d="M31 69h257V33h63v36h239v19H31zm0 191h257v38h63v-38h239v-19H31z"/>
+    <path fill="#333" d="M311 33h17v99l-17 8zm0 169 17 11v85h-17z"/>
+    <path fill="none" d="M31 88v153m559-153v153 M218 242v73h92m-80-73v63h80m122-63v73h-92m81-73v63h-81"/>
+    <rect x="309" y="301" width="34" height="19" rx="4" fill="#eee"/>
+    <path d="M325 318v10" fill="none"/><circle cx="325" cy="344" r="20" fill="#fafafa"/><circle cx="325" cy="344" r="15" fill="none"/>
+    <path fill="none" d="m317 349 11-9m-15 3h2m19-7-2 2m-7-8v3m10 12h3m-22-9 2 2"/>
+    <g fill="none" marker-end="url(#a)"><path d="M47 96h163c51 0 93 59 174 59 80 0 138-44 200-53"/><path d="M47 233h163c51 0 93-59 174-59 80 0 138 44 200 53"/><path d="M56 165h511"/></g>
+    <g fill="none" marker-start="url(#a)" marker-end="url(#a)"><path d="M138 98v134"/><path d="M384 155v19"/></g>
+  </g>
+  <g fill="#222" font-family="serif" font-style="italic" font-size="24"><text x="148" y="142">D</text><text x="393" y="172">d</text></g>
+</svg>

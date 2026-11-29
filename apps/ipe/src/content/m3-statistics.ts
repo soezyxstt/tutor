@@ -185,6 +185,13 @@ export const module: CourseModule = {
       "slug": "2025-uts1-q2",
       "title": "Bias dan sebaran galat pada rantai ukur",
       "source": "UTS 1 2025 · Soal 2",
+      "examFigures": [
+        {
+          "src": "/exam-figures/pressure-measurement-blocks.svg",
+          "alt": "Exam block diagram with rightward arrows: Input, Pressure Sensor, Deflection Bridge, Amplifier, Recorder, Output.",
+          "page": 1
+        }
+      ],
       "sourceDetails": {
         "url": "https://drive.google.com/file/d/1UGFG8A-0z3kaQUNx1FzbVe0ej3It86jN/view",
         "file": "2025-uts1.pdf",
@@ -192,7 +199,9 @@ export const module: CourseModule = {
           1,
           2
         ],
-        "original": "2. [20%] Accuracy of Measurement Systems\nA pressure measurement system consists of a pressure sensor, a deflection bridge, an amplifier, and a recorder, as shown in the following figure.\n[Figure: Input → Pressure Sensor → Deflection Bridge → Amplifier → Recorder → Output.]\nThe table below gives the linear sensitivities and error bandwidths for each element in the system.\nPressure sensor: K = 10⁻³ Ω Pa⁻¹; error bandwidth ±h = ±0.08 Ω.\nDeflection bridge: K = 5 × 10⁻² mV Ω⁻¹; ±h = ±10⁻³ mV.\nAmplifier: K = 10³ mV mV⁻¹; ±h = ±0.5 mV.\nRecorder: K = 20 Pa mV⁻¹; ±h = ±5 Pa.\na. [10%] Given that the recorder is incorrectly adjusted so that its sensitivity is 15 Pa mV⁻¹, calculate the mean error Ē for an input pressure of 5 × 10³ Pa.\nb. [10%] Calculate the standard deviation σE of the error distribution function.\nUseful formulas supplied on page2:\n\\[\\overline O_i=K_i\\overline I_i,\\qquad \\sigma_{I_{i+1}}^2=\\sigma_{O_i}^2=K_i^2\\sigma_{I_i}^2+\\frac{h_i^2}{3}.\\]",
+        "original": "**2. [20%] Accuracy of Measurement Systems**\n\nA pressure measurement system consists of a pressure sensor, a deflection bridge, an amplifier, and a recorder, as shown in the following figure.\n\nThe table below gives the linear sensitivities and error bandwidths for each element in the system.\n\n| Element | Linear Sensitivity, $K$ | Error Bandwidth, $\\pm h$ |\n| --- | --- | --- |\n| Pressure sensor | $10^{-3}\\ \\Omega\\,\\mathrm{Pa}^{-1}$ | $\\pm0.08\\ \\Omega$ |\n| Deflection bridge | $5\\times10^{-2}\\ \\mathrm{mV}\\,\\Omega^{-1}$ | $\\pm10^{-3}\\ \\mathrm{mV}$ |\n| Amplifier | $10^3\\ \\mathrm{mV}\\,\\mathrm{mV}^{-1}$ | $\\pm0.5\\ \\mathrm{mV}$ |\n| Recorder | $20\\ \\mathrm{Pa}\\,\\mathrm{mV}^{-1}$ | $\\pm5\\ \\mathrm{Pa}$ |\n\na. [10%] Given that the recorder is incorrectly adjusted so that its sensitivity is $15\\ \\mathrm{Pa}\\,\\mathrm{mV}^{-1}$, calculate the mean error $\\bar E$ for an input pressure of $5\\times10^3\\ \\mathrm{Pa}$.\n\nb. [10%] Calculate the standard deviation $\\sigma_E$ of the error distribution function.",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {
@@ -365,7 +374,9 @@ export const module: CourseModule = {
         "pages": [
           2
         ],
-        "original": "6. [15%] A sensing element with characteristic \\(E=a_0+a_1T+a_2T^2\\) measures temperature at \\(T=120^\\circ\\mathrm C\\). Here E represents output voltage in μV and T is the measured temperature in °C. Statistical data is presented in Table 1 after one hundred samples tested in the laboratory. Parameter \\(a_0\\): average 1.2, standard deviation \\(0.1\\times10^{-1}\\). Parameter \\(a_1\\): average \\(1.8\\times10^{-2}\\), standard deviation \\(0.1\\times10^{-2}\\). Parameter \\(a_2\\): average \\(2.4\\times10^{-4}\\), standard deviation 0. Calculate average value and standard deviation of E. Assume that the distribution is normal or Gaussian.",
+        "original": "**6. [15%]** A sensing element with characteristic\n\n$$E = a_0 + a_1 T + a_2 T^2$$\n\nmeasures temperature at $T = 120\\ ^\\circ\\mathrm{C}$. Here, $E$ represents output voltage in μV and $T$ is the measured temperature in °C. A statistical data is presented in Table 1 after one hundred samples tested in the laboratory.\n\n**Table 1** Statistical data of temperature sensor\n\n| Parameters | Average value | Standard deviation |\n| --- | --- | --- |\n| $a_0$ | $\\bar a_0 = 1.2$ | $\\sigma_{a_0} = 0.1\\times10^{-1}$ |\n| $a_1$ | $\\bar a_1 = 1.8\\times10^{-2}$ | $\\sigma_{a_1} = 0.1\\times10^{-2}$ |\n| $a_2$ | $\\bar a_2 = 2.4\\times10^{-4}$ | $\\sigma_{a_2} = 0$ |\n\nCalculate average value and standard deviation of $E$. Assume that the distribution is normal or Gaussian.",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {
@@ -498,7 +509,9 @@ export const module: CourseModule = {
           1,
           2
         ],
-        "original": "3. [10%] Statistical Characteristic of Measurement Systems\nA temperature sensor is modeled by \\(V=KT+a\\), where V is output in volts, T is measured temperature in °C, where as K and a are constants. Due to imperfection in manufacturing process, the sensors are varied with statistical properties listed below. If the manufacturing process is assumed to be a normal process, calculate the average of output voltage \\(\\bar V\\) and the standard deviation of the output voltage \\(\\sigma_V\\). Let the temperature being measured is \\(T=100^\\circ\\mathrm C\\).\n\\(\\bar K=0.02,\\ \\sigma_K=0.001,\\ \\bar a=-0.001,\\ \\sigma_a=1.5\\times10^{-4}\\).",
+        "original": "3. [10%] Statistical Characteristic of Measurement Systems\nA temperature sensor is modeled by $V=KT+a$, where V is output in volts, T is measured temperature in °C, where as K and a are constants. Due to imperfection in manufacturing process, the sensors are varied with statistical properties listed below. If the manufacturing process is assumed to be a normal process, calculate the average of output voltage $\\bar V$ and the standard deviation of the output voltage $\\sigma_V$. Let the temperature being measured is $T=100^\\circ\\mathrm C$.\n$\\bar K=0.02,\\ \\sigma_K=0.001,\\ \\bar a=-0.001,\\ \\sigma_a=1.5\\times10^{-4}$.",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {
@@ -622,7 +635,9 @@ export const module: CourseModule = {
         "pages": [
           1
         ],
-        "original": "2. Statistical Characteristic of Measurement Systems\n[10%] Ten strain gauges are sampled and measured for quality control purposes. Calculate the average and standard deviation values of the resistance measurement results shown below. The unit is in ohm.\n120.1, 120.0, 120.2, 120.0, 119.8, 120.3, 120.0, 119.6, 120.0, 119.9.",
+        "original": "2. Statistical Characteristic of Measurement Systems\n[10%] Ten strain gauges are sampled and measured for quality control purposes. Calculate the average and standard deviation values of the resistance measurement results shown below. The unit is in ohm.\n\n$\\begin{array}{|c|c|c|c|c|c|c|c|c|c|}\\hline120.1&120.0&120.2&120.0&119.8&120.3&120.0&119.6&120.0&119.9\\\\\\hline\\end{array}$",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {

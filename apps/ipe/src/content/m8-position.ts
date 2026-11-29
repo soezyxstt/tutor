@@ -107,7 +107,9 @@ export const module: CourseModule = {
         "pages": [
           2
         ],
-        "original": "3. Ultrasonic Sensor\nAn ultrasonic sensor is used to monitor the fluid level in a tank. The sensor is installed above the tank. When the tank is empty, it takes 200 ms for the ultrasonic waves to travel from sensor to the fluid surface and then back to sensor. When the fluid in the tank is at height h, it takes 100 ms for the ultrasonic waves to travel from the sensor to the fluid surface and then back to sensor. The ultrasound travel in the air with speed of 330 m/s.\na. [10%] Draw a schematic of this measurement setup and briefly explain how it works.\nb. [15%] Calculate the fluid height (h).",
+        "original": "**3. Ultrasonic Sensor**\n\nAn ultrasonic sensor is used to monitor the fluid level in a tank. The sensor is installed above the tank. When the tank is empty, it takes 200 ms for the ultrasonic waves to travel from sensor to the fluid surface and then back to sensor. When the fluid in the tank is at height $h$, it takes 100 ms for the ultrasonic waves to travel from sensor to the fluid surface and then back to sensor. The ultrasound travel in the air with speed of 330 m/s.\n\na. [10%] Draw a schematic of this measurement setup and briefly explain how it works.\n\nb. [5%] Calculate the fluid height ($h$).",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {
@@ -220,6 +222,13 @@ export const module: CourseModule = {
       "slug": "2025-uts2-q4",
       "title": "Sensor posisi dan susunan strain gauge",
       "source": "UTS 2 2025 · Soal 4",
+      "examFigures": [
+        {
+          "src": "/exam-figures/2025-uts2-q4-gauges.svg",
+          "alt": "A cantilever beam projects from a support base on the left, with a downward Force arrow near the right free end. At the supported end A₁ and D₁ are shown above the beam, A₂ and D₂ shown below with arrows to the underside. Each A gauge is longitudinal and each D gauge transverse.",
+          "page": 2
+        }
+      ],
       "sourceDetails": {
         "url": "https://drive.google.com/file/d/1tRISSpQUyRHUlKDTYSP6EtmURv4h8GT0/view",
         "file": "2025-uts2.pdf",
@@ -227,7 +236,9 @@ export const module: CourseModule = {
           2,
           3
         ],
-        "original": "4. Position Sensors: LVDT, Resolver, Encoder, Strain gauges\na. [5%] What are the similarities and differences between a resolver and an LVDT (Linear Variable Differential Transformer)?\nb. [5%] What are the advantages and disadvantages of an absolute encoder compared to an incremental encoder?\nc. [5%] A cantilever beam with four strain gauges A1, A2, D1 and D2 is shown in the figure below. These four strain gauges form a Wheatstone bridge. (i) Describe the position of each strain gauge on the Wheatstone bridge’s arm. (ii) What is the function of D1 and D2?\nd. [5%] In a two-channel incremental encoder, how can we detect the direction of motion of the rotor (e.g. clockwise and counterclockwise)? You may sketch a schematic to support your answer.\nFigure: a cantilever fixed on the left and loaded downward at its right end; A1 and D1 are on the upper face, A2 and D2 on the lower face. The D gauges are drawn perpendicular to the A gauges.",
+        "original": "**4. Position Sensors: LVDT, Resolver, Encoder, Strain gauges**\n\na. [5%] What are the similarities and differences between a resolver and an LVDT (*Linear Variable Differential Transformer*)?\n\nb. [5%] What are the advantages and disadvantages of an absolute encoder compared to an incremental encoder?\n\nc. [5%] A cantilever beam with four strain gauges A1, A2, D1 and D2 is shown in the figure below. These four strain gauges form a Wheatstone bridge. (i) Describe the position of each strain gauge on the Wheatstone bridge’s arm. (ii) What is the function of D1 and D2?\n\nd. [5%] In a two-channel incremental encoder, how can we detect the direction of motion of the rotor (e.g. clockwise and counterclockwise)? You may sketch a schematic to support your answer.",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {
@@ -496,6 +507,13 @@ export const module: CourseModule = {
       "slug": "2025-uas-q3",
       "title": "Encoder 8 bit dan cara kerja resolver",
       "source": "UAS 2025 · Soal 3",
+      "examFigures": [
+        {
+          "src": "/exam-figures/resolver-rotor-stators.svg",
+          "alt": "Resolver diagram. RH and RL connect to the rotor reference and a transformer marked Used in Brushless Resolvers Only. The rotor shaft is at angle Ø. The cosine stator output is across S2 and S4; the sine stator output is across S3 and S1.",
+          "page": 2
+        }
+      ],
       "sourceDetails": {
         "url": "https://drive.google.com/file/d/1B_rfO3mnIdOr2a_DUd_M8AkJnBR0nCk5/view",
         "file": "2025-uas.pdf",
@@ -503,7 +521,9 @@ export const module: CourseModule = {
           1,
           2
         ],
-        "original": "3. [25%] Angular Position Measurement\na. [5%] Explain the working principle of an incremental encoder. How can you determine the direction of rotation that occurs?\nb. [5%] What is the difference between an incremental encoder and an absolute encoder? What are the weaknesses of an incremental encoder?\nc. [5%] Calculate the resolution in degrees of an 8-bit encoder.\nd. [5%] What are the advantages and disadvantages of resolver compared to linear potentiometer?\ne. [5%] Explain briefly how the following resolver works.\nFigure: rotor reference RH/RL coupled through a brushless excitation transformer; perpendicular stator windings S2/S4 marked K Ref Cos θ and S3/S1 marked K Ref Sin θ.",
+        "original": "**3. [25%] Angular Position Measurement**\n\na. [5%] Explain the working principle of an incremental encoder. How can you determine the direction of rotation that occurs?\n\nb. [5%] What is the difference between an incremental encoder and an absolute encoder? What are the weaknesses of an incremental encoder?\n\nc. [5%] Calculate resolution in degrees of an 8-bit encoder.\n\nd. [5%] What are the advantages and disadvantages of resolver compared to linear potentiometer?\n\ne. [5%] Explain briefly how the following resolver works.",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {
@@ -1080,13 +1100,27 @@ export const module: CourseModule = {
       "slug": "2023-uts2-q3",
       "title": "Encoder, sensor level, dan LVDT",
       "source": "UTS 2 2023 · Soal 3",
+      "examFigures": [
+        {
+          "src": "/exam-figures/ipe-2023-uts2-q3-capacitive.svg",
+          "alt": "Capacitive liquid-level sensor with height h, air column h1, liquid column h2 and bottom clearance h0.",
+          "page": 2
+        },
+        {
+          "src": "/exam-figures/ipe-2023-uts2-q3-lvdt.svg",
+          "alt": "Two transformer diagrams compare LVDT central and displaced iron-core positions.",
+          "page": 2
+        }
+      ],
       "sourceDetails": {
         "url": "https://drive.google.com/file/d/1W1pKt1ZgIU5T5oLpV7nOYfv4ofcNyMe7/view",
         "file": "2023-uts2.pdf",
         "pages": [
           2
         ],
-        "original": "3. Position Sensors\na. [5%] Please explain the differences between absolute and incremental encoders, in terms of construction and output signals?\nb. [5%] A capacitive-based sensor is used to measure the liquid level in a tank. Assuming the dielectric constant of the liquid is k times of air, surface area of the sensor is A, and the distance between surfaces is D. Determine the capacitance of the sensor as shown in the figure below.\nFigure labels: total height h; air height h1; liquid height h2; probe bottom clearance h0; metal shell, measured material, inner electrode, outer electrode.\nc. [5%] Sketch a signal conditioner to measure changes in capacitance in the level sensor at question [b].\nd. [5%] Please explain how the following LVDT works?\ne. [5%] What is the advantage and disadvantage of an LVDT over a potentiometer?",
+        "original": "3. Position Sensors\n\na. [5%] Please explain the differences between absolute and incremental encoders, in terms of construction and output signals?\n\nb. [5%] A capacitive-based sensor is used to measure the liquid level in a tank. Assuming the dielectric constant of the liquid is k times of air, surface area of the sensor is A, and the distance between surfaces is D. Determine the capacitance of the sensor as shown in the figure below.\n\nc. [5%] Sketch a signal conditioner to measure changes in capacitance in the level sensor at question [b].\n\nd. [5%] Please explain how the following LVDT works?\n\ne. [5%] What is the advantage and disadvantage of an LVDT over a potentiometer?",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {
@@ -1415,6 +1449,18 @@ export const module: CourseModule = {
       "slug": "2023-uas-q4",
       "title": "Resolver, LVDT, dan akselerometer",
       "source": "UAS 2023 · Soal 4",
+      "examFigures": [
+        {
+          "src": "/exam-figures/ipe-2023-uas-q4-resolver.svg",
+          "alt": "Resolver circuit showing RH and RL excitation, rotor shaft angle, and stator cosine and sine terminal pairs S2/S4 and S3/S1.",
+          "page": 1
+        },
+        {
+          "src": "/exam-figures/ipe-2023-uas-q4-accel.svg",
+          "alt": "LVDT accelerometer: oscillator excitation, AC-to-DC signal converter, a moving core linked to mass m1, spring k and damper c under base motion y.",
+          "page": 2
+        }
+      ],
       "sourceDetails": {
         "url": "https://drive.google.com/file/d/1UbBcAh4T1v4DDmAMg4kIQAG0qp22bAQI/view",
         "file": "2023-uas.pdf",
@@ -1423,7 +1469,9 @@ export const module: CourseModule = {
           2,
           3
         ],
-        "original": "4. Position Sensors\na. [7%] Please explain the working principle of the following resolver.\nb. [8%] Sketch an LVDT and explain how does an LVDT works?\nc. [15%] An LVDT is used to measure the seismic mass displacement in an accelerometer. The LVDT output (with signal conditioning) is 0.31 mV/mm, and the maximum LVDT core displacement is ±10 mm. The spring constant is 240 N/m, the seismic mass is m = m1 + m2 = 0.05 kg, and the damping coefficient is c = 3.46 N.s/m.\ni. The relationship between the acceleration m/s² and the output voltage.\nii. The maximum measurable acceleration m/s².",
+        "original": "4. Position Sensors\n\na. [7%] Please explain the working principle of the following resolver.\n\nb. [8%] Sketch an LVDT and explain how does an LVDT works?\n\nc. [15%] An LVDT is used to measure the seismic mass displacement in an accelerometer. The LVDT output (with signal conditioning) is 0.31 mV/mm, and the maximum LVDT core displacement is ±10 mm. The spring constant is 240 N/m, the seismic mass is m = m1 + m2 = 0.05 kg, and the damping coefficient is c = 3.46 N.s/m.\n\ni. The relationship between the acceleration m/s² and the output voltage.\n\nii. The maximum measurable acceleration m/s².",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {

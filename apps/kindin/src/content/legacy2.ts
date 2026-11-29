@@ -9,7 +9,33 @@ function make(en:boolean):ProblemItem{
  return {id,slug:id,kind:'problem',analysisFormat:'mechanics',difficulty:'lanjut',estimatedMinutes:20,
  title:t('Tambahan MS2111: gaya pin dan torsi engkol–torak','MS2111 supplement: pin forces and slider-crank torque'),
  source:'MS2111 · UTS 2 · 2023 · No. 2',exam:{term:'Adaptasi UTS 2 · MS2111',year:2023,number:2},
- sourceDetails:{url:paper,file:'MS2111 · UTS 2 · 30 November 2023',pages:[1],original:'Gambar 2 menunjukkan sebuah mekanisme batang-torak.',originalLanguage:'id'},
+ sourceDetails:{
+  url:paper, file:'MS2111 · UTS 2 · 30 November 2023', pages:[1],
+  originalLanguage:'id', originalStatus:'verified',figureAvailability:'missing', originalFormat:'markdown',
+  original:R`2. [30%] Gambar 2 menunjukkan sebuah mekanisme batang-torak. Engkol 2 berputar searah jarum jam dengan kecepatan konstan 200 rad/s. Massa batang 2 dapat diabaikan, massa batang-penghubung, $m_3$ = 1,2 kg, dan massa torak, $m_4$ = 0,8 kg. Momen inersia massa batang 3, $I_{g3}$ = 0,00075 kg.m². Panjang engkol, $AB$ = 37,5 mm, Panjang batang-penghubung, $BC$ = 100 mm, dan jarak $BG_3$ = 50 mm. Pusat massa torak 4, $G_4$, berimpi dengan titik $C$. Untuk posisi seperti ditunjukkan apda Gambar 2, tentukanlah:
+
+a. Percepatan linear batang 4, $A_4$, dan percepatan pusat massa batang 3, $A_{G3}$,
+
+b. Percepatan sudut batang 3, $\omega_3$
+
+c. Gaya dan Torsi inersia batang penghubung 3,
+
+d. Gaya pada pin $B$ dan $C$, dan
+
+e. Torsi yang dibutuhkan untuk menggerakkan mekanisme pada posisi ini.
+
+*[30%] Figure 2 shows a slider-crank mechanism. Link 2 rotates clockwise at a constant speed of 200 rad/s. The mass of link 2 is negligible, link 3 is, $m_3$ = 1.2 kg, and link 4, $m_4$ = 0.8 kg. The mass moment of inertia of link 3, $I_{g3}$ = 0.00075 kg.m². The length of the crank, $AB$ = 37.5 mm, coupler $BC$ = 100 mm, and $BG_3$ = 50 mm, and $G_4$ is located at $C$. For the position shown in the Figure, determine the following:*
+
+*a. The linear accelerations of link 4, $A_4$, and the center of gravity of link 3, $A_{G3}$,*
+
+*b. The angular acceleration of link 3, $\omega_3$,*
+
+*c. The inertial force and torque of the coupler link 3,*
+
+*d. The pin forces at $B$ and $C$, and*
+
+*e. The torque to drive the mechanism in this position*`,
+ },
  statement:t('Engkol AB berputar searah jarum jam dengan laju tetap. Cari gerak torak dan pusat batang, percepatan sudut batang, gaya dan kopel inersia, gaya di kedua pin, serta torsi penggerak.','Crank AB rotates clockwise at constant speed. Find the piston and rod-centre motion, rod angular acceleration, inertia force and couple, both pin forces, and drive torque.'),
  given:[R`$r=AB=37.5\,\mathrm{mm},\;l=BC=100\,\mathrm{mm},\;BG_3=l/2$`,R`$\dot\theta=-200\,\mathrm{rad/s},\;m_3=1.2\,\mathrm{kg},\;m_4=0.8\,\mathrm{kg},\;I_{G_3}=0.00075\,\mathrm{kg\,m^2}$`],
  asked:t('Nyatakan semua hasil sebagai fungsi sudut engkol, tanpa menebak posisi pada naskah.','Express all results as functions of crank angle without guessing the missing pose.'),

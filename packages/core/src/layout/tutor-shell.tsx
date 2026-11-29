@@ -10,7 +10,7 @@ import {
   TUTOR_EASE,
   cn,
 } from '@tutor/ui';
-import type { CourseConfig, LessonItem } from '../types/course';
+import type { CourseConfig, LessonItem, ProblemItem } from '../types/course';
 import { useTutorStore, type ReadingFontSize } from '../store/tutor-store';
 import { TutorSidebarContent } from './tutor-sidebar';
 import { TutorTopbar } from './tutor-topbar';
@@ -73,21 +73,12 @@ export function TutorShell({
     activeView === 'lesson' ? getPrimaryAnchorId(course.slug, activeItem) : null;
   const tourEnabled = activeView === 'lesson' && !!activeItem && course.slug !== 'demo' && course.slug !== 'starter';
 
-  const openTourComposer = (anchorId: string, text: string) => {
-    useTutorStore.getState().openInlineAi(anchorId, { initialInput: text });
-    // The real, scoped lesson composer may be mounting its disclosure.
-    let frames = 0;
-    const focusComposer = () => {
-      const section = [...(mainRef.current?.querySelectorAll<HTMLElement>('[data-inline-ai]') ?? [])]
-        .find(node => node.dataset.inlineAi === anchorId);
-      const input = section?.querySelector<HTMLTextAreaElement>('textarea');
-      if (input) {
-        input.scrollIntoView({ block: 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-        input.focus({ preventScroll: true });
-      } else if (frames++ < 30) requestAnimationFrame(focusComposer);
-    };
-    requestAnimationFrame(focusComposer);
-  };
+  const [isCourseGuiding, setCourseGuiding] = React.useState(false);
+  const sampleProblem = React.useMemo(() => {
+    if (activeItem?.kind === 'problem' && !activeItem.examFacsimiles?.length && activeItem.sourceDetails?.originalStatus === 'verified') return activeItem;
+    const problems = course.modules.flatMap(module => module.items).filter((item): item is ProblemItem => item.kind === 'problem' && !item.examFacsimiles?.length);
+    return problems.find(item => item.sourceDetails?.originalStatus === 'verified') ?? problems[0] ?? null;
+  }, [activeItem, course.modules]);
 
   React.useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -177,7 +168,7 @@ export function TutorShell({
           sectionLabel={sectionLabel}
           onOpenMobileMenu={() => setMobileOpen(true)}
           onOpenSearch={activeView === 'mock' ? undefined : () => setSearchOpen(true)}
-          onOpenTour={tourEnabled ? startTour : undefined}
+          onOpenTour={tourEnabled && sampleProblem ? startTour : undefined}
         />
 
         <main
@@ -236,12 +227,17 @@ export function TutorShell({
       </div>
 
       {/* Highlight-to-Ask Inline AI Popover */}
-      {activeView === 'lesson' && activeItem && <SelectionAiPopover
+      {activeView === 'lesson' && activeItem && !isCourseGuiding && <SelectionAiPopover
         containerRef={mainRef}
         fallbackAnchorId={primaryAnchorId}
       />}
 
-      <CourseTour enabled={tourEnabled} anchorId={primaryAnchorId} mainRef={mainRef} onAsk={openTourComposer} request={tourRequest} />
+      <CourseTour enabled={tourEnabled && !!sampleProblem} mainRef={mainRef} request={tourRequest}
+        sampleId={sampleProblem?.id ?? null} activeItemId={activeItem?.id ?? null} primaryAnchorId={primaryAnchorId} onGuidanceChange={setCourseGuiding}
+        onOpenProblem={id => {
+          const problem = course.modules.flatMap(module => module.items).find(item => item.id === id && item.kind === 'problem');
+          if (problem) handleSelectItem(problem);
+        }} />
 
       {/* Quick Search Dialog (Ctrl+K) */}
       {activeView !== 'mock' && <QuickSearchDialog

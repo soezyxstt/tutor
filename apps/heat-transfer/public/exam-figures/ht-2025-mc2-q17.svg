@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 263" role="img">
+  <rect width="510" height="263" fill="#fafafa"/>
+  <g font-family="sans-serif" fill="#272727" font-size="15">
+    <path d="M36 120h235v108H36Z" fill="#e9eff2"/>
+    <path d="M36 89v139h235V89M36 120h235" fill="none" stroke="#555" stroke-width="2"/>
+    <path d="M114 52c-19-19 7-31 27-16 18 11 12 39-7 29Z" fill="#e9a783" stroke="#965c42"/>
+    <path d="M130 68q-14 39 10 96" fill="none" stroke="#999" stroke-dasharray="4 4"/>
+    <ellipse cx="144" cy="172" rx="24" ry="16" fill="#e8b795" stroke="#965c42"/>
+    <path d="M165 166q71-56 139-37v-16l49 29-46 14v-16q-70-1-142 26Z" fill="#828487"/>
+    <path d="M370 151c4-36 46-28 75-13s22 53-8 58-67-17-67-45Z" fill="#f3c9ae" stroke="#a36043"/>
+    <path d="M364 151c4-44 51-35 81-19s31 62-8 70-73-18-73-51Z" fill="none" stroke="#b66d54" stroke-dasharray="4 3"/>
+    <path d="m456 139 20-26-8 1m8-1-1 9" fill="none" stroke="#9f5b43"/>
+    <text x="49" y="145">Liquid</text><text x="115" y="53">Tᵢ</text><text x="168" y="41">t &lt; 0</text><text x="168" y="61">T = Tᵢ</text>
+    <text x="129" y="176">T(t)</text><text x="216" y="198">t ≥ 0</text><text x="207" y="220">T = T(t)</text><text x="43" y="218">T∞ &lt; Tᵢ</text>
+    <text x="397" y="167">Ėₛₜ</text><text x="410" y="101">Ėₒᵤₜ = qconv</text>
+  </g>
+</svg>

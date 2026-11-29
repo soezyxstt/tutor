@@ -209,7 +209,9 @@ export const module: CourseModule = {
         "pages": [
           1
         ],
-        "original": "1. [30%] Static Characteristics of Measurement Systems\nA temperature sensor has an input range of 0 to 120°C and a standard voltage supply Vs = 9 V.\nThe calibration result is presented on the table below.\nInput temperature in °C: 0, 15, 30, 45, 60, 75, 90.\nOutput voltage in mV (Vs = 9 V): 0, 78, 155, 222, 308, 377, 450.\nOutput voltage in mV (Vs = 12 V): 5, 93, 177, 255, 345, 415, 500.\nBy using the general equation of a system element\n\\[O=KI+K_MI_MI+a+K_II_I+N(I),\\]\na. [10%] Calculate the slope (K) and offset (a) of the standard system.\nb. [10%] Calculate the constants KM and KI associated with supply voltage variations.\nc. [10%] Calculate the maximum non-linearity as a percentage of f.s.d.",
+        "original": "**1. [30%] Static Characteristics of Measurement Systems**\n\nA temperature sensor has an input range of 0 to 120°C and a standard voltage supply $V_s = 9\\ \\mathrm{V}$. The calibration result is presented on the table below.\n\n| Input temperature in °C | 0 | 15 | 30 | 45 | 60 | 75 | 90 |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Output voltage in mV ($V_s = 9\\ \\mathrm{V}$) | 0 | 78 | 155 | 222 | 308 | 377 | 450 |\n| Output voltage in mV ($V_s = 12\\ \\mathrm{V}$) | 5 | 93 | 177 | 255 | 345 | 415 | 500 |\n\nBy using the general equation of a system element\n\n$$O = KI + K_M I_M I + a + K_I I_I + N(I),$$\n\na. [10%] Calculate the slope ($K$) and offset ($a$) of the standard system.\n\nb. [10%] Calculate the constants $K_M$ and $K_I$ associated with supply voltage variations.\n\nc. [10%] Calculate the maximum non-linearity as a percentage of f.s.d.",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {
@@ -847,7 +849,9 @@ export const module: CourseModule = {
         "pages": [
           1
         ],
-        "original": "2. [20%] A thermocouple used between 0 and 500°C has the following input–output characteristics: Input T in °C: 0, 100, 200, 300, 500. Output E in μV: 0, 5268, 10777, 16325, 27388. (a) Find the equation of the ideal straight line. (b) Find the non-linearity at 100°C and 300°C in μV and as a percentage of f.s.d.",
+        "original": "**2. [20%]** A thermocouple used between 0 and 500 °C has the following input–output characteristics:\n\n| Input $T$ in °C | 0 | 100 | 200 | 300 | 500 |\n| --- | --- | --- | --- | --- | --- |\n| Output $E$ in μV | 0 | 5268 | 10 777 | 16 325 | 27 388 |\n\na. Find the equation of the ideal straight line.\n\nb. Find the non-linearity at 100 °C and 300 °C in μV and as a percentage of f.s.d.",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {
@@ -1091,7 +1095,9 @@ export const module: CourseModule = {
           2,
           3
         ],
-        "original": "4. Thermocouple: Temperature Measurement & Measurement Characteristics\nAn iron v. constantan thermocouple (Type J) is used to measure temperatures in the ranges of 0°C to 300°C. The e.m.f. values for the thermocouple are provided in the following table.\nType: Iron v. constantan, Type J. Temperature range: −20 to +700°C. E.m.f. values (μV): \\(E_{0,0}=0\\), \\(E_{100,0}=5269\\), \\(E_{200,0}=10779\\), \\(E_{300,0}=16327\\).\n(a) [10%] Calculate the non-linearity at 100°C and 200°C as a percentage of the full scale.\n(b) [5%] For the temperature range between 100°C and 300°C, the thermocouple e.m.f. is expressed as \\(E_{T,0}=a_1T+a_2T^2\\). Calculate \\(a_1\\) and \\(a_2\\).\n(c) [10%] If the measured e.m.f. is 12500 μV relative to a reference junction at 20°C, and the reference junction circuit voltage is 1000 μV, use the results from question (b) to estimate the temperature of the measured junction.",
+        "original": "**4. Thermocouple: Temperature Measurement & Measurement Characteristics**\n\nAn iron v. constantan thermocouple (Type J) is used to measure temperatures in the ranges of 0°C to 300°C. The e.m.f. values for the thermocouple are provided in the following table.\n\n| Type | Temperature range (°C) | e.m.f. values (μV) |\n| --- | --- | --- |\n| Iron v. constantan | -20 to +700 | $E_{0,0} = 0$ |\n| Type J | | $E_{100,0} = 5\\,269$ |\n| | | $E_{200,0} = 10\\,779$ |\n| | | $E_{300,0} = 16\\,327$ |\n\na. [10%] Calculate the non-linearity at 100°C and 200°C as a percentage of the full scale.\n\nb. [5%] For the temperature range between 100°C and 300°C, the thermocouple e.m.f. is expressed as $E_{T,0} = a_1 T + a_2 T^2$. Calculate $a_1$ and $a_2$.\n\nc. [10%] If the measured e.m.f. is 12500 μV relative to a reference junction at 20°C, and the reference junction circuit voltage is 1000 μV, use the results from question (b) to estimate the temperature of the measured junction.",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {
@@ -1238,7 +1244,9 @@ export const module: CourseModule = {
         "pages": [
           1
         ],
-        "original": "1. [20%] Systematic Characteristics of Measurement Systems\nThe following table presents the test results of a pressure transducer in a laboratory under the following conditions:\n(i) Ambient temperature 25°C, supply voltage 9 V (standard).\n(ii) Ambient temperature 25°C, supply voltage 12 V.\n(iii) Ambient temperature 30°C, supply voltage 9 V.\nInput (barg): 0, 4, 8, 12, 16.\nOutput (mA), condition (i): 4, 11.0, 16.0, 22.8, 29.6.\nOutput (mA), condition (ii): 4, 13.2, 21.3, 31.1, 39.2.\nOutput (mA), condition (iii): 6, 12.5, 18.1, 25.5, 31.6.\n(a) [10%] Determine the values of \\(K_M,K_I,a,K\\) associated with the model equation \\(O=(K+K_MI_M)I+a+K_II_I\\). Complete your answer with the units.\n(b) [10%] Calculate the maximum non-linearity as a percentage of the full-scale deflection (f.s.d.).",
+        "original": "**1. [20%] Systematic Characteristics of Measurement Systems**\n\nThe following table presents the test results of a pressure transducer in a laboratory under the following conditions:\n\n- i. Ambient temperature 25 °C, supply voltage 9 V (standard)\n- ii. Ambient temperature 25 °C, supply voltage 12 V\n- iii. Ambient temperature 30 °C, supply voltage 9 V\n\n| | Input (barg) | 0 | 4 | 8 | 12 | 16 |\n| --- | --- | --- | --- | --- | --- | --- |\n| | Output (mA) | | | | | |\n| Conditions | i. | 4 | 11.0 | 16.0 | 22.8 | 29.6 |\n| | ii. | 4 | 13.2 | 21.3 | 31.1 | 39.2 |\n| | iii. | 6 | 12.5 | 18.1 | 25.5 | 31.6 |\n\na. [10%] Determine the values of $K_M$, $K_I$, $a$, and $K$ associated with the model equation\n\n$$O = (K + K_M I_M)I + a + K_I I_I$$\n\nComplete your answer with the units.\n\nb. [10%] Calculate the maximum non-linearity as a percentage of the full-scale deflection (f.s.d.)",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {
@@ -1409,7 +1417,9 @@ export const module: CourseModule = {
         "pages": [
           1
         ],
-        "original": "2. [40%] Systematic Characteristic of Measurement Systems\nA calibration process is conducted to find the systematic characteristic of a strain-gauge-based force measurement system under three different conditions. Condition I is considered as a standard, where the ambient temperature is kept constant at \\(T=20^\\circ\\mathrm C\\) and the power supply is set at \\(V_s=10\\) volts. Under Condition II, the temperature is set at \\(T=25^\\circ\\mathrm C\\) and the power supply is set at \\(V_s=10\\) volts. Under Condition III, the temperature is set at \\(T=20^\\circ\\mathrm C\\) and the power supply is set at \\(V_s=12\\) volts. The results are summarized in the following table.\nInput in kgf: 0, 10, 20, 30, 40, 50.\nCondition I, output in volts: 0.00, 0.11, 0.23, 0.34, 0.42, 0.50.\nCondition II, output in volts: 0.02, 0.11, 0.25, 0.36, 0.44, 0.52.\nCondition III, output in volts: 0.00, 0.13, 0.27, 0.40, 0.50, 0.60.\na. [10%] If the model of ideal system is \\(O=KI+a\\), where O denotes output in volts and I denotes input in kgf, find K and a.\nb. [10%] Find interfering constant \\(K_I\\) and interfering input \\(I_I\\).\nc. [10%] Find modifying constant \\(K_M\\) and modifying input \\(I_M\\).\nd. [10%] Find maximum nonlinearity of the system in percentage of F.S.D. (Full Scale Displacement).",
+        "original": "2. [40%] Systematic Characteristic of Measurement Systems\nA calibration process is conducted to find the systematic characteristic of a strain-gauge-based force measurement system under three different conditions. Condition I is considered as a standard, where the ambient temperature is kept constant at $T=20^\\circ\\mathrm C$ and the power supply is set at $V_s=10$ volts. Under Condition II, the temperature is set at $T=25^\\circ\\mathrm C$ and the power supply is set at $V_s=10$ volts. Under Condition III, the temperature is set at $T=20^\\circ\\mathrm C$ and the power supply is set at $V_s=12$ volts. The results are summarized in the following table.\n\n| Condition | Input in kgf | 0 | 10 | 20 | 30 | 40 | 50 |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| I | Output in volts | 0.00 | 0.11 | 0.23 | 0.34 | 0.42 | 0.50 |\n| II | Output in volts | 0.02 | 0.11 | 0.25 | 0.36 | 0.44 | 0.52 |\n| III | Output in volts | 0.00 | 0.13 | 0.27 | 0.40 | 0.50 | 0.60 |\n\na. [10%] If the model of ideal system is $O=KI+a$, where O denotes output in volts and I denotes input in kgf, find K and a.\n\nb. [10%] Find interfering constant $K_I$ and interfering input $I_I$.\n\nc. [10%] Find modifying constant $K_M$ and modifying input $I_M$.\n\nd. [10%] Find maximum nonlinearity of the system in percentage of F.S.D. (Full Scale Displacement).",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {
@@ -1585,7 +1595,9 @@ export const module: CourseModule = {
         "pages": [
           2
         ],
-        "original": "5. Systematic Characteristic of Measurement Systems\nA pressure sensor has an input range of 0.0 to 3.0 BarG and a standard supply voltage Vs = 0.5 volts. Using the calibration result given in the table,\na. [5%] Calculate the slope K and a of the ideal straight line.\nb. [5%] Calculate the constants KM and KI associated with supply voltage variations.\nc. [5%] Calculate the maximum non-linearity as a percentage of f.s.d.\nPressure x in Bar gauge (BarG): 0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0.\nOutput voltage in millivolts (Vs = 0.5 volts): 0.0, 16.5, 32.0, 44.0, 51.5, 55.5, 58.5.\nOutput voltage in millivolts (Vs = 0.6 volts): 0.0, 21.0, 41.5, 56.0, 65.0, 70.5, 74.0.",
+        "original": "5. Systematic Characteristic of Measurement Systems\nA pressure sensor has an input range of 0.0 to 3.0 BarG and a standard supply voltage Vs = 0.5 volts. Using the calibration result given in the table,\n\na. [5%] Calculate the slope K and a of the ideal straight line.\n\nb. [5%] Calculate the constants KM and KI associated with supply voltage variations.\n\nc. [5%] Calculate the maximum non-linearity as a percentage of f.s.d.\n\n| Pressure x in Bar gauge (BarG) | 0.0 | 0.5 | 1.0 | 1.5 | 2.0 | 2.5 | 3.0 |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Output voltage in millivolts ($V_s=0.5$ volts) | 0.0 | 16.5 | 32.0 | 44.0 | 51.5 | 55.5 | 58.5 |\n| Output voltage in millivolts ($V_s=0.6$ volts) | 0.0 | 21.0 | 41.5 | 56.0 | 65.0 | 70.5 | 74.0 |",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {

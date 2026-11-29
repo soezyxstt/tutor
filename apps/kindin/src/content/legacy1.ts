@@ -19,11 +19,16 @@ const problem = (en: boolean): ProblemItem => {
     title: t('Platform angkat dan alat uji aus', 'Lift platform and wear tester'),
     source: 'MS2111 · UTS 1 2023 · No. 1',
     exam: { term: 'UTS 1 · MS2111', year: 2023, number: 1 },
+    examFigures: [
+      { src: '/exam-figures/ms2111-2023-uts1-q1a.svg', alt: 'Figure 1a. Lift platform: a left support link and a right triangular rocker connect the platform to the base; a telescoping actuator connects the rocker to a raised right side of the frame.', page: 1 },
+      { src: '/exam-figures/ms2111-2023-uts1-q1b.svg', alt: 'Figure 1b. Wear testing apparatus: a lower eccentric crank drives a vertical slider. The shoe presses against the test specimen on the frame and is joined to the upper frame by a short pin-ended link.', page: 1 },
+    ],
     sourceDetails: {
       url: sourceUrl,
       file: 'MS2111 Kinematics and Dynamics of Machinery · First Midterm Examination · 16 October 2023',
       pages: [1],
-      original: 'Draw a kinematic diagram for the tools/mechanisms shown in Figure 1.',
+      original: '1. (20%) Draw a kinematic diagram for the tools/mechanisms shown in Figure 1. Determine the number of links, number of joints and determine the degrees of freedom of the mechanism.',
+      originalStatus: 'verified',
       originalLanguage: 'en',
     },
     analysisFormat: 'mechanics',

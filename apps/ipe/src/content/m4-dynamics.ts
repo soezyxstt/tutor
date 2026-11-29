@@ -421,13 +421,22 @@ export const module: CourseModule = {
       "slug": "2025-uas-q6",
       "title": "Batas frekuensi dan sensitivitas silang",
       "source": "UAS 2025 · Soal 6",
+      "examFigures": [
+        {
+          "src": "/exam-figures/2025-uas-q6-accelerometer-response.svg",
+          "alt": "Frequency response plots share a logarithmic angular-frequency axis. The magnitude approaches 1.0 at low frequency, remains flat across the middle, peaks near the second vertical dashed guide, then falls. The phase starts positive, remains near 0°, then falls past −90° to −180° around and after the magnitude peak.",
+          "page": 3
+        }
+      ],
       "sourceDetails": {
         "url": "https://drive.google.com/file/d/1B_rfO3mnIdOr2a_DUd_M8AkJnBR0nCk5/view",
         "file": "2025-uas.pdf",
         "pages": [
           3
         ],
-        "original": "6. [15%] Dynamic Characteristic of Measurement System\nFigure 2 depicts the sensitivity of a piezoelectric accelerometer. Suppose its sensitivity is 100 mV/g and it is valid over a frequency range from 1 to 10,000 Hz.\na. [5%] What happens to the sensor sensitivity if we operate it at a frequency of 0.5 Hz?\nb. [5%] What happens to the sensor sensitivity if we operate it at a frequency above 10,000 Hz (for example, at 25,000 Hz)?\nc. [5%] What is meant by cross-sensitivity of an accelerometer? If the cross-sensitivity of this accelerometer is 5 mV/g, what does it mean?\nFigure 2: normalized magnitude and phase response; low-frequency attenuation, approximately flat intermediate response, a high-frequency resonance peak, then roll-off. The horizontal graph axis is labelled ω.",
+        "original": "**6. [15%] Dynamic Characteristic of Measurement System**\n\nFigure 2 depicts the sensitivity of a piezoelectric accelerometer. Suppose its sensitivity is 100 mV/g and it is valid over a frequency range from 1 to 10,000 Hz.\n\na. [5%] What happens to the sensor sensitivity if we operate it at a frequency of 0.5 Hz?\n\nb. [5%] What happens to the sensor sensitivity if we operate it at a frequency above 10,000 Hz (for example, at 25,000 Hz)?\n\nc. [5%] What is meant by cross-sensitivity of an accelerometer? If the cross-sensitivity of this accelerometer is 5 mV/g, what does it mean?",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {
@@ -586,7 +595,9 @@ export const module: CourseModule = {
           2,
           3
         ],
-        "original": "4. [20%] A temperature measurement system consists of linear elements and has an overall steady-state sensitivity of unity. The dynamics of the system are determined by the first-order transfer function of the sensing element. At time t = 0, the sensing element is suddenly transferred from air at 20°C to boiling water, i.e. 100°C. One minute later the element is suddenly transferred back to air. Using the data given below, (a) derive transfer function of the sensor, i.e. \\(G(s)=\\Delta T_{\\mathrm{out}}(s)/\\Delta T_{\\mathrm{in}}(s)\\). (b) Calculate the system dynamic error at the following times: t = 10, 20, 50, 120 and 300 s. Sensor data: mass \\(M=5\\times10^{-2}\\ \\mathrm{kg}\\); surface area \\(A=10^{-3}\\ \\mathrm{m^2}\\); specific heat \\(C=0.2\\ \\mathrm{J\\,kg^{-1}\\,{}^\\circ C^{-1}}\\); heat-transfer coefficient for air \\(U_a=0.2\\ \\mathrm{W\\,m^{-2}\\,{}^\\circ C^{-1}}\\); heat-transfer coefficient for water \\(U_w=1.0\\ \\mathrm{W\\,m^{-2}\\,{}^\\circ C^{-1}}\\); time constant \\(\\tau=MC/(UA)\\). The appendix gives Laplace transform pairs.",
+        "original": "**4. [20%]** A temperature measurement system consists of linear elements and has an overall steady-state sensitivity of **unity**. The dynamics of the system are determined by the **first-order transfer function** of the sensing element. At time $t = 0$, the sensing element is suddenly transferred from air at 20°C to boiling water, i.e. 100°C. One minute later the element is suddenly transferred back to air. Using the data given below,\n\na. Derive transfer function of the sensor, i.e., $G(s) = \\Delta T_{out}(s)/\\Delta T_{in}(s)$.\n\nb. Calculate the system dynamic error at the following times: $t = 10, 20, 50, 120$ and $300\\ \\mathrm{s}$.\n\nSensor data:\n\n- Mass, $M = 5\\times10^{-2}\\ \\mathrm{kg}$\n- Surface area, $A = 10^{-3}\\ \\mathrm{m^2}$\n- Specific heat, $C = 0.2\\ \\mathrm{J\\,kg^{-1}\\,{}^\\circ C^{-1}}$\n- Heat transfer coefficient for air, $U_a = 0.2\\ \\mathrm{W\\,m^{-2}\\,{}^\\circ C^{-1}}$\n- Heat transfer coefficient for water, $U_w = 1.0\\ \\mathrm{W\\,m^{-2}\\,{}^\\circ C^{-1}}$\n- Time constant, $\\tau = MC/UA$",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {
@@ -749,7 +760,9 @@ export const module: CourseModule = {
         "pages": [
           2
         ],
-        "original": "3. [10%] Dynamic Characteristics of Measurement Systems\nA seismic instrument is characterized by the following dynamic transfer function \\(G(s)=\\omega_n^2/(s^2+2\\zeta\\omega_n+\\omega_n^2)\\) [as printed]. Where \\(\\omega_n\\) is the natural frequency and \\(\\zeta\\) is the damping ratio. The instrument has a natural frequency of 20 Hz and a damping ratio of 0.65. Determine the maximum input frequency for a vibration such that the amplitude error in the indicated displacement is less than 5%.",
+        "original": "**3. [10%] Dynamic Characteristics of Measurement Systems**\n\nA seismic instrument is characterized by the following dynamic transfer function\n\n$$G(s)=\\frac{\\omega_n^2}{s^2+2\\zeta\\omega_n+\\omega_n^2}$$\n\nwhere $\\omega_n$ is the natural frequency and $\\zeta$ is the damping ratio. The instrument has a natural frequency of 20 Hz and a damping ratio of 0.65. Determine the maximum input frequency for a vibration such that the amplitude error in the indicated displacement is less than 5%.",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {
@@ -878,7 +891,9 @@ export const module: CourseModule = {
           2,
           3
         ],
-        "original": "4. [25%] Dynamic Characteristic of Measurement Systems\nA thermometer has transfer function of \\(G(s)=O(s)/I(s)=0.2/(7s+1)\\), where O(s) is output in mV and I(s) is temperature in °C.\na. [10%] Estimate the time taken by the thermometer to reach 98% of temperature change, when the thermometer measures temperature with step profile from 30°C to 40°C.\nb. [15%] For dynamic measurement, find the maximum frequency where the error of measurement is less than 3 dB.",
+        "original": "4. [25%] Dynamic Characteristic of Measurement Systems\nA thermometer has transfer function of $G(s)=O(s)/I(s)=0.2/(7s+1)$, where O(s) is output in mV and I(s) is temperature in °C.\n\na. [10%] Estimate the time taken by the thermometer to reach 98% of temperature change, when the thermometer measures temperature with step profile from 30°C to 40°C.\n\nb. [15%] For dynamic measurement, find the maximum frequency where the error of measurement is less than 3 dB.",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {
@@ -1118,6 +1133,13 @@ export const module: CourseModule = {
       "slug": "2023-uts2-q4",
       "title": "Doppler dan tegangan vibrometer",
       "source": "UTS 2 2023 · Soal 4",
+      "examFigures": [
+        {
+          "src": "/exam-figures/ipe-2023-uts2-q4-vibrometer.svg",
+          "alt": "Vibrometer cross-section with coils on a movable coil form, permanent magnet poles S–N–S, and the output terminals e0.",
+          "page": 2
+        }
+      ],
       "sourceDetails": {
         "url": "https://drive.google.com/file/d/1W1pKt1ZgIU5T5oLpV7nOYfv4ofcNyMe7/view",
         "file": "2023-uts2.pdf",
@@ -1125,7 +1147,9 @@ export const module: CourseModule = {
           2,
           3
         ],
-        "original": "4. Velocity Sensors\na. [10%] A policeman detects speeding drivers using a Doppler sensor. Let the car emits sound with frequency of 880 Hz while it is speeding at 120 km/h. Calculate sound frequency detected by the sensor when the car is approaching the policeman. Also, calculate the frequency after the driver passing the policeman. (Assume the speed of sound at 1 atm and 20°C is 330 m/s).\nb. [10%] A velocity transducer (vibrometer) as shown in the figure below has sensitivity of 40 mV/(cm/sec) in frequency range 10 Hz ≤ f ≤ 2000 Hz. The induced voltage of the sensor is given by e ≈ BLv where B is the magnetic field strength, L is the length of the coil, and v is the motion velocity of the coil. Since B and L are constant, then e ≈ Kv where K is the sensitivity of the sensor. If the sensor measures vibration with constant acceleration amplitude as 1G (9.81 m/s²), calculate the amplitude of output voltage at 10 Hz and at 2000 Hz.",
+        "original": "4. Velocity Sensors\n\na. [10%] A policeman detects speeding drivers using a Doppler sensor. Let the car emits sound with frequency of 880 Hz while it is speeding at 120 km/h. Calculate sound frequency detected by the sensor when the car is approaching the policeman. Also, calculate the frequency after the driver passing the policeman. (Assume the speed of sound at 1 atm and 20°C is 330 m/s).\n\nb. [10%] A velocity transducer (vibrometer) as shown in the figure below has sensitivity of 40 mV/(cm/sec) in frequency range 10 Hz ≤ f ≤ 2000 Hz. The induced voltage of the sensor is given by e ≈ BLv where B is the magnetic field strength, L is the length of the coil, and v is the motion velocity of the coil. Since B and L are constant, then e ≈ Kv where K is the sensitivity of the sensor. If the sensor measures vibration with constant acceleration amplitude as 1G (9.81 m/s²), calculate the amplitude of output voltage at 10 Hz and at 2000 Hz.",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {
@@ -1367,7 +1391,9 @@ export const module: CourseModule = {
           1,
           3
         ],
-        "original": "3. First-Order System\nA temperature sensor can be modeled as a first-order system with a time constant of 1 second and a sensitivity of 0.08 Ω/°C. Initially, the sensor is at a steady condition of 27 °C with a resistance of 200 Ω. The temperature suddenly changes at t = 1 second to 100 °C.\na. [8%] Find the differential equation model of the sensor that relates changes in temperature input to resistance output.\nb. [7%] What will be the sensor's resistance at t = 3 seconds?",
+        "original": "3. First-Order System\nA temperature sensor can be modeled as a first-order system with a time constant of 1 second and a sensitivity of 0.08 Ω/°C. Initially, the sensor is at a steady condition of 27 °C with a resistance of 200 Ω. The temperature suddenly changes at t = 1 second to 100 °C.\n\na. [8%] Find the differential equation model of the sensor that relates changes in temperature input to resistance output.\n\nb. [7%] What will be the sensor's resistance at t = 3 seconds?",
+        "originalStatus": "verified",
+        "originalFormat": "markdown",
         "originalLanguage": "en",
         "references": [
           {

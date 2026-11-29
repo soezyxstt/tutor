@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 282" role="img"><title>Figure 2. Cylinder m₁ on a 30° incline, with k₁ to its center and tangent k₂ passing over a pulley to hanging m₂. x₁ points up the slope and x₂ down.</title><rect width="500" height="282" fill="white"/><defs><marker id="a" viewBox="0 0 7 7" refX="6.5" refY="3.5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L7 3.5L0 7Z" fill="#233849"/></marker></defs><g stroke="#233849" stroke-width="1.6" font-family="system-ui,sans-serif" font-size="14" stroke-linejoin="round" fill="none">
+<path d="M126 220L348 92V220Z" fill="#dbe7f0" />
+<path d="M29 211v48 m0 -42 -6 6m6 -1 -6 6m6 -1 -6 6m6 -1 -6 6m6 -1 -6 6m6 -1 -6 6m6 -1 -6 6" fill="none" />
+<path d="M29 235L46.2 225.1L60.40690142564762 209.99986914354938L83.59309857435238 210.50013085645062L94.80690142564761 190.1998691435494L117.99309857435239 190.7001308564506L129.2069014256476 170.39986914354938L152.3930985743524 170.9001308564506L163.6069014256476 150.5998691435494L183.8 145.9L201 136" fill="none" />
+<circle cx="201" cy="136" r="42" fill="#dbe7f0"/>
+<circle cx="201" cy="136" r="3" fill="#233849"/>
+<line x1="29" y1="235" x2="201" y2="136"   opacity=".35"/>
+<path d="M181 99L198.7 90.9L213.90325627743815 77.34415260625373L236.59674372256185 80.15584739374627L249.30325627743815 61.144152606253726L271.99674372256186 63.95584739374627L284.70325627743813 44.94415260625372L307.39674372256184 47.755847393746265L320.10325627743816 28.74415260625373L340.3 26.099999999999994L358 18" fill="none" />
+<circle cx="365" cy="22" r="13" fill="#fff"/>
+<line x1="365" y1="22" x2="424" y2="22"  />
+<path d="M424 -2v48 m0 -42 -6 6m6 -1 -6 6m6 -1 -6 6m6 -1 -6 6m6 -1 -6 6m6 -1 -6 6m6 -1 -6 6" fill="none" />
+<line x1="378" y1="22" x2="378" y2="119"  />
+<rect x="360" y="119" width="37" height="76" fill="#dbe7f0"/>
+<line x1="201" y1="136" x2="267" y2="98" marker-end="url(#a)" />
+<line x1="408" y1="119" x2="423" y2="119"  />
+<line x1="423" y1="119" x2="423" y2="170" marker-end="url(#a)" />
+<text x="148" y="96" text-anchor="middle" stroke="none" fill="#233849">m₁, Jɢ</text>
+<text x="96" y="172" text-anchor="middle" stroke="none" fill="#233849">k₁</text>
+<text x="269" y="41" text-anchor="middle" stroke="none" fill="#233849">k₂</text>
+<text x="286" y="99" text-anchor="middle" stroke="none" fill="#233849">x₁</text>
+<text x="423" y="189" text-anchor="middle" stroke="none" fill="#233849">x₂</text>
+<text x="378" y="163" text-anchor="middle" stroke="none" fill="#233849">m₂</text>
+<text x="188" y="214" text-anchor="middle" stroke="none" fill="#233849">30°</text>
+<text x="250" y="261" text-anchor="middle" stroke="none" fill="#233849">Figure 2 Two degree of freedom vibration system</text></g></svg>

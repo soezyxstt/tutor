@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 355">
+ <defs>
+  <marker id="arr" viewBox="0 0 9 8" markerWidth="7" markerHeight="7" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0 9 4 0 8z" fill="#28333b"/></marker>
+  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v6" stroke="#76838e" stroke-width="2"/></pattern>
+ </defs>
+ <rect width="480" height="355" rx="8" fill="#fff"/>
+ <g fill="none" stroke="#37444f" stroke-width="2">
+ <rect x="111" y="58" width="163" height="18" fill="#c0c9d1" rx="0"/>
+ <rect x="125" y="77" width="135" height="200" fill="#aab7c1" rx="0"/>
+ <rect x="136" y="78" width="113" height="199" fill="url(#hatch)" rx="0"/>
+ <rect x="112" y="277" width="161" height="13" fill="#c0c9d1" rx="0"/>
+ <path d="M194 14v38" stroke-width="3" marker-end="url(#arr)"/>
+ <text x="213" y="29" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#202b34" stroke="none">P</text>
+ <path d="M260 69l52-27m-70 62h70m-50 105h50" stroke-width="1.15" />
+ <text x="319" y="44" text-anchor="start" font-family="Arial,sans-serif" font-size="17" fill="#202b34" stroke="none">Rigid cap</text>
+ <text x="319" y="110" text-anchor="start" font-family="Arial,sans-serif" font-size="17" fill="#202b34" stroke="none">Concrete</text>
+ <text x="319" y="214" text-anchor="start" font-family="Arial,sans-serif" font-size="17" fill="#202b34" stroke="none">Aluminum</text>
+ <path d="M136 309h113" stroke-width="1.2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+ <path d="M125 335h135" stroke-width="1.2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+ <path d="M136 290v26m113-26v26m-124-26v53m135-53v53" stroke-width="1" />
+ <text x="193" y="306" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#202b34" stroke="none">d</text>
+ <text x="192" y="331" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#202b34" stroke="none">D</text>
+ </g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 285" role="img">
+  <rect width="240" height="285" fill="#fafafa"/>
+  <g font-family="sans-serif" fill="#272727" font-size="15">
+    <g fill="none" stroke="#333" stroke-width="2">
+      <path d="M55 41q8-8 16 0t16 0 16 0 16 0 16 0 16 0 16 0 16 0v187q-8 8-16 0t-16 0-16 0-16 0-16 0-16 0-16 0-16 0Z"/>
+      <path d="M55 134C75 68 165 75 183 139M55 172C76 113 160 109 183 171"/>
+      <path d="M119 14v249" stroke-dasharray="9 4 2 4"/>
+      <path d="M119 252h35m-4-116V66"/>
+    </g>
+    <path d="m155 252-10-5v10zm-5-189-5 10h10z"/>
+    <text x="39" y="171">T</text><text x="156" y="69">τ</text><text x="160" y="257">x</text>
+  </g>
+</svg>

@@ -44,14 +44,22 @@ export function ExamQuestion({ problem }: { problem: ProblemItem }) {
     {scans.length > 0
       ? scans.map(scan => <ExamImage key={scan.src} image={scan} facsimile language={source?.originalLanguage} />)
       : original
-        ? <div lang={source?.originalLanguage} className="[overflow-wrap:anywhere] text-[15px] leading-relaxed">
+        ? <div data-tour-question-prose lang={source?.originalLanguage} className="[overflow-wrap:anywhere] text-[15px] leading-relaxed">
           {source?.originalFormat === 'markdown' ? <MathMarkdown content={original} /> : <div className="whitespace-pre-wrap">{original}</div>}
         </div>
         : <>
           {isExam && <p className="text-xs font-medium text-muted-foreground">{t('Ringkasan soal. Redaksi lengkap belum diverifikasi.', 'Problem summary. The full wording has not been verified.')}</p>}
-          <MathMarkdown content={problem.statement} />
+          <div data-tour-question-prose><MathMarkdown content={problem.statement} /></div>
         </>}
     {!scans.length && figures.map(figure => <ExamImage key={figure.src} image={figure} facsimile={false} language={source?.originalLanguage} />)}
+    {source?.originalCopyNote && <p className="text-xs text-muted-foreground">
+      {t(source.originalCopyNote.id, source.originalCopyNote.en)}
+    </p>}
+    {source?.figureAvailability && <p className="text-xs text-muted-foreground">
+      {source.figureAvailability === 'missing'
+        ? t('Gambar yang dirujuk tidak tersedia di salinan naskah ini.', 'This copy of the paper does not contain the referenced figure.')
+        : t('Buka naskah untuk melihat gambar soal yang belum tampil di sini.', 'Open the paper to see the exam figure not shown here.')}
+    </p>}
     {papers.map((paper, index) => <p key={`${paper.url}:${index}`} className="flex flex-wrap items-baseline gap-x-1.5 gap-y-1 text-xs text-muted-foreground">
       <a href={paper.url} target="_blank" rel="noreferrer"
         className="inline-flex min-w-0 items-center gap-1.5 text-primary underline underline-offset-4">

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 365 270" role="img" aria-label="Roda gila berporos O memiliki drum tali beradius 225 mm. Tali menyinggung sisi kiri drum dan menopang beban 120 kg.">
+<rect width="365" height="270" fill="#fff"/><defs><marker id="arr" viewBox="0 0 7 7" refX="6" refY="3.5" orient="auto-start-reverse" markerWidth="6" markerHeight="6"><path fill="#1f2937" d="M0 0L7 3.5L0 7Z"/></marker></defs>
+<g stroke="#1f2937" stroke-width="1.6" stroke-linejoin="round" fill="none">
+<circle cx="151" cy="102" r="73" fill="none"/>
+<circle cx="151" cy="102" r="64" fill="none"/>
+<g stroke="#1f2937" stroke-width="5"><line x1="174" y1="102" x2="215" y2="102"/></g>
+<g stroke="#1f2937" stroke-width="5"><line x1="162.5" y1="121.91858428704208" x2="183" y2="157.42562584220406"/></g>
+<g stroke="#1f2937" stroke-width="5"><line x1="139.5" y1="121.9185842870421" x2="119.00000000000001" y2="157.42562584220408"/></g>
+<g stroke="#1f2937" stroke-width="5"><line x1="128" y1="102" x2="87" y2="102.00000000000001"/></g>
+<g stroke="#1f2937" stroke-width="5"><line x1="139.5" y1="82.08141571295792" x2="118.99999999999997" y2="46.574374157795944"/></g>
+<g stroke="#1f2937" stroke-width="5"><line x1="162.5" y1="82.08141571295792" x2="183" y2="46.57437415779593"/></g>
+<circle cx="151" cy="102" r="23" fill="#cbd5e1"/>
+<circle cx="151" cy="102" r="5" fill="#ffffff"/>
+<path d="M151 102L227 120L244 120" fill="none" />
+<line x1="128" y1="103" x2="128" y2="212"/>
+<circle cx="128" cy="214" r="4" fill="#ffffff"/>
+<path d="M112 219H144L154 252H102Z" fill="#e2e8f0" /></g>
+<g font-family="system-ui,sans-serif" font-size="15" fill="#1f2937">
+<text x="158" y="95" text-anchor="middle">O</text>
+<text x="249" y="125" text-anchor="start">225 mm</text>
+<text x="128" y="241" text-anchor="middle">120 kg</text></g>
+</svg>

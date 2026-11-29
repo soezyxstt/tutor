@@ -1,4 +1,5 @@
 import type { ProblemItem } from '@tutor/core';
+import { legacy2023Originals } from './legacy-2023-originals';
 
 const ids = ['legacy-2023-u1-2','legacy-2023-u1-3','legacy-2023-u2-3'];
 export const legacyTopics: Record<string,string> = {[ids[0]!]: 'axial',[ids[1]!]: 'torsion',[ids[2]!]: 'transformation'};
@@ -12,8 +13,9 @@ function items(en:boolean): ProblemItem[] {
    { label: 'Statis Tak Tentu Torsi', url: 'https://drive.google.com/file/d/1lii6IXvrhpg5dnWb8iJ3fMsR3gr2zhdX/view', pages: [3, 2], sourceFormulaLabel: 'Struktur statis tak tentu beban torsi', sourceFormula: String.raw`\begin{gathered}T-T_A-T_B=0\\\phi_{A/B}=0\end{gathered}` },
    { label: 'Beban Kombinasi & Analisis Tegangan', url: 'https://drive.google.com/file/d/1bYxlV9tAjWForUrb2dhvTdCPhz9VmI7T/view', pages: [36, 33, 37, 41], sourceFormulaLabel: 'Persamaan lingkaran Mohr', sourceFormula: String.raw`\left[\sigma_{x'}-\dfrac{\sigma_x+\sigma_y}{2}\right]^2+\tau_{x'y'}^2=\left(\dfrac{\sigma_x-\sigma_y}{2}\right)^2+\tau_{xy}^2` },
   ];
-  return {id,slug:id,kind:'problem',title,source:'MS2110 · '+term+' 2023 · No. '+number,exam:{term,year:2023,number},
-   sourceDetails:{file:'MS2110 Mekanika Kekuatan Material · '+term+' 2023',url:'https://drive.google.com/file/d/'+(i===2?'15UyY27ZJjRp2fe9dRPI2tNc94jzM59NF':'1qGp5WXeopuYdNLNw9HvMj3SO8BYUP5kj')+'/view',pages:[i===2?2:1],original:quote,originalLanguage:'id'},
+  const examOriginal=legacy2023Originals[id];
+  return {id,slug:id,kind:'problem',examFigures:examOriginal?.figures,title,source:'MS2110 · '+term+' 2023 · No. '+number,exam:{term,year:2023,number},
+   sourceDetails:{file:'MS2110 Mekanika Kekuatan Material · '+term+' 2023',url:'https://drive.google.com/file/d/'+(i===2?'15UyY27ZJjRp2fe9dRPI2tNc94jzM59NF':'1qGp5WXeopuYdNLNw9HvMj3SO8BYUP5kj')+'/view',pages:[i===2?2:1],original:examOriginal?.original??quote,originalLanguage:'id',originalStatus:examOriginal?'verified':undefined,originalFormat:examOriginal?'markdown':undefined},
    sourceNotes:[t('Pilihan dari kurikulum lama MS2110, bukan naskah ujian WF2101. Diagram digambar ulang; pembahasan dihitung secara mandiri.','Selected from the earlier MS2110 curriculum, not a WF2101 exam. Diagrams redrawn; solutions independently calculated.')],
    statement,steps:steps.map(s=>({...s,formulaSources:[sources[i]!]})),finalAnswer,takeaway,analysisFormat:'mechanics',difficulty:'menengah',estimatedMinutes:18,
    simulation:{id:id+'-diagram',type:'mekmat-legacy-fbd',title:t('Diagram analisis','Analysis diagram'),caption:t('Skema tidak berskala.','Schematic, not to scale.'),params:[],playback:false}};

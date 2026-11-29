@@ -72,7 +72,9 @@ const evidence: Record<string, Pick<ProblemItem, 'sourceDetails' | 'examFigures'
       "pages": [
         1
       ],
-      "original": ""
+      "original": "1. [30 minutes] Ammonia liquid evaporates in a flooded type of evaporator at −15°C over tube surfaces immersed in the liquid. Brine at 0°C is circulated through the inside of the tubes and the tube surface is maintained at 0°C. The tube outside dia is 25 mm. 50 tubes of 1 m length are used. Assume σ = 28 × 10⁻³ N/m, Cₛf = 0.013, n = 1\na) Determine heat flux of the boiling process [watts/m²]\nb) Determine the evaporation rate of ammonia [kg/s]\nc) Determine critical heat flux [watts]",
+      "originalLanguage": "en",
+      "originalStatus": "verified"
     },
     "sourceNotes": [
       "Naskah ujian: [UP3 (1)_Perpan_Essay_2024.jpg](https://drive.google.com/file/d/1j7yxKsmPS1af4F3uB3T4Ew7jqJWGOHof/view), halaman 1.",
@@ -86,7 +88,9 @@ const evidence: Record<string, Pick<ProblemItem, 'sourceDetails' | 'examFigures'
       "pages": [
         1
       ],
-      "original": ""
+      "original": "2. [30 minutes] The condenser of a steam power plant contains N = 1000 brass tubes (kₜ = 110 W/m K), each of inner and outer diameters, Dᵢ = 25 mm and Dₒ = 27 mm, respectively. Steam condensation on the outer surfaces of the tubes is characterized by a convection coefficient of hₒ = 10,000 W/m²·K.\na. Determine the type of the heat exchanger suitable for the condenser and explain why.\nb. If cooling water is pumped through the condenser tubes at ṁc = 400 kg/s, what is the overall heat transfer coefficient Uₒ based on the outer surface area of a tube? Properties of the water may be approximated as μ = 9.60 × 10⁻⁴ N·s/m², k = 0.6 W/m·K, and Pr = 6.6.\nc. If the length of the pipes is L = 10 m, condensation temperature T꜀ = 37°C, and cooling water temperature enters at T꜀ᵢ = 30°C, determine heat transfer q from the condensed steam (Assume F = 1 for the ΔTₗₘ).\nProperties: water: cₚ = 4180 J/kg·K, μ = 9.6 × 10⁻⁴ N·s/m², k = 0.60 W/m·K, Pr = 6.6. Saturated steam: Tₛₐₜ = 310 K, hfg = 2414 × 10³ J/kg.",
+      "originalLanguage": "en",
+      "originalStatus": "verified"
     },
     "sourceNotes": [
       "Naskah ujian: [UP3 (1)_Perpan_Essay_2024.jpg](https://drive.google.com/file/d/1j7yxKsmPS1af4F3uB3T4Ew7jqJWGOHof/view), halaman 1."
@@ -99,10 +103,19 @@ const evidence: Record<string, Pick<ProblemItem, 'sourceDetails' | 'examFigures'
       "pages": [
         1
       ],
-      "original": ""
+      "original": "1. [30 minutes] A long, thin-walled horizontal tube 100 mm in diameter is maintained at 120°C by the passage of steam through its interior (see the schematic). A radiation shield is installed around the tube, providing an air gap of 10 mm between the tube and the shield, and reaches a surface temperature of 35°C. The tube and shield are diffuse, gray surfaces with emissivities of 0.80 and 0.10, respectively.\na. Draw the radiation network to calculate the total radiation resistance.\nb. What is the radiant heat transfer from the tube per unit length?",
+      "originalLanguage": "en",
+      "originalStatus": "verified"
     },
     "sourceNotes": [
       "Naskah ujian: [UP4 (1)_Perpan_Essay_2024.jpg](https://drive.google.com/file/d/1I6eSs2KatMxC8Ah1-aRM6_4Sl2B6eagg/view), halaman 1."
+    ],
+    "examFigures": [
+      {
+        "src": "/exam-figures/ht-2024-e4-q1.svg",
+        "alt": "Tube at 120°C with D₁ = 100 mm and ε₁ = 0.8; shield at 35°C with D₂ = 120 mm and ε₂ = 0.1; an air gap separates the shield from the tube.",
+        "page": 1
+      }
     ]
   },
   "ht-2024-e4-q2": {
@@ -112,7 +125,9 @@ const evidence: Record<string, Pick<ProblemItem, 'sourceDetails' | 'examFigures'
       "pages": [
         1
       ],
-      "original": ""
+      "original": "[30 minutes] A steel component is to be surface hardened by packing it in a carbonaceous material in a furnace at 1500 K. Initial carbon content is 0.012 percent by mass. The diffusion coefficient of carbon in steel is strongly temperature dependent, and at the furnace temperature it is given to be Dₐᵦ = 7.2 × 10⁻¹² m²/s. The mass fraction of carbon at the exposed surface of the steel part is maintained at 0.011 by the carbon-rich environment in the furnace. If the hardening process is to continue until the mass fraction of carbon at a depth of 0.7 mm is raised to 0.032 percent, determine how long the part should be held in the furnace. Hint: Consider the material as a semi-infinite media",
+      "originalLanguage": "en",
+      "originalStatus": "verified"
     },
     "sourceNotes": [
       "Naskah ujian: [UP4 (1)_Perpan_Essay_2024.jpg](https://drive.google.com/file/d/1I6eSs2KatMxC8Ah1-aRM6_4Sl2B6eagg/view), halaman 1."
@@ -307,7 +322,10 @@ const evidence: Record<string, Pick<ProblemItem, 'sourceDetails' | 'examFigures'
       "pages": [
         5
       ],
-      "original": ""
+      "original": "17\nThe correct expression for Conduction Shape Factor (S): (3 Points)\n\n$S_{wall}=\\frac{A}{L}$\n\n$S=\\frac{\\textit{heatflux}}{\\textit{temperature difference}}$\n\n$S=\\frac{1}{R_{th}k}$\n\n$S=2\\pi r;$ *for all shape*",
+      "originalLanguage": "en",
+      "originalStatus": "verified",
+      "originalFormat": "markdown"
     },
     "sourceNotes": [
       "Naskah ujian: [UP1_Perpan_PG_2024.pdf](https://drive.google.com/file/d/1aber6SW5ThoW0OEh6Gfs5hYekLHMohFt/view), halaman 5."
@@ -550,11 +568,21 @@ const evidence: Record<string, Pick<ProblemItem, 'sourceDetails' | 'examFigures'
       "pages": [
         9
       ],
-      "original": ""
+      "original": "33\nArH: Two-dimensional conduction without heat generation steady state (3 Points)\n\n$q_{(m,n+1)\\to(m,n)}=k\\left\\{\\frac{\\Delta y}{2}\\right\\}\\left\\{\\frac{\\{T_{m+1,n}-T_{m,n}\\}}{\\Delta x}\\right\\}$\n\n$q_{(m,n-1)\\to(m,n)}=k\\left\\{\\frac{\\Delta y}{2}\\right\\}\\left\\{\\frac{\\{T_{m,n-1}-T_{m,n}\\}}{\\Delta x}\\right\\}$\n\n$q_{(m,n+1)\\to(m,n)}=k\\left\\{\\frac{\\Delta x}{2}\\right\\}\\left\\{\\frac{T_{m,n+1}-T_{m,n}}{\\Delta y}\\right\\}$\n\n$q_{\\infty\\to(m,n)}=\\frac{h\\Delta x}{2}\\{T_{\\infty}-T_{m,n}\\}+\\frac{h\\Delta y}{2}\\{T_{\\sim}-T_{m,n}\\}$",
+      "originalLanguage": "en",
+      "originalStatus": "verified",
+      "originalFormat": "markdown"
     },
     "sourceNotes": [
       "Naskah ujian: [UP1_Perpan_PG_2024.pdf](https://drive.google.com/file/d/1aber6SW5ThoW0OEh6Gfs5hYekLHMohFt/view), halaman 9.",
       "Sumber tidak menetapkan grid persegi; opsi A juga memiliki indeks yang tidak konsisten."
+    ],
+    "examFigures": [
+      {
+        "src": "/exam-figures/ht-2024-mc1-q33.svg",
+        "alt": "Finite-difference control volume at the concave edge, with four neighboring nodes, Δx and Δy, heat conduction and convection arrows.",
+        "page": 9
+      }
     ]
   },
   "ht-2024-mc1-q34": {
@@ -655,10 +683,20 @@ const evidence: Record<string, Pick<ProblemItem, 'sourceDetails' | 'examFigures'
       "pages": [
         11
       ],
-      "original": ""
+      "original": "40\nTwo-dimensional steady-state conduction with *q_dot heat generated per volume* (3 Points)\n\n$q_{gen}=q_{dot}\\{\\Delta x\\Delta y\\}$\n\n$q_{m-1,n\\to m,n}=k\\frac{\\Delta y}{2}\\left\\{\\frac{T_{m-1,n}-T_{m,n}}{\\Delta x}\\right\\}$\n\n$q_{conv}=h\\,(\\Delta x+\\Delta y)\\,T_\\infty-T_{m,n}$\n\n$\\frac{\\partial^2T}{\\partial x^2}+\\frac{\\partial^2T}{\\partial y^2}+\\frac{q_{dot}}{k}=0$",
+      "originalLanguage": "en",
+      "originalStatus": "verified",
+      "originalFormat": "markdown"
     },
     "sourceNotes": [
       "Naskah ujian: [UP1_Perpan_PG_2024.pdf](https://drive.google.com/file/d/1aber6SW5ThoW0OEh6Gfs5hYekLHMohFt/view), halaman 11."
+    ],
+    "examFigures": [
+      {
+        "src": "/exam-figures/ht-2024-mc1-q40.svg",
+        "alt": "Two-dimensional conduction corner with a corner control volume and two adjacent nodes, in contact with a fluid at T∞ and convection coefficient h.",
+        "page": 11
+      }
     ]
   },
   "ht-2024-mc1-q41": {
@@ -1230,11 +1268,20 @@ const evidence: Record<string, Pick<ProblemItem, 'sourceDetails' | 'examFigures'
       "pages": [
         11
       ],
-      "original": ""
+      "original": "40\nWhich is suitable of the process as shown in figure. (3 Points)\n\nheating\n\nheat generation\n\ncooling\n\nsteady state",
+      "originalLanguage": "en",
+      "originalStatus": "verified"
     },
     "sourceNotes": [
       "Naskah ujian: [UP2_Perpan_PG_2024.pdf](https://drive.google.com/file/d/1X2PoXKAw32RVOwfensjwveDN-F4JeSog/view), halaman 11.",
       "Panah τ dan dua profil tidak memiliki label waktu numerik. Pembahasan mempertahankan kedua tafsir yang sesuai fisika."
+    ],
+    "examFigures": [
+      {
+        "src": "/exam-figures/ht-2024-mc2-q40.svg",
+        "alt": "Two symmetric temperature profiles across a slab; time τ increases upward and x points right from the centerline.",
+        "page": 11
+      }
     ]
   },
   "ht-2024-mc2-q41": {
@@ -1337,7 +1384,9 @@ const evidence: Record<string, Pick<ProblemItem, 'sourceDetails' | 'examFigures'
       "pages": [
         1
       ],
-      "original": ""
+      "original": "1. [30 minutes] Derive the temperature distribution equation in radial direction for a solid sphere with outer radius rₒ whose material generates heat per unit volume q̇, and its surface temperature is known as Tₒ in a steady condition, with constant hermal conductivity (k).",
+      "originalLanguage": "en",
+      "originalStatus": "verified"
     },
     "sourceNotes": [
       "Naskah ujian: [UP 1 MS3103 Sem 1 20252026.pdf](https://drive.google.com/file/d/1uoZEBtg_B7RgQiviyGVS5TVTiTfHPuWY/view), halaman 1."
@@ -1350,7 +1399,9 @@ const evidence: Record<string, Pick<ProblemItem, 'sourceDetails' | 'examFigures'
       "pages": [
         1
       ],
-      "original": ""
+      "original": "2. [30 minutes] To reduce heat loss from steam flowing inside a thin-walled pipe with a diameter of 0.25 m and a length of 30 m, the outer surface of the pipe is covered with a square-shaped concrete casing (k = 1.4 W/m·K) with a side length of 0.5 m. The pipe centerline is located at the centerline of the casing. The steam temperature is 140°C, and the outer surface of the casing is exposed to air at 30°C with a convection coefficient of 36 W/m²·K.\na. Determine the 2D conduction thermal resistance from the steam to the casing surface.\nb. Draw the thermal circuit for this heat transfer problem.\nc. Determine the rate of heat loss from the steam to the air.",
+      "originalLanguage": "en",
+      "originalStatus": "verified"
     },
     "sourceNotes": [
       "Naskah ujian: [UP 1 MS3103 Sem 1 20252026.pdf](https://drive.google.com/file/d/1uoZEBtg_B7RgQiviyGVS5TVTiTfHPuWY/view), halaman 1."
@@ -1394,7 +1445,9 @@ const evidence: Record<string, Pick<ProblemItem, 'sourceDetails' | 'examFigures'
       "pages": [
         1
       ],
-      "original": ""
+      "original": "1. [30 minutes] A vertical copper plate of height H = 0.7 m and width W = 0.4 m is immersed in a large hot water storage tank of water at atmospheric pressure. The water is initially at 80°C. The plate surface is maintained at a constant temperature of 115°C by an electric heater embedded inside. Assume the properties of water can be taken at an average temperature of 100°C.\na) Using a suitable correlation for laminar free convection over a vertical plate in water, estimate the average heat flux q″ for the initial water temperature of 80°C. [70%]\nb) If the plate temperature increases to 125°C, qualitatively explain how nucleate boiling would change the heat transfer rate compared to free convection. [15%]\nc) Explain why nucleate boiling is more efficient than free convection. [15%]",
+      "originalLanguage": "en",
+      "originalStatus": "verified"
     },
     "sourceNotes": [
       "Naskah ujian: [UP 3 MS3103 Sem 1 20252026.pdf](https://drive.google.com/file/d/1_Ir3C7bPrQ2nGNaD8e7hCLwhkxuxiXUf/view), halaman 1.",
@@ -1408,7 +1461,9 @@ const evidence: Record<string, Pick<ProblemItem, 'sourceDetails' | 'examFigures'
       "pages": [
         1
       ],
-      "original": ""
+      "original": "2. [30 minutes] Water is used as a coolant for oil in a counterflow heat exchanger. The heat exchanger has a surface area of 28 m² and an overall heat transfer coefficient of 570 W/m²·K. The water enters the heat exchanger at 27°C, and the oil, with a specific heat of 2.1 kJ/kg K, enters at 82°C at a rate of 2.5 kg/s. Assuming the specific heat of water as 4.175 kJ/kg K, and if the oil leaves the heat exchanger at 38°C, calculate:\na) Effectiveness of the heat exchanger.\nb) Log mean temperature difference.\nc) The mass flow rate of water.\nd) Check if it is correct to assume Cₒᵢₗ as Cₘᵢₙ",
+      "originalLanguage": "en",
+      "originalStatus": "verified"
     },
     "sourceNotes": [
       "Naskah ujian: [UP 3 MS3103 Sem 1 20252026.pdf](https://drive.google.com/file/d/1_Ir3C7bPrQ2nGNaD8e7hCLwhkxuxiXUf/view), halaman 1."
@@ -1421,11 +1476,20 @@ const evidence: Record<string, Pick<ProblemItem, 'sourceDetails' | 'examFigures'
       "pages": [
         1
       ],
-      "original": ""
+      "original": "1. [40 minutes]\nAn artificial thermal radiation source in the shape of a square with dimensions of 20 cm × 20 cm operates at a temperature of 1000 K and has an emissivity of 95%. The radiation is then directed using a rectangular reflective enclosure with dimensions of 20 cm × 30 cm on all four sides.\na. What is the amount of radiation emitted in the wavelength range of 4–7 mm?\nb. If the enclosure functions as a perfect reflector or reradiating surface, what is the amount of radiation exiting the enclosure?\nc. If the enclosure has a reflectivity of 95%, what is the amount of radiation exiting the enclosure?",
+      "originalLanguage": "en",
+      "originalStatus": "verified"
     },
     "sourceNotes": [
       "Naskah ujian: [UP 4 MS3103 Sem 1 20252026.pdf](https://drive.google.com/file/d/1tzEa3DepbzytZP6xLnTQtyXOTFxh-cHA/view), halaman 1.",
       "Satuan mm tampaknya salah cetak. Bagian (c) tidak menentukan suhu atau neraca energi dinding, dan sifat pantulan juga tidak disebut."
+    ],
+    "examFigures": [
+      {
+        "src": "/exam-figures/ht-2025-e4-q1.svg",
+        "alt": "Reflective enclosure with an open square face, dimensions 20.00 × 20.00 and depth 30.00; the arrow Q points out through the opening.",
+        "page": 1
+      }
     ]
   },
   "ht-2025-e4-q2": {
@@ -1435,7 +1499,9 @@ const evidence: Record<string, Pick<ProblemItem, 'sourceDetails' | 'examFigures'
       "pages": [
         1
       ],
-      "original": ""
+      "original": "2. [30 minutes] In a metal carburizing process, carbon atoms are transferred from a carbon-rich gas atmosphere to the surface of a steel plate, where they react and dissolve into the metal. Carbon transfer through the gas phase occurs by one-dimensional steady-state diffusion, followed by a first-order surface reaction at the metal surface. A flat steel plate is exposed to a carbon-containing gas. A stagnant gas film of thickness δ = 2 mm exists adjacent to the metal surface. Carbon concentration deep inside the steel is negligible.\nGiven data:\nCarbon concentration in the bulk gas: Cₐᵦ = 2.0 kmol/m³\nDiffusion coefficient of carbon in the gas phase: Dₐᵦ = 1.5 × 10⁻⁵ mol²/s\nThickness of the gas diffusion layer: δ = 2 × 10⁻³ m\nSurface carburizing reaction rate follows first-order kinetics: rₛ = 0.02Cₐ,ₛ\nCalculate the carbon flux into the steel surface (mol/m² · s).",
+      "originalLanguage": "en",
+      "originalStatus": "verified"
     },
     "sourceNotes": [
       "Naskah ujian: [UP 4 MS3103 Sem 1 20252026.pdf](https://drive.google.com/file/d/1tzEa3DepbzytZP6xLnTQtyXOTFxh-cHA/view), halaman 1.",
@@ -1447,9 +1513,13 @@ const evidence: Record<string, Pick<ProblemItem, 'sourceDetails' | 'examFigures'
       "url": "https://drive.google.com/file/d/1tqpVGhG5L6UPTM0_nZYwpb4-dt8cMTYr/view",
       "file": "UP 2 MC MS3103 Sem 1 20252026.pdf",
       "pages": [
-        1
+        1,
+        2
       ],
-      "original": ""
+      "original": "5\nThe local heat transfer coefficients for a plate with an entirely laminar boundary layer and another plate with a wholly turbulent boundary layer can be written as hlam = $395\\,x^{-0.5}$, hturb = $2330\\,x^{-0.2}$. Determine the length of the plate with the same heat transfer coefficient on both sides.\n\n0.27 m\n\n12.8 m\n\n0.012,8 m\n\n12.8 cm",
+      "originalLanguage": "en",
+      "originalStatus": "verified",
+      "originalFormat": "markdown"
     },
     "sourceNotes": [
       "Naskah ujian: [UP 2 MC MS3103 Sem 1 20252026.pdf](https://drive.google.com/file/d/1tqpVGhG5L6UPTM0_nZYwpb4-dt8cMTYr/view), halaman 1.",
@@ -1610,10 +1680,19 @@ const evidence: Record<string, Pick<ProblemItem, 'sourceDetails' | 'examFigures'
         4,
         5
       ],
-      "original": ""
+      "original": "15\nWhich of the following statements about the lumped capacitance method, as illustrated in this Figure, is correct\n\nThe lumped capacitance method is valid for all Biot numbers.\n\nAt the 0.368 condition, the object's temperature has increased by 36.8% from the environment.\n\nAt the 0.368 condition, the object's temperature has decreased by 63.2% of the initial difference from the environment.\n\nAt the 0.368 condition, the object has reached thermal equilibrium with its surroundings.",
+      "originalLanguage": "en",
+      "originalStatus": "verified"
     },
     "sourceNotes": [
       "Naskah ujian: [UP 2 MC MS3103 Sem 1 20252026.pdf](https://drive.google.com/file/d/1tqpVGhG5L6UPTM0_nZYwpb4-dt8cMTYr/view), halaman 4."
+    ],
+    "examFigures": [
+      {
+        "src": "/exam-figures/ht-2025-mc2-q15.svg",
+        "alt": "Four normalized temperature curves, each intersecting θ/θᵢ = 0.368 at its own time constant.",
+        "page": 4
+      }
     ]
   },
   "ht-2025-mc2-q16": {
@@ -1639,10 +1718,19 @@ const evidence: Record<string, Pick<ProblemItem, 'sourceDetails' | 'examFigures'
       "pages": [
         5
       ],
-      "original": ""
+      "original": "17\nWhich of the following statements about the lumped capacitance method, as illustrated in this figure, are false?\n\nThe method is valid when the Biot number is much less than 1.\n\nThe lumped capacitance method assumes that the temperature within the solid is uniform at any instant during the transient process.\n\nThe lumped capacitance method can be applied to any solid, regardless of its size or thermal properties.\n\nThe method is based on the assumption that the resistance to conduction within the solid is much less than the resistance to convection at the surface.",
+      "originalLanguage": "en",
+      "originalStatus": "verified"
     },
     "sourceNotes": [
       "Naskah ujian: [UP 2 MC MS3103 Sem 1 20252026.pdf](https://drive.google.com/file/d/1tqpVGhG5L6UPTM0_nZYwpb4-dt8cMTYr/view), halaman 5."
+    ],
+    "examFigures": [
+      {
+        "src": "/exam-figures/ht-2025-mc2-q17.svg",
+        "alt": "A solid at its initial temperature is immersed in cooler liquid at t = 0. The detail shows energy stored and convection leaving the solid.",
+        "page": 5
+      }
     ]
   },
   "ht-2025-mc2-q18": {

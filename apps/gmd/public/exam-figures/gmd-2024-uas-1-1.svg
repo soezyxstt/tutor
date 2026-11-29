@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 270" role="img" aria-label="Figure 1 Uniform beam setup similar to the practicum configuration">
+ <rect width="650" height="270" fill="#fff"/>
+ <defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#202833"/></marker>
+  <pattern id="h" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#ebedf0"/><path d="M0 5L5 0" stroke="#a6adb7" stroke-width="1"/></pattern>
+ </defs>
+ <g fill="none" stroke="#293342" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+ <rect x="98" y="129" width="494" height="25" fill="#f3f4f6"/><rect x="77" y="125" width="13" height="32" fill="url(#h)"/>
+ <path d="M90 130h21q12 0 12 12t-12 12H90"/><circle cx="110" cy="142" r="5" fill="white"/><text x="107" y="118" font-family="sans-serif" font-size="15" text-anchor="start" fill="#202833" stroke="none">O</text>
+ <rect x="158" y="38" width="45" height="12" fill="url(#h)"/><rect x="484" y="38" width="45" height="12" fill="url(#h)"/>
+ <g transform="translate(180 50) rotate(90)"><path d="M0 0h46m0-6v12m-7-12h14v12h-14m14-6H92"/></g><g transform="translate(507 50) rotate(90)"><path d="M0 0H25l6 -6l6 12l6 -12l6 12l6 -12l6 12l6 -6H92"/></g><text x="154" y="90" font-family="sans-serif" font-size="15" text-anchor="start" fill="#202833" stroke="none">c</text><text x="531" y="90" font-family="sans-serif" font-size="15" text-anchor="start" fill="#202833" stroke="none">k</text>
+ <circle cx="180" cy="142" r="3" fill="#293342"/><circle cx="507" cy="142" r="3" fill="#293342"/><circle cx="345" cy="142" r="6" fill="white"/><path d="M340 142h10m-5-5v10"/>
+ <text x="357" y="149" font-family="sans-serif" font-size="15" text-anchor="start" fill="#202833" stroke="none">G</text><text x="324" y="117" font-family="sans-serif" font-size="15" text-anchor="start" fill="#202833" stroke="none">m, Jɢ</text>
+ <path d="M98 154v65m12-63v37m70-36v31m327-31v48m85-50v64"/>
+ <path d="M86 172L108 172" marker-end="url(#a)" marker-start="url(#a)"/><text x="97.0" y="164.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#202833" stroke="none">d</text><path d="M111 174L180 174" marker-end="url(#a)" marker-start="url(#a)"/><text x="145.5" y="166.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#202833" stroke="none">a</text><path d="M111 193L507 193" marker-end="url(#a)" marker-start="url(#a)"/><text x="309.0" y="185.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#202833" stroke="none">b</text><path d="M98 215L592 215" marker-end="url(#a)" marker-start="url(#a)"/><text x="345.0" y="207.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#202833" stroke="none">L</text>
+ <text x="325" y="251" font-family="sans-serif" font-size="15" text-anchor="middle" fill="#202833" stroke="none">Figure 1 Uniform beam setup similar to the practicum configuration</text>
+
+ </g>
+</svg>

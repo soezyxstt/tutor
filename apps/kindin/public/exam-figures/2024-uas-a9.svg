@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 273" role="img" aria-label="Batang AB vertikal dan panjangnya L. Batang diikat dengan pin A ke penopang tetap di atas. Gaya P mengarah ke kiri pada jarak h di bawah A.">
+<rect width="350" height="273" fill="#fff"/><defs><marker id="arr" viewBox="0 0 7 7" refX="6" refY="3.5" orient="auto-start-reverse" markerWidth="6" markerHeight="6"><path fill="#1f2937" d="M0 0L7 3.5L0 7Z"/></marker></defs>
+<g stroke="#1f2937" stroke-width="1.6" stroke-linejoin="round" fill="none">
+<rect x="126" y="19" width="78" height="16" fill="#cbd5e1"/>
+<rect x="155" y="35" width="20" height="208" fill="#e2e8f0"/>
+<circle cx="165" cy="51" r="5" fill="#ffffff"/>
+<line x1="134" y1="51" x2="108" y2="51"/>
+<line x1="134" y1="243" x2="108" y2="243"/>
+<line x1="118" y1="51" x2="118" y2="243" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<line x1="189" y1="51" x2="242" y2="51"/>
+<line x1="189" y1="174" x2="242" y2="174"/>
+<line x1="226" y1="51" x2="226" y2="174" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<line x1="279" y1="174" x2="177" y2="174" marker-end="url(#arr)"/></g>
+<g font-family="system-ui,sans-serif" font-size="15" fill="#1f2937">
+<text x="191" y="56" text-anchor="middle">A</text>
+<text x="187" y="246" text-anchor="middle">B</text>
+<text x="108" y="139" text-anchor="middle">L</text>
+<text x="224" y="121" text-anchor="middle">h</text>
+<text x="280" y="192" text-anchor="middle">P</text></g>
+</svg>

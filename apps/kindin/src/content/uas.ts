@@ -1,4 +1,6 @@
 import type { ProblemItem } from '@tutor/core';
+import { uas2024OriginalsA1A6 } from './uas-2024-originals-a1-a6';
+import { uas2024OriginalsA7B2 } from './uas-2024-originals-a7-b2';
 const exam='https://drive.google.com/file/d/1TyqpE1QHJPo5Nd5oQJbDFirYA2RYcUxS/view';
 const refs={
  k:['1pc8_ITkJil6TLrnQcffwUWD6SH1FBtKv','04 · Rigid Body Kinematics'],
@@ -107,9 +109,14 @@ const headings:Text[][]=[
 function build(i:number,v:Item, lang:0|1):ProblemItem {
  const n=i+1,p=n<=4?1:n<=8?2:n<=11?3:4,part=n<=10?'A'+n:'B'+(n-10);
  const id='2024-uas-'+part.toLowerCase(),ref=refs[v.key],en=lang===1;
+ const first=uas2024OriginalsA1A6[id];
+ const last=uas2024OriginalsA7B2[id as keyof typeof uas2024OriginalsA7B2];
+ const original=first?.original??last?.original??'';
+ const figures=first?.figures??(last?[...last.examFigures]:undefined);
  const refurl='https://drive.google.com/file/d/'+ref[0]+'/view';
  return {id,slug:id,kind:'problem',analysisFormat:'mechanics',title:part+' · '+v.title[lang],
- sourceDetails:{url:exam,file:'UAS MS2105 Sem 1 20242025.pdf · '+part,pages:[p],original:'',originalLanguage:'id',references:[{url:refurl,title:ref[1],pages:v.pages}]},
+ sourceDetails:{url:exam,file:'UAS MS2105 Sem 1 20242025.pdf · '+part,pages:[p],original,originalLanguage:'id',originalFormat:original?'markdown':undefined,originalStatus:original?'verified':undefined,references:[{url:refurl,title:ref[1],pages:v.pages}]},
+ examFigures:figures,
  exam:{year:2024,term:'UAS',number:n},source:'UAS 2024/25 · '+part,
  difficulty:n>10?'lanjut':n<5?'dasar':'menengah',estimatedMinutes:n>10?24:9,
  statement:v.request[lang],assumptions:[v.model[lang]],asked:v.request[lang],

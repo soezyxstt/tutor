@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 320">
+ <defs>
+  <marker id="arr" viewBox="0 0 9 8" markerWidth="7" markerHeight="7" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0 9 4 0 8z" fill="#28333b"/></marker>
+  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v6" stroke="#76838e" stroke-width="2"/></pattern>
+ </defs>
+ <rect width="690" height="320" rx="8" fill="#fff"/>
+ <g fill="none" stroke="#37444f" stroke-width="2">
+ <circle cx="115" cy="221" r="64" fill="#f4f6f8"/>
+ <circle cx="298" cy="221" r="64" fill="#f4f6f8"/>
+ <circle cx="115" cy="221" r="10" fill="#fff"/>
+ <circle cx="298" cy="221" r="10" fill="#fff"/>
+ <path d="M123.0 221.0L174.0 221.0" stroke-width="1.1" />
+ <path d="M121.92820323027551 225.0L166.0954988232819 250.5" stroke-width="1.1" />
+ <path d="M119.0 227.9282032302755L144.5 272.0954988232819" stroke-width="1.1" />
+ <path d="M115.0 229.0L115.0 280.0" stroke-width="1.1" />
+ <path d="M111.0 227.9282032302755L85.50000000000001 272.0954988232819" stroke-width="1.1" />
+ <path d="M108.07179676972449 225.0L63.904501176718114 250.5" stroke-width="1.1" />
+ <path d="M107.0 221.0L56.0 221.0" stroke-width="1.1" />
+ <path d="M108.07179676972449 217.0L63.90450117671811 191.50000000000003" stroke-width="1.1" />
+ <path d="M111.0 214.0717967697245L85.49999999999997 169.90450117671813" stroke-width="1.1" />
+ <path d="M115.0 213.0L114.99999999999999 162.0" stroke-width="1.1" />
+ <path d="M119.0 214.0717967697245L144.5 169.90450117671813" stroke-width="1.1" />
+ <path d="M121.9282032302755 217.0L166.09549882328187 191.49999999999997" stroke-width="1.1" />
+ <path d="M306.0 221.0L357.0 221.0" stroke-width="1.1" />
+ <path d="M304.9282032302755 225.0L349.0954988232819 250.5" stroke-width="1.1" />
+ <path d="M302.0 227.9282032302755L327.5 272.0954988232819" stroke-width="1.1" />
+ <path d="M298.0 229.0L298.0 280.0" stroke-width="1.1" />
+ <path d="M294.0 227.9282032302755L268.5 272.0954988232819" stroke-width="1.1" />
+ <path d="M291.0717967697245 225.0L246.9045011767181 250.5" stroke-width="1.1" />
+ <path d="M290.0 221.0L239.0 221.0" stroke-width="1.1" />
+ <path d="M291.0717967697245 217.0L246.9045011767181 191.50000000000003" stroke-width="1.1" />
+ <path d="M294.0 214.0717967697245L268.5 169.90450117671813" stroke-width="1.1" />
+ <path d="M298.0 213.0L298.0 162.0" stroke-width="1.1" />
+ <path d="M302.0 214.0717967697245L327.5 169.90450117671813" stroke-width="1.1" />
+ <path d="M304.9282032302755 217.0L349.09549882328184 191.49999999999997" stroke-width="1.1" />
+ <path d="M115 221 165 145 221 222 115 221m50-76 105-30-49 107m49-107 28 106m-133-76-20-66m-23 1h47m101 35 10-29 28-9m-87 145 17 20" stroke-width="6" />
+ <path d="M240 151l207 4M239 174l208 58" stroke-width="1.2" stroke-dasharray="5 6"/>
+ <rect x="447" y="142" width="103" height="103" fill="#c0cbd3" rx="0"/>
+ <path d="M499 192h110" stroke-width="1" marker-end="url(#arr)"/>
+ <path d="M499 192v-112" stroke-width="1" marker-end="url(#arr)"/>
+ <path d="M553 193h63" stroke-width="2.5" marker-end="url(#arr)"/>
+ <path d="M444 193h-56" stroke-width="2.5" marker-end="url(#arr)"/>
+ <path d="M498 133V85" stroke-width="2.5" marker-end="url(#arr)"/>
+ <path d="M498 249v44" stroke-width="2.5" marker-end="url(#arr)"/>
+ <path d="M558 150v75" stroke-width="2.5" marker-end="url(#arr)"/>
+ <path d="M438 231v-74" stroke-width="2.5" marker-end="url(#arr)"/>
+ <path d="M531 133h-65" stroke-width="2.5" marker-end="url(#arr)"/>
+ <path d="M467 254h63" stroke-width="2.5" marker-end="url(#arr)"/>
+ <text x="642" y="184" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#202b34" stroke="none">33 MPa</text>
+ <text x="602" y="247" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#202b34" stroke="none">13 MPa</text>
+ <text x="517" y="104" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#202b34" stroke="none">σᵧ</text>
+ <text x="484" y="204" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#202b34" stroke="none">O</text>
+ <text x="631" y="211" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#202b34" stroke="none">x</text>
+ <text x="510" y="78" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#202b34" stroke="none">y</text>
+ <text x="478" y="312" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#202b34" stroke="none">Gambar 4. Frame sepeda dan kondisi tegangan yang terjadi</text>
+ </g>
+</svg>
