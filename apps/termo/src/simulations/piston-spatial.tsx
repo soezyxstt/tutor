@@ -113,7 +113,7 @@ export default function PistonSpatial({ params, setParam, contextState, setConte
       ].map(([value, label]) => <AgentButton key={value} variant="ghost" size="xs" aria-pressed={exponent === value} onClick={() => setParam?.('exponent', Number(value))}>{label}</AgentButton>)}
     </div>
     <div className="grid items-center gap-3 xl:grid-cols-[1.05fr_1fr]">
-      <SpatialViewport className="relative h-[var(--simulation-viewport-height,290px)] w-full rounded-md bg-surface-subtle sm:h-[var(--simulation-viewport-height,330px)] [&:has([role=status])]:h-[140px]"
+      <SpatialViewport className="relative h-[var(--simulation-viewport-height,290px)] w-full rounded-md bg-surface-subtle sm:h-[var(--simulation-viewport-height,330px)] [&:has(>[role=status])]:h-[140px]"
         cameraPosition={[4.4, 2.4, 6.7]} fov={40} minDistance={5} maxDistance={12}
         ariaLabel={t('Piston-silinder 3D. Tombol panah memutar kamera; Home mengembalikan sudut pandang.', '3D piston and cylinder. Arrow keys orbit the camera; Home restores the view.')}
         mathLayerAriaLabel={t('Label piston-silinder', 'Piston and cylinder labels')}
