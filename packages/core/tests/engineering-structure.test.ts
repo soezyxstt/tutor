@@ -34,13 +34,14 @@ function render(value: ProblemItem, format: 'thermal-fluid' | 'mechanics' | 'gen
   }
 }
 
-test('thermal and fluid solutions show the six engineering sections in the required order', () => {
+test('thermal and fluid worked solutions show their six teaching sections without claiming an exam format', () => {
   const dom = render(problem, 'thermal-fluid');
   try {
     const doc = dom.window.document;
     assert.deepEqual([...doc.querySelectorAll('h2')].map(node => node.textContent), [
       'KNOWN', 'FIND', 'SCHEMATIC', 'GIVEN DATA', 'ENGINEERING MODELS (assumptions)', 'ANALYSIS', 'Result and review',
     ]);
+    assert.match(doc.querySelector('[data-reading-section="question"]')!.textContent!, /follow the instructions on the paper/i);
     assert.equal(doc.querySelector('[data-reading-section="question"] .tutor-prose')?.textContent, problem.known);
     assert.ok(doc.querySelector('[data-reading-section="schematic"] button')?.textContent?.includes('Diagram and simulation'));
     assert.ok(doc.querySelector('[data-reading-section="given"] math'));
@@ -59,8 +60,11 @@ test('mechanics names its free-body diagram, with explicit theory-only and per-p
   const mixed = render({ ...problem, analysisFormat: 'thermal-fluid' }, 'general');
   try {
     assert.ok(mechanics.window.document.body.textContent?.includes('Schematic and free-body diagram'));
+    assert.equal(mechanics.window.document.querySelector('[data-reading-section="setup"] button[aria-expanded="false"]')?.textContent, 'Data and assumptions summary');
+    assert.equal(mechanics.window.document.querySelectorAll('dt').length, 0);
+    assert.equal(mechanics.window.document.querySelector('[data-reading-section="find"]'), null);
     assert.ok(!theory.window.document.body.textContent?.includes('Schematic and free-body diagram'));
-    assert.equal(mixed.window.document.querySelector('h2')?.textContent, 'KNOWN');
+    assert.equal(mixed.window.document.querySelector('h2')?.textContent, 'Problem');
   } finally { mechanics.window.close(); theory.window.close(); mixed.window.close(); }
 });
 

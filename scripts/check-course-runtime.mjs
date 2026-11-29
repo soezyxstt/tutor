@@ -1,9 +1,10 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const thermalCourseSlugs = new Set(['heat-transfer', 'termo']);
 const ts = createRequire(join(repositoryRoot, 'packages/core/package.json'))('typescript');
 
 function contains(node, predicate) {
@@ -76,6 +77,13 @@ export function checkCourseRuntime(appDirectory, rootDir = repositoryRoot) {
   if (parsed.error) fail('wrangler.jsonc', 'Invalid Worker configuration.');
   else {
     const config = parsed.config ?? {};
+    const source = parse('src/content/course.ts', ts.ScriptKind.TS);
+    const thermal = contains(source, (node) => ts.isPropertyAssignment(node)
+      && (ts.isIdentifier(node.name) || ts.isStringLiteral(node.name)) && node.name.text === 'analysisFormat'
+      && ts.isStringLiteral(node.initializer) && node.initializer.text === 'thermal-fluid');
+    if (thermal && !thermalCourseSlugs.has(basename(appDirectory))) fail('src/content/course.ts', 'The energy template requires an explicitly approved course in scripts/check-course-runtime.mjs.');
+    if ((config.vars?.TUTOR_ANALYSIS_FORMAT === 'thermal-fluid') !== thermal) fail('wrangler.jsonc', 'The thermal template must match the course default and Worker configuration.');
+
     if (config.main !== 'src/worker.ts') fail('wrangler.jsonc', 'Use src/worker.ts as the shared API entrypoint.');
     const workerFirst = config.assets?.run_worker_first;
     if (workerFirst !== true && !(Array.isArray(workerFirst) && workerFirst.includes('/api/*'))) fail('wrangler.jsonc', 'Route /api/* through the course Worker before SPA assets.');

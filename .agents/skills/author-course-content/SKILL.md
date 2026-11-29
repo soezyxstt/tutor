@@ -54,13 +54,13 @@ Untuk pembahasan soal UTS, UAS, kuis, atau tutorial lengkap.
 - `finalAnswer`: Ringkasan jawaban akhir yang tegas beserta satuan.
 - `takeaway`: Catatan penting, intuisi fisis, atau jebakan ujian yang sering terjadi.
 
-## 3. Format Analisis Teknik Wajib
+## 3. Format Pembahasan Teknik
 
-Pilih susunan pembahasan sesuai mata kuliah dan arahan pengguna. Gunakan isi soal untuk memilih model, hukum, skema, dan kebutuhan FBD. Enam judul pada bagian A khusus untuk mata kuliah termodinamika, mekanika fluida, dan perpindahan panas. Pada IPE, pakai alur pengukuran pada bagian C, termasuk untuk soal aliran atau suhu. Terapkan panduan ini pada pembahasan ujian, contoh kerja materi, dan jawaban latihan uraian. Baca tipe terbaru di `packages/core/src/types/course.ts` sebelum memetakan bagian ke data; gunakan renderer bersama, jangan membuat layout pembahasan terpisah di app.
+Pilih susunan pembahasan sesuai mata kuliah dan arahan pengguna. Gunakan isi soal untuk memilih model, hukum, skema, dan kebutuhan FBD. Enam judul pada bagian A khusus untuk termodinamika, mekanika fluida, perpindahan panas, atau mata kuliah energi sejenis yang memang ditetapkan memakai format itu. Susunan pembahasan di situs bukan aturan ujian; jangan menyebut format, skema, atau FBD sebagai syarat ujian kecuali naskah atau instruksi dosen secara eksplisit menyebutkannya. Pada IPE, pakai alur pengukuran pada bagian C, termasuk untuk soal aliran atau suhu. Terapkan panduan ini pada pembahasan ujian, contoh kerja materi, dan jawaban latihan uraian. Baca tipe terbaru di `packages/core/src/types/course.ts` sebelum memetakan bagian ke data; gunakan renderer bersama, jangan membuat layout pembahasan terpisah di app.
 
 ### A. Mata kuliah termodinamika, mekanika fluida, dan perpindahan panas
 
-Untuk ketiga mata kuliah tersebut, sajikan enam bagian berikut dalam urutan ini. Boleh tambahkan padanan Indonesia pada judul, tetapi pertahankan identitas bagiannya.
+Untuk mata kuliah yang memakai pola ini, sajikan enam bagian berikut dalam urutan ini. Boleh tambahkan padanan Indonesia pada judul, tetapi pertahankan identitas bagiannya.
 
 | Bagian | Isi yang harus dapat diperiksa siswa | Kekeliruan yang harus dicegah |
 | --- | --- | --- |
@@ -74,6 +74,8 @@ Untuk ketiga mata kuliah tersebut, sajikan enam bagian berikut dalam urutan ini.
 Contoh penerapan pada penukar kalor: KNOWN menjelaskan dua aliran dan susunannya; SCHEMATIC menandai empat titik masuk/keluar; GIVEN DATA memuat laju massa dan suhu; ENGINEERING MODELS menjelaskan keadaan tunak serta rugi panas yang diabaikan; ANALYSIS menurunkan neraca energi sebelum memakai hubungan perpindahan panas. Jika konfigurasi atau data belum cukup, tampilkan hasil simbolik dan batas penentuannya.
 
 ### B. Kinematika, dinamika, getaran, dan mekanika terkait
+
+Jangan memaksakan enam judul termal. Sajikan data, target, dan asumsi ketika membantu mahasiswa mengikuti analisis; diagram benda bebas tetap merupakan bagian pembahasan jika ada benda yang dianalisis.
 
 1. Tulis data, target, koordinat, serta kondisi acuan. Gunakan simbol dan arah positif dari sumber. Bila perlu koordinat bantu, jelaskan hubungan dan satuannya sebelum dipakai.
 2. Tampilkan skema susunan dan **FBD (diagram benda bebas)** untuk setiap benda yang masuk analisis. Cantumkan gaya nyata, kopel, reaksi, titik kerja, dan lengan. Hubungan perpindahan, kecepatan, dan percepatan harus mengikuti geometri yang sama.

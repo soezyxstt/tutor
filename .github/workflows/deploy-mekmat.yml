@@ -1,0 +1,116 @@
+name: "Deploy Mekanika Material"
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/mekmat/**'
+      - 'packages/ui/**'
+      - 'packages/core/**'
+      - 'packages/sim-*/**'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'package.json'
+      - '.github/workflows/deploy-mekmat.yml'
+      - 'scripts/prepare-course-preview.mjs'
+  pull_request:
+    branches: [main, staging]
+    paths:
+      - 'apps/mekmat/**'
+      - 'packages/ui/**'
+      - 'packages/core/**'
+      - 'packages/sim-*/**'
+      - 'pnpm-lock.yaml'
+      - 'scripts/prepare-course-preview.mjs'
+      - '.github/workflows/deploy-mekmat.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: deploy-tutor-mekmat-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'pull_request' }}
+
+jobs:
+  deploy:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.21.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Validate and test
+        run: |
+          pnpm validate
+          pnpm typecheck
+          pnpm test
+
+      - name: Build course
+        run: pnpm --filter @tutor/app-mekmat build
+
+      - name: Check PR is still open before publishing preview
+        if: github.event_name == 'pull_request'
+        id: preview-state
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          state=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq .state)
+          if [ "$state" = open ]; then
+            echo 'open=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'open=false' >> "$GITHUB_OUTPUT"
+            echo 'Skipping preview: pull request is no longer open.'
+          fi
+
+      - name: Prepare isolated branch preview
+        if: github.ref != 'refs/heads/main' && (github.event_name != 'pull_request' || steps.preview-state.outputs.open == 'true')
+        env:
+          PREVIEW_ID: ${{ github.event.pull_request.number && format('pr-{0}', github.event.pull_request.number) || 'preview' }}
+        run: node scripts/prepare-course-preview.mjs mekmat "$PREVIEW_ID"
+
+      - name: Deploy course Worker and AI service
+        if: github.event_name != 'pull_request' || steps.preview-state.outputs.open == 'true'
+        working-directory: apps/mekmat
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_DEPLOY_PAGES_TOKEN }}
+          CF_AIG_TOKEN: ${{ secrets.CF_AIG_TOKEN }}
+          PREVIEW: ${{ github.ref != 'refs/heads/main' }}
+        run: |
+          config=wrangler.jsonc
+          if [ "$PREVIEW" = true ]; then config=.wrangler-preview.json; fi
+          pnpm exec wrangler deploy --config "$config" --var "CF_ACCOUNT_ID:${CLOUDFLARE_ACCOUNT_ID}"
+          if [ -n "${CF_AIG_TOKEN}" ]; then
+            printf '%s' "${CF_AIG_TOKEN}" | pnpm exec wrangler secret put CF_AIG_TOKEN --config "$config"
+          fi
+
+      - name: Smoke test custom domain
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          endpoint=https://mekmat.tutor.adihnursyam.com
+          curl --fail --silent --show-error --max-time 10 --retry 4 --retry-all-errors --retry-delay 5 \
+            "$endpoint/?item=panduan-belajar&lang=id" | grep -F 'Mekanika Material'
+          curl --fail --silent --show-error --max-time 10 --retry 4 --retry-all-errors --retry-delay 5 \
+            "$endpoint/api/health" | node --input-type=module -e '
+            let s = ""; for await (const b of process.stdin) s += b;
+            const o = JSON.parse(s); if (o.ok !== true || o.runtime !== "cloudflare-workers") process.exit(1);
+            console.log("Public course Worker health check passed");'

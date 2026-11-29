@@ -12,6 +12,10 @@
   },
   "routes": [
     {
+      "pattern": "perpan.tutor.adihnursyam.com",
+      "custom_domain": true
+    },
+    {
       "pattern": "heat-transfer.tutor.adihnursyam.com",
       "custom_domain": true
     }
@@ -20,6 +24,7 @@
     { "binding": "TUTOR_CONFIG", "service": "tutor-catalog" }
   ],
   "vars": {
+    "TUTOR_ANALYSIS_FORMAT": "thermal-fluid",
     "TUTOR_CONFIG_URL": "https://tutor.adihnursyam.com/api/tutor-config",
     "CF_AI_GATEWAY_ID": "tutor-ai-gateway",
     "AI_GATEWAY_BYOK": "true",

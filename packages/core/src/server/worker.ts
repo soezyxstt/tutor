@@ -44,6 +44,8 @@ export interface TutorWorkerEnv {
   TUTOR_CONFIG?: { fetch(request: Request): Promise<Response> };
   /** Trusted central config URL; set to "disabled" for isolated local tests. */
   TUTOR_CONFIG_URL?: string;
+  /** Trusted Worker opt-in for the energy-course template. */
+  TUTOR_ANALYSIS_FORMAT?: 'thermal-fluid';
   /** Cloudflare Account ID (injected at deploy time via --var or env) */
   CF_ACCOUNT_ID?: string;
   /** Cloudflare AI Gateway ID, e.g. "tutor-ai-gateway" */
@@ -173,7 +175,10 @@ export function createTutorWorker(options: { admin?: boolean } = {}) {
       });
     }
 
-    const systemPrompt = buildTutorSystemPrompt(body);
+    const requestedFormat = body.analysisFormat;
+    const analysisFormat = requestedFormat === 'thermal-fluid' && c.env?.TUTOR_ANALYSIS_FORMAT !== 'thermal-fluid'
+      ? 'general' : requestedFormat;
+    const systemPrompt = buildTutorSystemPrompt({ ...body, analysisFormat });
 
     const tools = {
       ...tutorAgentTools,
