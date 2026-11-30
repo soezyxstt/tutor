@@ -460,11 +460,13 @@ The small numerical difference comes from rounding, not a change in the quadrati
           title: 'Part (a): Apply the integrating factor',
           content: tex`We want the left side to become a derivative of a product. Choose the integrating factor $\mu(t)=e^{\int3\,dt}=e^{3t}$:
 $$\frac{d}{dt}(e^{3t}y)=9te^{3t}.$$
-Integration by parts gives $\int9te^{3t}\,dt=(3t-1)e^{3t}+C$. Divide by $e^{3t}$:
+Integrate the right side by parts with $u = 9t \implies du = 9\,dt$ and $dv = e^{3t}\,dt \implies v = \frac{1}{3}e^{3t}$:
+$$\int 9te^{3t}\,dt = uv - \int v\,du = 3te^{3t} - \int 3e^{3t}\,dt = (3t-1)e^{3t}+C.$$
+Divide both sides by $e^{3t}$:
 $$y(t)=3t-1+Ce^{-3t}.$$
-Now $y(0)=2$ means $-1+C=2$, so
+Now $y(0)=2$ means $-1+C=2$, so $C=3$ and
 $$y(t)=3t-1+3e^{-3t}.$$`,
-          hint: 'Integrate $9te^{3t}$ by parts.',
+          hint: 'Integrate $9te^{3t}$ by parts with $u=9t$ and $dv=e^{3t}\\,dt$.',
           rationale: { whyThisMethod: 'Collapses the LHS into a single exact derivative.', commonPitfall: tex`Divide the integration constant by $e^{3t}$ as well, giving $Ce^{-3t}$.` },
         },
         {
@@ -476,8 +478,10 @@ $$y_p'=A(1+2t)e^{2t},\qquad y_p''=A(4+4t)e^{2t}.$$
 Substitution gives
 $$A[(4+4t)+5(1+2t)-14t]e^{2t}=e^{2t},\quad9A=1.$$
 Thus $A=1/9$. Apply the initial conditions to $y_h+y_p$:
-$$C_1+C_2=1,\qquad-7C_1+2C_2+\frac19=2.$$
-Replace $C_2$ by $1-C_1$ to find $C_1=1/81$ and $C_2=80/81$:
+$$C_1+C_2=1 \implies C_2 = 1-C_1,\qquad -7C_1+2C_2+\frac19=2 \implies -7C_1+2C_2=\frac{17}{9}.$$
+Substitute $C_2 = 1 - C_1$ into the second equation:
+$$-7C_1 + 2(1-C_1) = \frac{17}{9} \implies -9C_1 = \frac{17}{9} - \frac{18}{9} = -\frac{1}{9} \implies C_1=\frac{1}{81}.$$
+Hence $C_2 = 1 - \frac{1}{81} = \frac{80}{81}$, giving:
 $$y(t)=\frac1{81}e^{-7t}+\frac{80}{81}e^{2t}+\frac19te^{2t}.$$`,
           hint: 'Multiply by $t$ because $r=2$ is a characteristic root.',
           rationale: { whyThisMethod: 'Modification rule resolves overlap with $y_h$.', commonPitfall: tex`The term $(1/9)te^{2t}$ contributes $1/9$ to $y'(0)$.` },
@@ -494,17 +498,28 @@ $$y(t)=\frac1{81}e^{-7t}+\frac{80}{81}e^{2t}+\frac19te^{2t}.$$`,
           title: 'Part (c): Apply variation of parameters',
           content: tex`The homogeneous basis is $y_1=\cos(3t)$ and $y_2=\sin(3t)$. Its Wronskian is
 $$W=\det\begin{bmatrix}\cos3t&\sin3t\\-3\sin3t&3\cos3t\end{bmatrix}=3.$$
-For variation of parameters, set $y_p=u_1y_1+u_2y_2$:
-$$u_1=-\int\frac{2t\sin3t}{3}\,dt=\frac29t\cos3t-\frac2{27}\sin3t,$$
-$$u_2=\int\frac{2t\cos3t}{3}\,dt=\frac29t\sin3t+\frac2{27}\cos3t.$$
+For variation of parameters, set $y_p=u_1y_1+u_2y_2$ and integrate each term by parts with $u=t \implies du=dt$:
+- For $u_1=-\frac{2}{3}\int t\sin3t\,dt$, take $dv=\sin3t\,dt \implies v=-\frac{1}{3}\cos3t$:
+$$u_1=-\frac{2}{3}\left[-\frac{t}{3}\cos3t+\frac{1}{3}\int\cos3t\,dt\right]=\frac29t\cos3t-\frac2{27}\sin3t.$$
+- For $u_2=\frac{2}{3}\int t\cos3t\,dt$, take $dv=\cos3t\,dt \implies v=\frac{1}{3}\sin3t$:
+$$u_2=\frac{2}{3}\left[\frac{t}{3}\sin3t-\frac{1}{3}\int\sin3t\,dt\right]=\frac29t\sin3t+\frac2{27}\cos3t.$$
 Now multiply by the basis functions. The mixed sine-cosine terms cancel:
 $$y_p=\frac29t(\cos^23t+\sin^23t)=\frac29t.$$
-The total solution is $y=C_1\cos3t+C_2\sin3t+\frac29t$. Applying $y(0)=0$ gives $C_1=0$; applying $y'(0)=1$ gives $3C_2+2/9=1$:
+The total solution is $y=C_1\cos3t+C_2\sin3t+\frac29t$. Applying $y(0)=0$ gives $C_1=0$; applying $y'(0)=1$ gives $3C_2+2/9=1 \implies 3C_2=7/9 \implies C_2=7/27$:
 $$y(t)=\frac29t+\frac7{27}\sin(3t).$$`,
           hint: 'Watch the factor $3$ when differentiating $\\sin(3t)$.',
           rationale: { whyThisMethod: 'Required by the problem statement and reduces cleanly via trig identity.', commonPitfall: tex`Differentiating $\sin(3t)$ introduces a factor $3$ in both the Wronskian and the initial derivative.` },
         },
       ],
+      visualizationPlot: {
+        title: 'Exact solution curves y(t) for parts (a) and (c)',
+        xLabel: 't',
+        curves: [
+          { label: '(a) y(t) = 3t - 1 + 3e^(-3t)' },
+          { label: '(c) y(t) = (2/9)t + (7/27)sin(3t)' },
+        ],
+        explanation: 'Compares the exact solution of part (a), which approaches $3t-1$ as $3e^{-3t}$ decays, with part (c), which oscillates around $\\frac{2}{9}t$ starting from $y(0)=0, y\'(0)=1$.',
+      },
       finalAnswer: tex`(a) $y(t)=3t-1+3e^{-3t}$; (b) $y(t)=\frac{1}{81}e^{-7t}+\frac{80}{81}e^{2t}+\frac{1}{9}te^{2t}$; (c) $y(t)=\frac{2}{9}t+\frac{7}{27}\sin(3t)$.`,
       takeaway: 'Verify $y(0)$ and $y\'(0)$ on every final expression to catch fraction errors.',
     },

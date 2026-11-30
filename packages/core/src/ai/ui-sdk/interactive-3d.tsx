@@ -41,6 +41,17 @@ export default function Interactive3DBlock({
     [data.surfaceExpression]
   );
 
+  const vectorFns = React.useMemo(
+    () =>
+      (data.vectors ?? []).map((v) => ({
+        label: v.label,
+        x: v.xExpression ? compileMathExpression(v.xExpression) : () => v.x ?? 0,
+        y: v.yExpression ? compileMathExpression(v.yExpression) : () => v.y ?? 0,
+        z: v.zExpression ? compileMathExpression(v.zExpression) : () => v.z ?? 0,
+      })),
+    [data.vectors]
+  );
+
   const redraw = React.useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -75,6 +86,12 @@ export default function Interactive3DBlock({
     const cy = height * 0.54;
     const [minDomain, maxDomain] = data.domain ?? [-1.5, 1.5];
     const surfaceValues: number[][] = [];
+    const resolvedVectors = vectorFns.map((v) => ({
+      label: v.label,
+      x: v.x(params),
+      y: v.y(params),
+      z: v.z(params),
+    }));
     let extent = Math.max(Math.abs(minDomain), Math.abs(maxDomain), 1);
     if (data.mode === 'surface' && surfaceFn) {
       for (let i = 0; i <= 16; i++) {
@@ -86,8 +103,9 @@ export default function Interactive3DBlock({
         }
         surfaceValues.push(row);
       }
-    } else if (data.vectors?.length) {
-      extent = Math.max(1, ...data.vectors.flatMap((vector) => [Math.abs(vector.x), Math.abs(vector.y), Math.abs(vector.z)]));
+    } else if (resolvedVectors.length) {
+      const coords = resolvedVectors.flatMap((vector) => [Math.abs(vector.x), Math.abs(vector.y), Math.abs(vector.z)]).filter(Number.isFinite);
+      extent = Math.max(1, ...coords);
     }
     const scale = Math.min(width, height) * 0.25;
 
@@ -198,9 +216,11 @@ export default function Interactive3DBlock({
     }
 
     // Mode 2: 3D Vectors
-    if (data.mode === 'vectors' && data.vectors) {
+    if (data.mode === 'vectors' && resolvedVectors.length) {
       const palette = [primary, success, warning, fg];
-      data.vectors.forEach((v, idx) => {
+      const fmt = (n: number) => Number(n.toFixed(2));
+      resolvedVectors.forEach((v, idx) => {
+        if (!Number.isFinite(v.x) || !Number.isFinite(v.y) || !Number.isFinite(v.z)) return;
         const end = project(v.x, v.y, v.z);
         const col = palette[idx % palette.length];
         ctx.strokeStyle = col;
@@ -217,7 +237,7 @@ export default function Interactive3DBlock({
 
         ctx.font = '600 11px ui-monospace, monospace';
         ctx.fillText(
-          `${v.label} (${v.x}, ${v.y}, ${v.z})`,
+          `${v.label} (${fmt(v.x)}, ${fmt(v.y)}, ${fmt(v.z)})`,
           end.sx + 6,
           end.sy - 4
         );
@@ -232,7 +252,7 @@ export default function Interactive3DBlock({
     ctx.fillText(t('Seret untuk memutar 3D', 'Drag to rotate in 3D'), 10, 10);
 
     ctx.restore();
-  }, [angles, data.domain, data.mode, data.vectors, params, surfaceFn, t]);
+  }, [angles, data.domain, data.mode, params, surfaceFn, t, vectorFns]);
 
   const redrawRef = React.useRef(redraw);
   redrawRef.current = redraw;

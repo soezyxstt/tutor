@@ -70,6 +70,24 @@ export function InlineAiThread({
   const [inputValue, setInputValue] = React.useState('');
   const [failed, setFailed] = React.useState(false);
   const turn = React.useRef(new AbortController());
+  const threadRef = React.useRef<HTMLDivElement>(null);
+  const textareaRef = React.useRef<HTMLTextAreaElement>(null);
+  const wasOpen = React.useRef(false);
+
+  React.useEffect(() => {
+    const justOpened = isOpen && !wasOpen.current;
+    wasOpen.current = isOpen;
+    if (!justOpened || draftPrompt || visualizeQuote) return;
+    const node = threadRef.current;
+    if (node && typeof node.scrollIntoView === 'function') {
+      const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      node.scrollIntoView({ block: 'nearest', behavior: reduced ? 'instant' : 'smooth' });
+    }
+    const frame = typeof requestAnimationFrame === 'function' ? requestAnimationFrame(() => {
+      textareaRef.current?.focus({ preventScroll: true });
+    }) : 0;
+    return () => { if (frame && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(frame); };
+  }, [isOpen, draftPrompt, visualizeQuote]);
 
   const requestContext = {
     language: locale,
@@ -184,6 +202,7 @@ export function InlineAiThread({
   }, [isOpen, visualizeQuote, isBusy, clearInlineDraft, anchorId, requestVisual]);
 
   const quickPrompts = [
+    t('Ringkaskan poin inti bagian ini dengan bahasa sederhana', 'Summarize the key points of this section in plain language'),
     t('Jelaskan arti simbol pada persamaannya', 'Explain the symbols in the equation'),
     t('Mengapa cara ini sesuai untuk soal ini?', 'Why does this method apply here?'),
     t('Beri satu pertanyaan cek pemahaman', 'Give me one question to check my understanding'),
@@ -192,7 +211,7 @@ export function InlineAiThread({
 
   return (
     <CollapsibleMotion open={isOpen}>
-      <div data-inline-ai={anchorId} className={cn('my-4 border-l-2 border-primary bg-surface-subtle/45 py-3 pr-3 pl-4', className)}>
+      <div ref={threadRef} data-inline-ai={anchorId} className={cn('my-4 border-l-2 border-primary bg-surface-subtle/45 py-3 pr-3 pl-4', className)}>
         <div data-agent-hidden className="flex items-center justify-between gap-2 pb-2">
           <div className="flex min-w-0 items-center gap-1.5 text-xs font-semibold text-primary">
             <BotMessageSquare className="size-3.5 shrink-0" />
@@ -274,7 +293,7 @@ export function InlineAiThread({
           </div>
         )}
         <form data-agent-hidden onSubmit={(event) => { event.preventDefault(); void sendPrompt(inputValue); }} className="flex items-end gap-2 border-t border-border/70 pt-2">
-          <Textarea rows={1} value={inputValue} aria-label={t('Pertanyaan untuk Tutor AI', 'Question for the AI tutor')} onChange={(event) => setInputValue(event.target.value)} onKeyDown={(event) => {
+          <Textarea ref={textareaRef} rows={1} value={inputValue} aria-label={t('Pertanyaan untuk Tutor AI', 'Question for the AI tutor')} onChange={(event) => setInputValue(event.target.value)} onKeyDown={(event) => {
             if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); void sendPrompt(inputValue); }
           }} placeholder={t('Tanyakan bagian yang ingin dipahami…', 'Ask about the part you want to understand…')} className="min-h-7 max-h-24 flex-1 border-b-0 px-0 py-0.5 text-[13px]" />
           {isBusy

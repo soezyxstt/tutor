@@ -137,11 +137,7 @@ export function StepDisclosure({
               size="icon-sm"
               aria-label={t(`Tanya AI tentang langkah ${index + 1}`, `Ask AI about step ${index + 1}`)}
               title={t("Tanya AI inline di langkah ini", "Ask AI about this step")}
-              onClick={() =>
-                openInlineAi(stepAnchor, {
-                  draftPrompt: t(`Jelaskan detail penurunan aljabar pada Langkah ${index + 1} (${step.title}) dan mengapa pendekatan ini dipakai.`, `Explain the algebra in step ${index + 1} (${step.title}) and why this method applies.`),
-                })
-              }
+              onClick={() => openInlineAi(stepAnchor)}
             >
               <BotMessageSquare className="size-3.5" />
             </Button>

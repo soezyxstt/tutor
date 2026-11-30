@@ -507,7 +507,9 @@ c. $\dfrac{d^2y}{dt^2}+9y=2t,\quad y(0)=0,\quad y'(0)=1$ (metode variasi paramet
           'Bagian (a): Terapkan faktor integrasi',
           tex`Faktor integrasi adalah $\mu(t) = e^{\int 3\,dt} = e^{3t}$. Kalikan kedua ruas:
 $$\frac{d}{dt}\!\left(e^{3t}y\right) = 9t e^{3t}.$$
-Integralkan parsial ruas kanan ($\int 9t e^{3t}\,dt = 3t e^{3t} - e^{3t} + C$):
+Integralkan parsial ruas kanan dengan memilih $u = 9t \implies du = 9\,dt$ dan $dv = e^{3t}\,dt \implies v = \frac{1}{3}e^{3t}$:
+$$\int 9t e^{3t}\,dt = uv - \int v\,du = 9t\!\left(\frac{1}{3}e^{3t}\right) - \int 3e^{3t}\,dt = 3t e^{3t} - e^{3t} + C = (3t - 1)e^{3t} + C.$$
+Bagi kedua ruas dengan $e^{3t}$:
 $$e^{3t}y = (3t - 1)e^{3t} + C \implies y(t) = 3t - 1 + C e^{-3t}.$$
 Masukkan $y(0) = 2$: $-1 + C = 2 \implies C = 3$.
 $$y(t) = 3t - 1 + 3e^{-3t}.$$`,
@@ -523,8 +525,10 @@ Karena ruas kanan $e^{2t}$ sudah ada di $y_h$ (multiplisitas 1), gunakan aturan 
 Turunan: $y_p' = A(1 + 2t)e^{2t}$ dan $y_p'' = A(4 + 4t)e^{2t}$. Substitusi ke PDB:
 $$A\big[(4+4t) + 5(1+2t) - 14t\big]e^{2t} = e^{2t} \implies 9A = 1 \implies A = \frac{1}{9}.$$
 Solusi total: $y(t) = C_1 e^{-7t} + C_2 e^{2t} + \frac{1}{9}t e^{2t}$.
-Syarat awal $y(0) = 1 \implies C_1 + C_2 = 1$ dan $y'(0) = 2 \implies -7C_1 + 2C_2 + \frac{1}{9} = 2 \implies -7C_1 + 2C_2 = \frac{17}{9}$.
-Eliminasi menghasilkan $C_1 = \frac{1}{81}$ dan $C_2 = \frac{80}{81}$:
+Syarat awal $y(0) = 1 \implies C_1 + C_2 = 1$ (sehingga $C_2 = 1 - C_1$) dan $y'(0) = 2 \implies -7C_1 + 2C_2 + \frac{1}{9} = 2 \implies -7C_1 + 2C_2 = \frac{17}{9}$.
+Substitusi $C_2 = 1 - C_1$ ke persamaan kedua:
+$$-7C_1 + 2(1 - C_1) = \frac{17}{9} \implies -9C_1 + 2 = \frac{17}{9} \implies -9C_1 = \frac{17}{9} - \frac{18}{9} = -\frac{1}{9} \implies C_1 = \frac{1}{81}.$$
+Maka $C_2 = 1 - \frac{1}{81} = \frac{80}{81}$, sehingga:
 $$y(t) = \frac{1}{81}e^{-7t} + \frac{80}{81}e^{2t} + \frac{1}{9}t e^{2t}.$$`,
           'Aturan modifikasi wajib diterapkan karena eksponen ruas kanan $e^{2t}$ berimpit dengan akar karakteristik $r = 2$.',
           'Lupa menyertakan suku $A = \\frac{1}{9}$ saat mengevaluasi $y\'(0) = 2$.',
@@ -540,17 +544,30 @@ $$y(t) = \frac{1}{81}e^{-7t} + \frac{80}{81}e^{2t} + \frac{1}{9}t e^{2t}.$$`,
           'Bagian (c): Terapkan variasi parameter',
           tex`Akar karakteristik $r^2 + 9 = 0 \implies r = \pm 3i$, sehingga basis homogen $y_1 = \cos(3t)$ dan $y_2 = \sin(3t)$ dengan Wronskian:
 $$W = \det\begin{bmatrix}\cos 3t & \sin 3t\\ -3\sin 3t & 3\cos 3t\end{bmatrix} = 3.$$
-Rumus variasi parameter $y_p = u_1 y_1 + u_2 y_2$:
-$$u_1 = -\int \frac{2t\sin 3t}{3}\,dt = \frac{2}{9}t\cos 3t - \frac{2}{27}\sin 3t, \qquad u_2 = \int \frac{2t\cos 3t}{3}\,dt = \frac{2}{9}t\sin 3t + \frac{2}{27}\cos 3t.$$
+Rumus variasi parameter $y_p = u_1 y_1 + u_2 y_2$ memerlukan dua integral parsial dengan $u = t \implies du = dt$:
+- Untuk $u_1 = -\frac{2}{3}\int t\sin 3t\,dt$, pilih $dv = \sin 3t\,dt \implies v = -\frac{1}{3}\cos 3t$:
+$$u_1 = -\frac{2}{3}\left[-\frac{t}{3}\cos 3t + \frac{1}{3}\int \cos 3t\,dt\right] = \frac{2}{9}t\cos 3t - \frac{2}{27}\sin 3t.$$
+- Untuk $u_2 = \frac{2}{3}\int t\cos 3t\,dt$, pilih $dv = \cos 3t\,dt \implies v = \frac{1}{3}\sin 3t$:
+$$u_2 = \frac{2}{3}\left[\frac{t}{3}\sin 3t - \frac{1}{3}\int \sin 3t\,dt\right] = \frac{2}{9}t\sin 3t + \frac{2}{27}\cos 3t.$$
 Sederhanakan $y_p = u_1\cos 3t + u_2\sin 3t$:
 $$y_p(t) = \frac{2}{9}t(\cos^2 3t + \sin^2 3t) + \frac{2}{27}(-\sin 3t\cos 3t + \cos 3t\sin 3t) = \frac{2}{9}t.$$
 Solusi total: $y(t) = C_1\cos(3t) + C_2\sin(3t) + \frac{2}{9}t$.
-Dari $y(0) = 0 \implies C_1 = 0$, dan $y'(0) = 3C_2 + \frac{2}{9} = 1 \implies C_2 = \frac{7}{27}$:
+Dari $y(0) = 0 \implies C_1 = 0$, dan $y'(0) = 3C_2 + \frac{2}{9} = 1 \implies 3C_2 = \frac{7}{9} \implies C_2 = \frac{7}{27}$:
 $$y(t) = \frac{2}{9}t + \frac{7}{27}\sin(3t).$$`,
           'Identitas $\\cos^2 3t + \\sin^2 3t = 1$ membuat semua suku trigonometri pada $y_p$ saling menyederhanakan menjadi $\\frac{2}{9}t$ yang ringkas.',
           'Jangan lupa faktor $3$ pada turunan $\\frac{d}{dt}\\sin(3t) = 3\\cos(3t)$ saat menghitung Wronskian dan $y\'(0)$.',
         ),
       ],
+      visualizationPlot: {
+        title: 'Kurva solusi eksak y(t) untuk bagian (a) dan (c)',
+        xLabel: 't',
+        xDomain: [0, 3],
+        curves: [
+          { label: '(a) y(t) = 3t - 1 + 3e^(-3t)', expression: '3*x - 1 + 3*exp(-3*x)', color: 'primary' },
+          { label: '(c) y(t) = (2/9)t + (7/27)sin(3t)', expression: '(2/9)*x + (7/27)*sin(3*x)', color: 'success' },
+        ],
+        explanation: 'Grafik membandingkan solusi eksak bagian (a) yang mendekati garis $3t-1$ saat $3e^{-3t}$ meluruh, dan bagian (c) yang berosilasi di sekitar garis $\\frac{2}{9}t$ dengan syarat awal $y(0)=0, y\'(0)=1$.',
+      },
       finalAnswer: tex`(a) $y(t) = 3t - 1 + 3e^{-3t}$; (b) $y(t) = \frac{1}{81}e^{-7t} + \frac{80}{81}e^{2t} + \frac{1}{9}te^{2t}$; (c) $y(t) = \frac{2}{9}t + \frac{7}{27}\sin(3t)$.`,
       takeaway: 'Selalu uji balik $y(0)$ dan $y\'(0)$ pada jawaban akhir tiap subsoal untuk mendeteksi salah pecahan sejak dini.',
     },

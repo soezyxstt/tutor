@@ -19,9 +19,9 @@ export const materials: Record<'m1' | 'm2' | 'm3' | 'm4' | 'm5' | 'm6' | 'm7' | 
       latex: tex`c_1\mathbf{v}_1 + c_2\mathbf{v}_2 + \dots + c_k\mathbf{v}_k = \mathbf{0} \implies c_1 = \dots = c_k = 0,\qquad T(\alpha\mathbf{u} + \beta\mathbf{v}) = \alpha T(\mathbf{u}) + \beta T(\mathbf{v})`,
       note: 'Himpunan vektor bebas linier jika satu-satunya kombinasi linier yang menghasilkan vektor nol adalah solusi trivial. Setiap transformasi linier $T: \\mathbb{R}^n \\to \\mathbb{R}^m$ dapat ditulis sebagai $T(\\mathbf{x}) = A\\mathbf{x}$.',
     },
-    body: tex`Ruang vektor (ruang linier) $V$ atas $\mathbb{R}$ adalah himpunan vektor yang tertutup terhadap penjumlahan vektor dan perkalian skalar serta memenuhi delapan aksioma ruang vektor. Contohnya meliputi $\mathbb{R}^3$, ruang polinomial, dan ruang solusi PDB linier homogen pada interval yang sama.
+    body: tex`Bayangkan panah gaya atau perpindahan di ruang tiga dimensi ($\mathbb{R}^3$). Kamu bisa menjumlahkan dua panah (aturan jajargenjang) atau memanjangkan/membalik satu panah dengan skalar, dan hasilnya selalu tetap berada di ruang yang sama. Kumpulan objek yang berperilaku seperti panah itu, yaitu tertutup terhadap penjumlahan dan perkalian skalar serta memenuhi delapan aksioma dasar, disebut **ruang vektor (ruang linier)** $V$ atas $\mathbb{R}$. Selain $\mathbb{R}^3$, ruang polinomial dan ruang solusi PDB linier homogen juga merupakan ruang vektor.
 
-Himpunan $\{\mathbf{v}_1,\dots,\mathbf{v}_k\}$ disebut **basis** bagi subruang $W$ bila himpunan tersebut **bebas linier** dan **merentang (span)** seluruh $W$. Jumlah vektor dalam basis disebut **dimensi** ($\dim W$), yang sama dengan **rank** matriks pembentuknya.
+Himpunan $\{\mathbf{v}_1,\dots,\mathbf{v}_k\}$ disebut **basis** bagi subruang $W$ bila himpunan tersebut **bebas linier** (tidak ada vektor yang mubazir karena bisa dibentuk dari vektor lain) dan **merentang (span)** seluruh $W$. Jumlah vektor dalam basis disebut **dimensi** ($\dim W$), yang sama dengan **rank** matriks pembentuknya.
 
 ### Ringkasan operasi matriks dan transformasi linier
 

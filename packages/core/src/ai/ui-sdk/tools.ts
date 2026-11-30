@@ -131,9 +131,12 @@ export const renderInteractive3DSchema = z.object({
     .array(
       z.object({
         label: z.string().min(1).max(100),
-        x: z.number().finite(),
-        y: z.number().finite(),
-        z: z.number().finite(),
+        x: z.number().finite().optional(),
+        y: z.number().finite().optional(),
+        z: z.number().finite().optional(),
+        xExpression: expressionSchema.optional().describe('Ekspresi komponen x dalam parameter slider, misal c1*1+c2*0'),
+        yExpression: expressionSchema.optional().describe('Ekspresi komponen y dalam parameter slider'),
+        zExpression: expressionSchema.optional().describe('Ekspresi komponen z dalam parameter slider'),
       })
     )
     .max(6).optional(),
@@ -258,7 +261,26 @@ export function validateAiToolCall(toolName: string, args: unknown): { ok: true;
         if (!values.some((x) => values.some((y) => Number.isFinite(fn({ ...defaults, x, y }))))) throw new Error('The surface has no defined values in the supplied domain.');
       } else {
         if (!data.vectors?.length) throw new Error('Vector mode needs at least one vector.');
-        if (data.sliders?.length) throw new Error('Fixed 3D vectors do not use sliders. Use renderInteractiveSimulation for parameter-dependent vectors.');
+        let hasExpression = false;
+        const allowedKeys = Object.keys(defaults);
+        for (const vector of data.vectors) {
+          for (const [val, expr] of [
+            [vector.x, vector.xExpression],
+            [vector.y, vector.yExpression],
+            [vector.z, vector.zExpression],
+          ] as const) {
+            if (expr !== undefined) {
+              hasExpression = true;
+              const fn = compileMathExpression(expr, allowedKeys);
+              if (!Number.isFinite(fn(defaults))) throw new Error(`Vector "${vector.label}" expression must be finite at the default slider values.`);
+            } else if (val === undefined) {
+              throw new Error(`Vector "${vector.label}" needs numeric or expression x, y, and z components.`);
+            }
+          }
+        }
+        if (data.sliders?.length && !hasExpression) {
+          throw new Error('Fixed 3D vectors do not use sliders. Use xExpression/yExpression/zExpression for parameter-dependent vectors.');
+        }
       }
     }
     if (invocation.toolName === 'renderInteractiveSimulation') {

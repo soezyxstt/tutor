@@ -162,3 +162,26 @@ test('multi-step solutions do not expose the final result or its navigation link
     assert.ok(!doc.body.textContent?.includes('Final answer'));
   } finally { dom.window.close(); }
 });
+
+test('Indonesian thermal-fluid headings localize clearly while preserving engineering terms, and interactive problem simulations resolve for inline visuals', async () => {
+  const { resolveProblemVisualization } = await import('../src/ai/problem-visualization');
+  const staticOnly: ProblemItem = { ...problem, simulation: { ...problem.simulation!, playback: false, params: [] } };
+  const interactive: ProblemItem = { ...problem, simulation: { ...problem.simulation!, playback: true, params: [] } };
+  assert.equal(resolveProblemVisualization(staticOnly), undefined);
+  assert.equal(resolveProblemVisualization(interactive)?.id, interactive.simulation?.id);
+
+  const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  try {
+    Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { languages: ['id'], language: 'id' } });
+    const dom = new JSDOM(renderToStaticMarkup(createElement(LanguageProvider, null,
+      createElement(ProblemView, { courseSlug: 'test', problem, courseAnalysisFormat: 'thermal-fluid' }))));
+    try {
+      assert.deepEqual([...dom.window.document.querySelectorAll('h2')].map(node => node.textContent), [
+        'Diketahui (KNOWN)', 'Dicari (FIND)', 'Skema (SCHEMATIC)', 'Data soal (GIVEN DATA)', 'Model dan asumsi (ENGINEERING MODELS)', 'Analisis (ANALYSIS)',
+      ]);
+    } finally { dom.window.close(); }
+  } finally {
+    if (descriptor) Object.defineProperty(globalThis, 'navigator', descriptor);
+    else Reflect.deleteProperty(globalThis, 'navigator');
+  }
+});

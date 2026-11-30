@@ -24,7 +24,7 @@ export const materials: MaterialItem[] = [
       {
         "id": "ht-m01-model",
         "title": "Pilih model dari kondisi soal",
-        "intuition": "Mulai dari batas sistem. Kalor dapat masuk atau keluar lewat konduksi, konveksi, dan radiasi. Energi juga dapat tersimpan di benda. **Keadaan tunak** berarti energi tersimpan tidak berubah terhadap waktu. Suhu tetap dapat berbeda antarposisi. Kita memakai neraca energi sebelum memilih rumus untuk tiap jalur panas.",
+        "intuition": "Sebelum memilih rumus konduksi, konveksi, atau radiasi, gambar dulu batas volume kendali dan hitung semua aliran energi masuk, keluar, dan pembangkitan. Bila laju masuk tidak sama dengan laju keluar, suku penyimpanan $dE_{\\mathrm{st}}/dt$ tidak boleh dihapus.",
         "formal": "$$\n\\frac{dE_{\\mathrm{st}}}{dt}=\\dot E_{\\mathrm{in}}-\\dot E_{\\mathrm{out}}+\\dot E_g\n$$",
         "validityBounds": "Tentukan arah positif dan batas sistem yang sama pada semua suku. Pisahkan daya dalam W, energi dalam J, dan fluks dalam W/m².",
         "decisionCheck": {
@@ -39,18 +39,18 @@ export const materials: MaterialItem[] = [
             {
               "id": "o2",
               "label": "Anggap tunak karena dayanya tetap.",
-              "feedback": "Periksa syarat model: Tentukan arah positif dan batas sistem yang sama pada semua suku. Pisahkan daya dalam W, energi dalam J, dan fluks dalam W/m².",
+              "feedback": "Daya listrik yang konstan tidak otomatis berarti keadaan tunak. Karena kalor masuk 100 W lebih besar daripada rugi panas 80 W, energi tersimpan bertambah 20 W dan suhu benda masih naik.",
               "misconceptionTag": "ht-m01-assumption-1"
             },
             {
               "id": "o3",
               "label": "Tetapkan semua suhu sama.",
-              "feedback": "Periksa syarat model: Tentukan arah positif dan batas sistem yang sama pada semua suku. Pisahkan daya dalam W, energi dalam J, dan fluks dalam W/m².",
+              "feedback": "Suhu seragam (isotermal) bukan syarat neraca energi. Benda tetap dapat memiliki beda suhu antarposisi sambil menyimpan selisih energi 20 W.",
               "misconceptionTag": "ht-m01-assumption-2"
             }
           ],
           "correctOptionId": "o1",
-          "hint": "Tentukan arah positif dan batas sistem yang sama pada semua suku. Pisahkan daya dalam W, energi dalam J, dan fluks dalam W/m².",
+          "hint": "Bandingkan daya masuk (100 W) dengan daya keluar (80 W). Jika keduanya tidak sama, ke mana selisih 20 W itu pergi?",
           "explanation": "Daya tetap belum berarti tunak. Selisih 20 W menambah energi benda."
         }
       },
@@ -59,7 +59,7 @@ export const materials: MaterialItem[] = [
         "title": "Pilih hukum untuk tiap jalur panas",
         "intuition": "Konduksi mengikuti $q_x=-kA\\,dT/dx$. Konveksi memakai $q=hA(T_s-T_\\infty)$. Untuk permukaan kecil opak abu-abu dalam lingkungan besar isotermal, $q_{rad}=\\varepsilon\\sigma A(T_s^4-T_{sur}^4)$. Gunakan kelvin pada pangkat empat. Ketiga jalur boleh bekerja bersamaan.",
         "formal": "Untuk contoh ini, $dE_{st}/dt=100-80=20\\,\\mathrm W$. Jika benda seragam dengan $mc_p=400\\,\\mathrm{J/K}$, maka $dT/dt=20/400=0.05\\,\\mathrm{K/s}$. Nilai ini berlaku saat rugi panas masih 80 W.",
-        "validityBounds": "Tentukan arah positif dan batas sistem yang sama pada semua suku. Pisahkan daya dalam W, energi dalam J, dan fluks dalam W/m²."
+        "validityBounds": "Konveksi membutuhkan koefisien $h$ yang sesuai dengan rezim aliran, sedangkan radiasi wajib memakai suhu absolut dalam kelvin (K), bukan °C."
       }
     ],
     "derivations": [
@@ -110,7 +110,7 @@ export const materials: MaterialItem[] = [
       {
         "id": "ht-m02-model",
         "title": "Pilih model dari kondisi soal",
-        "intuition": "Konduksi menghubungkan gradien suhu dengan fluks panas. **Konduktivitas** $k$ menunjukkan kemampuan bahan menghantar kalor. **Difusivitas** $\\alpha=k/(\\rho c_p)$ membandingkan kemampuan menghantar dengan kemampuan menyimpan energi. Neraca pada elemen kecil menghasilkan persamaan suhu. Hapus suku hanya setelah kamu menyatakan alasannya.",
+        "intuition": "Tulis persamaan difusi panas lengkap dalam koordinat yang sesuai dengan geometri benda (Kartesian, silinder, atau bola). Coret suku waktu hanya jika soal menyatakan tunak, dan coret $\\dot q_v$ hanya jika benar-benar tidak ada pembangkitan panas internal.",
         "formal": "$$\n\\nabla\\!\\cdot(k\\nabla T)+\\dot q_v=\\rho c_p\\frac{\\partial T}{\\partial t}\n$$",
         "validityBounds": "Bentuk $k\\nabla^2T$ hanya berlaku untuk k yang tidak berubah terhadap posisi. Koordinat bola atau silinder mengubah bentuk turunan ruang.",
         "decisionCheck": {
@@ -125,18 +125,18 @@ export const materials: MaterialItem[] = [
             {
               "id": "o2",
               "label": "Pembangkitan kalor.",
-              "feedback": "Periksa syarat model: Bentuk $k\\nabla^2T$ hanya berlaku untuk k yang tidak berubah terhadap posisi. Koordinat bola atau silinder mengubah bentuk turunan ruang.",
+              "feedback": "Soal secara eksplisit menyatakan bola membangkitkan kalor seragam, sehingga suku $\\dot q_v$ justru harus dipertahankan. Kondisi tunak hanya menghilangkan suku turunan terhadap waktu.",
               "misconceptionTag": "ht-m02-assumption-1"
             },
             {
               "id": "o3",
               "label": "Semua turunan suhu.",
-              "feedback": "Periksa syarat model: Bentuk $k\\nabla^2T$ hanya berlaku untuk k yang tidak berubah terhadap posisi. Koordinat bola atau silinder mengubah bentuk turunan ruang.",
+              "feedback": "Menghapus semua turunan suhu berarti suhu seragam di seluruh bola dan fluks panas nol, padahal kalor yang dibangkitkan di dalam bola harus mengalir keluar menuju permukaan.",
               "misconceptionTag": "ht-m02-assumption-2"
             }
           ],
           "correctOptionId": "o1",
-          "hint": "Bentuk $k\\nabla^2T$ hanya berlaku untuk k yang tidak berubah terhadap posisi. Koordinat bola atau silinder mengubah bentuk turunan ruang.",
+          "hint": "Perhatikan dua kata kunci pada soal: 'tunak' (tidak berubah terhadap waktu) dan 'membangkitkan kalor seragam' ($\\dot q_v \\ne 0$).",
           "explanation": "Tunak menghilangkan perubahan waktu. Pembangkitan dan gradien ruang tetap menentukan suhu."
         }
       },
@@ -145,7 +145,7 @@ export const materials: MaterialItem[] = [
         "title": "Tentukan syarat yang menutup persoalan",
         "intuition": "Suhu tetap memberi $T=T_s$. Fluks tetap memberi $-k\\partial T/\\partial n=q_s^{\\prime\\prime}$. Konveksi memberi $-k\\partial T/\\partial n=h(T_s-T_\\infty)$. Pada bidang simetri, gradien normal nol. Soal tak tunak juga memerlukan suhu awal.",
         "formal": "Untuk bola dengan k tetap, integrasi neraca memberi $T(r)=T_s+\\dot q_v(R^2-r^2)/(6k)$. Dengan $R=0.05\\,\\mathrm m$, $\\dot q_v=10^5\\,\\mathrm{W/m^3}$, dan $k=10\\,\\mathrm{W/(mK)}$, pusat 4.17 K lebih panas dari permukaan. Angka ini contoh belajar.",
-        "validityBounds": "Bentuk $k\\nabla^2T$ hanya berlaku untuk k yang tidak berubah terhadap posisi. Koordinat bola atau silinder mengubah bentuk turunan ruang."
+        "validityBounds": "Persamaan orde dua dalam ruang selalu memerlukan dua syarat batas bebas pada arah tersebut; soal tak tunak membutuhkan satu syarat awal tambahan."
       }
     ],
     "derivations": [
@@ -196,7 +196,7 @@ export const materials: MaterialItem[] = [
       {
         "id": "ht-m03-model",
         "title": "Pilih model dari kondisi soal",
-        "intuition": "Pada konduksi tunak tanpa pembangkitan, laju kalor sama sepanjang jalur seri. Setiap lapisan menambah beda suhu sebesar $qR$. **Tahanan panas** menghubungkan beda suhu dengan laju kalor. Kita pilih bentuk tahanan dari geometri, lalu tambahkan tahanan konveksi dan kontak jika model memerlukannya.",
+        "intuition": "Analogi rangkaian listrik hanya berlaku jika konduksi satu dimensi, tunak, tanpa pembangkitan kalor, dan sifat $k$ tetap pada tiap lapisan. Untuk dinding datar luas $A$ tetap, tetapi pada silinder dan bola luas penampang berubah terhadap radius $r$.",
         "formal": "$$\nq=\\frac{T_{\\infty,1}-T_{\\infty,2}}{\\sum R},\\qquad R_{\\mathrm{wall}}=\\frac{L}{kA},\\quad R_{\\mathrm{cyl}}=\\frac{\\ln(r_o/r_i)}{2\\pi kL}\n$$",
         "validityBounds": "Jalur seri memiliki laju kalor sama. Jalur paralel memiliki beda suhu sama. Rumus tahanan sederhana tidak langsung mencakup pembangkitan internal.",
         "decisionCheck": {
@@ -211,18 +211,18 @@ export const materials: MaterialItem[] = [
             {
               "id": "o2",
               "label": "Sama karena q tetap.",
-              "feedback": "Periksa syarat model: Jalur seri memiliki laju kalor sama. Jalur paralel memiliki beda suhu sama. Rumus tahanan sederhana tidak langsung mencakup pembangkitan internal.",
+              "feedback": "Yang tetap sepanjang radius adalah laju kalor $q$ (W), bukan fluks panas $q''$ (W/m²). Karena luas permukaan luar $2\\pi r_2 L$ dua kali luas dalam, fluks luarnya justru menjadi setengahnya.",
               "misconceptionTag": "ht-m03-assumption-1"
             },
             {
               "id": "o3",
               "label": "Dua kali fluks dalam.",
-              "feedback": "Periksa syarat model: Jalur seri memiliki laju kalor sama. Jalur paralel memiliki beda suhu sama. Rumus tahanan sederhana tidak langsung mencakup pembangkitan internal.",
+              "feedback": "Luas permukaan luar dua kali lebih besar daripada luas dalam, sehingga daya panas yang sama tersebar pada area dua kali lebih luas. Fluks luarnya menjadi setengah, bukan dua kali.",
               "misconceptionTag": "ht-m03-assumption-2"
             }
           ],
           "correctOptionId": "o1",
-          "hint": "Jalur seri memiliki laju kalor sama. Jalur paralel memiliki beda suhu sama. Rumus tahanan sederhana tidak langsung mencakup pembangkitan internal.",
+          "hint": "Pada silinder tunak tanpa pembangkitan, laju kalor $q$ (W) tetap, tetapi fluks panas $q'' = q / (2\\pi r L)$ bergantung pada radius $r$.",
           "explanation": "Fluks membagi laju kalor dengan luas. Luas silinder sebanding dengan radius."
         }
       },
@@ -231,7 +231,7 @@ export const materials: MaterialItem[] = [
         "title": "Bedakan laju kalor dan fluks",
         "intuition": "Pada silinder, luas $2\\pi rL$ berubah terhadap radius. Jadi, q tetap tetapi $q^{\\prime\\prime}=q/(2\\pi rL)$ berubah. Pada bola, $R=(1/r_i-1/r_o)/(4\\pi k)$. Dengan pembangkitan, pakai neraca lokal untuk mengetahui perubahan q terhadap posisi.",
         "formal": "Dinding contoh memiliki $L=0.1\\,\\mathrm m$, $k=0.5\\,\\mathrm{W/(mK)}$, $A=2\\,\\mathrm{m^2}$, dan beda suhu 30 K. Tahanannya $0.1/(0.5\\times2)=0.1\\,\\mathrm{K/W}$. Jadi $q=300\\,\\mathrm W$ dan $q^{\\prime\\prime}=150\\,\\mathrm{W/m^2}$.",
-        "validityBounds": "Jalur seri memiliki laju kalor sama. Jalur paralel memiliki beda suhu sama. Rumus tahanan sederhana tidak langsung mencakup pembangkitan internal."
+        "validityBounds": "Pastikan tahanan kontak termal atau konveksi luar memakai luas permukaan pada bidang batas yang tepat, bukan luas rata-rata."
       }
     ],
     "derivations": [
@@ -282,7 +282,7 @@ export const materials: MaterialItem[] = [
       {
         "id": "ht-m04-model",
         "title": "Pilih model dari kondisi soal",
-        "intuition": "Insulasi silinder menaikkan tahanan konduksi sekaligus memperbesar luas konveksi. Di bawah **radius kritis**, penurunan tahanan konveksi lebih besar. Untuk sumber berdaya tetap, tahanan total yang turun menurunkan suhu sumber. Untuk suhu sumber tetap, tahanan yang turun menaikkan laju kalor. Periksa besaran yang tetap sebelum menilai hasil.",
+        "intuition": "Hitung radius kritis $r_{\\mathrm{cr}}=k/h$ untuk silinder ($2k/h$ untuk bola) terlebih dahulu. Bandingkan $r_{\\mathrm{cr}}$ dengan radius awal, lalu perhatikan apakah kondisi batas sumber berupa suhu tetap (mengubah $q$) atau daya tetap (mengubah $T_{\\mathrm{sumber}}$).",
         "formal": "$$\nr_{\\mathrm{cr,cyl}}=\\frac{k}{h},\\qquad r_{\\mathrm{cr,sph}}=\\frac{2k}{h}\n$$",
         "validityBounds": "Hasil ini memakai k dan h tetap serta konveksi di permukaan luar. Radius kritis bukan tebal insulasi.",
         "decisionCheck": {
@@ -297,18 +297,18 @@ export const materials: MaterialItem[] = [
             {
               "id": "o2",
               "label": "Daya kalor tunak harus naik.",
-              "feedback": "Periksa syarat model: Hasil ini memakai k dan h tetap serta konveksi di permukaan luar. Radius kritis bukan tebal insulasi.",
+              "feedback": "Daya listrik kawat sudah ditetapkan konstan; pada keadaan tunak, laju kalor yang dilepas ke lingkungan harus sama dengan daya listrik tersebut. Yang berubah adalah suhu kawat yang justru turun.",
               "misconceptionTag": "ht-m04-assumption-1"
             },
             {
               "id": "o3",
               "label": "Suhu kawat selalu naik.",
-              "feedback": "Periksa syarat model: Hasil ini memakai k dan h tetap serta konveksi di permukaan luar. Radius kritis bukan tebal insulasi.",
+              "feedback": "Menambah insulasi baru menaikkan suhu kawat jika tahanan total bertambah. Selama radius masih di bawah radius kritis, tahanan total justru turun sehingga suhu kawat ikut turun.",
               "misconceptionTag": "ht-m04-assumption-2"
             }
           ],
           "correctOptionId": "o1",
-          "hint": "Hasil ini memakai k dan h tetap serta konveksi di permukaan luar. Radius kritis bukan tebal insulasi.",
+          "hint": "Di bawah radius kritis, menambah insulasi justru menurunkan tahanan termal total $R_{\\mathrm{tot}}$. Gunakan hubungan $T_{\\mathrm{kawat}} - T_\\infty = q R_{\\mathrm{tot}}$ dengan $q$ tetap.",
           "explanation": "Neraca menetapkan q sama dengan daya listrik. Perubahan tahanan mengubah beda suhu yang diperlukan."
         }
       },
@@ -317,7 +317,7 @@ export const materials: MaterialItem[] = [
         "title": "Sirip menambah luas yang bersuhu tidak seragam",
         "intuition": "Sirip menerima kalor dari pangkal lalu melepasnya sepanjang permukaan. Untuk penampang tetap, $m=\\sqrt{hP/(kA_c)}$. Ujung adiabatik memberi $q_f=\\sqrt{hPkA_c}\\,(T_b-T_\\infty)\\tanh(mL)$. Efisiensi membandingkan kalor nyata dengan kalor jika seluruh sirip bersuhu pangkal.",
         "formal": "Dengan $k=0.15\\,\\mathrm{W/(mK)}$ dan $h=24\\,\\mathrm{W/(m^2K)}$, $r_{cr}=6.25\\,\\mathrm{mm}$. Kawat berjari-jari 1 mm mencapai radius itu saat tebal insulasi 5.25 mm. Kita mengurangkan radius awal, bukan memakai 6.25 mm sebagai tebal.",
-        "validityBounds": "Hasil ini memakai k dan h tetap serta konveksi di permukaan luar. Radius kritis bukan tebal insulasi."
+        "validityBounds": "Efektivitas sirip $\\varepsilon_f$ dan efisiensi sirip $\\eta_f$ mengukur hal berbeda: sirip hanya layak dipasang jika $\\varepsilon_f > 2$, sedangkan $\\eta_f$ membandingkan kalor sirip aktual terhadap sirip isotermal."
       }
     ],
     "derivations": [
@@ -368,7 +368,7 @@ export const materials: MaterialItem[] = [
       {
         "id": "ht-m05-model",
         "title": "Pilih model dari kondisi soal",
-        "intuition": "Kalor dapat menyebar dalam lebih dari satu arah. Jarak dan luas lintasan tidak lagi tetap. **Faktor bentuk** S merangkum pengaruh geometri untuk dua permukaan isotermal. Pilih faktor bentuk yang cocok dengan batas geometri. Jika geometri atau syarat batas tidak cocok, kita dapat memakai neraca pada titik kisi.",
+        "intuition": "Periksa apakah geometri 2D memiliki dua permukaan isotermal yang cocok dengan tabel faktor bentuk $S$. Jika tidak cocok atau terdapat pembangkitan panas maupun konveksi batas, susun neraca energi volume kendali pada setiap titik kisi (metode beda hingga).",
         "formal": "$$\nq=kS(T_1-T_2),\\qquad R=\\frac{1}{kS}\n$$",
         "validityBounds": "S bersatuan meter pada bentuk q=kSΔT. Tabel faktor bentuk memiliki batas rasio geometri dan kondisi permukaan.",
         "decisionCheck": {
@@ -383,18 +383,18 @@ export const materials: MaterialItem[] = [
             {
               "id": "o2",
               "label": "Pilih suhu tertinggi agar neraca aman.",
-              "feedback": "Periksa syarat model: S bersatuan meter pada bentuk q=kSΔT. Tabel faktor bentuk memiliki batas rasio geometri dan kondisi permukaan.",
+              "feedback": "Pada konduksi tunak tanpa pembangkitan, suhu titik interior tidak bisa sama dengan suhu maksimum tetangganya karena kalor mengalir dari sisi panas (100°C) ke sisi dingin (40°C); nilainya tepat rata-rata keempat tetangga (70°C).",
               "misconceptionTag": "ht-m05-assumption-1"
             },
             {
               "id": "o3",
               "label": "Pakai rata-rata ini untuk semua titik batas juga.",
-              "feedback": "Periksa syarat model: S bersatuan meter pada bentuk q=kSΔT. Tabel faktor bentuk memiliki batas rasio geometri dan kondisi permukaan.",
+              "feedback": "Rumus rata-rata empat tetangga hanya sah untuk titik interior. Titik pada batas permukaan memiliki volume kendali lebih kecil dan suku syarat batas (konveksi, fluks, atau adiabatik) yang mengubah persamaannya.",
               "misconceptionTag": "ht-m05-assumption-2"
             }
           ],
           "correctOptionId": "o1",
-          "hint": "S bersatuan meter pada bentuk q=kSΔT. Tabel faktor bentuk memiliki batas rasio geometri dan kondisi permukaan.",
+          "hint": "Untuk titik interior kisi persegi seragam tanpa pembangkitan dan $k$ tetap, suhu titik tengah sama dengan rata-rata empat tetangganya.",
           "explanation": "Empat konduktansi sama membuat suhu titik sama dengan rata-rata tetangganya. Kondisi batas dapat mengubah bobot."
         }
       },
@@ -403,7 +403,7 @@ export const materials: MaterialItem[] = [
         "title": "Susun neraca pada titik kisi",
         "intuition": "Untuk kisi persegi, k tetap, tanpa pembangkitan, dan keadaan tunak, $T_P=(T_E+T_W+T_N+T_S)/4$. Rumus ini berlaku untuk titik interior. Titik di permukaan konveksi memerlukan suku h dan luas yang tepat. Periksa juga jumlah kalor yang masuk dan keluar seluruh benda.",
         "formal": "Jika $S=2\\,\\mathrm m$, $k=1.5\\,\\mathrm{W/(mK)}$, dan $T_1-T_2=40\\,\\mathrm K$, maka $q=120\\,\\mathrm W$. Tahanannya $1/(1.5\\times2)=0.333\\,\\mathrm{K/W}$. Contoh ini hanya berlaku setelah geometri memenuhi tabel S.",
-        "validityBounds": "S bersatuan meter pada bentuk q=kSΔT. Tabel faktor bentuk memiliki batas rasio geometri dan kondisi permukaan."
+        "validityBounds": "Persamaan rata-rata empat tetangga hanya berlaku untuk titik interior dengan $\\Delta x = \\Delta y$; titik sudut atau batas konveksi memerlukan neraca energi khusus pada volume kendali setengah atau seperempat."
       }
     ],
     "derivations": [
@@ -454,7 +454,7 @@ export const materials: MaterialItem[] = [
       {
         "id": "ht-m06-model",
         "title": "Pilih model dari kondisi soal",
-        "intuition": "Suhu benda berubah karena kalor masuk atau keluar belum seimbang. **Model kapasitas terkumpul** memakai satu suhu untuk seluruh benda. Kita membandingkan tahanan konduksi di dalam dengan tahanan konveksi di luar melalui bilangan Biot. Mulai dari pemeriksaan Bi, lalu hitung laju perubahan suhu.",
+        "intuition": "Selalu hitung panjang karakteristik $L_c = V/A_s$ dan bilangan Biot $\\mathrm{Bi} = hL_c/k$ sebelum memilih rumus tak tunak. Hanya jika $\\mathrm{Bi} < 0.1$ suhu internal dianggap seragam (model kapasitas terkumpul); jika $\\mathrm{Bi} \\ge 0.1$, gunakan solusi spasial 1D (Heisler/deret).",
         "formal": "$$\nBi=\\frac{hL_c}{k},\\quad L_c=\\frac{V}{A_s},\\quad \\frac{T-T_\\infty}{T_i-T_\\infty}=e^{-t/\\tau},\\quad \\tau=\\frac{\\rho Vc_p}{hA_s}\n$$",
         "validityBounds": "Gunakan pendekatan lumped saat Bi<0.1. Rumus eksponensial ini menganggap sifat, h, dan suhu lingkungan tetap serta tanpa pembangkitan.",
         "decisionCheck": {
@@ -469,18 +469,18 @@ export const materials: MaterialItem[] = [
             {
               "id": "o2",
               "label": "Pakai lumped untuk keduanya karena awalnya seragam.",
-              "feedback": "Periksa syarat model: Gunakan pendekatan lumped saat Bi<0.1. Rumus eksponensial ini menganggap sifat, h, dan suhu lingkungan tetap serta tanpa pembangkitan.",
+              "feedback": "Suhu awal yang seragam tidak menjamin suhu tetap seragam saat pendinginan berlangsung. Pada $\\mathrm{Bi}=2$, tahanan konduksi di dalam benda jauh lebih besar daripada konveksi luar sehingga timbul gradien suhu internal yang besar.",
               "misconceptionTag": "ht-m06-assumption-1"
             },
             {
               "id": "o3",
               "label": "Pakai Bi yang lebih kecil sebagai waktu.",
-              "feedback": "Periksa syarat model: Gunakan pendekatan lumped saat Bi<0.1. Rumus eksponensial ini menganggap sifat, h, dan suhu lingkungan tetap serta tanpa pembangkitan.",
+              "feedback": "Bilangan Biot adalah rasio tahanan termal tak berdimensi ($hL_c/k$), bukan satuan waktu. Waktu tak berdimensi yang digunakan pada konduksi tak tunak adalah bilangan Fourier ($\\mathrm{Fo} = \\alpha t / L_c^2$).",
               "misconceptionTag": "ht-m06-assumption-2"
             }
           ],
           "correctOptionId": "o1",
-          "hint": "Gunakan pendekatan lumped saat Bi<0.1. Rumus eksponensial ini menganggap sifat, h, dan suhu lingkungan tetap serta tanpa pembangkitan.",
+          "hint": "Syarat model kapasitas terkumpul adalah $\\mathrm{Bi} < 0.1$. Bandingkan nilai 0.01 dan 2 terhadap batas 0.1 tersebut.",
           "explanation": "Suhu awal seragam tidak menjamin suhu tetap seragam selama pemanasan."
         }
       },
@@ -489,7 +489,7 @@ export const materials: MaterialItem[] = [
         "title": "Jika suhu berubah terhadap posisi",
         "intuition": "Untuk Bi yang besar, gunakan solusi ruang dan waktu. **Bilangan Fourier** $Fo=\\alpha t/L^2$ mengukur waktu relatif terhadap difusi. Panjang L pada solusi dinding atau bola tidak selalu sama dengan $V/A_s$. Untuk dinding, deret satu suku biasanya dipakai setelah $Fo>0.2$.",
         "formal": "Pada $t=\\tau$, sisa beda suhu adalah $e^{-1}=0.368$ dari awal. Jika $T_i=20^\\circ\\mathrm C$ dan $T_\\infty=100^\\circ\\mathrm C$, suhu menjadi $100+(20-100)(0.368)=70.6^\\circ\\mathrm C$.",
-        "validityBounds": "Gunakan pendekatan lumped saat Bi<0.1. Rumus eksponensial ini menganggap sifat, h, dan suhu lingkungan tetap serta tanpa pembangkitan."
+        "validityBounds": "Konstanta waktu termal $\\tau = \\rho V c_p / (h A_s)$ tetap hanya jika sifat bahan dan koefisien konveksi $h$ konstan serta efek radiasi diabaikan."
       }
     ],
     "derivations": [
@@ -540,7 +540,7 @@ export const materials: MaterialItem[] = [
       {
         "id": "ht-m07-model",
         "title": "Pilih model dari kondisi soal",
-        "intuition": "Kalor masuk melalui beberapa permukaan bata. Suhu pusat bergantung pada ketiga arah, bukan hanya ukuran terkecil. Pada bentuk balok dengan syarat yang sesuai, kita dapat mengalikan tiga solusi dinding. Periksa Bi dan Fo pada tiap arah. Satu arah yang belum konvergen dapat mengubah hasil pusat dan sudut.",
+        "intuition": "Untuk benda tak tunak dua atau tiga dimensi (balok atau silinder pendek) dengan $T_i$ seragam dan konveksi seragam di semua sisi, suhu tak berdimensi adalah hasil kali solusi 1D tiap arah. Periksa nilai $\\mathrm{Fo}$ pada masing-masing arah secara terpisah sebelum memotong deret menjadi satu suku.",
         "formal": "$$\n\\theta(x,y,z,t)=\\theta_x(x,t)\\,\\theta_y(y,t)\\,\\theta_z(z,t)\n$$",
         "validityBounds": "Hasil kali memerlukan geometri, kondisi awal, dan kondisi batas yang dapat dipisahkan. Gunakan setengah ketebalan untuk solusi dinding simetris.",
         "decisionCheck": {
@@ -555,18 +555,18 @@ export const materials: MaterialItem[] = [
             {
               "id": "o2",
               "label": "Pakai satu suku karena dua Fo sudah besar.",
-              "feedback": "Periksa syarat model: Hasil kali memerlukan geometri, kondisi awal, dan kondisi batas yang dapat dipisahkan. Gunakan setengah ketebalan untuk solusi dinding simetris.",
+              "feedback": "Meskipun dua arah pertama memiliki $\\mathrm{Fo} > 0.2$, arah ketiga baru mencapai $\\mathrm{Fo} = 0.13 < 0.2$. Suku-suku deret lanjut pada arah ketiga masih besar dan akan menyebabkan galat jika diabaikan.",
               "misconceptionTag": "ht-m07-assumption-1"
             },
             {
               "id": "o3",
               "label": "Rata-ratakan ketiga Fo dahulu.",
-              "feedback": "Periksa syarat model: Hasil kali memerlukan geometri, kondisi awal, dan kondisi batas yang dapat dipisahkan. Gunakan setengah ketebalan untuk solusi dinding simetris.",
+              "feedback": "Bilangan Fourier tiap arah bergantung pada kuadrat panjang masing-masing ($L_x^2, L_y^2, L_z^2$) dan masuk secara terpisah dalam hasil kali $\\theta_x \\theta_y \\theta_z$; merata-ratakan Fo menghancurkan fisika tiap arah.",
               "misconceptionTag": "ht-m07-assumption-2"
             }
           ],
           "correctOptionId": "o1",
-          "hint": "Hasil kali memerlukan geometri, kondisi awal, dan kondisi batas yang dapat dipisahkan. Gunakan setengah ketebalan untuk solusi dinding simetris.",
+          "hint": "Pendekatan satu suku hanya akurat jika $\\mathrm{Fo} > 0.2$ pada arah tersebut. Apakah ketiga nilai Fo (1.4, 0.50, dan 0.13) semuanya lebih besar dari 0.2?",
           "explanation": "Syarat pendekatan berlaku per arah. Rata-rata Fo tidak menguji kesalahan pada arah terpanjang."
         }
       },
@@ -575,7 +575,7 @@ export const materials: MaterialItem[] = [
         "title": "Kapan benda dapat dianggap semi-tak hingga?",
         "intuition": "Jika perubahan suhu belum mencapai batas jauh, gunakan solusi semi-tak hingga. Untuk suhu permukaan tetap, $(T-T_s)/(T_i-T_s)=\\operatorname{erf}[x/(2\\sqrt{\\alpha t})]$. Kedalaman yang terpengaruh bertambah sebanding dengan $\\sqrt{\\alpha t}$. Skema beda hingga eksplisit juga perlu batas langkah waktu agar stabil.",
         "formal": "Jika ketiga solusi ternormalisasi di pusat bernilai 0.8, 0.9, dan 0.95, hasil balok adalah $0.8\\times0.9\\times0.95=0.684$. Gunakan hasil ini dalam $T=T_\\infty+\\theta(T_i-T_\\infty)$.",
-        "validityBounds": "Hasil kali memerlukan geometri, kondisi awal, dan kondisi batas yang dapat dipisahkan. Gunakan setengah ketebalan untuk solusi dinding simetris."
+        "validityBounds": "Model benda semi-tak hingga hanya sah selama gelombang termal belum mencapai sisi belakang atau bidang simetri (umumnya $\\mathrm{Fo} \\lesssim 0.05$)."
       }
     ],
     "derivations": [
@@ -626,7 +626,7 @@ export const materials: MaterialItem[] = [
       {
         "id": "ht-m08-model",
         "title": "Pilih model dari kondisi soal",
-        "intuition": "Kecepatan fluida berubah dekat dinding karena kondisi tanpa slip. Suhu fluida berubah dekat bagian permukaan yang memiliki beda suhu. **Lapisan batas kecepatan** dan **lapisan batas termal** dapat mulai di tempat berbeda. Koefisien h merangkum gradien suhu fluida tepat di permukaan, bukan sifat bahan tunggal.",
+        "intuition": "Pisahkan perilaku hidrodinamik (gesekan di dinding) dari perilaku termal (perpindahan panas). Lapisan batas kecepatan selalu tumbuh sejak tepi depan pelat ($x=0$), tetapi lapisan batas termal baru mulai tumbuh tepat di lokasi tempat beda suhu dinding dan fluida mulai terjadi.",
         "formal": "$$\nNu_L=\\frac{hL}{k_f},\\qquad Re_L=\\frac{u_\\infty L}{\\nu},\\qquad Pr=\\frac{\\nu}{\\alpha}\n$$",
         "validityBounds": "Gunakan konduktivitas fluida pada Nu. Panjang acuan dan suhu evaluasi sifat harus mengikuti korelasi.",
         "decisionCheck": {
@@ -641,18 +641,18 @@ export const materials: MaterialItem[] = [
             {
               "id": "o2",
               "label": "Selalu tepat di tepi depan.",
-              "feedback": "Periksa syarat model: Gunakan konduktivitas fluida pada Nu. Panjang acuan dan suhu evaluasi sifat harus mengikuti korelasi.",
+              "feedback": "Yang selalu mulai tumbuh di tepi depan adalah lapisan batas kecepatan. Pada bagian awal yang tidak dipanaskan ($T_s = T_\\infty$), suhu fluida tetap seragam sehingga lapisan batas termal belum terbentuk.",
               "misconceptionTag": "ht-m08-assumption-1"
             },
             {
               "id": "o3",
               "label": "Hanya setelah aliran menjadi turbulen.",
-              "feedback": "Periksa syarat model: Gunakan konduktivitas fluida pada Nu. Panjang acuan dan suhu evaluasi sifat harus mengikuti korelasi.",
+              "feedback": "Lapisan batas termal tetap tumbuh pada aliran laminar begitu permukaan mulai dipanaskan; turbulensi hanya mempercepat penebalan lapisan batas dan menaikkan $h$, bukan syarat awal terbentuknya.",
               "misconceptionTag": "ht-m08-assumption-2"
             }
           ],
           "correctOptionId": "o1",
-          "hint": "Gunakan konduktivitas fluida pada Nu. Panjang acuan dan suhu evaluasi sifat harus mengikuti korelasi.",
+          "hint": "Selama permukaan dan fluida bersuhu sama, tidak ada gradien suhu di dinding. Di titik mana beda suhu baru muncul?",
           "explanation": "Lapisan termal memerlukan beda suhu. Kontak dengan dinding saja membentuk lapisan kecepatan."
         }
       },
@@ -661,7 +661,7 @@ export const materials: MaterialItem[] = [
         "title": "Koefisien lokal berbeda dari rata-rata",
         "intuition": "Untuk lebar pelat tetap, $\\bar h_L=L^{-1}\\int_0^Lh_x\\,dx$. Jangan menyamakan $h_L$ di ujung dengan $\\bar h_L$. Jika $h_x=Cx^{-1/2}$, integrasi memberi $\\bar h_L=2CL^{-1/2}=2h_L$. Hubungan ini mengikuti bentuk korelasi, bukan aturan untuk semua aliran.",
         "formal": "Jika $h_x=10x^{-1/2}$ dalam satuan SI dan $L=1\\,\\mathrm m$, maka $h_L=10$ tetapi $\\bar h_L=20\\,\\mathrm{W/(m^2K)}$. Laju kalor seluruh pelat memakai koefisien rata-rata.",
-        "validityBounds": "Gunakan konduktivitas fluida pada Nu. Panjang acuan dan suhu evaluasi sifat harus mengikuti korelasi."
+        "validityBounds": "Analogi Reynolds ($\\mathrm{St}\\,\\mathrm{Pr}^{2/3} = C_f/2$) hanya berlaku untuk aliran di atas pelat datar tanpa gradien tekanan dan rentang $\\mathrm{Pr}$ tertentu ($0.6 \\le \\mathrm{Pr} \\le 60$)."
       }
     ],
     "derivations": [
@@ -712,7 +712,7 @@ export const materials: MaterialItem[] = [
       {
         "id": "ht-m09-model",
         "title": "Pilih model dari kondisi soal",
-        "intuition": "Pompa atau kipas menggerakkan aliran. Bentuk benda menentukan lapisan batas, separasi, dan luas perpindahan panas. Mulai dengan geometri dan arah aliran. Hitung Re, pilih rentang aliran, lalu cari Nu. Setelah itu, ubah Nu menjadi h dan hubungkan h dengan neraca energi.",
+        "intuition": "Urutan kerja konveksi paksa eksternal selalu dimulai dari sifat fluida pada suhu film $T_f = (T_s + T_\\infty)/2$, lalu menghitung bilangan Reynolds $\\mathrm{Re}$ menggunakan panjang karakteristik geometri yang tepat untuk menentukan apakah aliran laminar, campuran, atau turbulen.",
         "formal": "$$\n\\overline{Nu}_L=0.664Re_L^{1/2}Pr^{1/3},\\qquad \\bar h_L=\\frac{\\overline{Nu}_Lk_f}{L}\n$$",
         "validityBounds": "Contoh korelasi ini untuk pelat isotermal dengan aliran laminar dari tepi depan, lazimnya ReL<5×10⁵ dan Pr≥0.6. Jangan memakainya untuk bola atau pipa silang.",
         "decisionCheck": {
@@ -727,18 +727,18 @@ export const materials: MaterialItem[] = [
             {
               "id": "o2",
               "label": "Tetap gunakan rumus laminar karena lebih pendek.",
-              "feedback": "Periksa syarat model: Contoh korelasi ini untuk pelat isotermal dengan aliran laminar dari tepi depan, lazimnya ReL<5×10⁵ dan Pr≥0.6. Jangan memakainya untuk bola atau pipa silang.",
+              "feedback": "Memakai korelasi laminar di luar batas $\\mathrm{Re}_{x,c}$ akan sangat meremehkan koefisien konveksi $h$ karena pencampuran turbulen jauh lebih efektif memindahkan kalor.",
               "misconceptionTag": "ht-m09-assumption-1"
             },
             {
               "id": "o3",
               "label": "Hapus pengaruh kecepatan.",
-              "feedback": "Periksa syarat model: Contoh korelasi ini untuk pelat isotermal dengan aliran laminar dari tepi depan, lazimnya ReL<5×10⁵ dan Pr≥0.6. Jangan memakainya untuk bola atau pipa silang.",
+              "feedback": "Pada konveksi paksa, kecepatan aliran justru menjadi penggerak utama lapisan batas; menghapus pengaruh kecepatan menghilangkan dasar perhitungan $\\mathrm{Re}$ dan $h$.",
               "misconceptionTag": "ht-m09-assumption-2"
             }
           ],
           "correctOptionId": "o1",
-          "hint": "Contoh korelasi ini untuk pelat isotermal dengan aliran laminar dari tepi depan, lazimnya ReL<5×10⁵ dan Pr≥0.6. Jangan memakainya untuk bola atau pipa silang.",
+          "hint": "Setiap korelasi Nusselt hanya sah pada rentang $\\mathrm{Re}$ dan $\\mathrm{Pr}$ tertentu. Jika $\\mathrm{Re}$ melewati batas laminar, korelasi apa yang harus dipilih?",
           "explanation": "Korelasi hanya berlaku pada rentang yang diuji. Menulis angka di luar rentang tidak menjadikannya prediksi yang sah."
         }
       },
@@ -747,7 +747,7 @@ export const materials: MaterialItem[] = [
         "title": "Sesuaikan sifat dengan korelasi",
         "intuition": "Banyak korelasi pelat memakai suhu film $(T_s+T_\\infty)/2$. Korelasi lain meminta sifat curah serta koreksi viskositas permukaan. Pada susunan pipa, kecepatan maksimum di celah dapat lebih besar dari kecepatan datang. Baca definisi sebelum memasukkan angka.",
         "formal": "Untuk pelat laminar contoh dengan $Re_L=10^4$, $Pr=1$, $k_f=0.03\\,\\mathrm{W/(mK)}$, dan $L=0.2\\,\\mathrm m$, $\\bar{Nu}_L=66.4$ dan $\\bar h=9.96\\,\\mathrm{W/(m^2K)}$.",
-        "validityBounds": "Contoh korelasi ini untuk pelat isotermal dengan aliran laminar dari tepi depan, lazimnya ReL<5×10⁵ dan Pr≥0.6. Jangan memakainya untuk bola atau pipa silang."
+        "validityBounds": "Bila soal meminta kalor total di seluruh pelat, gunakan bilangan Nusselt rata-rata $\\overline{\\mathrm{Nu}}_L$, bukan nilai lokal $\\mathrm{Nu}_x$ pada satu titik."
       }
     ],
     "derivations": [
@@ -798,7 +798,7 @@ export const materials: MaterialItem[] = [
       {
         "id": "ht-m10-model",
         "title": "Pilih model dari kondisi soal",
-        "intuition": "Fluida menerima kalor selama bergerak, sehingga suhu curahnya berubah. Kita perlu dua pemeriksaan: apakah profil kecepatan sudah berkembang dan apakah profil termal sudah berkembang. Pada fluida ber-Pr besar, daerah masuk termal bisa jauh lebih panjang. Suhu dinding tetap juga berbeda dari fluks dinding tetap.",
+        "intuition": "Pada aliran internal, evaluasi sifat fluida pada suhu curah rata-rata $T_m$, hitung $\\mathrm{Re}_D$ memakai diameter hidrolik $D_h$, lalu bandingkan panjang pipa $L$ terhadap panjang masuk hidrodinamik $x_{fd,h}$ dan termal $x_{fd,t}$. Baru setelah itu pilih korelasi berkembang penuh atau daerah masuk.",
         "formal": "$$\n\\frac{T_s-T_{m,o}}{T_s-T_{m,i}}=\\exp\\!\\left(-\\frac{\\bar hPL}{\\dot m c_p}\\right),\\qquad D_h=\\frac{4A_c}{P_w}\n$$",
         "validityBounds": "Hubungan eksponensial memakai Ts tetap, h rata-rata, sifat tetap, serta rugi aksial kecil. Pw adalah perimeter basah; perimeter yang dipanaskan P bisa berbeda.",
         "decisionCheck": {
@@ -813,18 +813,18 @@ export const materials: MaterialItem[] = [
             {
               "id": "o2",
               "label": "Ya; Re kecil cukup.",
-              "feedback": "Periksa syarat model: Hubungan eksponensial memakai Ts tetap, h rata-rata, sifat tetap, serta rugi aksial kecil. Pw adalah perimeter basah; perimeter yang dipanaskan P bisa berbeda.",
+              "feedback": "Re kecil hanya memastikan aliran laminar, belum tentu berkembang penuh secara termal. Jika daerah masuk termal lebih panjang dari pipa, lapisan batas termal masih tipis sehingga $\\overline{\\mathrm{Nu}}_D$ jauh lebih besar dari 3.66.",
               "misconceptionTag": "ht-m10-assumption-1"
             },
             {
               "id": "o3",
               "label": "Ya; semua aliran pipa memiliki Nu tetap.",
-              "feedback": "Periksa syarat model: Hubungan eksponensial memakai Ts tetap, h rata-rata, sifat tetap, serta rugi aksial kecil. Pw adalah perimeter basah; perimeter yang dipanaskan P bisa berbeda.",
+              "feedback": "Tidak semua aliran pipa punya Nu konstan. Di daerah masuk termal, Nu berubah sepanjang pipa, dan pada aliran turbulen Nu bergantung kuat pada $\\mathrm{Re}_D$ dan $\\mathrm{Pr}$.",
               "misconceptionTag": "ht-m10-assumption-2"
             }
           ],
           "correctOptionId": "o1",
-          "hint": "Hubungan eksponensial memakai Ts tetap, h rata-rata, sifat tetap, serta rugi aksial kecil. Pw adalah perimeter basah; perimeter yang dipanaskan P bisa berbeda.",
+          "hint": "Nilai $\\mathrm{Nu}_D = 3.66$ menuntut DUA syarat sekaligus: aliran laminar ($\\mathrm{Re}_D < 2300$) DAN berkembang penuh secara termal ($L \\gg x_{fd,t}$) pada suhu dinding konstan.",
           "explanation": "Laminar dan berkembang penuh adalah dua syarat berbeda."
         }
       },
@@ -833,7 +833,7 @@ export const materials: MaterialItem[] = [
         "title": "Nu bergantung pada syarat dinding",
         "intuition": "Pipa bundar laminar yang berkembang penuh memberi $Nu=3.66$ untuk suhu dinding tetap dan $Nu=4.36$ untuk fluks tetap. Angka tersebut bukan nilai umum untuk daerah masuk atau anulus. Pada anulus, definisikan $D_i$ sebagai diameter luar pipa dalam dan $D_o$ sebagai diameter dalam selubung. Gunakan rasio $D_i/D_o$ serta sisi yang menerima kalor. Kedua dinding memberi $D_h=D_o-D_i$, tetapi jika hanya pipa dalam panas, luas panasnya $\\pi D_iL$.",
         "formal": "Jika $\\bar hPL/(\\dot mc_p)=1$, $T_s=100^\\circ\\mathrm C$, dan $T_{m,i}=20^\\circ\\mathrm C$, maka $T_{m,o}=100-80e^{-1}=70.6^\\circ\\mathrm C$. Suhu keluar masih di bawah suhu dinding.",
-        "validityBounds": "Hubungan eksponensial memakai Ts tetap, h rata-rata, sifat tetap, serta rugi aksial kecil. Pw adalah perimeter basah; perimeter yang dipanaskan P bisa berbeda."
+        "validityBounds": "Beda suhu pada konveksi internal bukan $(T_s - T_\\infty)$ yang tetap, melainkan memakai beda suhu logaritmik rata-rata $\\Delta T_{\\mathrm{lm}}$ (untuk $T_s$ tetap) atau neraca energi langsung (untuk $q_s''$ tetap)."
       }
     ],
     "derivations": [
@@ -884,7 +884,7 @@ export const materials: MaterialItem[] = [
       {
         "id": "ht-m11-model",
         "title": "Pilih model dari kondisi soal",
-        "intuition": "Pemanasan mengubah massa jenis fluida. Dalam medan gravitasi, perbedaan massa jenis menghasilkan gaya apung. **Konveksi bebas** menggabungkan pengaruh apung, viskositas, dan difusi termal. Bentuk serta arah permukaan menentukan apakah fluida panas mudah naik atau terhalang. Kita menghitung Ra sebelum memilih korelasi.",
+        "intuition": "Identifikasi orientasi permukaan (vertikal, horizontal menghadap atas/bawah, atau silinder) karena arah gaya apung menentukan pola aliran. Evaluasi sifat fluida pada suhu film $T_f$ (untuk gas ideal $\\beta = 1/T_f$ dalam K), lalu hitung bilangan Rayleigh $\\mathrm{Ra}$ untuk memilih korelasi laminar atau turbulen.",
         "formal": "$$\nRa_L=Gr_LPr=\\frac{g\\beta|T_s-T_\\infty|L^3}{\\nu\\alpha}\n$$",
         "validityBounds": "Panjang acuan pelat vertikal adalah tinggi. Untuk banyak korelasi pelat horizontal, panjang acuannya A/P. Sifat biasanya mengikuti suhu film.",
         "decisionCheck": {
@@ -899,18 +899,18 @@ export const materials: MaterialItem[] = [
             {
               "id": "o2",
               "label": "Ubah Ra agar sesuai rumus.",
-              "feedback": "Periksa syarat model: Panjang acuan pelat vertikal adalah tinggi. Untuk banyak korelasi pelat horizontal, panjang acuannya A/P. Sifat biasanya mengikuti suhu film.",
+              "feedback": "Bilangan Rayleigh ditentukan langsung oleh sifat fluida, geometri, dan beda suhu pada soal, bukan besaran yang boleh diubah-ubah demi memaksa korelasi laminar berlaku.",
               "misconceptionTag": "ht-m11-assumption-1"
             },
             {
               "id": "o3",
               "label": "Anggap kata laminar pada soal selalu membuktikan model.",
-              "feedback": "Periksa syarat model: Panjang acuan pelat vertikal adalah tinggi. Untuk banyak korelasi pelat horizontal, panjang acuannya A/P. Sifat biasanya mengikuti suhu film.",
+              "feedback": "Kata 'laminar' pada naskah soal bisa menjadi indikasi asumsi awal yang perlu diuji. Jika perhitungan nyata memberi $\\mathrm{Ra} \\approx 10^{12}$, data fisis membuktikan aliran sudah turbulen dan ketidakcocokan ini wajib dilaporkan.",
               "misconceptionTag": "ht-m11-assumption-2"
             }
           ],
           "correctOptionId": "o1",
-          "hint": "Panjang acuan pelat vertikal adalah tinggi. Untuk banyak korelasi pelat horizontal, panjang acuannya A/P. Sifat biasanya mengikuti suhu film.",
+          "hint": "Pada konveksi bebas, transisi menuju turbulen umumnya terjadi di sekitar $\\mathrm{Ra} \\approx 10^9$. Nilai $\\mathrm{Ra} \\approx 10^{12}$ berada jauh di dalam daerah turbulen.",
           "explanation": "Data dan syarat korelasi harus saling cocok. Soal dapat memuat asumsi yang perlu diuji."
         }
       },
@@ -919,7 +919,7 @@ export const materials: MaterialItem[] = [
         "title": "Orientasi dan rentang tidak boleh dilewati",
         "intuition": "Pelat panas menghadap atas dan menghadap bawah tidak memakai korelasi yang sama. Ra besar juga dapat menolak asumsi laminar. Jika rumus pada ujian bertentangan dengan hasil Ra, tunjukkan hasil formal dan jelaskan batasnya. Untuk konveksi campuran, rasio $Gr/Re^2$ membantu menilai pengaruh apung.",
         "formal": "Pelat persegi sisi 0.4 m memiliki $A/P=0.16/1.6=0.1\\,\\mathrm m$. Memakai 0.4 m akan menaikkan Ra sebesar $(0.4/0.1)^3=64$ kali. Pilihan panjang dapat mengubah keputusan model.",
-        "validityBounds": "Panjang acuan pelat vertikal adalah tinggi. Untuk banyak korelasi pelat horizontal, panjang acuannya A/P. Sifat biasanya mengikuti suhu film."
+        "validityBounds": "Untuk pelat horizontal, panjang karakteristik adalah $L_c = A_s / P$ (luas dibagi keliling), bukan panjang satu sisi pelat."
       }
     ],
     "derivations": [
@@ -970,7 +970,7 @@ export const materials: MaterialItem[] = [
       {
         "id": "ht-m12-model",
         "title": "Pilih model dari kondisi soal",
-        "intuition": "Perubahan fase membawa kalor laten. Pada **pendidihan nukleat**, gelembung membantu melepas kalor. Setelah fluks kritis, lapisan uap dapat menghambat kontak cairan dengan permukaan. Pada **kondensasi film**, lapisan cairan menambah tahanan. Kita perlu mengenali rezim sebelum memilih korelasi.",
+        "intuition": "Pada perpindahan panas berubah fasa, tentukan dulu jenis proses (pendidihan kolam, pendidihan aliran, atau kondensasi film/tetes) serta suhu jenuh $T_{\\mathrm{sat}}$ pada tekanan sistem. Periksa suhu lebih $\\Delta T_e = T_s - T_{\\mathrm{sat}}$ dan pastikan semua sifat cairan/uap jenuh tersedia sebelum menerapkan korelasi empiris.",
         "formal": "$$\n\\dot m=\\frac{q}{h_{fg}},\\qquad \\Delta T_e=T_s-T_{sat}\n$$",
         "validityBounds": "Gunakan suhu jenuh pada tekanan kerja, bukan selalu 100°C. Rohsenow memerlukan sifat cairan serta konstanta pasangan cairan-permukaan.",
         "decisionCheck": {
@@ -985,18 +985,18 @@ export const materials: MaterialItem[] = [
             {
               "id": "o2",
               "label": "Angka pasti dengan mengarang Pr.",
-              "feedback": "Periksa syarat model: Gunakan suhu jenuh pada tekanan kerja, bukan selalu 100°C. Rohsenow memerlukan sifat cairan serta konstanta pasangan cairan-permukaan.",
+              "feedback": "Mengarang nilai $\\mathrm{Pr}$ akan menghasilkan angka fluks panas yang menyesatkan karena persamaan Rohsenow sangat sensitif terhadap $\\mathrm{Pr}_l^n$ (pangkat 1 hingga 1.7) dan $C_{s,f}^3$. Nyatakan secara jujur sifat yang kurang.",
               "misconceptionTag": "ht-m12-assumption-1"
             },
             {
               "id": "o3",
               "label": "Fluks kritis sebagai fluks operasi.",
-              "feedback": "Periksa syarat model: Gunakan suhu jenuh pada tekanan kerja, bukan selalu 100°C. Rohsenow memerlukan sifat cairan serta konstanta pasangan cairan-permukaan.",
+              "feedback": "Fluks kalor kritis ($q''_{\\mathrm{max}}$) adalah batas atas puncak pendidihan nukleat sebelum transisi ke pendidihan film, bukan fluks operasi pada sembarang suhu permukaan.",
               "misconceptionTag": "ht-m12-assumption-2"
             }
           ],
           "correctOptionId": "o1",
-          "hint": "Gunakan suhu jenuh pada tekanan kerja, bukan selalu 100°C. Rohsenow memerlukan sifat cairan serta konstanta pasangan cairan-permukaan.",
+          "hint": "Korelasi Rohsenow membutuhkan $c_{p,l}$, $\\mu_l$, $h_{fg}$, $\\sigma$, $\\mathrm{Pr}_l$, serta konstanta permukaan $C_{s,f}$. Apa yang harus dilakukan secara jujur jika data sifat penting tidak tersedia?",
           "explanation": "Data yang kurang tidak menjadi pasti setelah substitusi. Pisahkan batas kritis dari kondisi operasi."
         }
       },
@@ -1005,7 +1005,7 @@ export const materials: MaterialItem[] = [
         "title": "Periksa data sifat dan susunan permukaan",
         "intuition": "Rohsenow memberi $q^{\\prime\\prime}\\propto[\\Delta T_e/(C_{sf}h_{fg}Pr_l^n)]^3$ saat sifat tetap. Jika k cairan tidak tersedia, Pr dan hasil dapat belum pasti. Pada kondensasi, film makin tebal ke bawah. Susunan pipa vertikal dapat menambah cairan pada pipa di bawahnya.",
         "formal": "Jika kalor laten $h_{fg}=2.0\\times10^6\\,\\mathrm{J/kg}$ dan daya yang benar-benar menguapkan cairan 2 kW, $\\dot m=2000/(2.0\\times10^6)=0.001\\,\\mathrm{kg/s}$. Panas untuk menaikkan suhu cairan belum termasuk angka ini.",
-        "validityBounds": "Gunakan suhu jenuh pada tekanan kerja, bukan selalu 100°C. Rohsenow memerlukan sifat cairan serta konstanta pasangan cairan-permukaan."
+        "validityBounds": "Pada kondensasi film Nusselt, sifat lapisan cairan dievaluasi pada $T_f = (T_{\\mathrm{sat}} + T_s)/2$, sedangkan $h_{fg}$ dan $\\rho_v$ dievaluasi pada $T_{\\mathrm{sat}}$."
       }
     ],
     "derivations": [
@@ -1056,7 +1056,7 @@ export const materials: MaterialItem[] = [
       {
         "id": "ht-m13-model",
         "title": "Pilih model dari kondisi soal",
-        "intuition": "Dua aliran bertukar kalor lewat dinding. Neraca energi menghubungkan suhu masuk dan keluar. **LMTD** cocok saat beda suhu ujung dapat kita tentukan. **Efektivitas-NTU** lebih langsung saat luas, U, dan suhu masuk diketahui, tetapi suhu keluar belum ada. Pilih metode dari data, bukan dari kebiasaan.",
+        "intuition": "Bandingkan data yang diketahui sebelum memilih metode penukar kalor. Gunakan **LMTD** jika keempat suhu ujung diketahui (atau tiga suhu + laju kalor $q$) sehingga beda suhu ujung langsung dihitung. Gunakan **efektivitas-NTU** jika hanya suhu masuk serta $UA$ yang diketahui agar terhindar dari iterasi coba-coba.",
         "formal": "$$\nq=C_h(T_{h,i}-T_{h,o})=C_c(T_{c,o}-T_{c,i}),\\quad C=\\dot mc_p\n$$",
         "validityBounds": "Neraca ini menganggap keadaan tunak, rugi ke luar kecil, dan tidak ada kerja. Untuk perubahan fase, gunakan perubahan entalpi yang sesuai.",
         "decisionCheck": {
@@ -1071,18 +1071,18 @@ export const materials: MaterialItem[] = [
             {
               "id": "o2",
               "label": "Tebak kedua suhu keluar sebagai data tetap.",
-              "feedback": "Periksa syarat model: Neraca ini menganggap keadaan tunak, rugi ke luar kecil, dan tidak ada kerja. Untuk perubahan fase, gunakan perubahan entalpi yang sesuai.",
+              "feedback": "Menebak kedua suhu keluar sebagai data tetap melanggar neraca energi kedua fluida dan memaksa iterasi berulang yang sebenarnya tidak perlu jika kita langsung memakai metode efektivitas-NTU.",
               "misconceptionTag": "ht-m13-assumption-1"
             },
             {
               "id": "o3",
               "label": "Ganti beda suhu dengan selisih dua suhu masuk untuk semua posisi.",
-              "feedback": "Periksa syarat model: Neraca ini menganggap keadaan tunak, rugi ke luar kecil, dan tidak ada kerja. Untuk perubahan fase, gunakan perubahan entalpi yang sesuai.",
+              "feedback": "Beda suhu lokal berubah sepanjang penukar kalor saat fluida panas mendingin dan fluida dingin memanas; memakai $(T_{h,i} - T_{c,i})$ di semua posisi selalu melebih-lebihkan laju perpindahan panas $q$.",
               "misconceptionTag": "ht-m13-assumption-2"
             }
           ],
           "correctOptionId": "o1",
-          "hint": "Neraca ini menganggap keadaan tunak, rugi ke luar kecil, dan tidak ada kerja. Untuk perubahan fase, gunakan perubahan entalpi yang sesuai.",
+          "hint": "Menghitung LMTD memerlukan kedua suhu keluar untuk memperoleh $\\Delta T_1$ dan $\\Delta T_2$. Metode mana yang hanya butuh $UA$, $C_{\\min}$, $C_{\\max}$, dan suhu masuk?",
           "explanation": "NTU memakai data yang sudah tersedia. Suhu keluar mengikuti q dan kapasitas tiap aliran."
         }
       },
@@ -1091,7 +1091,7 @@ export const materials: MaterialItem[] = [
         "title": "Pasangkan suhu ujung sesuai arah aliran",
         "intuition": "Untuk aliran berlawanan, $\\Delta T_1=T_{h,i}-T_{c,o}$ dan $\\Delta T_2=T_{h,o}-T_{c,i}$. Lalu $\\Delta T_{lm}=(\\Delta T_1-\\Delta T_2)/\\ln(\\Delta T_1/\\Delta T_2)$. Metode NTU memakai $\\varepsilon=q/[C_{min}(T_{h,i}-T_{c,i})]$, $NTU=UA/C_{min}$, dan $C_r=C_{min}/C_{max}$.",
         "formal": "Dengan $C_h=2\\,\\mathrm{kW/K}$, $C_c=3\\,\\mathrm{kW/K}$, beda suhu masuk 60 K, dan $\\varepsilon=0.7$, $q=0.7(2)(60)=84\\,\\mathrm{kW}$. Aliran panas turun 42 K; aliran dingin naik 28 K. Kedua neraca memberi q yang sama.",
-        "validityBounds": "Neraca ini menganggap keadaan tunak, rugi ke luar kecil, dan tidak ada kerja. Untuk perubahan fase, gunakan perubahan entalpi yang sesuai."
+        "validityBounds": "Untuk penukar kalor aliran silang atau shell-and-tube pada metode LMTD, kalikan $\\Delta T_{\\mathrm{lm,cf}}$ dengan faktor koreksi $F$; untuk metode NTU, pilih rumus $\\varepsilon(\\mathrm{NTU}, C_r)$ sesuai konfigurasi aliran."
       }
     ],
     "derivations": [
@@ -1142,7 +1142,7 @@ export const materials: MaterialItem[] = [
       {
         "id": "ht-m14-model",
         "title": "Pilih model dari kondisi soal",
-        "intuition": "Benda memancarkan energi pada berbagai panjang gelombang. **Daya pancar total** adalah daya radiasi yang dipancarkan per luas permukaan, dalam W/m², setelah seluruh spektrum dijumlahkan. **Fraksi radiasi benda hitam** F menyatakan bagian energi di bawah panjang gelombang tertentu. Untuk pita, kita mengurangkan dua fraksi. Bedakan energi yang dipancarkan permukaan dari kalor bersih setelah menerima radiasi lingkungan.",
+        "intuition": "Pastikan semua suhu diubah ke kelvin (K) dan panjang gelombang $\\lambda$ ke mikrometer ($\\mu\\mathrm{m}$) agar hasil kali $\\lambda T$ cocok dengan satuan tabel fungsi radiasi benda hitam $F_{(0\\to\\lambda)}$. Untuk pita antara $\\lambda_1$ dan $\\lambda_2$, hitung $F_{(\\lambda_1\\to\\lambda_2)} = F_{(0\\to\\lambda_2)} - F_{(0\\to\\lambda_1)}$.",
         "formal": "$$\nE_b=\\sigma T^4,\\qquad E_{\\lambda_1-\\lambda_2}=\\varepsilon\\sigma T^4\\left[F(\\lambda_2T)-F(\\lambda_1T)\\right]\n$$",
         "validityBounds": "Bentuk pita ini memakai emisivitas konstan pada pita. Gunakan T dalam K dan satuan λ yang sama dengan tabel, biasanya μm.",
         "decisionCheck": {
@@ -1157,18 +1157,18 @@ export const materials: MaterialItem[] = [
             {
               "id": "o2",
               "label": "Ganti satuan diam-diam.",
-              "feedback": "Periksa syarat model: Bentuk pita ini memakai emisivitas konstan pada pita. Gunakan T dalam K dan satuan λ yang sama dengan tabel, biasanya μm.",
+              "feedback": "Mengubah satuan diam-diam tanpa catatan membuat perhitungan tidak bisa diaudit dan menyembunyikan potensi salah cetak naskah. Lakukan konversi eksplisit (atau catat koreksi satuan jika memang salah cetak).",
               "misconceptionTag": "ht-m14-assumption-1"
             },
             {
               "id": "o3",
               "label": "Campur mm dan μm karena keduanya panjang.",
-              "feedback": "Periksa syarat model: Bentuk pita ini memakai emisivitas konstan pada pita. Gunakan T dalam K dan satuan λ yang sama dengan tabel, biasanya μm.",
+              "feedback": "Mencampur mm dan $\\mu\\mathrm{m}$ dalam hasil kali $\\lambda T$ menimbulkan kesalahan faktor 1000 kali sehingga posisi pembacaan tabel fraksi benda hitam $F_{(0\\to\\lambda)}$ meleset total.",
               "misconceptionTag": "ht-m14-assumption-2"
             }
           ],
           "correctOptionId": "o1",
-          "hint": "Bentuk pita ini memakai emisivitas konstan pada pita. Gunakan T dalam K dan satuan λ yang sama dengan tabel, biasanya μm.",
+          "hint": "Ingat konversi $1\\,\\mathrm{mm} = 1000\\,\\mu\\mathrm{m}$. Jika naskah soal dan tabel berbeda satuan (atau ada dugaan salah cetak), bagaimana prosedur teknik yang tepat?",
           "explanation": "Perbedaan mm dan μm mengubah λT seribu kali. Ubah satuan secara sah; jika menduga salah cetak, tulis alasan dan hasil bersyaratnya."
         }
       },
@@ -1177,7 +1177,7 @@ export const materials: MaterialItem[] = [
         "title": "Pisahkan sifat dan besaran radiasi",
         "intuition": "Permukaan menerima iradiasi G dan mengeluarkan radiositas J. Untuk permukaan opak difus abu-abu, $J=\\varepsilon\\sigma T^4+(1-\\varepsilon)G$ dan $q^{\\prime\\prime}=J-G$. Sifat memenuhi $\\alpha+\\rho+\\tau=1$. Untuk opak, $\\tau=0$. Hukum Kirchhoff perlu syarat spektral dan kesetimbangan yang sesuai.",
         "formal": "Jika tabel memberi $F_1=0.30$ dan $F_2=0.65$, pita memuat 35% emisi benda hitam. Pada emisivitas abu-abu 0.8, daya pita adalah $0.8(0.35)A\\sigma T^4$. Kita mengurangkan fraksi, bukan panjang gelombang.",
-        "validityBounds": "Bentuk pita ini memakai emisivitas konstan pada pita. Gunakan T dalam K dan satuan λ yang sama dengan tabel, biasanya μm."
+        "validityBounds": "Hukum Kirchhoff ($\\varepsilon = \\alpha$) untuk sifat total hanya berlaku jika permukaan bersifat abu-abu (sifat spektral tak bergantung $\\lambda$) atau radiasi datang berasal dari benda hitam bersuhu sama dengan permukaan."
       }
     ],
     "derivations": [
@@ -1228,7 +1228,7 @@ export const materials: MaterialItem[] = [
       {
         "id": "ht-m15-model",
         "title": "Pilih model dari kondisi soal",
-        "intuition": "Tidak semua radiasi dari satu permukaan mencapai permukaan lain. **Faktor pandang** F menyatakan fraksi yang mencapai permukaan tujuan secara langsung. Faktor ini ditentukan geometri, bukan suhu. Kita memakai aturan resiprositas dan jumlah untuk memeriksa faktor pandang sebelum menyusun neraca radiositas.",
+        "intuition": "Sebelum menyusun jaringan radiositas $J_i$, tentukan semua faktor pandang $F_{ij}$ menggunakan sifat geometri (permukaan datar/cembung $F_{ii}=0$), aturan jumlah $\\sum_j F_{ij} = 1$, dan aturan resiprositas $A_i F_{ij} = A_j F_{ji}$.",
         "formal": "$$\nA_iF_{ij}=A_jF_{ji},\\qquad \\sum_jF_{ij}=1\n$$",
         "validityBounds": "Jumlah sama dengan satu berlaku untuk selubung tertutup, termasuk bukaan yang dimodelkan sebagai permukaan. Permukaan cekung dapat melihat dirinya sendiri.",
         "decisionCheck": {
@@ -1243,18 +1243,18 @@ export const materials: MaterialItem[] = [
             {
               "id": "o2",
               "label": "1, karena F12=1.",
-              "feedback": "Periksa syarat model: Jumlah sama dengan satu berlaku untuk selubung tertutup, termasuk bukaan yang dimodelkan sebagai permukaan. Permukaan cekung dapat melihat dirinya sendiri.",
+              "feedback": "Faktor pandang tidak simetris jika luas kedua permukaan berbeda ($F_{12} \\ne F_{21}$). Dari $A_1 F_{12} = A_2 F_{21}$, permukaan luar yang lebih luas juga melihat dirinya sendiri ($F_{22} = 0.5$), sehingga $F_{21} = 0.5$.",
               "misconceptionTag": "ht-m15-assumption-1"
             },
             {
               "id": "o3",
               "label": "2, karena luas luar dua kali.",
-              "feedback": "Periksa syarat model: Jumlah sama dengan satu berlaku untuk selubung tertutup, termasuk bukaan yang dimodelkan sebagai permukaan. Permukaan cekung dapat melihat dirinya sendiri.",
+              "feedback": "Faktor pandang adalah fraksi energi yang dipancarkan sehingga nilainya selalu berada di antara 0 dan 1 ($0 \\le F_{ij} \\le 1$); nilai 2 mustahil secara fisik. Periksa kembali pembagian $A_1/A_2 = 1/2$.",
               "misconceptionTag": "ht-m15-assumption-2"
             }
           ],
           "correctOptionId": "o1",
-          "hint": "Jumlah sama dengan satu berlaku untuk selubung tertutup, termasuk bukaan yang dimodelkan sebagai permukaan. Permukaan cekung dapat melihat dirinya sendiri.",
+          "hint": "Gunakan aturan resiprositas $A_1 F_{12} = A_2 F_{21}$ dengan $F_{12} = 1$ dan $A_2 = 2A_1$.",
           "explanation": "A1F12=A2F21 memberi F21=A1/A2=0.5. Faktor pandang tidak boleh melebihi satu."
         }
       },
@@ -1263,7 +1263,7 @@ export const materials: MaterialItem[] = [
         "title": "Susun tahanan permukaan dan ruang",
         "intuition": "Untuk selubung tertutup dengan dua permukaan opak, difus, abu-abu, dan bersuhu seragam, $q=(\\sigma T_1^4-\\sigma T_2^4)/[(1-\\varepsilon_1)/(A_1\\varepsilon_1)+1/(A_1F_{12})+(1-\\varepsilon_2)/(A_2\\varepsilon_2)]$. Dinding adiabatik yang meradiasi ulang memenuhi $J=G=\\sigma T^4$ jika emisivitas positif. Reflektivitas saja belum menentukan suhunya.",
         "formal": "Untuk dua pelat hitam besar, $F_{12}=1$ dan tahanan permukaan nol. Maka $q/A=\\sigma(T_1^4-T_2^4)$. Jika kedua suhu sama, kalor bersih nol meski masing-masing tetap memancarkan radiasi.",
-        "validityBounds": "Jumlah sama dengan satu berlaku untuk selubung tertutup, termasuk bukaan yang dimodelkan sebagai permukaan. Permukaan cekung dapat melihat dirinya sendiri."
+        "validityBounds": "Jaringan tahanan radiasi dengan radiositas seragam mensyaratkan setiap permukaan dalam selubung bersifat opak, difus, abu-abu, dan isotermal dengan medium di antaranya non-partisipatif."
       }
     ],
     "derivations": [
@@ -1314,7 +1314,7 @@ export const materials: MaterialItem[] = [
       {
         "id": "ht-m16-model",
         "title": "Pilih model dari kondisi soal",
-        "intuition": "Perbedaan konsentrasi mendorong **difusi massa**. Fluks difusif harus menyebut dasar molar atau massa serta kerangka geraknya. Untuk spesies encer dalam medium hampir diam, hukum Fick memberi fluks dari gradien konsentrasi. Reaksi permukaan menambah hubungan antara konsentrasi permukaan dan konsumsi zat.",
+        "intuition": "Untuk difusi massa tunak melalui lapisan batas tebal $\\delta$ yang diikuti reaksi permukaan orde satu ($k_s$), pandang kedua proses sebagai dua hambatan seri: hambatan difusi $\\delta/D$ dan hambatan reaksi $1/k_s$. Laju total selalu dikendalikan oleh hambatan yang paling besar.",
         "formal": "$$\nN_A^{\\prime\\prime}=-D_{AB}\\frac{dC_A}{dx},\\qquad N_A^{\\prime\\prime}=\\frac{C_{A,b}}{\\delta/D_{AB}+1/k_s}\n$$",
         "validityBounds": "Bentuk tahanan seri memakai difusi tunak 1D, D tetap, lapisan diam, spesies encer, dan reaksi orde satu. D bersatuan m²/s; ks bersatuan m/s.",
         "decisionCheck": {
@@ -1329,18 +1329,18 @@ export const materials: MaterialItem[] = [
             {
               "id": "o2",
               "label": "Naikkan ks saja tanpa mengubah lapisan.",
-              "feedback": "Periksa syarat model: Bentuk tahanan seri memakai difusi tunak 1D, D tetap, lapisan diam, spesies encer, dan reaksi orde satu. D bersatuan m²/s; ks bersatuan m/s.",
+              "feedback": "Karena $1/k_s$ sudah sangat kecil dibanding $\\delta/D$, menaikkan $k_s$ lagi hampir tidak mengubah hambatan total ($R_{\\mathrm{tot}} \\approx \\delta/D$). Proses ini dikendalikan difusi, sehingga memperkecil $\\delta$ atau menaikkan $D$ jauh lebih efektif.",
               "misconceptionTag": "ht-m16-assumption-1"
             },
             {
               "id": "o3",
               "label": "Hapus konsentrasi curah dari model.",
-              "feedback": "Periksa syarat model: Bentuk tahanan seri memakai difusi tunak 1D, D tetap, lapisan diam, spesies encer, dan reaksi orde satu. D bersatuan m²/s; ks bersatuan m/s.",
+              "feedback": "Konsentrasi curah $C_{A,\\infty}$ adalah gaya pendorong utama difusi; menghapusnya justru menghilangkan beda konsentrasi yang menggerakkan fluks menuju permukaan.",
               "misconceptionTag": "ht-m16-assumption-2"
             }
           ],
           "correctOptionId": "o1",
-          "hint": "Bentuk tahanan seri memakai difusi tunak 1D, D tetap, lapisan diam, spesies encer, dan reaksi orde satu. D bersatuan m²/s; ks bersatuan m/s.",
+          "hint": "Total hambatan adalah $R_{\\mathrm{tot}} = \\delta/D + 1/k_s$. Jika $\\delta/D \\gg 1/k_s$, suku mana yang mendominasi penyebut fluks?",
           "explanation": "Difusi membatasi laju pada kondisi ini. Mempercepat reaksi yang sudah cepat memberi dampak kecil."
         }
       },
@@ -1349,7 +1349,7 @@ export const materials: MaterialItem[] = [
         "title": "Difusi tak tunak memerlukan kondisi awal",
         "intuition": "Untuk benda semi-tak hingga dengan kadar permukaan tetap, $(w-w_s)/(w_i-w_s)=\\operatorname{erf}[x/(2\\sqrt{D_{AB}t})]$. Gunakan dasar kadar yang sama pada semua w. Jika reaksi terjadi di volume, tambahkan suku reaksi ke persamaan difusi. Reaksi permukaan masuk sebagai syarat batas.",
         "formal": "Jika $D=2\\times10^{-5}\\,\\mathrm{m^2/s}$, $\\delta=0.002\\,\\mathrm m$, $k_s=0.02\\,\\mathrm{m/s}$, dan $C_b=1\\,\\mathrm{mol/m^3}$, tahanan total 150 s/m. Maka $N_A^{\\prime\\prime}=0.00667\\,\\mathrm{mol/(m^2s)}$ dan $C_s=N_A^{\\prime\\prime}/k_s=0.333\\,\\mathrm{mol/m^3}$.",
-        "validityBounds": "Bentuk tahanan seri memakai difusi tunak 1D, D tetap, lapisan diam, spesies encer, dan reaksi orde satu. D bersatuan m²/s; ks bersatuan m/s."
+        "validityBounds": "Hukum Fick sederhana tanpa suku adveksi (fluks curah) hanya sah untuk spesies encer ($x_A \\ll 1$) atau difusi balik ekuimolar; pada penguapan murni, sertakan suku aliran Stefan."
       }
     ],
     "derivations": [
@@ -1404,18 +1404,18 @@ export const practices: PracticeItem[] = [
           {
             "id": "o2",
             "label": "Anggap tunak karena dayanya tetap.",
-            "feedback": "Periksa syarat model: Tentukan arah positif dan batas sistem yang sama pada semua suku. Pisahkan daya dalam W, energi dalam J, dan fluks dalam W/m².",
+            "feedback": "Daya listrik yang konstan tidak otomatis berarti keadaan tunak. Karena kalor masuk 100 W lebih besar daripada rugi panas 80 W, energi tersimpan bertambah 20 W dan suhu benda masih naik.",
             "misconceptionTag": "ht-m01-assumption-1"
           },
           {
             "id": "o3",
             "label": "Tetapkan semua suhu sama.",
-            "feedback": "Periksa syarat model: Tentukan arah positif dan batas sistem yang sama pada semua suku. Pisahkan daya dalam W, energi dalam J, dan fluks dalam W/m².",
+            "feedback": "Suhu seragam (isotermal) bukan syarat neraca energi. Benda tetap dapat memiliki beda suhu antarposisi sambil menyimpan selisih energi 20 W.",
             "misconceptionTag": "ht-m01-assumption-2"
           }
         ],
         "correctOptionId": "o1",
-        "hint": "Tentukan arah positif dan batas sistem yang sama pada semua suku. Pisahkan daya dalam W, energi dalam J, dan fluks dalam W/m².",
+        "hint": "Bandingkan daya masuk (100 W) dengan daya keluar (80 W). Jika keduanya tidak sama, ke mana selisih 20 W itu pergi?",
         "explanation": "Daya tetap belum berarti tunak. Selisih 20 W menambah energi benda."
       },
       {
@@ -1546,18 +1546,18 @@ export const practices: PracticeItem[] = [
           {
             "id": "o2",
             "label": "Pembangkitan kalor.",
-            "feedback": "Periksa syarat model: Bentuk $k\\nabla^2T$ hanya berlaku untuk k yang tidak berubah terhadap posisi. Koordinat bola atau silinder mengubah bentuk turunan ruang.",
+            "feedback": "Soal secara eksplisit menyatakan bola membangkitkan kalor seragam, sehingga suku $\\dot q_v$ justru harus dipertahankan. Kondisi tunak hanya menghilangkan suku turunan terhadap waktu.",
             "misconceptionTag": "ht-m02-assumption-1"
           },
           {
             "id": "o3",
             "label": "Semua turunan suhu.",
-            "feedback": "Periksa syarat model: Bentuk $k\\nabla^2T$ hanya berlaku untuk k yang tidak berubah terhadap posisi. Koordinat bola atau silinder mengubah bentuk turunan ruang.",
+            "feedback": "Menghapus semua turunan suhu berarti suhu seragam di seluruh bola dan fluks panas nol, padahal kalor yang dibangkitkan di dalam bola harus mengalir keluar menuju permukaan.",
             "misconceptionTag": "ht-m02-assumption-2"
           }
         ],
         "correctOptionId": "o1",
-        "hint": "Bentuk $k\\nabla^2T$ hanya berlaku untuk k yang tidak berubah terhadap posisi. Koordinat bola atau silinder mengubah bentuk turunan ruang.",
+        "hint": "Perhatikan dua kata kunci pada soal: 'tunak' (tidak berubah terhadap waktu) dan 'membangkitkan kalor seragam' ($\\dot q_v \\ne 0$).",
         "explanation": "Tunak menghilangkan perubahan waktu. Pembangkitan dan gradien ruang tetap menentukan suhu."
       },
       {
@@ -1688,18 +1688,18 @@ export const practices: PracticeItem[] = [
           {
             "id": "o2",
             "label": "Sama karena q tetap.",
-            "feedback": "Periksa syarat model: Jalur seri memiliki laju kalor sama. Jalur paralel memiliki beda suhu sama. Rumus tahanan sederhana tidak langsung mencakup pembangkitan internal.",
+            "feedback": "Yang tetap sepanjang radius adalah laju kalor $q$ (W), bukan fluks panas $q''$ (W/m²). Karena luas permukaan luar $2\\pi r_2 L$ dua kali luas dalam, fluks luarnya justru menjadi setengahnya.",
             "misconceptionTag": "ht-m03-assumption-1"
           },
           {
             "id": "o3",
             "label": "Dua kali fluks dalam.",
-            "feedback": "Periksa syarat model: Jalur seri memiliki laju kalor sama. Jalur paralel memiliki beda suhu sama. Rumus tahanan sederhana tidak langsung mencakup pembangkitan internal.",
+            "feedback": "Luas permukaan luar dua kali lebih besar daripada luas dalam, sehingga daya panas yang sama tersebar pada area dua kali lebih luas. Fluks luarnya menjadi setengah, bukan dua kali.",
             "misconceptionTag": "ht-m03-assumption-2"
           }
         ],
         "correctOptionId": "o1",
-        "hint": "Jalur seri memiliki laju kalor sama. Jalur paralel memiliki beda suhu sama. Rumus tahanan sederhana tidak langsung mencakup pembangkitan internal.",
+        "hint": "Pada silinder tunak tanpa pembangkitan, laju kalor $q$ (W) tetap, tetapi fluks panas $q'' = q / (2\\pi r L)$ bergantung pada radius $r$.",
         "explanation": "Fluks membagi laju kalor dengan luas. Luas silinder sebanding dengan radius."
       },
       {
@@ -1830,18 +1830,18 @@ export const practices: PracticeItem[] = [
           {
             "id": "o2",
             "label": "Daya kalor tunak harus naik.",
-            "feedback": "Periksa syarat model: Hasil ini memakai k dan h tetap serta konveksi di permukaan luar. Radius kritis bukan tebal insulasi.",
+            "feedback": "Daya listrik kawat sudah ditetapkan konstan; pada keadaan tunak, laju kalor yang dilepas ke lingkungan harus sama dengan daya listrik tersebut. Yang berubah adalah suhu kawat yang justru turun.",
             "misconceptionTag": "ht-m04-assumption-1"
           },
           {
             "id": "o3",
             "label": "Suhu kawat selalu naik.",
-            "feedback": "Periksa syarat model: Hasil ini memakai k dan h tetap serta konveksi di permukaan luar. Radius kritis bukan tebal insulasi.",
+            "feedback": "Menambah insulasi baru menaikkan suhu kawat jika tahanan total bertambah. Selama radius masih di bawah radius kritis, tahanan total justru turun sehingga suhu kawat ikut turun.",
             "misconceptionTag": "ht-m04-assumption-2"
           }
         ],
         "correctOptionId": "o1",
-        "hint": "Hasil ini memakai k dan h tetap serta konveksi di permukaan luar. Radius kritis bukan tebal insulasi.",
+        "hint": "Di bawah radius kritis, menambah insulasi justru menurunkan tahanan termal total $R_{\\mathrm{tot}}$. Gunakan hubungan $T_{\\mathrm{kawat}} - T_\\infty = q R_{\\mathrm{tot}}$ dengan $q$ tetap.",
         "explanation": "Neraca menetapkan q sama dengan daya listrik. Perubahan tahanan mengubah beda suhu yang diperlukan."
       },
       {
@@ -1972,18 +1972,18 @@ export const practices: PracticeItem[] = [
           {
             "id": "o2",
             "label": "Pilih suhu tertinggi agar neraca aman.",
-            "feedback": "Periksa syarat model: S bersatuan meter pada bentuk q=kSΔT. Tabel faktor bentuk memiliki batas rasio geometri dan kondisi permukaan.",
+            "feedback": "Pada konduksi tunak tanpa pembangkitan, suhu titik interior tidak bisa sama dengan suhu maksimum tetangganya karena kalor mengalir dari sisi panas (100°C) ke sisi dingin (40°C); nilainya tepat rata-rata keempat tetangga (70°C).",
             "misconceptionTag": "ht-m05-assumption-1"
           },
           {
             "id": "o3",
             "label": "Pakai rata-rata ini untuk semua titik batas juga.",
-            "feedback": "Periksa syarat model: S bersatuan meter pada bentuk q=kSΔT. Tabel faktor bentuk memiliki batas rasio geometri dan kondisi permukaan.",
+            "feedback": "Rumus rata-rata empat tetangga hanya sah untuk titik interior. Titik pada batas permukaan memiliki volume kendali lebih kecil dan suku syarat batas (konveksi, fluks, atau adiabatik) yang mengubah persamaannya.",
             "misconceptionTag": "ht-m05-assumption-2"
           }
         ],
         "correctOptionId": "o1",
-        "hint": "S bersatuan meter pada bentuk q=kSΔT. Tabel faktor bentuk memiliki batas rasio geometri dan kondisi permukaan.",
+        "hint": "Untuk titik interior kisi persegi seragam tanpa pembangkitan dan $k$ tetap, suhu titik tengah sama dengan rata-rata empat tetangganya.",
         "explanation": "Empat konduktansi sama membuat suhu titik sama dengan rata-rata tetangganya. Kondisi batas dapat mengubah bobot."
       },
       {
@@ -2114,18 +2114,18 @@ export const practices: PracticeItem[] = [
           {
             "id": "o2",
             "label": "Pakai lumped untuk keduanya karena awalnya seragam.",
-            "feedback": "Periksa syarat model: Gunakan pendekatan lumped saat Bi<0.1. Rumus eksponensial ini menganggap sifat, h, dan suhu lingkungan tetap serta tanpa pembangkitan.",
+            "feedback": "Suhu awal yang seragam tidak menjamin suhu tetap seragam saat pendinginan berlangsung. Pada $\\mathrm{Bi}=2$, tahanan konduksi di dalam benda jauh lebih besar daripada konveksi luar sehingga timbul gradien suhu internal yang besar.",
             "misconceptionTag": "ht-m06-assumption-1"
           },
           {
             "id": "o3",
             "label": "Pakai Bi yang lebih kecil sebagai waktu.",
-            "feedback": "Periksa syarat model: Gunakan pendekatan lumped saat Bi<0.1. Rumus eksponensial ini menganggap sifat, h, dan suhu lingkungan tetap serta tanpa pembangkitan.",
+            "feedback": "Bilangan Biot adalah rasio tahanan termal tak berdimensi ($hL_c/k$), bukan satuan waktu. Waktu tak berdimensi yang digunakan pada konduksi tak tunak adalah bilangan Fourier ($\\mathrm{Fo} = \\alpha t / L_c^2$).",
             "misconceptionTag": "ht-m06-assumption-2"
           }
         ],
         "correctOptionId": "o1",
-        "hint": "Gunakan pendekatan lumped saat Bi<0.1. Rumus eksponensial ini menganggap sifat, h, dan suhu lingkungan tetap serta tanpa pembangkitan.",
+        "hint": "Syarat model kapasitas terkumpul adalah $\\mathrm{Bi} < 0.1$. Bandingkan nilai 0.01 dan 2 terhadap batas 0.1 tersebut.",
         "explanation": "Suhu awal seragam tidak menjamin suhu tetap seragam selama pemanasan."
       },
       {
@@ -2256,18 +2256,18 @@ export const practices: PracticeItem[] = [
           {
             "id": "o2",
             "label": "Pakai satu suku karena dua Fo sudah besar.",
-            "feedback": "Periksa syarat model: Hasil kali memerlukan geometri, kondisi awal, dan kondisi batas yang dapat dipisahkan. Gunakan setengah ketebalan untuk solusi dinding simetris.",
+            "feedback": "Meskipun dua arah pertama memiliki $\\mathrm{Fo} > 0.2$, arah ketiga baru mencapai $\\mathrm{Fo} = 0.13 < 0.2$. Suku-suku deret lanjut pada arah ketiga masih besar dan akan menyebabkan galat jika diabaikan.",
             "misconceptionTag": "ht-m07-assumption-1"
           },
           {
             "id": "o3",
             "label": "Rata-ratakan ketiga Fo dahulu.",
-            "feedback": "Periksa syarat model: Hasil kali memerlukan geometri, kondisi awal, dan kondisi batas yang dapat dipisahkan. Gunakan setengah ketebalan untuk solusi dinding simetris.",
+            "feedback": "Bilangan Fourier tiap arah bergantung pada kuadrat panjang masing-masing ($L_x^2, L_y^2, L_z^2$) dan masuk secara terpisah dalam hasil kali $\\theta_x \\theta_y \\theta_z$; merata-ratakan Fo menghancurkan fisika tiap arah.",
             "misconceptionTag": "ht-m07-assumption-2"
           }
         ],
         "correctOptionId": "o1",
-        "hint": "Hasil kali memerlukan geometri, kondisi awal, dan kondisi batas yang dapat dipisahkan. Gunakan setengah ketebalan untuk solusi dinding simetris.",
+        "hint": "Pendekatan satu suku hanya akurat jika $\\mathrm{Fo} > 0.2$ pada arah tersebut. Apakah ketiga nilai Fo (1.4, 0.50, dan 0.13) semuanya lebih besar dari 0.2?",
         "explanation": "Syarat pendekatan berlaku per arah. Rata-rata Fo tidak menguji kesalahan pada arah terpanjang."
       },
       {
@@ -2398,18 +2398,18 @@ export const practices: PracticeItem[] = [
           {
             "id": "o2",
             "label": "Selalu tepat di tepi depan.",
-            "feedback": "Periksa syarat model: Gunakan konduktivitas fluida pada Nu. Panjang acuan dan suhu evaluasi sifat harus mengikuti korelasi.",
+            "feedback": "Yang selalu mulai tumbuh di tepi depan adalah lapisan batas kecepatan. Pada bagian awal yang tidak dipanaskan ($T_s = T_\\infty$), suhu fluida tetap seragam sehingga lapisan batas termal belum terbentuk.",
             "misconceptionTag": "ht-m08-assumption-1"
           },
           {
             "id": "o3",
             "label": "Hanya setelah aliran menjadi turbulen.",
-            "feedback": "Periksa syarat model: Gunakan konduktivitas fluida pada Nu. Panjang acuan dan suhu evaluasi sifat harus mengikuti korelasi.",
+            "feedback": "Lapisan batas termal tetap tumbuh pada aliran laminar begitu permukaan mulai dipanaskan; turbulensi hanya mempercepat penebalan lapisan batas dan menaikkan $h$, bukan syarat awal terbentuknya.",
             "misconceptionTag": "ht-m08-assumption-2"
           }
         ],
         "correctOptionId": "o1",
-        "hint": "Gunakan konduktivitas fluida pada Nu. Panjang acuan dan suhu evaluasi sifat harus mengikuti korelasi.",
+        "hint": "Selama permukaan dan fluida bersuhu sama, tidak ada gradien suhu di dinding. Di titik mana beda suhu baru muncul?",
         "explanation": "Lapisan termal memerlukan beda suhu. Kontak dengan dinding saja membentuk lapisan kecepatan."
       },
       {
@@ -2540,18 +2540,18 @@ export const practices: PracticeItem[] = [
           {
             "id": "o2",
             "label": "Tetap gunakan rumus laminar karena lebih pendek.",
-            "feedback": "Periksa syarat model: Contoh korelasi ini untuk pelat isotermal dengan aliran laminar dari tepi depan, lazimnya ReL<5×10⁵ dan Pr≥0.6. Jangan memakainya untuk bola atau pipa silang.",
+            "feedback": "Memakai korelasi laminar di luar batas $\\mathrm{Re}_{x,c}$ akan sangat meremehkan koefisien konveksi $h$ karena pencampuran turbulen jauh lebih efektif memindahkan kalor.",
             "misconceptionTag": "ht-m09-assumption-1"
           },
           {
             "id": "o3",
             "label": "Hapus pengaruh kecepatan.",
-            "feedback": "Periksa syarat model: Contoh korelasi ini untuk pelat isotermal dengan aliran laminar dari tepi depan, lazimnya ReL<5×10⁵ dan Pr≥0.6. Jangan memakainya untuk bola atau pipa silang.",
+            "feedback": "Pada konveksi paksa, kecepatan aliran justru menjadi penggerak utama lapisan batas; menghapus pengaruh kecepatan menghilangkan dasar perhitungan $\\mathrm{Re}$ dan $h$.",
             "misconceptionTag": "ht-m09-assumption-2"
           }
         ],
         "correctOptionId": "o1",
-        "hint": "Contoh korelasi ini untuk pelat isotermal dengan aliran laminar dari tepi depan, lazimnya ReL<5×10⁵ dan Pr≥0.6. Jangan memakainya untuk bola atau pipa silang.",
+        "hint": "Setiap korelasi Nusselt hanya sah pada rentang $\\mathrm{Re}$ dan $\\mathrm{Pr}$ tertentu. Jika $\\mathrm{Re}$ melewati batas laminar, korelasi apa yang harus dipilih?",
         "explanation": "Korelasi hanya berlaku pada rentang yang diuji. Menulis angka di luar rentang tidak menjadikannya prediksi yang sah."
       },
       {
@@ -2682,18 +2682,18 @@ export const practices: PracticeItem[] = [
           {
             "id": "o2",
             "label": "Ya; Re kecil cukup.",
-            "feedback": "Periksa syarat model: Hubungan eksponensial memakai Ts tetap, h rata-rata, sifat tetap, serta rugi aksial kecil. Pw adalah perimeter basah; perimeter yang dipanaskan P bisa berbeda.",
+            "feedback": "Re kecil hanya memastikan aliran laminar, belum tentu berkembang penuh secara termal. Jika daerah masuk termal lebih panjang dari pipa, lapisan batas termal masih tipis sehingga $\\overline{\\mathrm{Nu}}_D$ jauh lebih besar dari 3.66.",
             "misconceptionTag": "ht-m10-assumption-1"
           },
           {
             "id": "o3",
             "label": "Ya; semua aliran pipa memiliki Nu tetap.",
-            "feedback": "Periksa syarat model: Hubungan eksponensial memakai Ts tetap, h rata-rata, sifat tetap, serta rugi aksial kecil. Pw adalah perimeter basah; perimeter yang dipanaskan P bisa berbeda.",
+            "feedback": "Tidak semua aliran pipa punya Nu konstan. Di daerah masuk termal, Nu berubah sepanjang pipa, dan pada aliran turbulen Nu bergantung kuat pada $\\mathrm{Re}_D$ dan $\\mathrm{Pr}$.",
             "misconceptionTag": "ht-m10-assumption-2"
           }
         ],
         "correctOptionId": "o1",
-        "hint": "Hubungan eksponensial memakai Ts tetap, h rata-rata, sifat tetap, serta rugi aksial kecil. Pw adalah perimeter basah; perimeter yang dipanaskan P bisa berbeda.",
+        "hint": "Nilai $\\mathrm{Nu}_D = 3.66$ menuntut DUA syarat sekaligus: aliran laminar ($\\mathrm{Re}_D < 2300$) DAN berkembang penuh secara termal ($L \\gg x_{fd,t}$) pada suhu dinding konstan.",
         "explanation": "Laminar dan berkembang penuh adalah dua syarat berbeda."
       },
       {
@@ -2824,18 +2824,18 @@ export const practices: PracticeItem[] = [
           {
             "id": "o2",
             "label": "Ubah Ra agar sesuai rumus.",
-            "feedback": "Periksa syarat model: Panjang acuan pelat vertikal adalah tinggi. Untuk banyak korelasi pelat horizontal, panjang acuannya A/P. Sifat biasanya mengikuti suhu film.",
+            "feedback": "Bilangan Rayleigh ditentukan langsung oleh sifat fluida, geometri, dan beda suhu pada soal, bukan besaran yang boleh diubah-ubah demi memaksa korelasi laminar berlaku.",
             "misconceptionTag": "ht-m11-assumption-1"
           },
           {
             "id": "o3",
             "label": "Anggap kata laminar pada soal selalu membuktikan model.",
-            "feedback": "Periksa syarat model: Panjang acuan pelat vertikal adalah tinggi. Untuk banyak korelasi pelat horizontal, panjang acuannya A/P. Sifat biasanya mengikuti suhu film.",
+            "feedback": "Kata 'laminar' pada naskah soal bisa menjadi indikasi asumsi awal yang perlu diuji. Jika perhitungan nyata memberi $\\mathrm{Ra} \\approx 10^{12}$, data fisis membuktikan aliran sudah turbulen dan ketidakcocokan ini wajib dilaporkan.",
             "misconceptionTag": "ht-m11-assumption-2"
           }
         ],
         "correctOptionId": "o1",
-        "hint": "Panjang acuan pelat vertikal adalah tinggi. Untuk banyak korelasi pelat horizontal, panjang acuannya A/P. Sifat biasanya mengikuti suhu film.",
+        "hint": "Pada konveksi bebas, transisi menuju turbulen umumnya terjadi di sekitar $\\mathrm{Ra} \\approx 10^9$. Nilai $\\mathrm{Ra} \\approx 10^{12}$ berada jauh di dalam daerah turbulen.",
         "explanation": "Data dan syarat korelasi harus saling cocok. Soal dapat memuat asumsi yang perlu diuji."
       },
       {
@@ -2966,18 +2966,18 @@ export const practices: PracticeItem[] = [
           {
             "id": "o2",
             "label": "Angka pasti dengan mengarang Pr.",
-            "feedback": "Periksa syarat model: Gunakan suhu jenuh pada tekanan kerja, bukan selalu 100°C. Rohsenow memerlukan sifat cairan serta konstanta pasangan cairan-permukaan.",
+            "feedback": "Mengarang nilai $\\mathrm{Pr}$ akan menghasilkan angka fluks panas yang menyesatkan karena persamaan Rohsenow sangat sensitif terhadap $\\mathrm{Pr}_l^n$ (pangkat 1 hingga 1.7) dan $C_{s,f}^3$. Nyatakan secara jujur sifat yang kurang.",
             "misconceptionTag": "ht-m12-assumption-1"
           },
           {
             "id": "o3",
             "label": "Fluks kritis sebagai fluks operasi.",
-            "feedback": "Periksa syarat model: Gunakan suhu jenuh pada tekanan kerja, bukan selalu 100°C. Rohsenow memerlukan sifat cairan serta konstanta pasangan cairan-permukaan.",
+            "feedback": "Fluks kalor kritis ($q''_{\\mathrm{max}}$) adalah batas atas puncak pendidihan nukleat sebelum transisi ke pendidihan film, bukan fluks operasi pada sembarang suhu permukaan.",
             "misconceptionTag": "ht-m12-assumption-2"
           }
         ],
         "correctOptionId": "o1",
-        "hint": "Gunakan suhu jenuh pada tekanan kerja, bukan selalu 100°C. Rohsenow memerlukan sifat cairan serta konstanta pasangan cairan-permukaan.",
+        "hint": "Korelasi Rohsenow membutuhkan $c_{p,l}$, $\\mu_l$, $h_{fg}$, $\\sigma$, $\\mathrm{Pr}_l$, serta konstanta permukaan $C_{s,f}$. Apa yang harus dilakukan secara jujur jika data sifat penting tidak tersedia?",
         "explanation": "Data yang kurang tidak menjadi pasti setelah substitusi. Pisahkan batas kritis dari kondisi operasi."
       },
       {
@@ -3108,18 +3108,18 @@ export const practices: PracticeItem[] = [
           {
             "id": "o2",
             "label": "Tebak kedua suhu keluar sebagai data tetap.",
-            "feedback": "Periksa syarat model: Neraca ini menganggap keadaan tunak, rugi ke luar kecil, dan tidak ada kerja. Untuk perubahan fase, gunakan perubahan entalpi yang sesuai.",
+            "feedback": "Menebak kedua suhu keluar sebagai data tetap melanggar neraca energi kedua fluida dan memaksa iterasi berulang yang sebenarnya tidak perlu jika kita langsung memakai metode efektivitas-NTU.",
             "misconceptionTag": "ht-m13-assumption-1"
           },
           {
             "id": "o3",
             "label": "Ganti beda suhu dengan selisih dua suhu masuk untuk semua posisi.",
-            "feedback": "Periksa syarat model: Neraca ini menganggap keadaan tunak, rugi ke luar kecil, dan tidak ada kerja. Untuk perubahan fase, gunakan perubahan entalpi yang sesuai.",
+            "feedback": "Beda suhu lokal berubah sepanjang penukar kalor saat fluida panas mendingin dan fluida dingin memanas; memakai $(T_{h,i} - T_{c,i})$ di semua posisi selalu melebih-lebihkan laju perpindahan panas $q$.",
             "misconceptionTag": "ht-m13-assumption-2"
           }
         ],
         "correctOptionId": "o1",
-        "hint": "Neraca ini menganggap keadaan tunak, rugi ke luar kecil, dan tidak ada kerja. Untuk perubahan fase, gunakan perubahan entalpi yang sesuai.",
+        "hint": "Menghitung LMTD memerlukan kedua suhu keluar untuk memperoleh $\\Delta T_1$ dan $\\Delta T_2$. Metode mana yang hanya butuh $UA$, $C_{\\min}$, $C_{\\max}$, dan suhu masuk?",
         "explanation": "NTU memakai data yang sudah tersedia. Suhu keluar mengikuti q dan kapasitas tiap aliran."
       },
       {
@@ -3250,18 +3250,18 @@ export const practices: PracticeItem[] = [
           {
             "id": "o2",
             "label": "Ganti satuan diam-diam.",
-            "feedback": "Periksa syarat model: Bentuk pita ini memakai emisivitas konstan pada pita. Gunakan T dalam K dan satuan λ yang sama dengan tabel, biasanya μm.",
+            "feedback": "Mengubah satuan diam-diam tanpa catatan membuat perhitungan tidak bisa diaudit dan menyembunyikan potensi salah cetak naskah. Lakukan konversi eksplisit (atau catat koreksi satuan jika memang salah cetak).",
             "misconceptionTag": "ht-m14-assumption-1"
           },
           {
             "id": "o3",
             "label": "Campur mm dan μm karena keduanya panjang.",
-            "feedback": "Periksa syarat model: Bentuk pita ini memakai emisivitas konstan pada pita. Gunakan T dalam K dan satuan λ yang sama dengan tabel, biasanya μm.",
+            "feedback": "Mencampur mm dan $\\mu\\mathrm{m}$ dalam hasil kali $\\lambda T$ menimbulkan kesalahan faktor 1000 kali sehingga posisi pembacaan tabel fraksi benda hitam $F_{(0\\to\\lambda)}$ meleset total.",
             "misconceptionTag": "ht-m14-assumption-2"
           }
         ],
         "correctOptionId": "o1",
-        "hint": "Bentuk pita ini memakai emisivitas konstan pada pita. Gunakan T dalam K dan satuan λ yang sama dengan tabel, biasanya μm.",
+        "hint": "Ingat konversi $1\\,\\mathrm{mm} = 1000\\,\\mu\\mathrm{m}$. Jika naskah soal dan tabel berbeda satuan (atau ada dugaan salah cetak), bagaimana prosedur teknik yang tepat?",
         "explanation": "Perbedaan mm dan μm mengubah λT seribu kali. Ubah satuan secara sah; jika menduga salah cetak, tulis alasan dan hasil bersyaratnya."
       },
       {
@@ -3392,18 +3392,18 @@ export const practices: PracticeItem[] = [
           {
             "id": "o2",
             "label": "1, karena F12=1.",
-            "feedback": "Periksa syarat model: Jumlah sama dengan satu berlaku untuk selubung tertutup, termasuk bukaan yang dimodelkan sebagai permukaan. Permukaan cekung dapat melihat dirinya sendiri.",
+            "feedback": "Faktor pandang tidak simetris jika luas kedua permukaan berbeda ($F_{12} \\ne F_{21}$). Dari $A_1 F_{12} = A_2 F_{21}$, permukaan luar yang lebih luas juga melihat dirinya sendiri ($F_{22} = 0.5$), sehingga $F_{21} = 0.5$.",
             "misconceptionTag": "ht-m15-assumption-1"
           },
           {
             "id": "o3",
             "label": "2, karena luas luar dua kali.",
-            "feedback": "Periksa syarat model: Jumlah sama dengan satu berlaku untuk selubung tertutup, termasuk bukaan yang dimodelkan sebagai permukaan. Permukaan cekung dapat melihat dirinya sendiri.",
+            "feedback": "Faktor pandang adalah fraksi energi yang dipancarkan sehingga nilainya selalu berada di antara 0 dan 1 ($0 \\le F_{ij} \\le 1$); nilai 2 mustahil secara fisik. Periksa kembali pembagian $A_1/A_2 = 1/2$.",
             "misconceptionTag": "ht-m15-assumption-2"
           }
         ],
         "correctOptionId": "o1",
-        "hint": "Jumlah sama dengan satu berlaku untuk selubung tertutup, termasuk bukaan yang dimodelkan sebagai permukaan. Permukaan cekung dapat melihat dirinya sendiri.",
+        "hint": "Gunakan aturan resiprositas $A_1 F_{12} = A_2 F_{21}$ dengan $F_{12} = 1$ dan $A_2 = 2A_1$.",
         "explanation": "A1F12=A2F21 memberi F21=A1/A2=0.5. Faktor pandang tidak boleh melebihi satu."
       },
       {
@@ -3534,18 +3534,18 @@ export const practices: PracticeItem[] = [
           {
             "id": "o2",
             "label": "Naikkan ks saja tanpa mengubah lapisan.",
-            "feedback": "Periksa syarat model: Bentuk tahanan seri memakai difusi tunak 1D, D tetap, lapisan diam, spesies encer, dan reaksi orde satu. D bersatuan m²/s; ks bersatuan m/s.",
+            "feedback": "Karena $1/k_s$ sudah sangat kecil dibanding $\\delta/D$, menaikkan $k_s$ lagi hampir tidak mengubah hambatan total ($R_{\\mathrm{tot}} \\approx \\delta/D$). Proses ini dikendalikan difusi, sehingga memperkecil $\\delta$ atau menaikkan $D$ jauh lebih efektif.",
             "misconceptionTag": "ht-m16-assumption-1"
           },
           {
             "id": "o3",
             "label": "Hapus konsentrasi curah dari model.",
-            "feedback": "Periksa syarat model: Bentuk tahanan seri memakai difusi tunak 1D, D tetap, lapisan diam, spesies encer, dan reaksi orde satu. D bersatuan m²/s; ks bersatuan m/s.",
+            "feedback": "Konsentrasi curah $C_{A,\\infty}$ adalah gaya pendorong utama difusi; menghapusnya justru menghilangkan beda konsentrasi yang menggerakkan fluks menuju permukaan.",
             "misconceptionTag": "ht-m16-assumption-2"
           }
         ],
         "correctOptionId": "o1",
-        "hint": "Bentuk tahanan seri memakai difusi tunak 1D, D tetap, lapisan diam, spesies encer, dan reaksi orde satu. D bersatuan m²/s; ks bersatuan m/s.",
+        "hint": "Total hambatan adalah $R_{\\mathrm{tot}} = \\delta/D + 1/k_s$. Jika $\\delta/D \\gg 1/k_s$, suku mana yang mendominasi penyebut fluks?",
         "explanation": "Difusi membatasi laju pada kondisi ini. Mempercepat reaksi yang sudah cepat memberi dampak kecil."
       },
       {
@@ -3673,7 +3673,7 @@ export const materialTranslations: Record<string, LessonTranslation> = {
       {
         "id": "ht-m01-model",
         "title": "Choose the model from the conditions",
-        "intuition": "Start with the system boundary. Heat can enter or leave through conduction, convection, and radiation. The body can also store energy. **Steady state** means stored energy no longer changes with time. Temperatures can still differ between positions. We use an energy balance before choosing an equation for each heat path.",
+        "intuition": "Before picking a conduction, convection, or radiation formula, draw the control-volume boundary and list every energy inflow, outflow, and generation term. Whenever inflow differs from outflow, the storage term $dE_{\\mathrm{st}}/dt$ must stay in the balance.",
         "formal": "$$\n\\frac{dE_{\\mathrm{st}}}{dt}=\\dot E_{\\mathrm{in}}-\\dot E_{\\mathrm{out}}+\\dot E_g\n$$",
         "validityBounds": "Use one positive direction and the same system boundary for every term. Distinguish power in W, energy in J, and flux in W/m².",
         "decisionCheck": {
@@ -3687,15 +3687,15 @@ export const materialTranslations: Record<string, LessonTranslation> = {
             {
               "id": "o2",
               "label": "Assume steady state because power is constant.",
-              "feedback": "Check the model conditions: Use one positive direction and the same system boundary for every term. Distinguish power in W, energy in J, and flux in W/m²."
+              "feedback": "Constant electrical power does not automatically mean steady state. Because the 100 W input exceeds the 80 W heat loss, stored energy rises at 20 W and temperature is still increasing."
             },
             {
               "id": "o3",
               "label": "Set all temperatures equal.",
-              "feedback": "Check the model conditions: Use one positive direction and the same system boundary for every term. Distinguish power in W, energy in J, and flux in W/m²."
+              "feedback": "Uniform temperature is not implied by an energy balance. The body can still have spatial temperature gradients while storing the 20 W surplus."
             }
           ],
-          "hint": "Use one positive direction and the same system boundary for every term. Distinguish power in W, energy in J, and flux in W/m².",
+          "hint": "Compare the 100 W input with the 80 W loss. If they are unequal, where does the remaining 20 W go?",
           "explanation": "Constant power does not establish steady state. The 20 W difference increases the body’s energy."
         }
       },
@@ -3704,7 +3704,7 @@ export const materialTranslations: Record<string, LessonTranslation> = {
         "title": "Choose a law for each heat path",
         "intuition": "Conduction follows $q_x=-kA\\,dT/dx$. Convection uses $q=hA(T_s-T_\\infty)$. For a small opaque gray surface in large isothermal surroundings, $q_{rad}=\\varepsilon\\sigma A(T_s^4-T_{sur}^4)$. Use kelvin in fourth powers. All three paths can act together.",
         "formal": "Here, $dE_{st}/dt=100-80=20\\,\\mathrm W$. For a uniform body with $mc_p=400\\,\\mathrm{J/K}$, $dT/dt=20/400=0.05\\,\\mathrm{K/s}$. This rate applies while heat loss remains 80 W.",
-        "validityBounds": "Use one positive direction and the same system boundary for every term. Distinguish power in W, energy in J, and flux in W/m²."
+        "validityBounds": "Convection requires a flow-appropriate coefficient $h$, while radiation must always use absolute temperatures in kelvin (K), never °C."
       }
     ],
     "derivations": [
@@ -3743,15 +3743,15 @@ export const materialTranslations: Record<string, LessonTranslation> = {
           {
             "id": "o2",
             "label": "Assume steady state because power is constant.",
-            "feedback": "Check the model conditions: Use one positive direction and the same system boundary for every term. Distinguish power in W, energy in J, and flux in W/m²."
+            "feedback": "Constant electrical power does not automatically mean steady state. Because the 100 W input exceeds the 80 W heat loss, stored energy rises at 20 W and temperature is still increasing."
           },
           {
             "id": "o3",
             "label": "Set all temperatures equal.",
-            "feedback": "Check the model conditions: Use one positive direction and the same system boundary for every term. Distinguish power in W, energy in J, and flux in W/m²."
+            "feedback": "Uniform temperature is not implied by an energy balance. The body can still have spatial temperature gradients while storing the 20 W surplus."
           }
         ],
-        "hint": "Use one positive direction and the same system boundary for every term. Distinguish power in W, energy in J, and flux in W/m².",
+        "hint": "Compare the 100 W input with the 80 W loss. If they are unequal, where does the remaining 20 W go?",
         "explanation": "Constant power does not establish steady state. The 20 W difference increases the body’s energy."
       },
       {
@@ -3865,7 +3865,7 @@ export const materialTranslations: Record<string, LessonTranslation> = {
       {
         "id": "ht-m02-model",
         "title": "Choose the model from the conditions",
-        "intuition": "Conduction links the temperature gradient to heat flux. **Conductivity** $k$ describes how readily a material conducts heat. **Diffusivity** $\\alpha=k/(\\rho c_p)$ compares conduction with energy storage. A balance on a small element gives the temperature equation. Remove a term only after stating why it vanishes.",
+        "intuition": "Start from the full heat diffusion equation in the coordinate system matching the geometry (Cartesian, cylindrical, or spherical). Drop the time derivative only for steady state, and drop $\\dot q_v$ only when there is no internal heat generation.",
         "formal": "$$\n\\nabla\\!\\cdot(k\\nabla T)+\\dot q_v=\\rho c_p\\frac{\\partial T}{\\partial t}\n$$",
         "validityBounds": "The form $k\\nabla^2T$ requires spatially constant k. Spherical or cylindrical coordinates change the spatial derivative.",
         "decisionCheck": {
@@ -3879,15 +3879,15 @@ export const materialTranslations: Record<string, LessonTranslation> = {
             {
               "id": "o2",
               "label": "Heat generation.",
-              "feedback": "Check the model conditions: The form $k\\nabla^2T$ requires spatially constant k. Spherical or cylindrical coordinates change the spatial derivative."
+              "feedback": "The prompt explicitly states uniform internal heat generation, so $\\dot q_v$ must remain. Steady state removes only the time-derivative term."
             },
             {
               "id": "o3",
               "label": "Every temperature derivative.",
-              "feedback": "Check the model conditions: The form $k\\nabla^2T$ requires spatially constant k. Spherical or cylindrical coordinates change the spatial derivative."
+              "feedback": "Dropping all spatial temperature derivatives would imply uniform temperature and zero heat flux, contradicting the fact that generated heat must flow out to the surface."
             }
           ],
-          "hint": "The form $k\\nabla^2T$ requires spatially constant k. Spherical or cylindrical coordinates change the spatial derivative.",
+          "hint": "Focus on the two keywords in the prompt: 'steady' (no time change) and 'uniform heat generation' ($\\dot q_v \\ne 0$).",
           "explanation": "Steady state removes time variation. Generation and spatial gradients still determine temperature."
         }
       },
@@ -3896,7 +3896,7 @@ export const materialTranslations: Record<string, LessonTranslation> = {
         "title": "Specify the conditions that close the problem",
         "intuition": "A specified temperature gives $T=T_s$. A specified flux gives $-k\\partial T/\\partial n=q_s^{\\prime\\prime}$. Convection gives $-k\\partial T/\\partial n=h(T_s-T_\\infty)$. At symmetry, the normal gradient is zero. A transient problem also needs an initial temperature.",
         "formal": "For a sphere with constant k, integrating the balance gives $T(r)=T_s+\\dot q_v(R^2-r^2)/(6k)$. With $R=0.05\\,\\mathrm m$, $\\dot q_v=10^5\\,\\mathrm{W/m^3}$, and $k=10\\,\\mathrm{W/(mK)}$, the center is 4.17 K hotter than the surface. These values illustrate the learning example.",
-        "validityBounds": "The form $k\\nabla^2T$ requires spatially constant k. Spherical or cylindrical coordinates change the spatial derivative."
+        "validityBounds": "A second-order spatial differential equation always needs two independent boundary conditions in that direction; transient problems also need one initial condition."
       }
     ],
     "derivations": [
@@ -3935,15 +3935,15 @@ export const materialTranslations: Record<string, LessonTranslation> = {
           {
             "id": "o2",
             "label": "Heat generation.",
-            "feedback": "Check the model conditions: The form $k\\nabla^2T$ requires spatially constant k. Spherical or cylindrical coordinates change the spatial derivative."
+            "feedback": "The prompt explicitly states uniform internal heat generation, so $\\dot q_v$ must remain. Steady state removes only the time-derivative term."
           },
           {
             "id": "o3",
             "label": "Every temperature derivative.",
-            "feedback": "Check the model conditions: The form $k\\nabla^2T$ requires spatially constant k. Spherical or cylindrical coordinates change the spatial derivative."
+            "feedback": "Dropping all spatial temperature derivatives would imply uniform temperature and zero heat flux, contradicting the fact that generated heat must flow out to the surface."
           }
         ],
-        "hint": "The form $k\\nabla^2T$ requires spatially constant k. Spherical or cylindrical coordinates change the spatial derivative.",
+        "hint": "Focus on the two keywords in the prompt: 'steady' (no time change) and 'uniform heat generation' ($\\dot q_v \\ne 0$).",
         "explanation": "Steady state removes time variation. Generation and spatial gradients still determine temperature."
       },
       {
@@ -4057,7 +4057,7 @@ export const materialTranslations: Record<string, LessonTranslation> = {
       {
         "id": "ht-m03-model",
         "title": "Choose the model from the conditions",
-        "intuition": "In steady conduction without generation, the heat rate stays the same along a series path. Each layer adds a temperature drop of $qR$. **Thermal resistance** links temperature difference to heat rate. We choose resistance from the geometry, then add convection and contact resistance when needed.",
+        "intuition": "The thermal resistance analogy applies only to 1D, steady conduction without internal generation and with constant $k$ per layer. Cross-sectional area $A$ is constant in a plane wall, whereas it grows with radius $r$ in cylinders and spheres.",
         "formal": "$$\nq=\\frac{T_{\\infty,1}-T_{\\infty,2}}{\\sum R},\\qquad R_{\\mathrm{wall}}=\\frac{L}{kA},\\quad R_{\\mathrm{cyl}}=\\frac{\\ln(r_o/r_i)}{2\\pi kL}\n$$",
         "validityBounds": "Series paths share one heat rate. Parallel paths share one temperature difference. A simple resistance equation does not directly include internal generation.",
         "decisionCheck": {
@@ -4071,15 +4071,15 @@ export const materialTranslations: Record<string, LessonTranslation> = {
             {
               "id": "o2",
               "label": "Equal because q is constant.",
-              "feedback": "Check the model conditions: Series paths share one heat rate. Parallel paths share one temperature difference. A simple resistance equation does not directly include internal generation."
+              "feedback": "The heat rate $q$ (W) stays constant across radius, not the heat flux $q''$ (W/m²). Because the outer area $2\\pi r_2 L$ is twice the inner area, the outer flux is halved."
             },
             {
               "id": "o3",
               "label": "Twice the inner flux.",
-              "feedback": "Check the model conditions: Series paths share one heat rate. Parallel paths share one temperature difference. A simple resistance equation does not directly include internal generation."
+              "feedback": "The outer surface area is twice as large, so the same heat rate spreads over twice the area. The outer flux becomes half, not double."
             }
           ],
-          "hint": "Series paths share one heat rate. Parallel paths share one temperature difference. A simple resistance equation does not directly include internal generation.",
+          "hint": "In a steady cylinder without generation, heat rate $q$ (W) is constant, while heat flux $q'' = q / (2\\pi r L)$ varies with radius $r$.",
           "explanation": "Flux divides heat rate by area. Cylindrical area is proportional to radius."
         }
       },
@@ -4088,7 +4088,7 @@ export const materialTranslations: Record<string, LessonTranslation> = {
         "title": "Distinguish heat rate from flux",
         "intuition": "In a cylinder, area $2\\pi rL$ changes with radius. Thus q is constant but $q^{\\prime\\prime}=q/(2\\pi rL)$ varies. For a sphere, $R=(1/r_i-1/r_o)/(4\\pi k)$. With generation, use a local balance to find how q changes with position.",
         "formal": "An example wall has $L=0.1\\,\\mathrm m$, $k=0.5\\,\\mathrm{W/(mK)}$, $A=2\\,\\mathrm{m^2}$, and a 30 K difference. Its resistance is $0.1/(0.5\\times2)=0.1\\,\\mathrm{K/W}$. Thus $q=300\\,\\mathrm W$ and $q^{\\prime\\prime}=150\\,\\mathrm{W/m^2}$.",
-        "validityBounds": "Series paths share one heat rate. Parallel paths share one temperature difference. A simple resistance equation does not directly include internal generation."
+        "validityBounds": "Ensure contact resistance or external convection uses the exact surface area at that interface, not an average area."
       }
     ],
     "derivations": [
@@ -4127,15 +4127,15 @@ export const materialTranslations: Record<string, LessonTranslation> = {
           {
             "id": "o2",
             "label": "Equal because q is constant.",
-            "feedback": "Check the model conditions: Series paths share one heat rate. Parallel paths share one temperature difference. A simple resistance equation does not directly include internal generation."
+            "feedback": "The heat rate $q$ (W) stays constant across radius, not the heat flux $q''$ (W/m²). Because the outer area $2\\pi r_2 L$ is twice the inner area, the outer flux is halved."
           },
           {
             "id": "o3",
             "label": "Twice the inner flux.",
-            "feedback": "Check the model conditions: Series paths share one heat rate. Parallel paths share one temperature difference. A simple resistance equation does not directly include internal generation."
+            "feedback": "The outer surface area is twice as large, so the same heat rate spreads over twice the area. The outer flux becomes half, not double."
           }
         ],
-        "hint": "Series paths share one heat rate. Parallel paths share one temperature difference. A simple resistance equation does not directly include internal generation.",
+        "hint": "In a steady cylinder without generation, heat rate $q$ (W) is constant, while heat flux $q'' = q / (2\\pi r L)$ varies with radius $r$.",
         "explanation": "Flux divides heat rate by area. Cylindrical area is proportional to radius."
       },
       {
@@ -4249,7 +4249,7 @@ export const materialTranslations: Record<string, LessonTranslation> = {
       {
         "id": "ht-m04-model",
         "title": "Choose the model from the conditions",
-        "intuition": "Cylindrical insulation increases conduction resistance while enlarging the convecting area. Below the **critical radius**, convection resistance falls by more. For a constant-power source, lower total resistance lowers source temperature. For a fixed source temperature, lower resistance increases heat transfer. Check what stays fixed before interpreting the result.",
+        "intuition": "Compute the critical radius $r_{\\mathrm{cr}}=k/h$ for a cylinder ($2k/h$ for a sphere) first. Compare it against the initial radius, then check whether the source has fixed temperature (changing $q$) or fixed power (changing $T_{\\mathrm{source}}$).",
         "formal": "$$\nr_{\\mathrm{cr,cyl}}=\\frac{k}{h},\\qquad r_{\\mathrm{cr,sph}}=\\frac{2k}{h}\n$$",
         "validityBounds": "These results assume constant k and h with convection at the outer surface. Critical radius is not insulation thickness.",
         "decisionCheck": {
@@ -4263,15 +4263,15 @@ export const materialTranslations: Record<string, LessonTranslation> = {
             {
               "id": "o2",
               "label": "Steady heat output must increase.",
-              "feedback": "Check the model conditions: These results assume constant k and h with convection at the outer surface. Critical radius is not insulation thickness."
+              "feedback": "The wire power is fixed; at steady state, heat rejection must still equal that fixed power. What changes is the wire temperature, which drops."
             },
             {
               "id": "o3",
               "label": "Wire temperature always rises.",
-              "feedback": "Check the model conditions: These results assume constant k and h with convection at the outer surface. Critical radius is not insulation thickness."
+              "feedback": "Adding insulation raises wire temperature only when total thermal resistance increases. Below the critical radius, total resistance actually decreases, so the wire runs cooler."
             }
           ],
-          "hint": "These results assume constant k and h with convection at the outer surface. Critical radius is not insulation thickness.",
+          "hint": "Below the critical radius, adding insulation reduces total thermal resistance $R_{\\mathrm{tot}}$. Apply $T_{\\mathrm{wire}} - T_\\infty = q R_{\\mathrm{tot}}$ with fixed $q$.",
           "explanation": "The balance fixes q at electrical power. Changing resistance changes the required temperature difference."
         }
       },
@@ -4280,7 +4280,7 @@ export const materialTranslations: Record<string, LessonTranslation> = {
         "title": "A fin adds area with a nonuniform temperature",
         "intuition": "A fin receives heat at its base and loses heat along its surface. For a constant section, $m=\\sqrt{hP/(kA_c)}$. An insulated tip gives $q_f=\\sqrt{hPkA_c}\\,(T_b-T_\\infty)\\tanh(mL)$. Efficiency compares actual heat transfer with the value if the whole fin stayed at base temperature.",
         "formal": "With $k=0.15\\,\\mathrm{W/(mK)}$ and $h=24\\,\\mathrm{W/(m^2K)}$, $r_{cr}=6.25\\,\\mathrm{mm}$. A wire of radius 1 mm reaches that radius with 5.25 mm insulation. We subtract the initial radius rather than treating 6.25 mm as thickness.",
-        "validityBounds": "These results assume constant k and h with convection at the outer surface. Critical radius is not insulation thickness."
+        "validityBounds": "Fin effectiveness $\\varepsilon_f$ and fin efficiency $\\eta_f$ measure different things: fins are justified when $\\varepsilon_f > 2$, while $\\eta_f$ compares actual fin heat transfer to an isothermal fin."
       }
     ],
     "derivations": [
@@ -4319,15 +4319,15 @@ export const materialTranslations: Record<string, LessonTranslation> = {
           {
             "id": "o2",
             "label": "Steady heat output must increase.",
-            "feedback": "Check the model conditions: These results assume constant k and h with convection at the outer surface. Critical radius is not insulation thickness."
+            "feedback": "The wire power is fixed; at steady state, heat rejection must still equal that fixed power. What changes is the wire temperature, which drops."
           },
           {
             "id": "o3",
             "label": "Wire temperature always rises.",
-            "feedback": "Check the model conditions: These results assume constant k and h with convection at the outer surface. Critical radius is not insulation thickness."
+            "feedback": "Adding insulation raises wire temperature only when total thermal resistance increases. Below the critical radius, total resistance actually decreases, so the wire runs cooler."
           }
         ],
-        "hint": "These results assume constant k and h with convection at the outer surface. Critical radius is not insulation thickness.",
+        "hint": "Below the critical radius, adding insulation reduces total thermal resistance $R_{\\mathrm{tot}}$. Apply $T_{\\mathrm{wire}} - T_\\infty = q R_{\\mathrm{tot}}$ with fixed $q$.",
         "explanation": "The balance fixes q at electrical power. Changing resistance changes the required temperature difference."
       },
       {
@@ -4441,7 +4441,7 @@ export const materialTranslations: Record<string, LessonTranslation> = {
       {
         "id": "ht-m05-model",
         "title": "Choose the model from the conditions",
-        "intuition": "Heat can spread in more than one direction, so path length and area no longer stay fixed. A **shape factor** S captures geometry between two isothermal surfaces. Choose a factor matching the geometric limits. If geometry or boundary conditions differ, we can apply balances at grid nodes.",
+        "intuition": "Check whether the 2D geometry has two isothermal surfaces matching a tabulated shape factor $S$. Otherwise, or when generation or boundary convection is present, write a finite-difference energy balance on each grid node.",
         "formal": "$$\nq=kS(T_1-T_2),\\qquad R=\\frac{1}{kS}\n$$",
         "validityBounds": "S has units of metres in q=kSΔT. Shape-factor tables impose geometric ratios and surface conditions.",
         "decisionCheck": {
@@ -4455,15 +4455,15 @@ export const materialTranslations: Record<string, LessonTranslation> = {
             {
               "id": "o2",
               "label": "Choose the highest temperature to secure the balance.",
-              "feedback": "Check the model conditions: S has units of metres in q=kSΔT. Shape-factor tables impose geometric ratios and surface conditions."
+              "feedback": "In steady conduction without generation, an interior node cannot sit at the maximum neighbor temperature because heat flows from 100°C toward 40°C; it must equal the four-neighbor average (70°C)."
             },
             {
               "id": "o3",
               "label": "Use this average for every boundary node too.",
-              "feedback": "Check the model conditions: S has units of metres in q=kSΔT. Shape-factor tables impose geometric ratios and surface conditions."
+              "feedback": "The four-neighbor average holds only for interior nodes. Boundary nodes have smaller control volumes and surface boundary terms (convection, flux, or adiabatic) that change the equation."
             }
           ],
-          "hint": "S has units of metres in q=kSΔT. Shape-factor tables impose geometric ratios and surface conditions.",
+          "hint": "For an interior node on a uniform square mesh with constant $k$ and no generation, the node temperature equals the average of its four neighbors.",
           "explanation": "Four equal conductances make node temperature equal the neighbor average. Boundary conditions can change the weights."
         }
       },
@@ -4472,7 +4472,7 @@ export const materialTranslations: Record<string, LessonTranslation> = {
         "title": "Write a balance at a grid node",
         "intuition": "For a square grid, constant k, no generation, and steady conditions, $T_P=(T_E+T_W+T_N+T_S)/4$. This equation applies to an interior node. A convecting boundary node needs the correct h term and area. Also check heat entering and leaving the full body.",
         "formal": "For $S=2\\,\\mathrm m$, $k=1.5\\,\\mathrm{W/(mK)}$, and $T_1-T_2=40\\,\\mathrm K$, $q=120\\,\\mathrm W$. Resistance is $1/(1.5\\times2)=0.333\\,\\mathrm{K/W}$. This example applies only after the geometry meets the S-table conditions.",
-        "validityBounds": "S has units of metres in q=kSΔT. Shape-factor tables impose geometric ratios and surface conditions."
+        "validityBounds": "The four-neighbor average applies only to interior nodes with $\\Delta x = \\Delta y$; corner or convective boundary nodes require their own half- or quarter-cell energy balance."
       }
     ],
     "derivations": [
@@ -4511,15 +4511,15 @@ export const materialTranslations: Record<string, LessonTranslation> = {
           {
             "id": "o2",
             "label": "Choose the highest temperature to secure the balance.",
-            "feedback": "Check the model conditions: S has units of metres in q=kSΔT. Shape-factor tables impose geometric ratios and surface conditions."
+            "feedback": "In steady conduction without generation, an interior node cannot sit at the maximum neighbor temperature because heat flows from 100°C toward 40°C; it must equal the four-neighbor average (70°C)."
           },
           {
             "id": "o3",
             "label": "Use this average for every boundary node too.",
-            "feedback": "Check the model conditions: S has units of metres in q=kSΔT. Shape-factor tables impose geometric ratios and surface conditions."
+            "feedback": "The four-neighbor average holds only for interior nodes. Boundary nodes have smaller control volumes and surface boundary terms (convection, flux, or adiabatic) that change the equation."
           }
         ],
-        "hint": "S has units of metres in q=kSΔT. Shape-factor tables impose geometric ratios and surface conditions.",
+        "hint": "For an interior node on a uniform square mesh with constant $k$ and no generation, the node temperature equals the average of its four neighbors.",
         "explanation": "Four equal conductances make node temperature equal the neighbor average. Boundary conditions can change the weights."
       },
       {
@@ -4633,7 +4633,7 @@ export const materialTranslations: Record<string, LessonTranslation> = {
       {
         "id": "ht-m06-model",
         "title": "Choose the model from the conditions",
-        "intuition": "A body changes temperature while incoming and outgoing heat remain unbalanced. The **lumped capacitance model** uses one temperature for the whole body. The Biot number compares internal conduction resistance with external convection resistance. Check Bi first, then calculate the temperature response.",
+        "intuition": "Always compute the characteristic length $L_c = V/A_s$ and Biot number $\\mathrm{Bi} = hL_c/k$ before picking a transient formula. Only when $\\mathrm{Bi} < 0.1$ is internal temperature nearly uniform (lumped capacitance); for $\\mathrm{Bi} \\ge 0.1$, use a spatial 1D solution.",
         "formal": "$$\nBi=\\frac{hL_c}{k},\\quad L_c=\\frac{V}{A_s},\\quad \\frac{T-T_\\infty}{T_i-T_\\infty}=e^{-t/\\tau},\\quad \\tau=\\frac{\\rho Vc_p}{hA_s}\n$$",
         "validityBounds": "Use the lumped approximation when Bi<0.1. This exponential assumes constant properties, h, and ambient temperature, with no generation.",
         "decisionCheck": {
@@ -4647,15 +4647,15 @@ export const materialTranslations: Record<string, LessonTranslation> = {
             {
               "id": "o2",
               "label": "Use lumped for both because both start uniform.",
-              "feedback": "Check the model conditions: Use the lumped approximation when Bi<0.1. This exponential assumes constant properties, h, and ambient temperature, with no generation."
+              "feedback": "A uniform initial temperature does not guarantee uniform temperature during cooling. At $\\mathrm{Bi}=2$, internal conduction resistance dominates, creating large internal temperature gradients."
             },
             {
               "id": "o3",
               "label": "Use the smaller Bi as elapsed time.",
-              "feedback": "Check the model conditions: Use the lumped approximation when Bi<0.1. This exponential assumes constant properties, h, and ambient temperature, with no generation."
+              "feedback": "The Biot number is a dimensionless resistance ratio ($hL_c/k$), not a time variable. Dimensionless time in transient conduction is the Fourier number ($\\mathrm{Fo} = \\alpha t / L_c^2$)."
             }
           ],
-          "hint": "Use the lumped approximation when Bi<0.1. This exponential assumes constant properties, h, and ambient temperature, with no generation.",
+          "hint": "Lumped capacitance requires $\\mathrm{Bi} < 0.1$. Compare 0.01 and 2 against that 0.1 threshold.",
           "explanation": "An initially uniform temperature does not guarantee spatial uniformity during heating."
         }
       },
@@ -4664,7 +4664,7 @@ export const materialTranslations: Record<string, LessonTranslation> = {
         "title": "When temperature varies with position",
         "intuition": "For larger Bi, use a solution with space and time dependence. The **Fourier number** $Fo=\\alpha t/L^2$ measures time relative to diffusion. L in a wall or sphere solution need not equal $V/A_s$. For a wall, a one-term approximation is generally used after $Fo>0.2$.",
         "formal": "At $t=\\tau$, the remaining temperature difference is $e^{-1}=0.368$ of its initial value. If $T_i=20^\\circ\\mathrm C$ and $T_\\infty=100^\\circ\\mathrm C$, temperature becomes $100+(20-100)(0.368)=70.6^\\circ\\mathrm C$.",
-        "validityBounds": "Use the lumped approximation when Bi<0.1. This exponential assumes constant properties, h, and ambient temperature, with no generation."
+        "validityBounds": "The thermal time constant $\\tau = \\rho V c_p / (h A_s)$ stays constant only when material properties and $h$ are constant and radiation is neglected."
       }
     ],
     "derivations": [
@@ -4703,15 +4703,15 @@ export const materialTranslations: Record<string, LessonTranslation> = {
           {
             "id": "o2",
             "label": "Use lumped for both because both start uniform.",
-            "feedback": "Check the model conditions: Use the lumped approximation when Bi<0.1. This exponential assumes constant properties, h, and ambient temperature, with no generation."
+            "feedback": "A uniform initial temperature does not guarantee uniform temperature during cooling. At $\\mathrm{Bi}=2$, internal conduction resistance dominates, creating large internal temperature gradients."
           },
           {
             "id": "o3",
             "label": "Use the smaller Bi as elapsed time.",
-            "feedback": "Check the model conditions: Use the lumped approximation when Bi<0.1. This exponential assumes constant properties, h, and ambient temperature, with no generation."
+            "feedback": "The Biot number is a dimensionless resistance ratio ($hL_c/k$), not a time variable. Dimensionless time in transient conduction is the Fourier number ($\\mathrm{Fo} = \\alpha t / L_c^2$)."
           }
         ],
-        "hint": "Use the lumped approximation when Bi<0.1. This exponential assumes constant properties, h, and ambient temperature, with no generation.",
+        "hint": "Lumped capacitance requires $\\mathrm{Bi} < 0.1$. Compare 0.01 and 2 against that 0.1 threshold.",
         "explanation": "An initially uniform temperature does not guarantee spatial uniformity during heating."
       },
       {
@@ -4825,7 +4825,7 @@ export const materialTranslations: Record<string, LessonTranslation> = {
       {
         "id": "ht-m07-model",
         "title": "Choose the model from the conditions",
-        "intuition": "Heat enters a brick through several faces. Center temperature depends on all three directions, not only the smallest dimension. For a rectangular body with suitable conditions, we multiply three wall solutions. Check Bi and Fo in each direction. One poorly converged direction can change both center and corner results.",
+        "intuition": "For 2D or 3D transient solids (blocks or short cylinders) with uniform $T_i$ and uniform boundary convection, the dimensionless temperature is the product of 1D solutions. Check $\\mathrm{Fo}$ independently in every direction before truncating to a one-term approximation.",
         "formal": "$$\n\\theta(x,y,z,t)=\\theta_x(x,t)\\,\\theta_y(y,t)\\,\\theta_z(z,t)\n$$",
         "validityBounds": "The product requires separable geometry, initial conditions, and boundary conditions. Use half-thickness for a symmetric wall solution.",
         "decisionCheck": {
@@ -4839,15 +4839,15 @@ export const materialTranslations: Record<string, LessonTranslation> = {
             {
               "id": "o2",
               "label": "Use one term because two Fo values are large.",
-              "feedback": "Check the model conditions: The product requires separable geometry, initial conditions, and boundary conditions. Use half-thickness for a symmetric wall solution."
+              "feedback": "Even though two directions have $\\mathrm{Fo} > 0.2$, the third direction has $\\mathrm{Fo} = 0.13 < 0.2$. Higher-order series terms in that direction remain significant and cannot be dropped."
             },
             {
               "id": "o3",
               "label": "Average all three Fo values first.",
-              "feedback": "Check the model conditions: The product requires separable geometry, initial conditions, and boundary conditions. Use half-thickness for a symmetric wall solution."
+              "feedback": "Each direction's Fourier number scales with its own length squared ($L_x^2, L_y^2, L_z^2$) and enters separately in the product $\\theta_x \\theta_y \\theta_z$; averaging Fo loses directional physics."
             }
           ],
-          "hint": "The product requires separable geometry, initial conditions, and boundary conditions. Use half-thickness for a symmetric wall solution.",
+          "hint": "The one-term approximation is accurate only when $\\mathrm{Fo} > 0.2$ in that direction. Are all three Fo values (1.4, 0.50, and 0.13) above 0.2?",
           "explanation": "The approximation criterion applies in each direction. Mean Fo does not test the long-axis error."
         }
       },
@@ -4856,7 +4856,7 @@ export const materialTranslations: Record<string, LessonTranslation> = {
         "title": "When can a solid be treated as semi-infinite?",
         "intuition": "If the temperature change has not reached the far boundary, use a semi-infinite solution. For constant surface temperature, $(T-T_s)/(T_i-T_s)=\\operatorname{erf}[x/(2\\sqrt{\\alpha t})]$. The affected depth grows with $\\sqrt{\\alpha t}$. An explicit finite-difference scheme also needs a stable time step.",
         "formal": "If the three normalized center solutions are 0.8, 0.9, and 0.95, the block result is $0.8\\times0.9\\times0.95=0.684$. Use it in $T=T_\\infty+\\theta(T_i-T_\\infty)$.",
-        "validityBounds": "The product requires separable geometry, initial conditions, and boundary conditions. Use half-thickness for a symmetric wall solution."
+        "validityBounds": "The semi-infinite solid model is valid only while the thermal wave has not reached the back face or symmetry plane (typically $\\mathrm{Fo} \\lesssim 0.05$)."
       }
     ],
     "derivations": [
@@ -4895,15 +4895,15 @@ export const materialTranslations: Record<string, LessonTranslation> = {
           {
             "id": "o2",
             "label": "Use one term because two Fo values are large.",
-            "feedback": "Check the model conditions: The product requires separable geometry, initial conditions, and boundary conditions. Use half-thickness for a symmetric wall solution."
+            "feedback": "Even though two directions have $\\mathrm{Fo} > 0.2$, the third direction has $\\mathrm{Fo} = 0.13 < 0.2$. Higher-order series terms in that direction remain significant and cannot be dropped."
           },
           {
             "id": "o3",
             "label": "Average all three Fo values first.",
-            "feedback": "Check the model conditions: The product requires separable geometry, initial conditions, and boundary conditions. Use half-thickness for a symmetric wall solution."
+            "feedback": "Each direction's Fourier number scales with its own length squared ($L_x^2, L_y^2, L_z^2$) and enters separately in the product $\\theta_x \\theta_y \\theta_z$; averaging Fo loses directional physics."
           }
         ],
-        "hint": "The product requires separable geometry, initial conditions, and boundary conditions. Use half-thickness for a symmetric wall solution.",
+        "hint": "The one-term approximation is accurate only when $\\mathrm{Fo} > 0.2$ in that direction. Are all three Fo values (1.4, 0.50, and 0.13) above 0.2?",
         "explanation": "The approximation criterion applies in each direction. Mean Fo does not test the long-axis error."
       },
       {
@@ -5017,7 +5017,7 @@ export const materialTranslations: Record<string, LessonTranslation> = {
       {
         "id": "ht-m08-model",
         "title": "Choose the model from the conditions",
-        "intuition": "Fluid velocity changes near a wall because of no slip. Fluid temperature changes near the part of a surface with a temperature difference. **Velocity** and **thermal boundary layers** can begin at different locations. The coefficient h summarizes the fluid temperature gradient at the wall; it is not a material property alone.",
+        "intuition": "Separate hydrodynamic behavior (wall shear) from thermal behavior (heat transfer). The velocity boundary layer always starts at the leading edge ($x=0$), whereas the thermal boundary layer starts only where a wall-to-fluid temperature difference begins.",
         "formal": "$$\nNu_L=\\frac{hL}{k_f},\\qquad Re_L=\\frac{u_\\infty L}{\\nu},\\qquad Pr=\\frac{\\nu}{\\alpha}\n$$",
         "validityBounds": "Use fluid conductivity in Nu. Reference length and property-evaluation temperature must match the correlation.",
         "decisionCheck": {
@@ -5031,15 +5031,15 @@ export const materialTranslations: Record<string, LessonTranslation> = {
             {
               "id": "o2",
               "label": "Always at the leading edge.",
-              "feedback": "Check the model conditions: Use fluid conductivity in Nu. Reference length and property-evaluation temperature must match the correlation."
+              "feedback": "Only the velocity boundary layer always starts at the leading edge. Over the unheated starting length ($T_s = T_\\infty$), fluid temperature stays uniform so no thermal boundary layer grows yet."
             },
             {
               "id": "o3",
               "label": "Only after the flow becomes turbulent.",
-              "feedback": "Check the model conditions: Use fluid conductivity in Nu. Reference length and property-evaluation temperature must match the correlation."
+              "feedback": "A thermal boundary layer still grows in laminar flow as soon as heating begins; turbulence merely thickens it faster and raises $h$, rather than being required to start it."
             }
           ],
-          "hint": "Use fluid conductivity in Nu. Reference length and property-evaluation temperature must match the correlation.",
+          "hint": "While the surface and fluid share the same temperature, there is no temperature gradient at the wall. Where does the temperature difference begin?",
           "explanation": "A thermal layer needs a temperature difference. Wall contact alone establishes a velocity layer."
         }
       },
@@ -5048,7 +5048,7 @@ export const materialTranslations: Record<string, LessonTranslation> = {
         "title": "A local coefficient differs from an average",
         "intuition": "For a constant-width plate, $\\bar h_L=L^{-1}\\int_0^Lh_x\\,dx$. Do not equate the endpoint $h_L$ with $\\bar h_L$. If $h_x=Cx^{-1/2}$, integration gives $\\bar h_L=2CL^{-1/2}=2h_L$. This result follows from that correlation, not from a rule for every flow.",
         "formal": "If $h_x=10x^{-1/2}$ in SI units and $L=1\\,\\mathrm m$, then $h_L=10$ but $\\bar h_L=20\\,\\mathrm{W/(m^2K)}$. Heat from the entire plate uses the average coefficient.",
-        "validityBounds": "Use fluid conductivity in Nu. Reference length and property-evaluation temperature must match the correlation."
+        "validityBounds": "The Reynolds-Colburn analogy ($\\mathrm{St}\\,\\mathrm{Pr}^{2/3} = C_f/2$) applies only to zero-pressure-gradient flat-plate flow within its Prandtl range ($0.6 \\le \\mathrm{Pr} \\le 60$)."
       }
     ],
     "derivations": [
@@ -5087,15 +5087,15 @@ export const materialTranslations: Record<string, LessonTranslation> = {
           {
             "id": "o2",
             "label": "Always at the leading edge.",
-            "feedback": "Check the model conditions: Use fluid conductivity in Nu. Reference length and property-evaluation temperature must match the correlation."
+            "feedback": "Only the velocity boundary layer always starts at the leading edge. Over the unheated starting length ($T_s = T_\\infty$), fluid temperature stays uniform so no thermal boundary layer grows yet."
           },
           {
             "id": "o3",
             "label": "Only after the flow becomes turbulent.",
-            "feedback": "Check the model conditions: Use fluid conductivity in Nu. Reference length and property-evaluation temperature must match the correlation."
+            "feedback": "A thermal boundary layer still grows in laminar flow as soon as heating begins; turbulence merely thickens it faster and raises $h$, rather than being required to start it."
           }
         ],
-        "hint": "Use fluid conductivity in Nu. Reference length and property-evaluation temperature must match the correlation.",
+        "hint": "While the surface and fluid share the same temperature, there is no temperature gradient at the wall. Where does the temperature difference begin?",
         "explanation": "A thermal layer needs a temperature difference. Wall contact alone establishes a velocity layer."
       },
       {
@@ -5209,7 +5209,7 @@ export const materialTranslations: Record<string, LessonTranslation> = {
       {
         "id": "ht-m09-model",
         "title": "Choose the model from the conditions",
-        "intuition": "A pump or fan drives the flow. Body shape sets the boundary layer, separation, and heat-transfer area. Start with geometry and flow direction. Calculate Re, select the flow range, then find Nu. Next convert Nu to h and connect h to an energy balance.",
+        "intuition": "External forced convection always starts by evaluating fluid properties at film temperature $T_f = (T_s + T_\\infty)/2$, then computing $\\mathrm{Re}$ with the geometry's characteristic length to identify laminar, mixed, or turbulent flow.",
         "formal": "$$\n\\overline{Nu}_L=0.664Re_L^{1/2}Pr^{1/3},\\qquad \\bar h_L=\\frac{\\overline{Nu}_Lk_f}{L}\n$$",
         "validityBounds": "This example applies to an isothermal plate with laminar flow from the leading edge, commonly ReL<5×10⁵ and Pr≥0.6. Do not apply it to a sphere or crossflow cylinder.",
         "decisionCheck": {
@@ -5223,15 +5223,15 @@ export const materialTranslations: Record<string, LessonTranslation> = {
             {
               "id": "o2",
               "label": "Keep the laminar formula because it is shorter.",
-              "feedback": "Check the model conditions: This example applies to an isothermal plate with laminar flow from the leading edge, commonly ReL<5×10⁵ and Pr≥0.6. Do not apply it to a sphere or crossflow cylinder."
+              "feedback": "Applying a laminar correlation above $\\mathrm{Re}_{x,c}$ severely underpredicts $h$ because turbulent mixing transports heat much more effectively."
             },
             {
               "id": "o3",
               "label": "Remove velocity dependence.",
-              "feedback": "Check the model conditions: This example applies to an isothermal plate with laminar flow from the leading edge, commonly ReL<5×10⁵ and Pr≥0.6. Do not apply it to a sphere or crossflow cylinder."
+              "feedback": "In forced convection, flow velocity drives the boundary layer; dropping velocity removes the physical basis for computing $\\mathrm{Re}$ and $h$."
             }
           ],
-          "hint": "This example applies to an isothermal plate with laminar flow from the leading edge, commonly ReL<5×10⁵ and Pr≥0.6. Do not apply it to a sphere or crossflow cylinder.",
+          "hint": "Every Nusselt correlation is valid only within its stated $\\mathrm{Re}$ and $\\mathrm{Pr}$ bounds. When $\\mathrm{Re}$ exceeds the laminar limit, what must you switch to?",
           "explanation": "A correlation applies only within its supported range. Substitution outside the range does not make a valid prediction."
         }
       },
@@ -5240,7 +5240,7 @@ export const materialTranslations: Record<string, LessonTranslation> = {
         "title": "Match properties to the correlation",
         "intuition": "Many plate correlations use film temperature $(T_s+T_\\infty)/2$. Others require bulk properties plus a surface-viscosity correction. In a tube bank, maximum gap velocity can exceed approach velocity. Read the definitions before entering numbers.",
         "formal": "For an example laminar plate with $Re_L=10^4$, $Pr=1$, $k_f=0.03\\,\\mathrm{W/(mK)}$, and $L=0.2\\,\\mathrm m$, $\\bar{Nu}_L=66.4$ and $\\bar h=9.96\\,\\mathrm{W/(m^2K)}$.",
-        "validityBounds": "This example applies to an isothermal plate with laminar flow from the leading edge, commonly ReL<5×10⁵ and Pr≥0.6. Do not apply it to a sphere or crossflow cylinder."
+        "validityBounds": "When a problem asks for total heat transfer over the entire plate, use the average Nusselt number $\\overline{\\mathrm{Nu}}_L$, not the local value $\\mathrm{Nu}_x$ at a single point."
       }
     ],
     "derivations": [
@@ -5279,15 +5279,15 @@ export const materialTranslations: Record<string, LessonTranslation> = {
           {
             "id": "o2",
             "label": "Keep the laminar formula because it is shorter.",
-            "feedback": "Check the model conditions: This example applies to an isothermal plate with laminar flow from the leading edge, commonly ReL<5×10⁵ and Pr≥0.6. Do not apply it to a sphere or crossflow cylinder."
+            "feedback": "Applying a laminar correlation above $\\mathrm{Re}_{x,c}$ severely underpredicts $h$ because turbulent mixing transports heat much more effectively."
           },
           {
             "id": "o3",
             "label": "Remove velocity dependence.",
-            "feedback": "Check the model conditions: This example applies to an isothermal plate with laminar flow from the leading edge, commonly ReL<5×10⁵ and Pr≥0.6. Do not apply it to a sphere or crossflow cylinder."
+            "feedback": "In forced convection, flow velocity drives the boundary layer; dropping velocity removes the physical basis for computing $\\mathrm{Re}$ and $h$."
           }
         ],
-        "hint": "This example applies to an isothermal plate with laminar flow from the leading edge, commonly ReL<5×10⁵ and Pr≥0.6. Do not apply it to a sphere or crossflow cylinder.",
+        "hint": "Every Nusselt correlation is valid only within its stated $\\mathrm{Re}$ and $\\mathrm{Pr}$ bounds. When $\\mathrm{Re}$ exceeds the laminar limit, what must you switch to?",
         "explanation": "A correlation applies only within its supported range. Substitution outside the range does not make a valid prediction."
       },
       {
@@ -5401,7 +5401,7 @@ export const materialTranslations: Record<string, LessonTranslation> = {
       {
         "id": "ht-m10-model",
         "title": "Choose the model from the conditions",
-        "intuition": "Fluid gains heat as it moves, so its bulk temperature changes. We need two checks: whether the velocity profile is developed and whether the thermal profile is developed. For high-Pr fluids, the thermal entry region can be much longer. Constant wall temperature also differs from constant wall heat flux.",
+        "intuition": "For internal flow, evaluate properties at mean bulk temperature $T_m$, compute $\\mathrm{Re}_D$ with hydraulic diameter $D_h$, and compare pipe length $L$ against both hydrodynamic ($x_{fd,h}$) and thermal ($x_{fd,t}$) entry lengths before picking a correlation.",
         "formal": "$$\n\\frac{T_s-T_{m,o}}{T_s-T_{m,i}}=\\exp\\!\\left(-\\frac{\\bar hPL}{\\dot m c_p}\\right),\\qquad D_h=\\frac{4A_c}{P_w}\n$$",
         "validityBounds": "The exponential uses constant Ts, average h, constant properties, and negligible axial conduction. Pw is the wetted perimeter; heated perimeter P may differ.",
         "decisionCheck": {
@@ -5415,15 +5415,15 @@ export const materialTranslations: Record<string, LessonTranslation> = {
             {
               "id": "o2",
               "label": "Yes; small Re is sufficient.",
-              "feedback": "Check the model conditions: The exponential uses constant Ts, average h, constant properties, and negligible axial conduction. Pw is the wetted perimeter; heated perimeter P may differ."
+              "feedback": "A low Reynolds number ensures laminar flow, not thermally fully developed flow. When the thermal entry length exceeds the pipe length, the thermal boundary layer stays thin and $\\overline{\\mathrm{Nu}}_D$ is much larger than 3.66."
             },
             {
               "id": "o3",
               "label": "Yes; every pipe flow has constant Nu.",
-              "feedback": "Check the model conditions: The exponential uses constant Ts, average h, constant properties, and negligible axial conduction. Pw is the wetted perimeter; heated perimeter P may differ."
+              "feedback": "Not all pipe flows have a constant Nusselt number. In the thermal entry region Nu varies axially, and in turbulent flow Nu depends strongly on $\\mathrm{Re}_D$ and $\\mathrm{Pr}$."
             }
           ],
-          "hint": "The exponential uses constant Ts, average h, constant properties, and negligible axial conduction. Pw is the wetted perimeter; heated perimeter P may differ.",
+          "hint": "Using $\\mathrm{Nu}_D = 3.66$ requires TWO conditions simultaneously: laminar flow ($\\mathrm{Re}_D < 2300$) AND thermally fully developed flow ($L \\gg x_{fd,t}$) at constant wall temperature.",
           "explanation": "Laminar flow and fully developed flow are separate conditions."
         }
       },
@@ -5432,7 +5432,7 @@ export const materialTranslations: Record<string, LessonTranslation> = {
         "title": "Nu depends on the wall condition",
         "intuition": "A fully developed laminar circular tube gives $Nu=3.66$ for fixed wall temperature and $Nu=4.36$ for fixed flux. These values do not generally apply to entry regions or annuli. For an annulus, define $D_i$ as the inner tube’s outside diameter and $D_o$ as the shell’s inside diameter. Use $D_i/D_o$ and the heated boundary. Both walls give $D_h=D_o-D_i$; if only the inner tube is hot, its heated area is $\\pi D_iL$.",
         "formal": "If $\\bar hPL/(\\dot mc_p)=1$, $T_s=100^\\circ\\mathrm C$, and $T_{m,i}=20^\\circ\\mathrm C$, then $T_{m,o}=100-80e^{-1}=70.6^\\circ\\mathrm C$. Outlet temperature remains below wall temperature.",
-        "validityBounds": "The exponential uses constant Ts, average h, constant properties, and negligible axial conduction. Pw is the wetted perimeter; heated perimeter P may differ."
+        "validityBounds": "Internal convection does not use a single constant $(T_s - T_\\infty)$; use the log-mean temperature difference $\\Delta T_{\\mathrm{lm}}$ (for constant $T_s$) or direct energy balance (for constant $q_s''$)."
       }
     ],
     "derivations": [
@@ -5471,15 +5471,15 @@ export const materialTranslations: Record<string, LessonTranslation> = {
           {
             "id": "o2",
             "label": "Yes; small Re is sufficient.",
-            "feedback": "Check the model conditions: The exponential uses constant Ts, average h, constant properties, and negligible axial conduction. Pw is the wetted perimeter; heated perimeter P may differ."
+            "feedback": "A low Reynolds number ensures laminar flow, not thermally fully developed flow. When the thermal entry length exceeds the pipe length, the thermal boundary layer stays thin and $\\overline{\\mathrm{Nu}}_D$ is much larger than 3.66."
           },
           {
             "id": "o3",
             "label": "Yes; every pipe flow has constant Nu.",
-            "feedback": "Check the model conditions: The exponential uses constant Ts, average h, constant properties, and negligible axial conduction. Pw is the wetted perimeter; heated perimeter P may differ."
+            "feedback": "Not all pipe flows have a constant Nusselt number. In the thermal entry region Nu varies axially, and in turbulent flow Nu depends strongly on $\\mathrm{Re}_D$ and $\\mathrm{Pr}$."
           }
         ],
-        "hint": "The exponential uses constant Ts, average h, constant properties, and negligible axial conduction. Pw is the wetted perimeter; heated perimeter P may differ.",
+        "hint": "Using $\\mathrm{Nu}_D = 3.66$ requires TWO conditions simultaneously: laminar flow ($\\mathrm{Re}_D < 2300$) AND thermally fully developed flow ($L \\gg x_{fd,t}$) at constant wall temperature.",
         "explanation": "Laminar flow and fully developed flow are separate conditions."
       },
       {
@@ -5593,7 +5593,7 @@ export const materialTranslations: Record<string, LessonTranslation> = {
       {
         "id": "ht-m11-model",
         "title": "Choose the model from the conditions",
-        "intuition": "Heating changes fluid density. In gravity, density differences create buoyancy. **Natural convection** combines buoyancy, viscosity, and thermal diffusion. Surface shape and orientation determine whether warmer fluid can rise freely. We calculate Ra before choosing a correlation.",
+        "intuition": "Identify surface orientation (vertical, horizontal facing up/down, or cylinder) because buoyancy direction governs flow stability. Evaluate properties at film temperature $T_f$ (with $\\beta = 1/T_f$ in K for ideal gases), then compute $\\mathrm{Ra}$ to pick a laminar or turbulent correlation.",
         "formal": "$$\nRa_L=Gr_LPr=\\frac{g\\beta|T_s-T_\\infty|L^3}{\\nu\\alpha}\n$$",
         "validityBounds": "Vertical-plate reference length is height. Many horizontal-plate correlations use A/P. Properties usually follow film temperature.",
         "decisionCheck": {
@@ -5607,15 +5607,15 @@ export const materialTranslations: Record<string, LessonTranslation> = {
             {
               "id": "o2",
               "label": "Change Ra to match the equation.",
-              "feedback": "Check the model conditions: Vertical-plate reference length is height. Many horizontal-plate correlations use A/P. Properties usually follow film temperature."
+              "feedback": "The Rayleigh number is fixed by the problem's fluid properties, geometry, and temperature difference, you cannot alter it to force a laminar correlation to apply."
             },
             {
               "id": "o3",
               "label": "Assume the word laminar proves the model.",
-              "feedback": "Check the model conditions: Vertical-plate reference length is height. Many horizontal-plate correlations use A/P. Properties usually follow film temperature."
+              "feedback": "A mention of 'laminar' in a prompt does not override physics. If the actual data give $\\mathrm{Ra} \\approx 10^{12}$, the flow is turbulent and the regime mismatch must be stated explicitly."
             }
           ],
-          "hint": "Vertical-plate reference length is height. Many horizontal-plate correlations use A/P. Properties usually follow film temperature.",
+          "hint": "In free convection, transition to turbulence typically occurs near $\\mathrm{Ra} \\approx 10^9$. A value of $\\mathrm{Ra} \\approx 10^{12}$ sits well inside the turbulent regime.",
           "explanation": "The data must meet the correlation conditions. A stated assumption may still need testing."
         }
       },
@@ -5624,7 +5624,7 @@ export const materialTranslations: Record<string, LessonTranslation> = {
         "title": "Do not skip orientation or range checks",
         "intuition": "A hot plate facing upward and one facing downward do not use the same correlation. A large Ra can also invalidate a laminar assumption. If an exam equation conflicts with the calculated Ra, show the formal result and state its limit. For mixed convection, $Gr/Re^2$ helps assess buoyancy.",
         "formal": "A square plate of side 0.4 m has $A/P=0.16/1.6=0.1\\,\\mathrm m$. Using 0.4 m increases Ra by $(0.4/0.1)^3=64$. Reference length can change the model decision.",
-        "validityBounds": "Vertical-plate reference length is height. Many horizontal-plate correlations use A/P. Properties usually follow film temperature."
+        "validityBounds": "For horizontal plates, the characteristic length is $L_c = A_s / P$ (surface area divided by perimeter), not a single side length."
       }
     ],
     "derivations": [
@@ -5663,15 +5663,15 @@ export const materialTranslations: Record<string, LessonTranslation> = {
           {
             "id": "o2",
             "label": "Change Ra to match the equation.",
-            "feedback": "Check the model conditions: Vertical-plate reference length is height. Many horizontal-plate correlations use A/P. Properties usually follow film temperature."
+            "feedback": "The Rayleigh number is fixed by the problem's fluid properties, geometry, and temperature difference, you cannot alter it to force a laminar correlation to apply."
           },
           {
             "id": "o3",
             "label": "Assume the word laminar proves the model.",
-            "feedback": "Check the model conditions: Vertical-plate reference length is height. Many horizontal-plate correlations use A/P. Properties usually follow film temperature."
+            "feedback": "A mention of 'laminar' in a prompt does not override physics. If the actual data give $\\mathrm{Ra} \\approx 10^{12}$, the flow is turbulent and the regime mismatch must be stated explicitly."
           }
         ],
-        "hint": "Vertical-plate reference length is height. Many horizontal-plate correlations use A/P. Properties usually follow film temperature.",
+        "hint": "In free convection, transition to turbulence typically occurs near $\\mathrm{Ra} \\approx 10^9$. A value of $\\mathrm{Ra} \\approx 10^{12}$ sits well inside the turbulent regime.",
         "explanation": "The data must meet the correlation conditions. A stated assumption may still need testing."
       },
       {
@@ -5785,7 +5785,7 @@ export const materialTranslations: Record<string, LessonTranslation> = {
       {
         "id": "ht-m12-model",
         "title": "Choose the model from the conditions",
-        "intuition": "Phase change carries latent heat. In **nucleate boiling**, bubbles help remove heat. Beyond critical heat flux, vapor can hinder liquid contact with the surface. In **film condensation**, a liquid layer adds resistance. Identify the regime before choosing a correlation.",
+        "intuition": "For phase-change heat transfer, first identify the process (pool boiling, flow boiling, or film/dropwise condensation) and saturation temperature $T_{\\mathrm{sat}}$ at system pressure. Check excess temperature $\\Delta T_e = T_s - T_{\\mathrm{sat}}$ and confirm all required saturated properties are available before applying an empirical correlation.",
         "formal": "$$\n\\dot m=\\frac{q}{h_{fg}},\\qquad \\Delta T_e=T_s-T_{sat}\n$$",
         "validityBounds": "Use saturation temperature at the operating pressure, not always 100°C. Rohsenow needs liquid properties and the fluid-surface constant.",
         "decisionCheck": {
@@ -5799,15 +5799,15 @@ export const materialTranslations: Record<string, LessonTranslation> = {
             {
               "id": "o2",
               "label": "A definite value using an invented Pr.",
-              "feedback": "Check the model conditions: Use saturation temperature at the operating pressure, not always 100°C. Rohsenow needs liquid properties and the fluid-surface constant."
+              "feedback": "Inventing a value for $\\mathrm{Pr}$ produces misleading heat-flux numbers because Rohsenow's correlation is highly sensitive to $\\mathrm{Pr}_l^n$ and $C_{s,f}^3$. State the missing property explicitly."
             },
             {
               "id": "o3",
               "label": "Critical flux as operating flux.",
-              "feedback": "Check the model conditions: Use saturation temperature at the operating pressure, not always 100°C. Rohsenow needs liquid properties and the fluid-surface constant."
+              "feedback": "Critical heat flux ($q''_{\\mathrm{max}}$) is the upper peak limit of nucleate boiling before film boiling begins, not the operating flux at an arbitrary wall temperature."
             }
           ],
-          "hint": "Use saturation temperature at the operating pressure, not always 100°C. Rohsenow needs liquid properties and the fluid-surface constant.",
+          "hint": "The Rohsenow correlation requires $c_{p,l}$, $\\mu_l$, $h_{fg}$, $\\sigma$, $\\mathrm{Pr}_l$, and surface constant $C_{s,f}$. What is the honest engineering step when key property data are missing?",
           "explanation": "Substitution cannot resolve missing data. Keep the critical limit separate from the operating condition."
         }
       },
@@ -5816,7 +5816,7 @@ export const materialTranslations: Record<string, LessonTranslation> = {
         "title": "Check properties and surface arrangement",
         "intuition": "Rohsenow gives $q^{\\prime\\prime}\\propto[\\Delta T_e/(C_{sf}h_{fg}Pr_l^n)]^3$ for fixed properties. Missing liquid k can leave Pr and the result undetermined. In condensation, the film thickens downward. A vertical tube bank can add condensate to lower tubes.",
         "formal": "If latent heat is $h_{fg}=2.0\\times10^6\\,\\mathrm{J/kg}$ and 2 kW actually vaporizes liquid, $\\dot m=2000/(2.0\\times10^6)=0.001\\,\\mathrm{kg/s}$. Sensible heating is not included in that figure.",
-        "validityBounds": "Use saturation temperature at the operating pressure, not always 100°C. Rohsenow needs liquid properties and the fluid-surface constant."
+        "validityBounds": "In Nusselt film condensation, liquid film properties are evaluated at $T_f = (T_{\\mathrm{sat}} + T_s)/2$, while $h_{fg}$ and $\\rho_v$ are evaluated at $T_{\\mathrm{sat}}$."
       }
     ],
     "derivations": [
@@ -5855,15 +5855,15 @@ export const materialTranslations: Record<string, LessonTranslation> = {
           {
             "id": "o2",
             "label": "A definite value using an invented Pr.",
-            "feedback": "Check the model conditions: Use saturation temperature at the operating pressure, not always 100°C. Rohsenow needs liquid properties and the fluid-surface constant."
+            "feedback": "Inventing a value for $\\mathrm{Pr}$ produces misleading heat-flux numbers because Rohsenow's correlation is highly sensitive to $\\mathrm{Pr}_l^n$ and $C_{s,f}^3$. State the missing property explicitly."
           },
           {
             "id": "o3",
             "label": "Critical flux as operating flux.",
-            "feedback": "Check the model conditions: Use saturation temperature at the operating pressure, not always 100°C. Rohsenow needs liquid properties and the fluid-surface constant."
+            "feedback": "Critical heat flux ($q''_{\\mathrm{max}}$) is the upper peak limit of nucleate boiling before film boiling begins, not the operating flux at an arbitrary wall temperature."
           }
         ],
-        "hint": "Use saturation temperature at the operating pressure, not always 100°C. Rohsenow needs liquid properties and the fluid-surface constant.",
+        "hint": "The Rohsenow correlation requires $c_{p,l}$, $\\mu_l$, $h_{fg}$, $\\sigma$, $\\mathrm{Pr}_l$, and surface constant $C_{s,f}$. What is the honest engineering step when key property data are missing?",
         "explanation": "Substitution cannot resolve missing data. Keep the critical limit separate from the operating condition."
       },
       {
@@ -5977,7 +5977,7 @@ export const materialTranslations: Record<string, LessonTranslation> = {
       {
         "id": "ht-m13-model",
         "title": "Choose the model from the conditions",
-        "intuition": "Two streams exchange heat through a wall. Energy balances link inlet and outlet temperatures. **LMTD** suits cases with known end temperature differences. **Effectiveness-NTU** is more direct when area, U, and inlet temperatures are known but outlets are not. Choose from the available data.",
+        "intuition": "Check which data are given before choosing a heat-exchanger method. Use **LMTD** when all four terminal temperatures (or three plus $q$) are known directly. Use **effectiveness-NTU** when only inlet temperatures and $UA$ are known, avoiding trial-and-error iteration.",
         "formal": "$$\nq=C_h(T_{h,i}-T_{h,o})=C_c(T_{c,o}-T_{c,i}),\\quad C=\\dot mc_p\n$$",
         "validityBounds": "These balances assume steady state, negligible external losses, and no work. With phase change, use the appropriate enthalpy change.",
         "decisionCheck": {
@@ -5991,15 +5991,15 @@ export const materialTranslations: Record<string, LessonTranslation> = {
             {
               "id": "o2",
               "label": "Guess both outlets and treat them as fixed data.",
-              "feedback": "Check the model conditions: These balances assume steady state, negligible external losses, and no work. With phase change, use the appropriate enthalpy change."
+              "feedback": "Guessing both outlet temperatures as fixed data violates the two-stream energy balance and forces unnecessary iteration that effectiveness-NTU avoids directly."
             },
             {
               "id": "o3",
               "label": "Use the inlet temperature difference at every location.",
-              "feedback": "Check the model conditions: These balances assume steady state, negligible external losses, and no work. With phase change, use the appropriate enthalpy change."
+              "feedback": "Local temperature difference changes along the exchanger as the hot stream cools and the cold stream warms; using $(T_{h,i} - T_{c,i})$ everywhere always overpredicts heat transfer $q$."
             }
           ],
-          "hint": "These balances assume steady state, negligible external losses, and no work. With phase change, use the appropriate enthalpy change.",
+          "hint": "Computing LMTD requires both outlet temperatures to form $\\Delta T_1$ and $\\Delta T_2$. Which method needs only $UA$, $C_{\\min}$, $C_{\\max}$, and inlet temperatures?",
           "explanation": "NTU uses the available data. Outlet temperatures follow from q and stream capacities."
         }
       },
@@ -6008,7 +6008,7 @@ export const materialTranslations: Record<string, LessonTranslation> = {
         "title": "Pair endpoint temperatures by flow direction",
         "intuition": "For counterflow, $\\Delta T_1=T_{h,i}-T_{c,o}$ and $\\Delta T_2=T_{h,o}-T_{c,i}$. Then $\\Delta T_{lm}=(\\Delta T_1-\\Delta T_2)/\\ln(\\Delta T_1/\\Delta T_2)$. NTU uses $\\varepsilon=q/[C_{min}(T_{h,i}-T_{c,i})]$, $NTU=UA/C_{min}$, and $C_r=C_{min}/C_{max}$.",
         "formal": "With $C_h=2\\,\\mathrm{kW/K}$, $C_c=3\\,\\mathrm{kW/K}$, a 60 K inlet difference, and $\\varepsilon=0.7$, $q=0.7(2)(60)=84\\,\\mathrm{kW}$. The hot stream cools by 42 K; the cold stream warms by 28 K. Both balances give the same q.",
-        "validityBounds": "These balances assume steady state, negligible external losses, and no work. With phase change, use the appropriate enthalpy change."
+        "validityBounds": "For cross-flow or shell-and-tube exchangers, multiply $\\Delta T_{\\mathrm{lm,cf}}$ by the correction factor $F$ in LMTD, or pick the flow-specific $\\varepsilon(\\mathrm{NTU}, C_r)$ relation in NTU."
       }
     ],
     "derivations": [
@@ -6047,15 +6047,15 @@ export const materialTranslations: Record<string, LessonTranslation> = {
           {
             "id": "o2",
             "label": "Guess both outlets and treat them as fixed data.",
-            "feedback": "Check the model conditions: These balances assume steady state, negligible external losses, and no work. With phase change, use the appropriate enthalpy change."
+            "feedback": "Guessing both outlet temperatures as fixed data violates the two-stream energy balance and forces unnecessary iteration that effectiveness-NTU avoids directly."
           },
           {
             "id": "o3",
             "label": "Use the inlet temperature difference at every location.",
-            "feedback": "Check the model conditions: These balances assume steady state, negligible external losses, and no work. With phase change, use the appropriate enthalpy change."
+            "feedback": "Local temperature difference changes along the exchanger as the hot stream cools and the cold stream warms; using $(T_{h,i} - T_{c,i})$ everywhere always overpredicts heat transfer $q$."
           }
         ],
-        "hint": "These balances assume steady state, negligible external losses, and no work. With phase change, use the appropriate enthalpy change.",
+        "hint": "Computing LMTD requires both outlet temperatures to form $\\Delta T_1$ and $\\Delta T_2$. Which method needs only $UA$, $C_{\\min}$, $C_{\\max}$, and inlet temperatures?",
         "explanation": "NTU uses the available data. Outlet temperatures follow from q and stream capacities."
       },
       {
@@ -6169,7 +6169,7 @@ export const materialTranslations: Record<string, LessonTranslation> = {
       {
         "id": "ht-m14-model",
         "title": "Choose the model from the conditions",
-        "intuition": "A body emits energy across many wavelengths. **Total emissive power** is emitted radiant power per surface area, in W/m², integrated over the full spectrum. The **blackbody radiation fraction** F gives the energy fraction below a chosen wavelength. For a band, we subtract two fractions. Distinguish surface emission from net heat after incoming radiation is included.",
+        "intuition": "Convert every temperature to kelvin (K) and wavelength $\\lambda$ to micrometers ($\\mu\\mathrm{m}$) so $\\lambda T$ matches the tabulated blackbody radiation function $F_{(0\\to\\lambda)}$. For a band between $\\lambda_1$ and $\\lambda_2$, subtract $F_{(0\\to\\lambda_2)} - F_{(0\\to\\lambda_1)}$.",
         "formal": "$$\nE_b=\\sigma T^4,\\qquad E_{\\lambda_1-\\lambda_2}=\\varepsilon\\sigma T^4\\left[F(\\lambda_2T)-F(\\lambda_1T)\\right]\n$$",
         "validityBounds": "This band form assumes constant emissivity within the band. Use T in K and the table’s wavelength unit, usually μm.",
         "decisionCheck": {
@@ -6183,15 +6183,15 @@ export const materialTranslations: Record<string, LessonTranslation> = {
             {
               "id": "o2",
               "label": "Change the unit silently.",
-              "feedback": "Check the model conditions: This band form assumes constant emissivity within the band. Use T in K and the table’s wavelength unit, usually μm."
+              "feedback": "Silently changing units without stating it breaks auditability and hides potential typos in the exam paper. Always convert explicitly (or note the unit correction openly)."
             },
             {
               "id": "o3",
               "label": "Mix mm and μm because both measure length.",
-              "feedback": "Check the model conditions: This band form assumes constant emissivity within the band. Use T in K and the table’s wavelength unit, usually μm."
+              "feedback": "Mixing mm and $\\mu\\mathrm{m}$ in $\\lambda T$ introduces a factor-of-1000 error, sending you to a completely wrong row of the blackbody fraction table $F_{(0\\to\\lambda)}$."
             }
           ],
-          "hint": "This band form assumes constant emissivity within the band. Use T in K and the table’s wavelength unit, usually μm.",
+          "hint": "Recall $1\\,\\mathrm{mm} = 1000\\,\\mu\\mathrm{m}$. When the exam sheet and table use different units (or a unit typo is suspected), what is the proper engineering procedure?",
           "explanation": "mm and μm change λT by a factor of one thousand. Convert units correctly; if a typo is suspected, explain the reason and label the conditional result."
         }
       },
@@ -6200,7 +6200,7 @@ export const materialTranslations: Record<string, LessonTranslation> = {
         "title": "Separate radiation properties and quantities",
         "intuition": "Irradiation G is incident radiant power per area. Radiosity J is the radiant power leaving per area, including emission and reflection. For an opaque diffuse-gray surface, $J=\\varepsilon\\sigma T^4+(1-\\varepsilon)G$ and $q^{\\prime\\prime}=J-G$. Properties satisfy $\\alpha+\\rho+\\tau=1$. For an opaque surface, $\\tau=0$. Kirchhoff’s law needs the appropriate spectral and equilibrium conditions.",
         "formal": "If a table gives $F_1=0.30$ and $F_2=0.65$, the band contains 35% of blackbody emission. At gray emissivity 0.8, band power is $0.8(0.35)A\\sigma T^4$. We subtract fractions, not wavelengths.",
-        "validityBounds": "This band form assumes constant emissivity within the band. Use T in K and the table’s wavelength unit, usually μm."
+        "validityBounds": "Kirchhoff's law ($\\varepsilon = \\alpha$) for total properties holds only for gray surfaces (wavelength-independent properties) or when irradiation comes from a blackbody at the surface temperature."
       }
     ],
     "derivations": [
@@ -6239,15 +6239,15 @@ export const materialTranslations: Record<string, LessonTranslation> = {
           {
             "id": "o2",
             "label": "Change the unit silently.",
-            "feedback": "Check the model conditions: This band form assumes constant emissivity within the band. Use T in K and the table’s wavelength unit, usually μm."
+            "feedback": "Silently changing units without stating it breaks auditability and hides potential typos in the exam paper. Always convert explicitly (or note the unit correction openly)."
           },
           {
             "id": "o3",
             "label": "Mix mm and μm because both measure length.",
-            "feedback": "Check the model conditions: This band form assumes constant emissivity within the band. Use T in K and the table’s wavelength unit, usually μm."
+            "feedback": "Mixing mm and $\\mu\\mathrm{m}$ in $\\lambda T$ introduces a factor-of-1000 error, sending you to a completely wrong row of the blackbody fraction table $F_{(0\\to\\lambda)}$."
           }
         ],
-        "hint": "This band form assumes constant emissivity within the band. Use T in K and the table’s wavelength unit, usually μm.",
+        "hint": "Recall $1\\,\\mathrm{mm} = 1000\\,\\mu\\mathrm{m}$. When the exam sheet and table use different units (or a unit typo is suspected), what is the proper engineering procedure?",
         "explanation": "mm and μm change λT by a factor of one thousand. Convert units correctly; if a typo is suspected, explain the reason and label the conditional result."
       },
       {
@@ -6361,7 +6361,7 @@ export const materialTranslations: Record<string, LessonTranslation> = {
       {
         "id": "ht-m15-model",
         "title": "Choose the model from the conditions",
-        "intuition": "Only part of the radiation leaving one surface reaches another. A **view factor** F is the fraction directly reaching the target surface. Geometry, not temperature, determines it. We use reciprocity and the summation rule before writing radiosity balances.",
+        "intuition": "Before building a radiosity network for $J_i$, determine every view factor $F_{ij}$ using geometry ($F_{ii}=0$ for flat/convex surfaces), the summation rule $\\sum_j F_{ij} = 1$, and reciprocity $A_i F_{ij} = A_j F_{ji}$.",
         "formal": "$$\nA_iF_{ij}=A_jF_{ji},\\qquad \\sum_jF_{ij}=1\n$$",
         "validityBounds": "The sum equals one for a closed enclosure, including openings modeled as surfaces. A concave surface can see itself.",
         "decisionCheck": {
@@ -6375,15 +6375,15 @@ export const materialTranslations: Record<string, LessonTranslation> = {
             {
               "id": "o2",
               "label": "1, because F12=1.",
-              "feedback": "Check the model conditions: The sum equals one for a closed enclosure, including openings modeled as surfaces. A concave surface can see itself."
+              "feedback": "View factors are not equal when surface areas differ ($F_{12} \\ne F_{21}$). From $A_1 F_{12} = A_2 F_{21}$, the larger outer cylinder also sees itself ($F_{22} = 0.5$), leaving $F_{21} = 0.5$."
             },
             {
               "id": "o3",
               "label": "2, because outer area doubles.",
-              "feedback": "Check the model conditions: The sum equals one for a closed enclosure, including openings modeled as surfaces. A concave surface can see itself."
+              "feedback": "A view factor is a fraction of emitted radiation and must satisfy $0 \\le F_{ij} \\le 1$; a value of 2 is physically impossible. Check the ratio $A_1/A_2 = 1/2$."
             }
           ],
-          "hint": "The sum equals one for a closed enclosure, including openings modeled as surfaces. A concave surface can see itself.",
+          "hint": "Apply the reciprocity relation $A_1 F_{12} = A_2 F_{21}$ with $F_{12} = 1$ and $A_2 = 2A_1$.",
           "explanation": "A1F12=A2F21 gives F21=A1/A2=0.5. A view factor cannot exceed one."
         }
       },
@@ -6392,7 +6392,7 @@ export const materialTranslations: Record<string, LessonTranslation> = {
         "title": "Combine surface and space resistances",
         "intuition": "For a closed enclosure of two opaque diffuse gray surfaces, each at a uniform temperature, $q=(\\sigma T_1^4-\\sigma T_2^4)/[(1-\\varepsilon_1)/(A_1\\varepsilon_1)+1/(A_1F_{12})+(1-\\varepsilon_2)/(A_2\\varepsilon_2)]$. An adiabatic reradiating wall satisfies $J=G=\\sigma T^4$ for positive emissivity. Reflectivity alone does not determine its temperature.",
         "formal": "For two large black plates, $F_{12}=1$ and surface resistances vanish. Thus $q/A=\\sigma(T_1^4-T_2^4)$. Equal temperatures give zero net heat even though each plate still emits radiation.",
-        "validityBounds": "The sum equals one for a closed enclosure, including openings modeled as surfaces. A concave surface can see itself."
+        "validityBounds": "A radiosity resistance network assumes each enclosure surface is opaque, diffuse, gray, and isothermal, separated by a non-participating medium."
       }
     ],
     "derivations": [
@@ -6431,15 +6431,15 @@ export const materialTranslations: Record<string, LessonTranslation> = {
           {
             "id": "o2",
             "label": "1, because F12=1.",
-            "feedback": "Check the model conditions: The sum equals one for a closed enclosure, including openings modeled as surfaces. A concave surface can see itself."
+            "feedback": "View factors are not equal when surface areas differ ($F_{12} \\ne F_{21}$). From $A_1 F_{12} = A_2 F_{21}$, the larger outer cylinder also sees itself ($F_{22} = 0.5$), leaving $F_{21} = 0.5$."
           },
           {
             "id": "o3",
             "label": "2, because outer area doubles.",
-            "feedback": "Check the model conditions: The sum equals one for a closed enclosure, including openings modeled as surfaces. A concave surface can see itself."
+            "feedback": "A view factor is a fraction of emitted radiation and must satisfy $0 \\le F_{ij} \\le 1$; a value of 2 is physically impossible. Check the ratio $A_1/A_2 = 1/2$."
           }
         ],
-        "hint": "The sum equals one for a closed enclosure, including openings modeled as surfaces. A concave surface can see itself.",
+        "hint": "Apply the reciprocity relation $A_1 F_{12} = A_2 F_{21}$ with $F_{12} = 1$ and $A_2 = 2A_1$.",
         "explanation": "A1F12=A2F21 gives F21=A1/A2=0.5. A view factor cannot exceed one."
       },
       {
@@ -6553,7 +6553,7 @@ export const materialTranslations: Record<string, LessonTranslation> = {
       {
         "id": "ht-m16-model",
         "title": "Choose the model from the conditions",
-        "intuition": "A concentration difference drives **mass diffusion**. A diffusive flux needs a molar or mass basis and a reference frame. For a dilute species in an almost stationary medium, Fick’s law gives flux from the concentration gradient. Surface reaction adds a relation between surface concentration and species consumption.",
+        "intuition": "For steady mass diffusion across a film of thickness $\\delta$ followed by a first-order surface reaction ($k_s$), treat the two steps as resistances in series: diffusion resistance $\\delta/D$ and reaction resistance $1/k_s$. The larger resistance governs the overall rate.",
         "formal": "$$\nN_A^{\\prime\\prime}=-D_{AB}\\frac{dC_A}{dx},\\qquad N_A^{\\prime\\prime}=\\frac{C_{A,b}}{\\delta/D_{AB}+1/k_s}\n$$",
         "validityBounds": "The series-resistance form assumes steady 1D diffusion, constant D, a stationary film, dilute species, and first-order reaction. D has units m²/s; ks has units m/s.",
         "decisionCheck": {
@@ -6567,15 +6567,15 @@ export const materialTranslations: Record<string, LessonTranslation> = {
             {
               "id": "o2",
               "label": "Increase ks alone without changing the film.",
-              "feedback": "Check the model conditions: The series-resistance form assumes steady 1D diffusion, constant D, a stationary film, dilute species, and first-order reaction. D has units m²/s; ks has units m/s."
+              "feedback": "Because $1/k_s$ is already tiny compared with $\\delta/D$, increasing $k_s$ barely changes total resistance ($R_{\\mathrm{tot}} \\approx \\delta/D$). The process is diffusion-limited, so reducing $\\delta$ or increasing $D$ is far more effective."
             },
             {
               "id": "o3",
               "label": "Remove bulk concentration from the model.",
-              "feedback": "Check the model conditions: The series-resistance form assumes steady 1D diffusion, constant D, a stationary film, dilute species, and first-order reaction. D has units m²/s; ks has units m/s."
+              "feedback": "Bulk concentration $C_{A,\\infty}$ is the driving potential for diffusion; removing it eliminates the concentration difference that drives mass flux to the surface."
             }
           ],
-          "hint": "The series-resistance form assumes steady 1D diffusion, constant D, a stationary film, dilute species, and first-order reaction. D has units m²/s; ks has units m/s.",
+          "hint": "Total resistance is $R_{\\mathrm{tot}} = \\delta/D + 1/k_s$. When $\\delta/D \\gg 1/k_s$, which term dominates the denominator of the flux?",
           "explanation": "Diffusion limits the rate here. Speeding up an already fast reaction has little effect."
         }
       },
@@ -6584,7 +6584,7 @@ export const materialTranslations: Record<string, LessonTranslation> = {
         "title": "Transient diffusion needs an initial condition",
         "intuition": "For a semi-infinite body with fixed surface content, $(w-w_s)/(w_i-w_s)=\\operatorname{erf}[x/(2\\sqrt{D_{AB}t})]$. Use the same content basis for every w. A volume reaction adds a term to the diffusion equation. A surface reaction enters as a boundary condition.",
         "formal": "If $D=2\\times10^{-5}\\,\\mathrm{m^2/s}$, $\\delta=0.002\\,\\mathrm m$, $k_s=0.02\\,\\mathrm{m/s}$, and $C_b=1\\,\\mathrm{mol/m^3}$, total resistance is 150 s/m. Then $N_A^{\\prime\\prime}=0.00667\\,\\mathrm{mol/(m^2s)}$ and $C_s=N_A^{\\prime\\prime}/k_s=0.333\\,\\mathrm{mol/m^3}$.",
-        "validityBounds": "The series-resistance form assumes steady 1D diffusion, constant D, a stationary film, dilute species, and first-order reaction. D has units m²/s; ks has units m/s."
+        "validityBounds": "Simple Fick's law without bulk advection holds only for dilute species ($x_A \\ll 1$) or equimolar counterdiffusion; for pure evaporation, include the Stefan flow term."
       }
     ],
     "derivations": [
@@ -6623,15 +6623,15 @@ export const materialTranslations: Record<string, LessonTranslation> = {
           {
             "id": "o2",
             "label": "Increase ks alone without changing the film.",
-            "feedback": "Check the model conditions: The series-resistance form assumes steady 1D diffusion, constant D, a stationary film, dilute species, and first-order reaction. D has units m²/s; ks has units m/s."
+            "feedback": "Because $1/k_s$ is already tiny compared with $\\delta/D$, increasing $k_s$ barely changes total resistance ($R_{\\mathrm{tot}} \\approx \\delta/D$). The process is diffusion-limited, so reducing $\\delta$ or increasing $D$ is far more effective."
           },
           {
             "id": "o3",
             "label": "Remove bulk concentration from the model.",
-            "feedback": "Check the model conditions: The series-resistance form assumes steady 1D diffusion, constant D, a stationary film, dilute species, and first-order reaction. D has units m²/s; ks has units m/s."
+            "feedback": "Bulk concentration $C_{A,\\infty}$ is the driving potential for diffusion; removing it eliminates the concentration difference that drives mass flux to the surface."
           }
         ],
-        "hint": "The series-resistance form assumes steady 1D diffusion, constant D, a stationary film, dilute species, and first-order reaction. D has units m²/s; ks has units m/s.",
+        "hint": "Total resistance is $R_{\\mathrm{tot}} = \\delta/D + 1/k_s$. When $\\delta/D \\gg 1/k_s$, which term dominates the denominator of the flux?",
         "explanation": "Diffusion limits the rate here. Speeding up an already fast reaction has little effect."
       },
       {

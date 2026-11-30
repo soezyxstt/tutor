@@ -63,9 +63,9 @@ This package covers 15 selected problems from the current **WF2102 Linear Algebr
         label: 'Linear independence & linear transformation conditions',
         note: 'A vector set is linearly independent if only the trivial combination produces the zero vector. Every linear map $T: \\mathbb{R}^n \\to \\mathbb{R}^m$ acts as $T(\\mathbf{x}) = A\\mathbf{x}$.',
       },
-      body: tex`A real vector space (linear space) $V$ is a set closed under vector addition and scalar multiplication satisfying the eight vector-space axioms. Examples include $\mathbb{R}^3$, polynomial spaces, and the solution space of a homogeneous linear ODE on a common interval.
+      body: tex`Picture force or displacement arrows in 3D space ($\mathbb{R}^3$). You can add any two arrows (head-to-tail) or stretch and flip an arrow by a real scalar, and the result always stays inside the same space. Any collection of objects that behaves this way, closed under addition and scalar multiplication while satisfying the eight basic axioms, is called a **real vector space (linear space)** $V$. Beyond $\mathbb{R}^3$, polynomial spaces and the solution space of a homogeneous linear ODE share this exact structure.
 
-A set $\{\mathbf{v}_1,\dots,\mathbf{v}_k\}$ is a **basis** for subspace $W$ if it is **linearly independent** and **spans** $W$. The number of basis vectors is the **dimension** ($\dim W$), equal to the **rank** of the spanning matrix.
+A set $\{\mathbf{v}_1,\dots,\mathbf{v}_k\}$ is a **basis** for subspace $W$ if it is **linearly independent** (no redundant vector can be built from the others) and **spans** $W$. The number of basis vectors is the **dimension** ($\dim W$), equal to the **rank** of the spanning matrix.
 
 ### Summary of matrix operations and linear transformations
 

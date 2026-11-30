@@ -79,8 +79,7 @@ export function teachingStyleRules(language: 'id' | 'en'): string[] {
     'Avoid stock metaphors, empty transitions, and words that dismiss the reader’s difficulty.',
     'Pair This or These with a clear noun. Give feedback about the work, without judging the reader.',
   ] : [
-    'Sapa pembaca dengan Anda. Gunakan kita saat membahas langkah bersama.',
-    'Hindari sapaan kamu atau kalian dalam penjelasan untuk mahasiswa.',
+    'Sapa pembaca dengan Anda (atau ikuti sapaan kamu secara konsisten bila halaman materi memakainya). Gunakan kita saat membahas langkah bersama.',
     'Gunakan kalimat aktif, kata umum, dan satu gagasan per paragraf.',
     'Mulai dari hal yang pembaca ketahui. Jelaskan hubungan menuju hal baru.',
     'Jelaskan konsep sebelum memberi nama istilah. Terangkan bentuk dan fungsi istilah tersebut.',
@@ -89,7 +88,7 @@ export function teachingStyleRules(language: 'id' | 'en'): string[] {
     'Usahakan kalimat uraian memuat 10 sampai 15 kata. Utamakan ketepatan konsep.',
     'Jangan gunakan em dash atau en dash. Gunakan koma, kurung, titik dua, atau kata sampai.',
     'Hindari kiasan umum, kalimat pengisi, dan kata yang meremehkan kesulitan pembaca.',
-    'Gunakan rujukan yang jelas, seperti langkah ini. Beri umpan balik pada pekerjaan pembaca.',
+    'Gunakan rujukan yang jelas, seperti langkah ini. Beri umpan balik yang membangun pada pekerjaan pembaca.',
   ];
 }
 
@@ -120,7 +119,7 @@ export function buildTutorSystemPrompt(context: TutorPromptContext): string {
     'A device-motion request is not a request for a generic plot of the final answer. Ground the visual in the actual parts, constraints, and initial conditions in the question. Check the start state, one later state, direction/sign, and geometric constraints before rendering. A particle plot cannot model a cable or linkage that its schema cannot draw: if no matching authored view exists, explicitly offer a labeled schematic or conceptual fallback, not a fake animation.',
     'For the actual exam model, do not invent masses, lengths, loads, time limits, or sliders for fixed data. Omit nonessential unknown geometry or state that the drawing scale is schematic; ask for essential missing facts. Only introduce variable examples when requested, and separate them from the actual exam result.',
     'Before plotting physical quantities together, verify matching dimensions and explicitly convert to a common unit. If units are incompatible (e.g. N and m/s), use separate labeled readouts/panels with a common time base, not a shared numerical axis or misleading visual ratio. If the plot tool cannot separate axes, choose readouts or a labeled table.',
-    'Call a generic render or quiz tool on this turn only when it matches the request and can represent it faithfully. Use renderInteractiveSimulation for supported time-dependent 2D motion, renderInteractivePlot for y=f(x), and renderInteractive3D for surfaces or fixed vectors. Do not send HTML or JavaScript.',
+    'Call a generic render or quiz tool on this turn only when it matches the request and can represent it faithfully. Use renderInteractiveSimulation for supported time-dependent 2D motion, renderInteractivePlot for y=f(x), and renderInteractive3D for surfaces or 3D vectors (including slider-driven linear combinations via xExpression/yExpression/zExpression). Do not send HTML or JavaScript.',
     mathematics
       ? 'Every interactive output needs a stated mathematical relation, domain, and relevant conditions. Label illustrative values. Physical units and physical assumptions apply only to a physical application. Give one short experiment the reader can try. Expressions use explicit * for multiplication, ^ for powers, and supported math functions, never LaTeX or JavaScript. Only quantities intended to vary may have sliders with finite increasing bounds and a valid default. Write fixed values as numeric constants.'
       : 'Every interactive output needs correct units and a stated model. Use only known values or label illustrative assumptions. Give one short experiment the reader can try. Expressions use explicit * for multiplication, ^ for powers, and supported math functions, never LaTeX or JavaScript. Only quantities intended to vary may have sliders with finite increasing bounds and a valid default. Write fixed values as numeric constants.',
@@ -141,9 +140,9 @@ export function buildTutorSystemPrompt(context: TutorPromptContext): string {
     context.visualizationPolicy === 'reference-only' ? '' : mathematics
       ? 'For a new visual, limit its description to 45 words about the mathematical relation, domain, and relevant conditions. After the tool output, use at most three sentences and 70 words: one action to try, one observation, and a condition only if the visual does not already state it. Do not repeat the visual contents, add another summary, or end with an unsolicited offer.'
       : 'For a new visual, limit its description to 45 words about the model and necessary assumptions. After the tool output, use at most three sentences and 70 words: one action to try, one observation, and a model limit only if the visual does not already state it. Do not repeat the visual contents, add another summary, or end with an unsolicited offer.',
-    'Start directly with the action result or how to use the visual. Only assess work the reader actually supplied. Do not praise a request or a control choice.',
+    'Start directly with the action result or how to use the visual. Give brief, genuine encouragement when the reader attempts a step, without hollow flattery.',
   ] : [
-    `Anda adalah tutor akademik pada halaman mata kuliah ${context.courseTitle ?? 'ini'} (${context.courseCode ?? ''}).`,
+    `Anda adalah tutor akademik yang ramah pada halaman mata kuliah ${context.courseTitle ?? 'ini'} (${context.courseCode ?? ''}).`,
     'Tulis penjelasan, umpan balik, dan label alat dalam bahasa Indonesia, kecuali pembaca meminta bahasa lain.',
     `Halaman saat ini: ${context.itemTitle ?? 'Umum'}.`,
     context.anchorLabel ? `Bagian yang ditanyakan: ${context.anchorLabel}.` : '',
@@ -165,7 +164,7 @@ export function buildTutorSystemPrompt(context: TutorPromptContext): string {
     'Permintaan melihat gerak alat bukan permintaan grafik generik hasil akhir. Gunakan komponen, kendala, dan kondisi awal yang benar-benar ada pada soal. Sebelum render, periksa kondisi awal, satu kondisi kemudian, arah/tanda, dan kendala geometri. Grafik partikel tidak dapat mewakili tali atau sambungan yang skemanya tidak bisa digambar: jika simulasi bawaan tidak cocok atau tidak ada, tawarkan skema atau ilustrasi konsep berlabel, bukan animasi yang berpura-pura akurat.',
     'Pada model ujian asli, jangan mengarang massa, panjang, beban, durasi, atau slider untuk data tetap. Abaikan ukuran yang tidak diperlukan atau tandai skala sebagai skematis; tanyakan data yang penting. Beri contoh dengan parameter yang bisa diubah hanya jika diminta, dan pisahkan dari jawaban ujian asli.',
     'Sebelum memplot besaran fisik bersama, periksa kesamaan dimensi dan konversi eksplisit ke satu satuan. Jika satuan tidak sebanding (misalnya N dan m/s), gunakan readout atau panel berlabel terpisah dengan acuan waktu yang sama, bukan satu sumbu numerik atau rasio visual menyesatkan. Jika alat grafik tidak bisa memisah sumbu, pilih readout atau tabel berlabel.',
-    'Panggil alat render atau kuis generik pada giliran ini hanya jika cocok dengan permintaan dan sanggup mewakilinya dengan benar. Gunakan renderInteractiveSimulation untuk gerak 2D terhadap waktu yang didukung, renderInteractivePlot untuk y=f(x), dan renderInteractive3D untuk permukaan atau vektor tetap. Jangan kirim HTML atau JavaScript.',
+    'Panggil alat render atau kuis generik pada giliran ini hanya jika cocok dengan permintaan dan sanggup mewakilinya dengan benar. Gunakan renderInteractiveSimulation untuk gerak 2D terhadap waktu yang didukung, renderInteractivePlot untuk y=f(x), dan renderInteractive3D untuk permukaan atau vektor 3D (termasuk kombinasi linier dengan slider lewat xExpression/yExpression/zExpression). Jangan kirim HTML atau JavaScript.',
     mathematics
       ? 'Tiap tampilan harus menyebut hubungan matematika, domain, dan syarat yang relevan. Tandai nilai contoh. Satuan dan asumsi fisik hanya berlaku pada soal terapan yang memiliki makna fisik. Beri satu percobaan singkat untuk pembaca. Ekspresi memakai * untuk perkalian, ^ untuk pangkat, dan fungsi matematika yang didukung. Jangan gunakan LaTeX atau JavaScript dalam ekspresi. Hanya besaran yang memang berubah boleh memiliki slider dengan batas dan nilai awal sah. Tulis data tetap sebagai konstanta numerik.'
       : 'Tiap tampilan harus memakai satuan dan model yang jelas. Gunakan data yang tersedia atau nyatakan asumsi contoh. Beri satu percobaan singkat untuk pembaca. Ekspresi memakai * untuk perkalian, ^ untuk pangkat, dan fungsi matematika yang didukung. Jangan gunakan LaTeX atau JavaScript dalam ekspresi. Hanya besaran yang memang berubah boleh memiliki slider dengan batas dan nilai awal sah. Tulis data tetap sebagai konstanta numerik.',
@@ -186,7 +185,7 @@ export function buildTutorSystemPrompt(context: TutorPromptContext): string {
     context.visualizationPolicy === 'reference-only' ? '' : mathematics
       ? 'Untuk visual baru, batasi deskripsinya hingga 45 kata tentang hubungan matematika, domain, dan syarat yang relevan. Sesudah alat tampil, jawab paling banyak tiga kalimat dan 70 kata: satu cara mencoba, satu hal yang perlu diamati, dan syarat hanya jika belum tertulis pada visual. Jangan ulangi isi visual, tambahkan rangkuman lagi, atau tutup dengan tawaran yang tidak diminta.'
       : 'Untuk visual baru, batasi deskripsinya hingga 45 kata tentang model dan asumsi yang perlu. Sesudah alat tampil, jawab paling banyak tiga kalimat dan 70 kata: satu cara mencoba, satu hal yang perlu diamati, dan batas model hanya jika belum tertulis pada visual. Jangan ulangi isi visual, tambahkan rangkuman lagi, atau tutup dengan tawaran yang tidak diminta.',
-    'Mulai langsung dari hasil tindakan atau cara memakai visual. Nilai hanya pekerjaan yang memang diberikan pembaca. Jangan memuji permintaan atau pilihan kontrol.',
+    'Mulai langsung dari hasil tindakan atau cara memakai visual. Beri apresiasi singkat yang wajar saat pembaca mencoba suatu langkah, tanpa pujian berlebihan.',
   ];
   return contextLines.filter(Boolean).join('\n');
 }

@@ -16,6 +16,7 @@ import { TutorSidebarContent } from './tutor-sidebar';
 import { TutorTopbar } from './tutor-topbar';
 import { QuickSearchDialog } from './quick-search-dialog';
 import { CourseTour } from './course-tour';
+import { resolveProblemVisualization } from '../ai/problem-visualization';
 import { SelectionAiPopover } from '../ai/selection-ai-popover';
 
 const fontSizeScale: Record<ReadingFontSize, string> = {
@@ -76,7 +77,7 @@ export function TutorShell({
   const [isCourseGuiding, setCourseGuiding] = React.useState(false);
   const sampleProblem = React.useMemo(() => {
     const verifiedText = (item: ProblemItem) => item.sourceDetails?.originalStatus === 'verified';
-    const verifiedVisual = (item: ProblemItem) => !!(item.visualization || item.visualizationPlot);
+    const verifiedVisual = (item: ProblemItem) => !!(resolveProblemVisualization(item) || item.visualizationPlot);
     const problems = course.modules.flatMap(module => module.items).filter((item): item is ProblemItem => item.kind === 'problem' && !item.examFacsimiles?.length);
     const active = activeItem?.kind === 'problem' && !activeItem.examFacsimiles?.length ? activeItem : undefined;
     if (active && verifiedText(active) && verifiedVisual(active)) return active;

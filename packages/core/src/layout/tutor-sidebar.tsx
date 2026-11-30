@@ -10,7 +10,6 @@ import {
   ClipboardList,
   FileCheck2,
   PenLine,
-  Search,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
@@ -83,9 +82,21 @@ export function TutorSidebarContent({
   const { t, preference } = useLanguage();
   const bookmarkedIds = useTutorStore((s) => s.bookmarkedIds);
 
-  const [openGroups, setOpenGroups] = React.useState<Record<string, boolean>>(
-    () => Object.fromEntries(course.modules.map((m) => [m.id, true]))
+  const activeModuleId = React.useMemo(
+    () =>
+      course.modules.find((m) => m.items.some((i) => i.id === activeItemId))?.id ??
+      course.modules[0]?.id,
+    [course.modules, activeItemId]
   );
+
+  const [openGroups, setOpenGroups] = React.useState<Record<string, boolean>>(() =>
+    Object.fromEntries(course.modules.map((m) => [m.id, m.id === activeModuleId]))
+  );
+
+  React.useEffect(() => {
+    if (!activeModuleId) return;
+    setOpenGroups((prev) => (prev[activeModuleId] ? prev : { ...prev, [activeModuleId]: true }));
+  }, [activeModuleId]);
 
   const allItems = React.useMemo(
     () => course.modules.flatMap((m) => m.items),
@@ -162,7 +173,7 @@ export function TutorSidebarContent({
   const toggleGroup = (key: string) => {
     setOpenGroups((prev) => ({
       ...prev,
-      [key]: !(prev[key] ?? true),
+      [key]: !(prev[key] ?? false),
     }));
   };
 
@@ -192,8 +203,8 @@ export function TutorSidebarContent({
       </div>
 
       {!!course.mockExams?.length && onSelectMock && <nav aria-label={t('Ruang belajar', 'Study sections')} className="grid grid-cols-2 gap-1 border-b border-border p-2">
-        <button type="button" aria-current={activeView !== 'mock' ? 'page' : undefined} onClick={() => { const item = allItems.find((entry) => entry.id === activeItemId) ?? allItems[0]; if (item) onSelectItem(item); }} className={cn('flex cursor-pointer items-center justify-center gap-2 rounded-md px-2 py-2 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring', activeView !== 'mock' ? 'bg-muted font-medium text-foreground' : 'text-muted-foreground hover:text-foreground')}><BookOpen className="size-4" aria-hidden="true" />{t('Belajar', 'Study')}</button>
-        <button type="button" aria-current={activeView === 'mock' ? 'page' : undefined} onClick={() => onSelectMock(null)} className={cn('flex cursor-pointer items-center justify-center gap-2 rounded-md px-2 py-2 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring', activeView === 'mock' ? 'bg-muted font-medium text-foreground' : 'text-muted-foreground hover:text-foreground')}><ClipboardList className="size-4" aria-hidden="true" />{t('Mock-up', 'Mock exams')}</button>
+        <button type="button" aria-current={activeView !== 'mock' ? 'page' : undefined} title={t('Materi, latihan, dan pembahasan per bab', 'Lessons, practice, and worked solutions')} onClick={() => { const item = allItems.find((entry) => entry.id === activeItemId) ?? allItems[0]; if (item) onSelectItem(item); }} className={cn('flex cursor-pointer items-center justify-center gap-2 rounded-md px-2 py-2 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring', activeView !== 'mock' ? 'bg-muted font-medium text-foreground' : 'text-muted-foreground hover:text-foreground')}><BookOpen className="size-4" aria-hidden="true" />{t('Belajar', 'Study')}</button>
+        <button type="button" aria-current={activeView === 'mock' ? 'page' : undefined} title={t('Simulasi ujian berwaktu dan review jawaban', 'Timed mock exams and answer review')} onClick={() => onSelectMock(null)} className={cn('flex cursor-pointer items-center justify-center gap-2 rounded-md px-2 py-2 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring', activeView === 'mock' ? 'bg-muted font-medium text-foreground' : 'text-muted-foreground hover:text-foreground')}><ClipboardList className="size-4" aria-hidden="true" />{t('Mock-up', 'Mock exams')}</button>
       </nav>}
 
       {activeView === 'mock' ? <ScrollArea className="min-h-0 min-w-0 flex-1 [&_[data-radix-scroll-area-viewport]>div]:block! [&_[data-radix-scroll-area-viewport]>div]:w-full">
@@ -250,21 +261,8 @@ export function TutorSidebarContent({
         </div>
       )}
 
-      {/* Quick Search + Context-aware Borderless Filter */}
-      <div className="space-y-2 border-b border-border px-4 py-2.5">
-        {onOpenSearch && (
-          <button
-            type="button"
-            onClick={onOpenSearch}
-            className="flex w-full cursor-pointer items-center justify-between gap-2 border-b border-border/80 pb-1.5 text-xs text-muted-foreground transition-colors hover:border-primary hover:text-foreground"
-          >
-            <span className="inline-flex items-center gap-2">
-              <Search className="size-3.5" />
-              <span>{t("Cari cepat…", "Quick search…")}</span>
-            </span>
-            <kbd className="font-mono text-[10px] opacity-70">⌘K</kbd>
-          </button>
-        )}
+      {/* Context-aware Borderless Filter */}
+      <div className="border-b border-border px-4 py-2">
 
         {groupMode === 'chapter' ? (
           <div className="flex items-center justify-between">
@@ -329,7 +327,7 @@ export function TutorSidebarContent({
                 });
 
                 if (visibleItems.length === 0) return null;
-                const isOpen = openGroups[mod.id] ?? true;
+                const isOpen = openGroups[mod.id] ?? false;
 
                 return (
                   <div key={mod.id} className="min-w-0 space-y-2">

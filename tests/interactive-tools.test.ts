@@ -78,6 +78,18 @@ test('surfaces, vectors, quiz keys, and table dimensions require valid content',
   assert.equal(validateAiToolCall('renderInteractive3D', { title: 'Empty', mode: 'surface' }).ok, false);
   assert.equal(validateAiToolCall('renderInteractive3D', { title: 'Empty', mode: 'vectors', vectors: [] }).ok, false);
   assert.equal(validateAiToolCall('renderInteractive3D', { title: 'Misleading slider', mode: 'vectors', vectors: [{ label: 'a', x: 1, y: 0, z: 0 }], sliders: plot.sliders }).ok, false);
+  assert.equal(validateAiToolCall('renderInteractive3D', {
+    title: 'Linear combination',
+    mode: 'vectors',
+    vectors: [
+      { label: 'v1', x: 1, y: 0, z: 0 },
+      { label: 'c1*v1+c2*v2', xExpression: 'c1*1', yExpression: 'c2*2', zExpression: 'c1-c2' },
+    ],
+    sliders: [
+      { key: 'c1', label: 'c1', min: -2, max: 2, step: 0.5, defaultValue: 1 },
+      { key: 'c2', label: 'c2', min: -2, max: 2, step: 0.5, defaultValue: 0.5 },
+    ],
+  }).ok, true);
   assert.equal(validateAiToolCall('showQuickQuiz', { question: 'Which?', options: [{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }], correctOptionId: 'c', explanation: 'Because' }).ok, false);
   assert.equal(validateAiToolCall('showComparisonTable', { title: 'Table', columns: ['A', 'B'], rows: [['one']] }).ok, false);
 });

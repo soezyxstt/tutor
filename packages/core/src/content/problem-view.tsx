@@ -10,7 +10,7 @@ import { Callout } from './callout';
 import { StepDisclosure } from './step-disclosure';
 import { SimulationStage } from '../simulation/simulation-stage';
 import { InlineAiThread } from '../ai/inline-ai-thread';
-import { ProblemVisualizationContext } from '../ai/problem-visualization';
+import { ProblemVisualizationContext, resolveProblemVisualization } from '../ai/problem-visualization';
 import { ReferenceTableUses } from './reference-tables';
 
 export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, problem }: {
@@ -41,6 +41,7 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
     ...(problem.simulation ? [problem.simulation] : []),
     ...(problem.simulations ?? []),
   ];
+  const resolvedVisualization = resolveProblemVisualization(problem);
   const diagramsSource = { href: `#${itemKey}:diagrams`, kind: 'diagram' as const };
   const sourceVisual = simulations.some(simulation => simulation.playback === true) ? diagramsSource
     : problem.examFigures?.length || problem.examFacsimiles?.length
@@ -55,15 +56,15 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
     : mechanics ? t('Catatan pembahasan', 'Solution notes') : t('Data dan model', 'Data and model');
   const sectionId = (section: string) => `${itemKey}:${section}`;
   const sections = [
-    { id: 'question', label: thermalFluid && !separateExamQuestion ? 'KNOWN' : t('Soal', 'Problem') },
-    ...(separateExamQuestion ? [{ id: 'known', label: 'KNOWN' }] : []),
+    { id: 'question', label: thermalFluid && !separateExamQuestion ? t('Diketahui', 'KNOWN') : t('Soal', 'Problem') },
+    ...(separateExamQuestion ? [{ id: 'known', label: t('Diketahui', 'KNOWN') }] : []),
     ...(thermalFluid ? [
-      { id: 'find', label: 'FIND' },
-      { id: 'schematic', label: 'SCHEMATIC' },
-      { id: 'given', label: 'GIVEN DATA' },
-      { id: 'models', label: 'ENGINEERING MODELS' },
+      { id: 'find', label: t('Dicari', 'FIND') },
+      { id: 'schematic', label: t('Skema', 'SCHEMATIC') },
+      { id: 'given', label: t('Data soal', 'GIVEN DATA') },
+      { id: 'models', label: t('Model & asumsi', 'ENGINEERING MODELS') },
     ] : !mathematics && hasSetup ? [{ id: 'setup', label: setupLabel }] : []),
-    { id: 'analysis', label: thermalFluid ? 'ANALYSIS' : mathematics ? t('Pembahasan', 'Solution') : t('Analisis', 'Analysis') },
+    { id: 'analysis', label: thermalFluid ? t('Analisis', 'ANALYSIS') : mathematics ? t('Pembahasan', 'Solution') : t('Analisis', 'Analysis') },
   ];
 
   React.useEffect(() => {
@@ -181,7 +182,7 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
   );
 
   return (
-    <ProblemVisualizationContext.Provider value={{ simulation: problem.visualization, plot: problem.visualizationPlot, source: sourceVisual }}>
+    <ProblemVisualizationContext.Provider value={{ simulation: resolvedVisualization, plot: problem.visualizationPlot, source: sourceVisual }}>
     <article ref={articleRef} className="tutor-reading-flow min-w-0 pb-6">
       <header className="space-y-2 pb-4">
         <h1 className="text-xl leading-snug font-semibold tracking-tight text-foreground sm:text-[1.6rem]">
@@ -207,9 +208,7 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
               onClick={() => toggleComplete(itemKey)}>
               {isCompleted ? <CheckCircle2 className="size-4" /> : <Circle className="size-4" />}
             </Button>
-            <Button data-tour-ai variant="ghost" size="sm" className="min-h-9" onClick={() => openInlineAi(statementAnchor, {
-              draftPrompt: t(`Bantu saya memahami soal "${problem.title}" beserta simbol persamaannya.`, `Help me understand "${problem.title}" and the symbols in its equations.`),
-            })}>
+            <Button data-tour-ai variant="ghost" size="sm" className="min-h-9" onClick={() => openInlineAi(statementAnchor)}>
               <BotMessageSquare className="size-3.5 text-primary" /><span>{t('Tanya AI', 'Ask AI')}</span>
             </Button>
           </div>
@@ -217,7 +216,7 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
       </header>
 
       <nav aria-label={t('Bagian pembahasan', 'Solution sections')}
-        className="tutor-reading-nav sticky top-11 z-20 -mx-1 flex max-w-full gap-1 overflow-x-auto border-y border-border bg-background px-1 sm:top-12 sm:gap-4">
+        className="tutor-reading-nav -mx-1 flex max-w-full gap-1 overflow-x-auto border-y border-border bg-background px-1 sm:sticky sm:top-12 sm:z-20 sm:gap-4">
         {sections.map((section, index) => (
           <a key={section.id} href={`#${sectionId(section.id)}`}
             aria-current={activeSection === section.id ? 'location' : undefined}
@@ -231,7 +230,7 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
 
       <section id={sectionId('question')} data-reading-section="question" aria-labelledby={sectionId('question-heading')}
         data-ai-anchor={statementAnchor} className="scroll-mt-28 space-y-3 pt-5">
-        <h2 id={sectionId('question-heading')} className="text-base font-semibold">{thermalFluid && !separateExamQuestion ? 'KNOWN' : t('Soal', 'Problem')}</h2>
+        <h2 id={sectionId('question-heading')} className="text-base font-semibold">{thermalFluid && !separateExamQuestion ? t('Diketahui (KNOWN)', 'KNOWN') : t('Soal', 'Problem')}</h2>
         {thermalFluid && !separateExamQuestion ? <MathMarkdown content={problem.known ?? problem.statement} /> : <ExamQuestion problem={problem} figureAnchor={`${itemKey}:source-figure`} />}
         {thermalFluid && !separateExamQuestion && <p className="text-xs text-muted-foreground">
           {t('Judul bagian ini membantu Anda mengikuti pembahasan. Untuk format jawaban ujian, ikuti petunjuk pada naskah soal.', 'These headings guide the worked solution. For your exam answer, follow the instructions on the paper.')}
@@ -270,7 +269,7 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
       {thermalFluid ? <>
         {separateExamQuestion && <section id={sectionId('known')} data-reading-section="known" aria-labelledby={sectionId('known-heading')}
           className="mt-6 scroll-mt-28 space-y-3 border-t border-border pt-5">
-          <h2 id={sectionId('known-heading')} className="text-base font-semibold">KNOWN</h2>
+          <h2 id={sectionId('known-heading')} className="text-base font-semibold">{t('Diketahui (KNOWN)', 'KNOWN')}</h2>
           {problem.known && <MathMarkdown content={problem.known} />}
           <p className="text-xs text-muted-foreground">
             {t('Judul bagian ini membantu Anda mengikuti pembahasan. Untuk format jawaban ujian, ikuti petunjuk pada naskah soal.', 'These headings guide the worked solution. For your exam answer, follow the instructions on the paper.')}
@@ -278,23 +277,23 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
         </section>}
         <section id={sectionId('find')} data-reading-section="find" aria-labelledby={sectionId('find-heading')}
           className="mt-6 scroll-mt-28 space-y-3 border-t border-border pt-5">
-          <h2 id={sectionId('find-heading')} className="text-base font-semibold">FIND</h2>
+          <h2 id={sectionId('find-heading')} className="text-base font-semibold">{t('Dicari (FIND)', 'FIND')}</h2>
           {problem.asked && <MathMarkdown content={problem.asked} />}
         </section>
         <section id={sectionId('schematic')} data-reading-section="schematic" aria-labelledby={sectionId('schematic-heading')}
           className="mt-6 scroll-mt-28 space-y-3 border-t border-border pt-5">
-          <h2 id={sectionId('schematic-heading')} className="text-base font-semibold">SCHEMATIC</h2>
+          <h2 id={sectionId('schematic-heading')} className="text-base font-semibold">{t('Skema (SCHEMATIC)', 'SCHEMATIC')}</h2>
           {diagrams}
         </section>
         <section id={sectionId('given')} data-reading-section="given" aria-labelledby={sectionId('given-heading')}
           className="mt-6 scroll-mt-28 space-y-3 border-t border-border pt-5">
-          <h2 id={sectionId('given-heading')} className="text-base font-semibold">GIVEN DATA</h2>
+          <h2 id={sectionId('given-heading')} className="text-base font-semibold">{t('Data soal (GIVEN DATA)', 'GIVEN DATA')}</h2>
           {givenData}
           <ReferenceTableUses uses={problem.referenceTables} />
         </section>
         <section id={sectionId('models')} data-reading-section="models" aria-labelledby={sectionId('models-heading')}
           data-ai-anchor={setupAnchor} className="mt-6 scroll-mt-28 space-y-3 border-t border-border pt-5">
-          <h2 id={sectionId('models-heading')} className="text-base font-semibold">ENGINEERING MODELS (assumptions)</h2>
+          <h2 id={sectionId('models-heading')} className="text-base font-semibold">{t('Model dan asumsi (ENGINEERING MODELS)', 'ENGINEERING MODELS (assumptions)')}</h2>
           {assumptions}
           {setupAi}
         </section>
@@ -330,7 +329,7 @@ export function ProblemView({ courseSlug, courseTitle, courseAnalysisFormat, pro
             </div>}
             {diagrams}
           </> : undefined}
-          heading={thermalFluid ? 'ANALYSIS' : mathematics ? t('Pembahasan', 'Solution') : t('Analisis', 'Analysis')} analysisFormat={analysisFormat} theoryOnly={problem.theoryOnly} />
+          heading={thermalFluid ? t('Analisis (ANALYSIS)', 'ANALYSIS') : mathematics ? t('Pembahasan', 'Solution') : t('Analisis', 'Analysis')} analysisFormat={analysisFormat} theoryOnly={problem.theoryOnly} />
       </div>
     </article>
     </ProblemVisualizationContext.Provider>

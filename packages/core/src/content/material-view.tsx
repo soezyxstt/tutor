@@ -115,11 +115,7 @@ export function MaterialView({
             <Button data-tour-ai
               variant="ghost"
               size="sm"
-              onClick={() =>
-                openInlineAi(materialAnchor, {
-                  draftPrompt: t(`Ringkaskan poin inti dari materi "${material.title}" dalam tabel perbandingan.`, `Summarize the key points of "${material.title}" in a comparison table.`),
-                })
-              }
+              onClick={() => openInlineAi(materialAnchor)}
             >
               <BotMessageSquare className="size-3.5 text-primary" />
               <span>{t("Tanya AI", "Ask AI")}</span>

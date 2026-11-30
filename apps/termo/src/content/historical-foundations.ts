@@ -238,7 +238,8 @@ export const foundationProblems: ProblemItem[] = [
       },
       {
         "title": "Pindahkan batas sistem ke piston",
-        "content": "Gas melakukan kerja 3.9644 kJ pada piston. Piston melakukan kerja pada atmosfer sebesar $p_a\\Delta V=1.9822$ kJ. Jadi, kerja bersih **keluar** dari piston\n\n$$W_p=(p_a-p_g)\\Delta V=-1.9822\\,\\mathrm{kJ}.$$\n\nDengan $Q_p=0$, $\\Delta U_p\\approx0$, dan $\\Delta KE_p\\approx0$, neraca energi memberi $\\Delta PE_p=-W_p=1.9822$ kJ.",
+        "content": "Sekarang pilih **piston saja** sebagai sistem tertutup, lalu ingat konvensi tanda kita: kerja **keluar** dari sistem bernilai positif ($+$) dan kerja **masuk** ke sistem bernilai negatif ($-$).\n\n1. Di permukaan bawah, gas mendorong piston naik sehingga piston **menerima** kerja sebesar $p_g\\Delta V = 3.9644\\,\\mathrm{kJ}$ (masuk ke sistem piston $\\implies -p_g\\Delta V$).\n2. Di permukaan atas, piston mendorong udara atmosfer naik sehingga piston **melakukan** kerja sebesar $p_a\\Delta V = 1.9822\\,\\mathrm{kJ}$ (keluar dari sistem piston $\\implies +p_a\\Delta V$).\n\nJumlahkan keduanya untuk memperoleh kerja bersih **keluar** dari piston:\n\n$$W_p = W_{\\text{piston}\\to\\text{atm}} + W_{\\text{gas}\\to\\text{piston}} = p_a\\Delta V - p_g\\Delta V = (p_a-p_g)\\Delta V = -1.9822\\,\\mathrm{kJ}.$$\n\nTanda negatif berarti piston menerima kerja bersih sebesar $1.9822\\,\\mathrm{kJ}$. Dengan $Q_p=0$, $\\Delta U_p\\approx0$, dan $\\Delta KE_p\\approx0$, neraca energi piston $\\Delta PE_p = Q_p - W_p$ memberi $\\Delta PE_p = -(-1.9822) = +1.9822\\,\\mathrm{kJ}$.",
+        "hint": "Tentukan dulu arah aliran kerja pada sisi bawah dan sisi atas piston: kerja masuk diberi tanda negatif, kerja keluar diberi tanda positif.",
         "formulaSources": [
           {
             "label": "MS2120 UP1 2023 · Q2",
@@ -259,8 +260,9 @@ export const foundationProblems: ProblemItem[] = [
           }
         ],
         "rationale": {
-          "whyThisMethod": "Piston menerima dua kerja tekanan yang arahnya berlawanan. Selisihnya menaikkan energi gravitasi.",
-          "commonPitfall": "Kerja gas 3.9644 kJ tidak sama dengan kerja bersih piston."
+          "whyThisMethod": "Piston menerima dua kerja tekanan yang arahnya berlawanan. Memisahkan sisi masuk ($-p_g\\Delta V$) dan sisi keluar ($+p_a\\Delta V$) membuat tanda negatif pada $W_p$ langsung terlihat maknanya.",
+          "whyNotAlternative": "Mengambil gas dan piston sekaligus sebagai satu sistem memang menghilangkan kerja antarmuka $p_g\\Delta V$, tetapi tidak langsung menjawab subsoal yang menanyakan kerja bersih pada sistem piston saja.",
+          "commonPitfall": "Kerja gas 3.9644 kJ tidak sama dengan kerja bersih piston karena sebagian kerja dipakai mendorong atmosfer."
         },
         "id": "termo-2023-up1-q2-s3"
       },
@@ -4270,7 +4272,8 @@ const english = {
       },
       {
         "title": "Move the boundary to the piston",
-        "content": "The gas does 3.9644 kJ of work on the piston. The piston does $p_a\\Delta V=1.9822$ kJ of work on the atmosphere. Net work **leaving** the piston is\n\n$$W_p=(p_a-p_g)\\Delta V=-1.9822\\,\\mathrm{kJ}.$$\n\nWith $Q_p=0$, $\\Delta U_p\\approx0$, and $\\Delta KE_p\\approx0$, the energy balance gives $\\Delta PE_p=-W_p=1.9822$ kJ.",
+        "content": "Now choose **the piston alone** as the closed system, and apply our sign convention: work **leaving** the system is positive ($+$) and work **entering** the system is negative ($-$).\n\n1. On the bottom face, the gas pushes the piston upward, so the piston **receives** $p_g\\Delta V = 3.9644\\,\\mathrm{kJ}$ of work (entering the piston $\\implies -p_g\\Delta V$).\n2. On the top face, the piston pushes atmospheric air upward, so the piston **does** $p_a\\Delta V = 1.9822\\,\\mathrm{kJ}$ of work (leaving the piston $\\implies +p_a\\Delta V$).\n\nAdding both gives the net work **leaving** the piston:\n\n$$W_p = W_{\\text{piston}\\to\\text{atm}} + W_{\\text{gas}\\to\\text{piston}} = p_a\\Delta V - p_g\\Delta V = (p_a-p_g)\\Delta V = -1.9822\\,\\mathrm{kJ}.$$\n\nThe minus sign means the piston receives $1.9822\\,\\mathrm{kJ}$ of net work. With $Q_p=0$, $\\Delta U_p\\approx0$, and $\\Delta KE_p\\approx0$, the piston energy balance $\\Delta PE_p = Q_p - W_p$ gives $\\Delta PE_p = -(-1.9822) = +1.9822\\,\\mathrm{kJ}$.",
+        "hint": "Track the work direction on the bottom and top faces separately: work entering the piston is negative, while work leaving the piston is positive.",
         "formulaSources": [
           {
             "label": "MS2120 UP1 2023 · Q2",
@@ -4291,8 +4294,9 @@ const english = {
           }
         ],
         "rationale": {
-          "whyThisMethod": "The piston exchanges pressure work on two faces. Their difference raises its gravitational energy.",
-          "commonPitfall": "The 3.9644 kJ gas work is not the net piston work."
+          "whyThisMethod": "The piston exchanges pressure work on two opposite faces. Separating incoming work ($-p_g\\Delta V$) from outgoing work ($+p_a\\Delta V$) makes the minus sign in $W_p$ immediately clear.",
+          "whyNotAlternative": "Taking gas plus piston as one combined system eliminates the interface work $p_g\\Delta V$, but does not directly answer the subpart asking for net work on the piston alone.",
+          "commonPitfall": "The 3.9644 kJ gas work is not the net piston work because part of it pushes back the atmosphere."
         },
         "id": "termo-2023-up1-q2-s3"
       },
